@@ -135,19 +135,30 @@
     return `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="90" y="82" width="186" height="111"><rect x="90" y="82" width="186" height="111" fill="white"/><ellipse cx="151" cy="156" rx="20" ry="10" fill="black"/><ellipse cx="208" cy="156" rx="20" ry="10" fill="black"/></mask></defs><g mask="url(#${id})">${shape(outline,fill)}${trim}</g>`;
   }
 
-  const ribbons = shape('M135 241C87 266 82 343 53 383S33 498 56 562l18-10c-16-65-8-101 11-148s16-114 55-143m86-20c48 25 53 103 82 143s22 114-2 178l-17-10c15-65 8-101-11-148s-17-114-57-143','#dba8b1','#ab7b8b');
+  // Watercolour folds and interrupted embroidery keep the larger textiles legible when enlarged.
+  function silkPanel(path, id, dark, base, light) {
+    const gradient = `<defs><linearGradient id="cloth-${id}" x1="0" y1=".3" x2="1" y2=".6"><stop stop-color="${dark}"/><stop offset=".19" stop-color="${light}"/><stop offset=".38" stop-color="${base}"/><stop offset=".52" stop-color="${light}"/><stop offset=".8" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
+    return gradient + shape(path, 'url(#cloth-' + id + ')', dark, .9);
+  }
+  const stitch = (d, colour) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="1.4" stroke-dasharray="2 2.4"/>`;
+  const ribbons = silkPanel('M135 241C87 266 82 343 53 383S33 498 56 562l18-10c-16-65-8-101 11-148s16-114 55-143m86-20c48 25 53 103 82 143s22 114-2 178l-17-10c15-65 8-101-11-148s-17-114-57-143','ribbons','#ac7889','#d9a5ae','#edc6ca')
+    + stitch('M128 255Q95 296 77 355T44 455q-1 50 15 99m175-299q39 39 58 111t31 90q0 54-16 99','#f6dcc7')
+    + [[55,525,13],[50,504,-5],[299,524,-8],[305,503,12]].map(([x,y,a])=>place(flower,x,y,.28,a)).join('');
   const collars = {
     streamers: [ribbons,stroke('M129 247q49 66 104 0','#cc939f',11) + place(flower,181,278,.65)],
-    fanCollar: ['',shape('M131 231q50 49 100 0l28 38q-27 19-44 12-12 20-34 24-21-4-34-24-18 7-43-12Z','#b7c9bd')
-      + [117,135,151,165,181,197,211,227,245].map(x=>stroke(`M181 254L${x} ${300-Math.abs(x-181)*.48}`,'#f5e3b9',1.8)).join('') + bead(181,270,4)],
-    leafWrap: ['',shape('M116 239q69 34 119-7l13 21q-48 41-101 66l-19-12q49-24 76-48-45 20-86 4Z','#95b7a5')
-      + stroke('M134 306q55-25 100-63','#e1deb2',2) + place(leaf,218,253,1.1,55)],
-    cape: [shape('M123 241q-33 57-51 136L52 529q28 43 128 46 97-3 129-46l-25-161q-20-76-53-127Z','#cda370')
-      + stroke('M58 523q112 64 243 1','#f3ddab',5),stroke('M126 242q52 46 107 0','#e8c48c',8) + place(leaf,181,266,.82,35)],
-    butterfly: ['',shape('M124 232q30 27 56 18 28 9 57-18 31 32 23 50-16 7-39-7-5 20-22 21l-19-21-19 21q-17-1-22-21-23 14-39 7-8-18 24-50Z','#c0b2cd')
-      + stroke('M111 271q39-1 64-16m10 0q33 16 65 16',ivory,2)+place(butterfly,180,258,.57)],
-    stole: ['',shape('M126 235l18-8 30 39-10 153-23-5 11-143Zm109 0-18-8-30 39 10 153 23-5-11-143Z','#9fb7c3')
-      + place(fish,155,339,.56,76)+place(fish,206,339,.56,-76)+cord(151,414,10)+cord(208,414,10)]
+    fanCollar: ['',silkPanel('M131 231q50 49 100 0l28 38q-27 19-44 12-12 20-34 24-21-4-34-24-18 7-43-12Z','fan','#8ca5a0','#b7c9bd','#d5d9b9')
+      + [117,135,151,165,181,197,211,227,245].map(x=>stroke(`M181 254L${x} ${300-Math.abs(x-181)*.48}`,'#f5e3b9',1.5)).join('') + stitch('M112 268q22 14 36 8 14 18 33 23 17-4 32-23 19 6 37-9','#a68d62') + place(flower,181,266,.44)],
+    leafWrap: ['',silkPanel('M116 239q69 34 119-7l13 21q-48 41-101 66l-19-12q49-24 76-48-45 20-86 4Z','leaf','#739486','#a1bfaa','#d5d9ba')
+      + stroke('M134 306q55-25 100-63','#ece3c2',1.7) + [[155,298],[176,287],[198,273],[220,256]].map(([x,y])=>place(leaf,x,y,.46,68)).join('') + stitch('M119 259q44 13 71 1','#ece3c2')],
+    cape: [silkPanel('M123 241q-33 57-51 136L52 529q28 43 128 46 97-3 129-46l-25-161q-20-76-53-127Z','gingko','#ad8459','#d5ac77','#e9cf9e')
+      + stroke('M58 523q112 64 243 1','#f3ddab',5) + stitch('M60 517q119 65 241 1','#a77b54')
+      + [[75,495],[285,495],[70,514],[291,514]].map(([x,y])=>place(leaf,x,y,.78,x<181?-30:30)).join(''),stroke('M126 242q52 46 107 0','#e8c48c',8) + place(leaf,181,266,.82,35)],
+    butterfly: ['',silkPanel('M124 232q30 27 56 18 28 9 57-18 31 32 23 50-16 7-39-7-5 20-22 21l-19-21-19 21q-17-1-22-21-23 14-39 7-8-18 24-50Z','butterfly','#9988aa','#c0b2cd','#ded2d9')
+      + stroke('M111 271q39-1 64-16m10 0q33 16 65 16',ivory,1.5)+stitch('M107 278q17 4 32-7 7 15 18 18m46 0q9-4 18-18 15 12 32 7','#f2ddbc')+place(butterfly,180,258,.57)],
+    stole: ['',silkPanel('M126 235l18-8 30 39-10 153-23-5 11-143Zm109 0-18-8-30 39 10 153 23-5-11-143Z','stole','#77939f','#aac4c9','#d4d9c2')
+      + stitch('M132 234l26 35-11 139m82-174-26 35 11 139',ivory)
+      + [0,1].map(i=>place(fish,157-i*4,305+i*68,.6,72)+place(fish,204+i*4,305+i*68,.6,-72)).join('')
+      + stroke('m145 403 17 3m35 0 19-3',gold,2)+cord(151,414,10)+cord(208,414,10)]
   };
   const fanRim = 'M1-135c-24 0-39 18-38 41 0 21 17 36 38 37 22-1 37-17 37-38 0-24-17-40-37-40Z';
   const silkFan = '<defs><linearGradient id="garden-fan-silk" x2=".8" y2="1"><stop stop-color="#fffae7"/><stop offset=".56" stop-color="#f7e7c8"/><stop offset="1" stop-color="#e6d2ae"/></linearGradient></defs>'

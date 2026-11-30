@@ -1,6 +1,7 @@
 /* Publish only the game and the compressed images in the current manifest. */
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const output = path.resolve(root, 'dist');
 
@@ -38,5 +39,14 @@ for (const file of files) {
   }
   bytes += fs.statSync(target).size;
 }
+// Returning players may have the preceding edition's CSS and catalog in the browser cache.
+const entryPath = path.join(output, 'index.html');
+const entry = fs.readFileSync(entryPath, 'utf8');
+const versionedEntry = entry.replace(/(href|src)="([a-z-]+\.(?:css|js))"/g, (_, attribute, file) => {
+  const digest = createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex').slice(0, 12);
+  return attribute + '="' + file + '?v=' + digest + '"';
+});
+fs.writeFileSync(entryPath, versionedEntry);
+bytes += Buffer.byteLength(versionedEntry) - Buffer.byteLength(entry);
 fs.writeFileSync(path.join(output, '.nojekyll'), '');
 console.log(`Static site: ${files.length} files, ${(bytes / 1048576).toFixed(2)} MiB. No source PNGs or development files included.`);
