@@ -115,6 +115,7 @@ async function main(){
  Object.assign(files,JSON.parse(fs.readFileSync(sceneVariants,'utf8')));
  Object.assign(files,JSON.parse(fs.readFileSync(path.join(root,'assets/v4.5/media.json'),'utf8')));
  Object.assign(files,JSON.parse(fs.readFileSync(path.join(root,'assets/v4.6/media.json'),'utf8')));
+ Object.assign(files,JSON.parse(fs.readFileSync(path.join(root,'assets/v4.7/media.json'),'utf8')));
  fs.writeFileSync(path.join(root,'asset-manifest.json'),JSON.stringify(files,null,2)+'\n');
  fs.writeFileSync(path.join(root,'assets.js'),'window.PrincessAssetFiles = '+JSON.stringify(files)+';\n');
  fs.writeFileSync(path.join(root,'docs/v4.3/材质检查.json'),JSON.stringify(report,null,2)+'\n');

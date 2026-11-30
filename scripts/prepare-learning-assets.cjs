@@ -16,14 +16,12 @@ async function poemMedia(folder) {
   return {learningPieces:[...nature,...crafts,frame],poemAudio:audio,instrumentAudio};
 }
 async function primerMedia(folder) {
-  const context={window:{}};
-  for (const src of ['playbook-data.js','primer-data.js']) vm.runInNewContext(fs.readFileSync(path.join(root,src),'utf8'),context);
   const primerPieces=await cutAtlas(root,folder,'primer-original.png','piece');
   const mat=folder+'/mat.webp';
   await sharp(path.join(root,folder,'mat-original.png')).trim({background:'#00000000',threshold:18})
     .resize(384,384,{fit:'contain',background:'#00000000'}).webp({quality:85,alphaQuality:98}).toFile(path.join(root,mat));
   primerPieces.push(mat);
-  const primerAudio=context.window.PrincessPrimer.voiceKeys.map(key=>folder+'/audio/'+key+'.mp3');
+  const primerAudio=JSON.parse(fs.readFileSync(path.join(root,folder,'media.json'),'utf8')).primerAudio;
   return {primerPieces,primerAudio};
 }
 async function main() {
@@ -32,7 +30,7 @@ async function main() {
   for (const file of Object.values(media).flat()) fs.accessSync(path.join(root,file));
   fs.writeFileSync(path.join(root,folder,'media.json'),JSON.stringify(media,null,2)+'\n');
   const manifestPath = path.join(root,'asset-manifest.json');
-  const manifest = {...JSON.parse(fs.readFileSync(manifestPath,'utf8')), ...media};
+  const manifest = {...JSON.parse(fs.readFileSync(manifestPath,'utf8')), ...media, ...JSON.parse(fs.readFileSync(path.join(root,'assets/v4.7/media.json'),'utf8'))};
   fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
   fs.writeFileSync(path.join(root,'assets.js'),'window.PrincessAssetFiles = '+JSON.stringify(manifest)+';\n');
 }

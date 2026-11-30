@@ -1,51 +1,76 @@
 /* A single audio channel follows the current activity, including offline recordings. */
 (() => {
   'use strict';
-  const {art,poems} = window.PrincessPlaybook;
+  const {poems} = window.PrincessPlaybook;
   function create({changed, failed}) {
     let reading=null, audio=null, audioContext=null, decodedSource=null, decodedGain=null, spoken=null, ticket=0;
-    const tones=new Set(), timers=new Set(), samples=new Set();
+    const timers=new Set(), fading=new Map();
     const contextClass=window.AudioContext||window.webkitAudioContext;
-    function stop() {
+    function context(){
+      if(!contextClass)return null;
+      try{return audioContext ||= new contextClass();}catch{return null;}
+    }
+    const percussion=window.PrincessPercussion.create(context,failed);
+    function release(track){
+      track.pause();track.removeAttribute('src');track.load();
+    }
+    function stop(soft=false) {
       ticket++;
       const active=audio;
       reading=null; audio=null;
       if (active) {
-        active.onended=null;active.ontimeupdate=null;active.onerror=null;
-        active.pause();active.removeAttribute('src');active.load();
+        active.onended=null;active.ontimeupdate=null;active.onerror=null;active.onstalled=null;
+        if(soft&&!active.paused){
+          const initial=active.volume,start=performance.now();
+          const fade=setInterval(()=>{
+            const amount=Math.min(1,(performance.now()-start)/75);
+            active.volume=initial*(1-amount);
+            if(amount===1){clearInterval(fade);fading.delete(active);release(active);}
+          },12);fading.set(active,fade);
+        }else release(active);
       }
       for (const timer of timers) clearTimeout(timer);
       timers.clear();
-      if(decodedSource){decodedSource.onended=null;try{decodedSource.stop();}catch{} decodedSource.disconnect();decodedSource=null;}
-      if(decodedGain){decodedGain.disconnect();decodedGain=null;}
+      if(decodedSource){
+        const node=decodedSource,gain=decodedGain;decodedSource=null;decodedGain=null;
+        node.onended=()=>{node.disconnect();gain.disconnect();};
+        const time=node.context.currentTime;
+        if(soft)gain.gain.setTargetAtTime(0,time,.012);
+        try{node.stop(time+(soft ? .065 : 0));}catch{node.disconnect();gain.disconnect();}
+      }
       if(spoken){spoken.onend=null;spoken.onerror=null;window.speechSynthesis.cancel();spoken=null;}
-      for(const sample of samples){sample.onended=null;sample.onerror=null;sample.pause();}
-      samples.clear();
-      for (const tone of tones) {try { tone.stop(); } catch {}}
-      tones.clear();
+      if(!soft)for(const [track,timer] of fading){clearInterval(timer);release(track);fading.delete(track);}
+      percussion.stop();
       changed(null);
     }
     function playRecording(kind,index,source,lines,cues) {
-      stop();
+      stop(!!reading&&reading.kind!=='primer'&&kind!=='primer');
       if (document.hidden) return;
       if ('speechSynthesis' in window) speechSynthesis.cancel();
+      // A local viewer may reject data URLs later, after the original tap has ended.
+      if(source.startsWith('data:')&&contextClass&&!audioContext)context()?.resume().catch(()=>{});
       const track=new Audio(), request=ticket;
       audio=track; reading={kind,index,line:Math.max(0,index)};track.volume=.82;
       let retrying=false;
       const problem=async()=>{
         if(request!==ticket||retrying)return;
         retrying=true;
+        track.ontimeupdate=null;track.pause();
         // Some single-file viewers reject media data URLs but can decode the same bytes with Web Audio.
-        if(contextClass&&source.startsWith('data:')){
+        if(contextClass){
           try{
             audioContext ||= new contextClass();
             await audioContext.resume();
-            const bytes=Uint8Array.from(atob(source.split(',')[1]),char=>char.charCodeAt(0));
-            const buffer=await audioContext.decodeAudioData(bytes.buffer);
+            const bytes=source.startsWith('data:')?Uint8Array.from(atob(source.split(',')[1]),char=>char.charCodeAt(0)).buffer:
+              await fetch(source).then(r=>{if(!r.ok)throw Error('recording '+r.status);return r.arrayBuffer();});
+            const buffer=await audioContext.decodeAudioData(bytes);
             if(request!==ticket)return;
             const node=audioContext.createBufferSource(),volume=audioContext.createGain();
             node.buffer=buffer;volume.gain.value=.82;node.connect(volume);volume.connect(audioContext.destination);
-            decodedSource=node;decodedGain=volume;node.onended=()=>{if(request===ticket)stop();};
+            decodedSource=node;decodedGain=volume;node.onended=()=>{
+              node.disconnect();volume.disconnect();
+              if(request===ticket){decodedSource=null;decodedGain=null;stop();}
+            };
             node.start();
             if(index===-1)cues.slice(1).forEach((seconds,i)=>{
               const id=setTimeout(()=>{timers.delete(id);if(request===ticket){reading.line=i+1;changed(reading);}},seconds*1000);
@@ -56,19 +81,22 @@
         }
         const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^zh(?:-|_)(?:CN|Hans)/i.test(v.lang));
         if(voice){
-          const recite=line=>{
+          spoken=new SpeechSynthesisUtterance(index===-1?lines.join(''):lines[index]);
+          spoken.voice=voice;spoken.lang=voice.lang;spoken.rate=.78;
+          if(index===-1)spoken.onboundary=e=>{
             if(request!==ticket)return;
-            reading.line=line;changed(reading);
-            spoken=new SpeechSynthesisUtterance(lines[line]);spoken.voice=voice;spoken.lang=voice.lang;spoken.rate=.78;
-            spoken.onend=()=>{if(request!==ticket)return;if(index===-1&&line+1<lines.length)recite(line+1);else stop();};
-            spoken.onerror=()=>{if(request===ticket){stop();failed('可以继续看图，或用浏览器打开在线版听朗读。');}};
-            synth.speak(spoken);
+            let offset=0,line=0;
+            while(line+1<lines.length&&offset+lines[line].length<=e.charIndex)offset+=lines[line++].length;
+            if(reading.line!==line){reading.line=line;changed(reading);}
           };
-          recite(Math.max(0,index));return;
+          spoken.onend=()=>{if(request===ticket)stop();};
+          spoken.onerror=()=>{if(request===ticket){stop();failed('可以继续看图，或用浏览器打开在线版听朗读。');}};
+          synth.speak(spoken);return;
         }
         stop();failed('这个浏览器没能播放录音。可以继续看图，或用浏览器打开在线版听朗读。');
       };
       track.onended=()=>{if(audio===track)stop();};track.onerror=problem;
+      if(source.startsWith('data:'))track.onstalled=()=>{if(track.readyState<2&&track.currentTime===0)problem();};
       if (index===-1) track.ontimeupdate=()=>{
         if(audio!==track)return;
         let line=0;
@@ -85,41 +113,7 @@
       const primer=window.PrincessPrimer, i=primer.voiceKeys.indexOf(key);
       if(i>=0)playRecording('primer',0,window.PrincessRenderer.files.primerAudio[i],[primer.voice[key]]);
     }
-    function instrument(id) {
-      if(!contextClass){
-        const index=[art.drum,art.bell,art.sticks].indexOf(id);
-        if(index<0)return;
-        const sample=new Audio(window.PrincessRenderer.files.instrumentAudio[index]);sample.volume=.56;samples.add(sample);
-        sample.onended=sample.onerror=()=>samples.delete(sample);sample.play().catch(()=>samples.delete(sample));return;
-      }
-      try {
-        audioContext ||= new contextClass();
-        if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
-        const start=audioContext.currentTime;
-        const note=(frequency,end,delay,duration,volume,type)=>{
-          const tone=audioContext.createOscillator(),gain=audioContext.createGain(),at=start+delay;
-          tones.add(tone);tone.type=type;tone.frequency.setValueAtTime(frequency,at);
-          tone.frequency.exponentialRampToValueAtTime(end,at+duration);
-          gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(volume,at+.006);
-          gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
-          tone.connect(gain);gain.connect(audioContext.destination);
-          tone.onended=()=>{tones.delete(tone);tone.disconnect();gain.disconnect();};
-          tone.start(at);tone.stop(at+duration+.015);
-        };
-        if(id===art.drum){note(170,66,0,.30,.19,'sine');note(230,96,.005,.10,.045,'triangle');}
-        if(id===art.bell){note(780,775,0,.58,.075,'sine');note(1830,1815,0,.37,.034,'sine');}
-        if(id===art.sticks){note(1120,540,0,.06,.085,'triangle');note(980,490,.095,.06,.07,'triangle');}
-      } catch { /* The picture sequence also supports silent play. */ }
-    }
-    function demo(sequence, mark) {
-      stop();
-      const later=(fn,delay)=>{const id=setTimeout(()=>{timers.delete(id);fn();},delay);timers.add(id);};
-      const beat=i=>{mark(i);instrument(sequence[i]);};
-      beat(0);
-      for(let i=1;i<sequence.length;i++)later(()=>beat(i),i*740);
-      later(()=>mark(-1),sequence.length*740);
-    }
-    return {stop,read,sayWord,instrument,demo,get reading(){return reading;}};
+    return {stop,read,sayWord,instrument:percussion.hit,demo:percussion.demo,prepareMusic:percussion.prepare,get reading(){return reading;}};
   }
   window.PrincessPlaySound = Object.freeze({create});
 })();

@@ -1,0 +1,398 @@
+{
+  "sun": {
+    "character": "日",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%97%A5",
+    "seal": {
+      "file": "sun-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%E6%97%A5-seal.svg/250px-%E6%97%A5-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "56e8ce69da9d6347b318f96cb73dc6fe56eb22a97c96c872d70bef8a80728615"
+    },
+    "oracle": {
+      "file": "sun-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%E6%97%A5-oracle.svg/250px-%E6%97%A5-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "fefd2f8f983baad2c080885e0f55153a212f6c1b6be9cb6c0cd0a332326bfc9c"
+    }
+  },
+  "moon": {
+    "character": "月",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%9C%88",
+    "seal": {
+      "file": "moon-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%9C%88-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/%E6%9C%88-seal.svg/250px-%E6%9C%88-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "21306b1ac211b1ae3a36aa377f865f74a7ddbbeb844dd8d44e74581d702e409c"
+    },
+    "oracle": {
+      "file": "moon-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%9C%88-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%E6%9C%88-oracle.svg/250px-%E6%9C%88-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "0f93fb398d86c49c1802c733ddcf1a47b325af3d1c1170345d56e7393d116f76"
+    }
+  },
+  "mountain": {
+    "character": "山",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E5%B1%B1",
+    "seal": {
+      "file": "mountain-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%E5%B1%B1-seal.svg/250px-%E5%B1%B1-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "96ce7b474e721ea90150ba5a1b5eca73364eae005643efdef2c4940409627687"
+    },
+    "oracle": {
+      "file": "mountain-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/%E5%B1%B1-oracle.svg/250px-%E5%B1%B1-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "3399e7cbd07ab2e7abe2118bacd0777ac61e0324aaa5729c82ad7641b76ce180"
+    }
+  },
+  "water": {
+    "character": "水",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%B0%B4",
+    "oracle": {
+      "file": "water-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E6%B0%B4-oracle.svg/250px-%E6%B0%B4-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "98b069eae87b1fc02897a367f69a76ca018600618ff61bbc0b85dd82ee3eb573"
+    },
+    "seal": {
+      "file": "water-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%E6%B0%B4-seal.svg/250px-%E6%B0%B4-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "7710765f5a022c3c9a229599f25a2dd055c618e597fe1dd230dde54e028720d2"
+    }
+  },
+  "bird": {
+    "character": "鳥",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%B3%A5",
+    "oracle": {
+      "file": "bird-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%E9%B3%A5-oracle.svg/250px-%E9%B3%A5-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "169cb28e7893a23e0d38d7d9eb34da918e722ae756406ff299876456868dd70c"
+    },
+    "seal": {
+      "file": "bird-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%E9%B3%A5-seal.svg/250px-%E9%B3%A5-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "9ea468b1749d0209165c1dee1c82d5c0d28d31bfab56a552356a13b6a16981ed"
+    }
+  },
+  "fish": {
+    "character": "魚",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%AD%9A",
+    "oracle": {
+      "file": "fish-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%AD%9A-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/%E9%AD%9A-oracle.svg/250px-%E9%AD%9A-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "8a6fef4c3bf328e88ea188fb85af022196f63c9b19b39350ed743a0590f9e894"
+    },
+    "seal": {
+      "file": "fish-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%AD%9A-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%E9%AD%9A-seal.svg/250px-%E9%AD%9A-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "98eae48bd985533a4a6809415d88e4196d14e2eb918a7aa4a3637ab3bc1f08bc"
+    }
+  },
+  "tree": {
+    "character": "木",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%9C%A8",
+    "oracle": {
+      "file": "tree-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/%E6%9C%A8-oracle.svg/250px-%E6%9C%A8-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "0b71b3b8192211b832cdbf975e0d37df31c4392128b160c04972456c80e4df42"
+    },
+    "seal": {
+      "file": "tree-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%E6%9C%A8-seal.svg/250px-%E6%9C%A8-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "15e331d71f28083957984bb94c3e7e1dd641b589206ac69d69fef07a8495e29f"
+    }
+  },
+  "fire": {
+    "character": "火",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%81%AB",
+    "seal": {
+      "file": "fire-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%81%AB-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/%E7%81%AB-seal.svg/250px-%E7%81%AB-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "ea7deff0aaa9fea18402341081324b42537cc912d91e12fb1f6ccee94e1387cf"
+    },
+    "oracle": {
+      "file": "fire-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%81%AB-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%E7%81%AB-oracle.svg/250px-%E7%81%AB-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "c1744fc0f7c1b03373d148ac2d4eb622e007a9cf4ad11c6dec473f369a06e329"
+    }
+  },
+  "person": {
+    "character": "人",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E4%BA%BA",
+    "seal": {
+      "file": "person-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%E4%BA%BA-seal.svg/250px-%E4%BA%BA-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "8190516706980e8c69c4ef036be7bf68e8d49a57bae4e54f8df30274b1c52c0d"
+    },
+    "oracle": {
+      "file": "person-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%E4%BA%BA-oracle.svg/250px-%E4%BA%BA-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "2b626cf52254017f3fe1f4864ea9df97da69985b35b86af36e5b10abe25ab313"
+    }
+  },
+  "mouth": {
+    "character": "口",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E5%8F%A3",
+    "seal": {
+      "file": "mouth-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%8F%A3-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%E5%8F%A3-seal.svg/250px-%E5%8F%A3-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "6cc1b09128458f82605cf492276fab88a288b39fadb19deeb04399a5d0514432"
+    },
+    "oracle": {
+      "file": "mouth-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%8F%A3-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%E5%8F%A3-oracle.svg/250px-%E5%8F%A3-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "dcbb191801493dded5e38759eed99b9465db5db61adcc671ff7dbd7061005a95"
+    }
+  },
+  "eye": {
+    "character": "目",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%9B%AE",
+    "oracle": {
+      "file": "eye-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%9B%AE-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/%E7%9B%AE-oracle.svg/250px-%E7%9B%AE-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "4c87b996cee0abef03a72d5b0858697b3fbe00438d91878c0e7906bb39a13dbf"
+    },
+    "seal": {
+      "file": "eye-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%9B%AE-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%E7%9B%AE-seal.svg/250px-%E7%9B%AE-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "d07f5d8596750c6c559258cfc38b72dd645356fba5b5b3c0abe1c7c537d1776f"
+    }
+  },
+  "ear": {
+    "character": "耳",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%80%B3",
+    "oracle": {
+      "file": "ear-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%80%B3-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%E8%80%B3-oracle.svg/250px-%E8%80%B3-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "8019d4d4c007610d79bba016ec04586b6963134719c4ebf3b3343e24d00ba515"
+    },
+    "seal": {
+      "file": "ear-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%80%B3-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/%E8%80%B3-seal.svg/250px-%E8%80%B3-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "be14104d13efc2f6f02ab4ea1673ff4ffd3ba28b5c9529e4683e1d7f3570d6d3"
+    }
+  },
+  "ox": {
+    "character": "牛",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%89%9B",
+    "oracle": {
+      "file": "ox-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%89%9B-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%E7%89%9B-oracle.svg/250px-%E7%89%9B-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "39ccf6b0cda31b6d2f5414759d3a345a191fec54d9e697f70da69fa25eb2795f"
+    },
+    "seal": {
+      "file": "ox-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%89%9B-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%E7%89%9B-seal.svg/250px-%E7%89%9B-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "a041aa498a32f18f7e02857b042cfcf06501a020064a3e7565a416a3f87aca1f"
+    }
+  },
+  "sheep": {
+    "character": "羊",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%BE%8A",
+    "oracle": {
+      "file": "sheep-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/%E7%BE%8A-oracle.svg/250px-%E7%BE%8A-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "5d86c5cd07720e4b51e7ab4ca9a54494aba66e71caee51c000d9f7242936dcc2"
+    },
+    "seal": {
+      "file": "sheep-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/%E7%BE%8A-seal.svg/250px-%E7%BE%8A-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "6ed2fa8d55f8dfb79475b73bbf8803e05b8b5c3539b487cf31086df0b03532a2"
+    }
+  },
+  "horse": {
+    "character": "馬",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%A6%AC",
+    "seal": {
+      "file": "horse-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/%E9%A6%AC-seal.svg/250px-%E9%A6%AC-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "f93e3aa5fca44b0b939ef2ab0790fa912bf9b38f7822e9779e5a327d1e5e6e73"
+    },
+    "oracle": {
+      "file": "horse-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E9%A6%AC-oracle.svg/250px-%E9%A6%AC-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "fe932aad7402fd31d1b954e7ecb3e7e68c7696942851c5e6689a0fe3c02de5cc"
+    }
+  },
+  "turtle": {
+    "character": "龜",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%BE%9C",
+    "oracle": {
+      "file": "turtle-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%BE%9C-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/%E9%BE%9C-oracle.svg/250px-%E9%BE%9C-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "a8c8d4fd6a114bcba2a550b2336d2029507a8aeb5b21e3a7f9232047493a7502"
+    },
+    "seal": {
+      "file": "turtle-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%BE%9C-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E9%BE%9C-seal.svg/250px-%E9%BE%9C-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "81ff50ea31b18e64d4cb86019165f37964ca55f1fbe336c374b5d6bf0c990f3e"
+    }
+  },
+  "boat": {
+    "character": "舟",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%88%9F",
+    "oracle": {
+      "file": "boat-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%88%9F-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%E8%88%9F-oracle.svg/250px-%E8%88%9F-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "c1cb6d2ab7022c634e331405a776048c8077c3fa5ca625ba591462103a0f4c12"
+    },
+    "seal": {
+      "file": "boat-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%88%9F-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%E8%88%9F-seal.svg/250px-%E8%88%9F-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "da2d74ed83699ea27297e541c26f66dcfb524b3055e905c74612afbe4a753298"
+    }
+  },
+  "gate": {
+    "character": "門",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%96%80",
+    "oracle": {
+      "file": "gate-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%96%80-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/%E9%96%80-oracle.svg/250px-%E9%96%80-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "d32ce09c144c2a3fa88b1fb9bc87b11d5563f8d548f74e9b22ccd5c7c133871e"
+    },
+    "seal": {
+      "file": "gate-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%96%80-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%E9%96%80-seal.svg/250px-%E9%96%80-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "7362824bd281d1f66aebca5dfab585c8c1ddfe4e433496a1f27b809188fbf68a"
+    }
+  },
+  "rain": {
+    "character": "雨",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E9%9B%A8",
+    "seal": {
+      "file": "rain-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/%E9%9B%A8-seal.svg/250px-%E9%9B%A8-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "b0049772881a6d103991c9f0496a9f9145c76cc71bdae3cd05710a800f6b4816"
+    },
+    "oracle": {
+      "file": "rain-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/%E9%9B%A8-oracle.svg/250px-%E9%9B%A8-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "a8c7706a862075ead1f5f6892f134f38f0a93c9eca4f6bc6aee1c1e87c3dd91b"
+    }
+  },
+  "rabbit": {
+    "character": "兔",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E5%85%94",
+    "seal": {
+      "file": "rabbit-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%85%94-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%E5%85%94-seal.svg/250px-%E5%85%94-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "dcf3b4fbed8676e4384f7a3c6c502aaaf3244c59d349be55e2835248b7e24dd9"
+    },
+    "oracle": {
+      "file": "rabbit-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%85%94-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/%E5%85%94-oracle.svg/250px-%E5%85%94-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "6fb02bcdcc4adecea8a568cdc8201da353bd9aec5b1234c103adb68f9b5000d9"
+    }
+  },
+  "bamboo": {
+    "character": "竹",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%AB%B9",
+    "seal": {
+      "file": "bamboo-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%AB%B9-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/%E7%AB%B9-seal.svg/250px-%E7%AB%B9-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "cd6e50c08eee6679e91f7272a7da91db521217e0eb061527e09849d46466bcac"
+    },
+    "oracle": {
+      "file": "bamboo-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%AB%B9-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%E7%AB%B9-oracle.svg/250px-%E7%AB%B9-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "ae1c2ae19d8ad81069b9bb5235aa65818a878f0e232193d6d6475c798a285723"
+    }
+  },
+  "cart": {
+    "character": "車",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%BB%8A",
+    "seal": {
+      "file": "cart-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%BB%8A-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/%E8%BB%8A-seal.svg/250px-%E8%BB%8A-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "28de3fd8f2b76b0b66485a44a69b7bdf565c239c40139b2e9c2849503da0e654"
+    },
+    "oracle": {
+      "file": "cart-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%BB%8A-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%E8%BB%8A-oracle.svg/250px-%E8%BB%8A-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "f30f41c1dd6e093e1f5f6bed60623a5e4b554de5166a1dea66c72abb2c454c52"
+    }
+  }
+}

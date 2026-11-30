@@ -72,11 +72,11 @@
       if(!poem)return;
       const active=reading?.kind===round.kind?reading:null;
       const index=active?.line??Math.min(round.step,poem.lines.length-1);
-      const verse=controls.querySelector('.poem-current');
-      if(verse)verse.textContent=poem.lines[index];
+      const now=controls.querySelector('.poem-now');
+      if(now){now.hidden=!active;now.textContent=active?'正在读　'+poem.lines[index]:'';}
       const picture=controls.querySelector('.poem-line-picture');
-      if(picture&&picture.dataset.lineIndex!==String(index)){
-        picture.replaceChildren(toy(poem.steps[index].picture??a.fish));picture.dataset.lineIndex=index;
+      if(picture&&picture.dataset.lineIndex!==String(round.step)){
+        picture.replaceChildren(toy(poem.steps[round.step].picture??a.fish));picture.dataset.lineIndex=String(round.step);
       }
       controls.querySelectorAll('[data-line]').forEach(node=>node.classList.toggle('reading',!!active&&Number(node.dataset.line)===index));
       const whole=controls.querySelector('[data-action="hear-all"]');
@@ -108,7 +108,7 @@
         const one=textButton('hear-line','听这句');one.textContent='♪ 听这句';buttons.append(one);
       }
       const whole=textButton('hear-all','听全诗');whole.textContent='▷ 听全诗';buttons.append(whole);
-      box.append(buttons);controls.append(box);markReading(sound.reading);
+      box.append(el('p','poem-now'),buttons);controls.append(box);markReading(sound.reading);
     }
     function tile(action,value,picture,label,primary=false){
       const b=button(action,value,primary?'playbook-main':'outing-tile',label);
@@ -176,11 +176,14 @@
         minus.disabled=round.count===0;actions.append(minus,textButton('serve','端给公主',true));controls.append(actions);
         feedback.textContent='蒸笼里有 '+round.count+' 个。';
       }else if(kind==='music'){
-        prompt.textContent='跟着小图敲一敲';
+        prompt.textContent=round.free?'选一件乐器敲敲看':'跟着小图敲一敲';
         const song=round.songs[step];
-        controls.append(strip(song,'从左往右敲：'+song.map(id=>names[id]).join('、'),round.beat));
-        controls.append(textButton('demo','听一遍'));choices('beat',instruments);
-        feedback.textContent='轮到'+names[song[round.beat]]+'。';
+        if(!round.free)controls.append(strip(song,'从左往右敲：'+song.map(id=>names[id]).join('、'),round.beat));
+        choices('beat',instruments);
+        const modes=el('div','playbook-actions');
+        if(!round.free)modes.append(textButton('demo','听一遍'));
+        modes.append(textButton('music-mode',round.free?'跟着敲':'自由敲敲'));controls.append(modes);
+        if(!round.free)feedback.textContent='轮到'+names[song[round.beat]]+'。';
       }else{
         const row=round.patterns[step];prompt.textContent='接下来织哪朵花纹？';
         controls.append(strip([...row.slice(0,-1),null],'排列：'+row.slice(0,-1).map(id=>names[id]).join('、')+'，下一格？'));
@@ -188,28 +191,28 @@
       }
     }
     function readingStep(round){
-      if(poems[round.kind]&&ui.readAlong())sound.read(round.kind,Math.min(round.step,length(round)-1));
+      if(poems[round.kind]&&ui.readAlong())sound.read(round.kind,-1);
     }
     function next(round) {
-      stop();round.step++;
+      if(!poems[round.kind])stop();
+      round.step++;
       if(round.kind==='pond')round.picked=false;
       if(round.kind==='snacks')round.count=0;
       const done=round.step===length(round);
       ui.advance(done);
-      if(!done)readingStep(round);
     }
     function help(message,id){
-      if(sound.reading)stop();
       const choice=controls.querySelector('[data-value="'+id+'"]');
       if(choice)choice.dataset.hint='true';
-      feedback.textContent=message;ui.speak(message);
+      feedback.textContent=message;
+      if(!sound.reading&&ui.getRound().kind!=='music')ui.speak(message);
     }
     function act(round,action,value,done){
       const {kind,step}=round,poem=poems[kind],id=Number(value);
       if(poem&&(action==='hear-line'||action==='hear-all'||(done&&action==='hear-verse'))){
         const index=action==='hear-all'?-1:action==='hear-verse'?id:Math.min(step,poem.lines.length-1);
         if(!Number.isInteger(index)||index < -1||index>=poem.lines.length)return false;
-        if(index===-1&&sound.reading?.index===-1)stop();else sound.read(kind,index);
+        if(index===-1&&sound.reading?.index===-1)sound.stop(true);else sound.read(kind,index);
         return true;
       }
       if(done)return false;
@@ -231,10 +234,14 @@
           round.count=Math.max(0,Math.min(3,round.count+(action==='add-bun'?1:-1)));
           ui.refresh();ui.chime();ui.speak('现在有'+round.count+'个。');
         }
+      }else if(kind==='music'&&action==='music-mode'){
+        stop();round.free=!round.free;ui.refresh();
       }else if(kind==='music'&&(action==='demo'||action==='beat')){
         const song=round.songs[step];
-        if(action==='demo'){sound.demo(song,markBeat);return true;}
-        stop();sound.instrument(id);
+        if(action==='demo'){if(!round.free)sound.demo(song,markBeat);return true;}
+        if(!instruments.includes(id))return false;
+        sound.instrument(id);
+        if(round.free){feedback.textContent=names[id];return true;}
         if(id!==song[round.beat])help('看看亮框，轮到'+names[song[round.beat]]+'。',song[round.beat]);
         else if(++round.beat===song.length){
           // Let the final struck note ring while the following score appears.

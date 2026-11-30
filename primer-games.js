@@ -26,6 +26,7 @@
     });
   }
   function createRound(kind,shuffle) {
+    if(kind==='origins')return window.PrincessOrigins.createRound(shuffle);
     let turns;
     if(kind==='leaves'){
       turns=[1,2,3,4,5].map(n=>{
@@ -45,6 +46,7 @@
     return {kind,step:0,turns,touched:[],collected:[],revealed:false,model:false};
   }
   function pieces(round){
+    if(round.kind==='origins')return window.PrincessOrigins.pieces(round);
     const {kind,step,turns,touched,collected}=round,done=step===turns.length;
     const turn=turns[Math.min(step,turns.length-1)];
     if(kind==='leaves'){
@@ -82,7 +84,7 @@
     return cards;
   }
 
-  function drawCard(canvas,image,glyph){
+  function drawCard(canvas,image,glyph,ancient,era){
     const ctx=canvas.getContext('2d'),side=256;
     canvas.width=canvas.height=side;
     function border(inset,radius){
@@ -94,6 +96,14 @@
     ctx.fillStyle='#fcf3dd';ctx.strokeStyle='#7c5c3f';ctx.lineWidth=5;
     border(5,23);ctx.fill();ctx.stroke();
     ctx.strokeStyle='#cdb990';ctx.lineWidth=2;border(14,17);ctx.stroke();
+    if(ancient){
+      ctx.drawImage(image,79,15,98,98);
+      ctx.drawImage(ancient,29,112,91,91);
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#4f3328';
+      ctx.font='bold 74px "Kaiti SC","KaiTi","Songti SC",serif';ctx.fillText(glyph,180,157);
+      ctx.font='bold 20px "Microsoft YaHei",sans-serif';
+      ctx.fillText(window.PrincessOrigins.stageName(era),75,221);ctx.fillText('今天',180,221);return;
+    }
     ctx.drawImage(image,57,17,142,142);
     ctx.fillStyle='#693d31';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='bold 78px "Kaiti SC","KaiTi","Songti SC",serif';ctx.fillText(glyph,128,202);
@@ -111,8 +121,9 @@
 
   function mount(ui,sound){
     const {controls,prompt,feedback,button,el,toy,textButton}=ui;
+    const museum=window.PrincessOrigins.mount(ui,sound);
     function voice(key){if(ui.readPrompts())sound.sayWord(key);}
-    function readingStep(round){voice(cue(round));}
+    function readingStep(round){if(round.kind==='origins')museum.readingStep(round);else voice(cue(round));}
     function help(message,key,wanted){
       const card=[...controls.querySelectorAll('[data-action="answer"]')].find(b=>b.dataset.value===String(wanted));
       if(card)card.dataset.hint='true';
@@ -124,7 +135,7 @@
       node?.focus({preventScroll:true});
     }
     function next(round){
-      sound.stop();round.step++;round.touched=[];round.revealed=false;round.model=false;
+      sound.stop();round.step++;round.touched=[];round.revealed=false;round.model=false;round.pageGroup=0;
       const done=round.step===round.turns.length;ui.advance(done);
       if(!done)readingStep(round);
     }
@@ -226,13 +237,15 @@
     }
     function showStory(round,t){
       if(!round.revealed){
-        prompt.textContent=t.prompt;grid('choose-page',t.choices,pictureChoice);return;
+        prompt.textContent=t.prompt;grid('choose-page',storyChoices(round,t),pictureChoice);
+        controls.append(textButton('more-pictures','换组图'));return;
       }
       prompt.textContent='我的第'+numbers[round.step+1]+'页';wordPanel(words[round.collected[round.step]],{line:true});
       const actions=el('div','playbook-actions');
       actions.append(textButton('turn-page',round.step===2?'合上小书':'翻到下一页',true),textButton('change-page','换一幅图'));
       controls.append(actions);
     }
+    function storyChoices(round,t){return [t.choices,...t.more][round.pageGroup||0];}
     function finished(round){
       if(!round.collected.length)return;
       const story=round.kind==='story';
@@ -247,6 +260,7 @@
       controls.append(list);
     }
     function render(round,done){
+      if(round.kind==='origins'){museum.render(round,done);return;}
       if(done){finished(round);return;}
       const t=round.turns[round.step];header(round);
       switch(round.kind){
@@ -274,6 +288,7 @@
       round.collected.push(t.word);round.revealed=true;ui.chime();refreshAndFocus('turn-page');readingStep(round);
     }
     function act(round,action,value,done){
+      if(round.kind==='origins')return museum.act(round,action,value,done);
       if(done){
         if(action!=='reread'||!round.collected.includes(value))return false;
         sound.sayWord((round.kind==='story'?'page-':'word-')+value);return true;
@@ -296,7 +311,9 @@
         else if(complete)voice('share-done');else ui.chime();
       }else if(kind==='rabbits'&&action==='next-table'&&touched.length===t.n)next(round);
       else if(kind==='seals'&&action==='model'&&!round.revealed){round.model=true;refreshAndFocus('answer');voice('word-'+t.word);}
-      else if(kind==='story'&&action==='choose-page'&&!round.revealed&&t.choices.includes(value)){
+      else if(kind==='story'&&action==='more-pictures'&&!round.revealed){
+        round.pageGroup=((round.pageGroup||0)+1)%(1+t.more.length);refreshAndFocus('choose-page');
+      }else if(kind==='story'&&action==='choose-page'&&!round.revealed&&storyChoices(round,t).includes(value)){
         round.collected.push(value);round.revealed=true;refreshAndFocus('turn-page');readingStep(round);
       }else if(kind==='story'&&action==='change-page'&&round.revealed){
         round.collected.pop();round.revealed=false;refreshAndFocus('choose-page');readingStep(round);

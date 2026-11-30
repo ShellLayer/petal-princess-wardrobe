@@ -73,13 +73,14 @@ test('wood pieces match actual silhouettes, and the sizes differ on a common bas
   await end(p);
 });
 
-test('both directions of picture and print matching cover all eight words across consecutive rounds',async({page:p})=>{
+test('both directions of picture and print matching cover all 24 words across six rounds',async({page:p})=>{
+  test.setTimeout(90000);
   await p.goto('/');await ready(p);await enter(p,'认字馆');
   const words=Object.values(await p.evaluate(()=>window.PrincessPrimer.words));
   for(const title of ['听字找画','给图盖字']){
-    const listening=title==='听字找画';let previous=[];
+    const listening=title==='听字找画',all=[];
     await name(p,title).click();
-    for(let game=0;game<3;game++){
+    for(let game=0;game<6;game++){
       const seen=[];
       for(let i=0;i<4;i++){
         let word;
@@ -98,10 +99,11 @@ test('both directions of picture and print matching cover all eight words across
         seen.push(word.glyph);await action(p,'turn-page').click();
       }
       await end(p);await expect(action(p,'reread')).toHaveCount(4);
-      if(previous.length)expect(new Set([...previous,...seen]).size).toBe(8);
-      previous=seen;
-      if(game<2)await name(p,'再玩一次').click();
+      all.push(...seen);
+      expect(new Set(all).size).toBe(all.length);
+      if(game<5)await name(p,'再玩一次').click();
     }
+    expect(new Set(all)).toEqual(new Set(words.map(w=>w.glyph)));
     await name(p,'选个游戏').click();
   }
 });

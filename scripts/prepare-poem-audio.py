@@ -84,7 +84,7 @@ def record(model):
                 elapsed += len(samples) + len(pause)
             encode(np.concatenate(sequence[:-1]), rate, out / f"{slug}-all.mp3")
             cues[slug] = starts
-    (ROOT / "poem-cues.js").write_text(
+    (out.parent / "poem-cues.js").write_text(
         "window.PrincessPoemCues = " + json.dumps(cues, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 
@@ -93,6 +93,8 @@ def record_primer(model):
               "console.log(JSON.stringify(window.PrincessPrimer.voice))")
     lines = json.loads(subprocess.check_output(["node", "-e", script], cwd=ROOT))
     out = ROOT / "assets/v4.6/audio"
+    original=json.loads((out.parent/"media.json").read_text("utf8"))["primerAudio"]
+    lines={Path(file).stem:lines[Path(file).stem] for file in original}
     out.mkdir(parents=True, exist_ok=True)
     text = "".join(lines.values())
     # Keep relevant entries and specify the verb shǔ, classifier zhī and the contextual tones of 一.

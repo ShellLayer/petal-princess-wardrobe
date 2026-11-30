@@ -111,7 +111,7 @@ test('offline Mandarin recordings play, follow the recitation, stop on exit and 
   await press(page,'听这句');
   await expect.poll(()=>page.evaluate(()=>window.playedTracks.some(a=>a.currentTime>.08&&!a.paused))).toBe(true);
   await press(page,'听全诗');
-  await expect(page.locator('.poem-current')).toHaveText('树阴照水爱晴柔。',{timeout:7000});
+  await expect(page.locator('.poem-now')).toContainText('树阴照水爱晴柔。',{timeout:7000});
   await press(page,'停一下');await expect(page.locator('.poem-current')).toHaveText('泉眼无声惜细流，');
   await press(page,'听全诗');await press(page,'回衣橱');
   await expect.poll(()=>page.evaluate(()=>window.playedTracks.every(a=>a.paused))).toBe(true);
@@ -121,8 +121,8 @@ test('offline Mandarin recordings play, follow the recitation, stop on exit and 
 test('new audio is loaded on demand and the printed dragonfly meets the same leaf tip as the play field',async({page})=>{
   const clips=[];page.on('request',r=>{if(/\.mp3(?:\?|$)/.test(r.url()))clips.push(r.url());});
   await page.goto('/');await ready(page);await enter(page,'玩古诗');expect(clips).toEqual([]);
-  await press(page,'小池');await expect.poll(()=>clips.some(url=>url.endsWith('/pond-1.mp3'))).toBe(true);
-  expect(clips.some(url=>url.endsWith('-all.mp3'))).toBe(false);
+  await press(page,'小池');await expect.poll(()=>clips.some(url=>url.endsWith('/pond-all.mp3'))).toBe(true);
+  expect(clips.some(url=>url.endsWith('/pond-1.mp3'))).toBe(false);
   for(let i=0;i<4;i++){await page.locator('[data-action=take-sticker]').click();await page.locator('.poem-spot').click();}
   await done(page);const field=page.locator('#outing-field');
   const geometry=await field.evaluate(f=>{

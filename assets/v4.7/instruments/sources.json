@@ -1,0 +1,26 @@
+{
+  "drum": {
+    "name": "HDrumL_Hit_v3_rr1_Sum.wav",
+    "path": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr1_Sum.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumL_Hit_v3_rr1_Sum.wav",
+    "sha256": "e0fa5a60d459df12fa2e79080fc2db514e58a70a47d3300c5363d6ad113dfd0c",
+    "license": "CC0-1.0",
+    "collection": "https://versilian-studios.com/vcsl/"
+  },
+  "bell": {
+    "name": "HB_2.wav",
+    "path": "Idiophones/Struck Idiophones/Hand Bells, Nepalese/HB_2.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Bells%2C%20Nepalese/HB_2.wav",
+    "sha256": "e201ef095eac406a1bd5a9ec774229b57f40407d633e6dbeed53c67ebb973d56",
+    "license": "CC0-1.0",
+    "collection": "https://versilian-studios.com/vcsl/"
+  },
+  "sticks": {
+    "name": "Claves1_Hit_v3_rr1_Mid.wav",
+    "path": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v3_rr1_Mid.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claves/Claves1_Hit_v3_rr1_Mid.wav",
+    "sha256": "12285f65ed125f4140d1e8a86b2d6a08bf3283b7bf30c10d68290b8e8230a927",
+    "license": "CC0-1.0",
+    "collection": "https://versilian-studios.com/vcsl/"
+  }
+}

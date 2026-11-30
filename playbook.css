@@ -66,3 +66,5 @@
   .outing-dialog[data-view=menu] .outing-choice strong { font-size:16px; }
   .outing-dialog[data-view=menu] .outing-choice :is(small,.outing-chevron) { display:none; }
 }
+.poem-now { margin:3px 0 7px; color:#365d50; font:600 17px/1.5 "KaiTi","Kaiti SC",serif; }
+.poem-now[hidden] { display:none; }

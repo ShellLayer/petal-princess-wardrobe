@@ -20,13 +20,14 @@
   const pieceUrl = id => id<12 ? R.files.playPieces[id] : id<primerStart ? R.files.learningPieces[id-12] : R.files.primerPieces[id-primerStart];
   const wordCards=new Map();
   function illustratedCard(s){
-    if(!wordCards.has(s.glyph)){
-      const ready=R.loadImage(pieceUrl(s.id)).then(image=>{
-        const card=document.createElement('canvas');lessons.drawCard(card,image,s.glyph);return card;
-      }).catch(error=>{wordCards.delete(s.glyph);throw error;});
-      wordCards.set(s.glyph,ready);
+    const key=s.origin?s.origin+'-'+s.era:s.glyph;
+    if(!wordCards.has(key)){
+      const ready=Promise.all([R.loadImage(pieceUrl(s.id)),s.origin?R.loadImage(window.PrincessOrigins.formUrl(s.origin,s.era)):null]).then(([image,ancient])=>{
+        const card=document.createElement('canvas');lessons.drawCard(card,image,s.glyph,ancient,s.era);return card;
+      }).catch(error=>{wordCards.delete(key);throw error;});
+      wordCards.set(key,ready);
     }
-    return wordCards.get(s.glyph);
+    return wordCards.get(key);
   }
   const sprite = (id,x,y,size) => ({id,x,y,size});
   function shuffle(items) {
@@ -178,10 +179,11 @@
     let view='menu', round=null, placePage=0, artRequest=0, avatarKey='', avatarUrl='';
     let opener=null, group='garden';
     const ui={controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
-      speak,chime,readAlong,readPrompts,getRound:()=>round,refresh:()=>render(false),advance:done=>{
+      speak,chime,readAlong,readPrompts,getRound:()=>round,refresh:()=>render(false),resume:()=>{view='play';render(true);},advance:done=>{
         view=done?'done':'play';render(true);
-        if(round.kind!=='music')chime(done);
-        if(done)speak(games[round.kind].finish);
+        if(!book.poems[round.kind]&&round.kind!=='music'){
+          chime(done);if(done&&round.kind!=='origins')speak(games[round.kind].finish);
+        }
       }};
     const studio=activities.mount(ui),school=lessons.mount(ui,studio.sound);
     const controller=kind=>primer.games[kind]?school:book.games[kind]?studio:null;
@@ -294,6 +296,7 @@
     function start(kind) {
       studio.stop();round=newRound(kind); view='play'; render(true);
       if(primer.games[kind]||book.poems[kind])controller(kind).readingStep(round);
+      else if(kind==='music'){window.speechSynthesis?.cancel();studio.sound.prepareMusic();}
       else speak(kind==='kites'?'找一只相同的'+names[round.order[0]]+'风筝':prompt.textContent);
     }
     function advance(message) {

@@ -23,10 +23,14 @@ const book=context.window.PrincessPlaybook,poems=Object.entries(book.poems);
 if(manifest.learningPieces.length!==book.names.length)throw new Error('New play pieces do not match the games.');
 const primer=context.window.PrincessPrimer;
 if(manifest.primerPieces?.length!==primer.names.length||manifest.primerAudio?.length!==primer.voiceKeys.length||
-    primer.voiceKeys.some((key,i)=>manifest.primerAudio[i]!=='assets/v4.6/audio/'+key+'.mp3'))throw new Error('Math and literacy illustrations or recordings do not match their catalog.');
+    primer.voiceKeys.some((key,i)=>path.posix.basename(manifest.primerAudio[i])!==key+'.mp3'))throw new Error('Math and literacy illustrations or recordings do not match their catalog.');
+for(const stage of ['oracle','seal']){
+  const files=manifest[stage+'Forms'];
+  if(files?.length!==primer.originIds.length||primer.originIds.some((key,i)=>path.posix.basename(files[i])!==key+'-'+stage+'.webp'))throw new Error('Historical forms do not match the illustrated words.');
+}
 if(manifest.instrumentAudio?.length!==3)throw new Error('The illustrated instruments need three matching sound samples.');
 for(const [slug,poem] of poems){
-  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.5/audio/'+slug+'-'+take+'.mp3');
+  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.7/audio/'+slug+'-'+take+'.mp3');
   if(expected.some((file,i)=>manifest.poemAudio[poem.firstClip+i]!==file)||context.window.PrincessPoemCues[slug]?.length!==poem.lines.length)throw new Error('Poem recordings do not match '+slug);
 }
 const assets = Object.fromEntries(Object.entries(manifest).map(([key, value]) => [key, Array.isArray(value) ? value.map(embed) : embed(value)]));

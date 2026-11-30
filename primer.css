@@ -76,3 +76,31 @@
   .primer-pages .primer-review-card { font-size:16px; }
   .primer-pages .primer-review-card img { width:35px; height:40px; }
 }
+.origin-triptych,.origin-gallery,.origin-pair,.origin-tabs,.origin-actions { display:grid; gap:8px; }
+.origin-triptych,.origin-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.origin-pair,.origin-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.origin-actions { grid-template-columns:repeat(auto-fit,minmax(87px,1fr)); margin-top:8px; }
+.origin-actions .outing-exit,.origin-tabs .outing-exit { min-height:var(--tap-size,56px); min-width:0; padding:5px; }
+.origin-tabs { margin-bottom:9px; }
+.origin-tabs [aria-pressed=true] { background:#e4eee3; border-color:#577866; }
+.origin-gallery { margin-bottom:10px; }
+.origin-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0;
+  min-height:var(--tap-size,56px); gap:5px; padding:9px 3px 7px; color:#503a2b; border:1.5px solid #d6c6a6;
+  background:#fff9ed; border-radius:15px; }
+.origin-triptych .origin-tile:first-child { background:#edf2e6; border-color:#b1c6a7; }
+.origin-triptych .origin-tile:nth-child(2) { background:#f6edd7; border-color:#cbb588; }
+.origin-triptych .origin-tile:last-child { background:#fbefe7; border-color:#d8baaa; }
+.origin-tile:hover { border-color:#647b62; }
+.origin-tile[data-hint=true] { outline:3px solid #4b775e; outline-offset:-3px; }
+.origin-tile img,.origin-glyph { display:grid; place-content:center; width:100%; height:clamp(68px,8vw,99px); object-fit:contain; }
+.origin-glyph { font:700 clamp(52px,6vw,78px)/1 "Kaiti SC","KaiTi","Songti SC",serif; }
+.origin-caption { font-size:18px; font-weight:650; line-height:1.35; }
+.origin-note { margin:12px 1px; font-size:19px; line-height:1.5; color:#493e30; }
+.origin-gallery img { height:60px; } .origin-gallery .origin-caption { font-size:24px; }
+.origin-question { display:flex; align-items:center; justify-content:center; gap:12px; font-size:24px; margin-bottom:7px; }
+.origin-question img { width:85px; height:75px; object-fit:contain; }
+@media(max-width:410px){
+  .origin-triptych,.origin-gallery,.origin-actions { gap:5px; }
+  .origin-actions { grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); }
+  .origin-note { font-size:17px; }
+}
