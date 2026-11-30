@@ -26,7 +26,7 @@
   let history=firstChineseVisit&&previous?[previous]:[];
   write(KEYS.edition,3); write(KEYS.look,look);
   const savedSettings=read(KEYS.settings,{});
-  const settings={sound:savedSettings?.sound===true,voice:savedSettings?.voice===true,quiet:savedSettings?.quiet===true,extraLarge:savedSettings?.extraLarge===true,breakMinutes:[0,5,10,15].includes(savedSettings?.breakMinutes)?savedSettings.breakMinutes:0};
+  const settings={sound:savedSettings?.sound===true,voice:savedSettings?.voice===true,poetryVoice:savedSettings?.poetryVoice!==false,quiet:savedSettings?.quiet===true,extraLarge:savedSettings?.extraLarge===true,breakMinutes:[0,5,10,15].includes(savedSettings?.breakMinutes)?savedSettings.breakMinutes:0};
   let album=read(KEYS.album,[]);
   album=Array.isArray(album)?album.filter((entry)=>entry&&upgrade(entry.look)&&typeof entry.id==='string'&&typeof entry.thumb==='string'&&entry.thumb.startsWith('data:image/jpeg;base64,')&&entry.thumb.length<160000).slice(0,12).map((entry)=>({...entry,look:upgrade(entry.look)})):[];
   let category='dress', group=null, pageIndex=0, detailView=false;
@@ -160,7 +160,7 @@
     document.body.classList.toggle('quiet',settings.quiet);document.body.classList.toggle('extra-large',settings.extraLarge);
     $('size-button').setAttribute('aria-pressed',String(settings.extraLarge));$('size-button').setAttribute('aria-label',settings.extraLarge?'恢复大画面':'再放大一点');$('size-button').innerHTML=`${D.icon('zoom')}<span>${settings.extraLarge?'大画面':'再大一点'}</span>`;
     $('sound-button').innerHTML=D.icon(settings.sound?'sound-on':'sound-off');$('sound-button').setAttribute('aria-pressed',String(settings.sound));$('sound-button').setAttribute('aria-label',settings.sound?'关闭声音':'开启声音');$('sound-button').title=settings.sound?'关闭声音':'开启声音';
-    $('sound-setting').checked=settings.sound;$('voice-setting').checked=settings.voice;$('motion-setting').checked=settings.quiet;$('size-setting').checked=settings.extraLarge;$('break-setting').value=settings.breakMinutes;write(KEYS.settings,settings);
+    $('sound-setting').checked=settings.sound;$('voice-setting').checked=settings.voice;$('poetry-setting').checked=settings.poetryVoice;$('motion-setting').checked=settings.quiet;$('size-setting').checked=settings.extraLarge;$('break-setting').value=settings.breakMinutes;write(KEYS.settings,settings);
   }
   async function drawPortrait(canvas,selected,souvenir=null){
     const sources=await R.forPhoto(selected);
@@ -221,7 +221,7 @@
   }
   function tick(){
     const now=performance.now(),duration=now-lastTick;lastTick=now;if(!settings.breakMinutes||document.hidden||document.querySelector('dialog[open]:not(#outing-dialog)'))return;
-    elapsedPlay+=Math.min(duration,2500);if(elapsedPlay>=settings.breakMinutes*60000){elapsedPlay=0;$('break-dialog').showModal();speak('让小眼睛休息一下吧');}
+    elapsedPlay+=Math.min(duration,2500);if(elapsedPlay>=settings.breakMinutes*60000){elapsedPlay=0;$('break-dialog').dispatchEvent(new Event('garden-rest'));$('break-dialog').showModal();speak('让小眼睛休息一下吧');}
   }
   icons();renderTabs();renderItems();updateSettings();renderLook();voiceAvailability();$('album-count').textContent=album.length;
   if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',voiceAvailability);
@@ -257,6 +257,7 @@
   $('parent-button').addEventListener('click',()=>{voiceAvailability();$('parent-dialog').showModal();});
   $('sound-setting').addEventListener('change',(event)=>{settings.sound=event.target.checked;updateSettings();chime();});
   $('voice-setting').addEventListener('change',(event)=>{settings.voice=event.target.checked;updateSettings();if(settings.voice)speak('点一点，给小公主换上喜欢的衣裳吧');else if('speechSynthesis'in window)speechSynthesis.cancel();});
+  $('poetry-setting').addEventListener('change',event=>{settings.poetryVoice=event.target.checked;updateSettings();});
   $('motion-setting').addEventListener('change',(event)=>{settings.quiet=event.target.checked;$('sparkles').replaceChildren();updateSettings();});
   $('size-button').addEventListener('click',()=>{settings.extraLarge=!settings.extraLarge;updateSettings();toast(settings.extraLarge?'图片和小公主又长大一点啦':'回到默认大画面');});
   $('size-setting').addEventListener('change',(event)=>{settings.extraLarge=event.target.checked;updateSettings();});
@@ -266,7 +267,7 @@
   $('invitation-grid').innerHTML=D.invitations.map((entry,index)=>`<button class="invitation-card" data-invitation="${index}" aria-label="去${entry.name}"><span class="invitation-scene" style="background-image:url('${(R.files.sceneThumbnails||R.files.scenes)[entry.scene]}');background-position:50% ${D.scene[entry.scene].focusY*100}%"></span><strong>${entry.name}</strong><span>${entry.detail}</span><b>出发吧 →</b></button>`).join('');
   $('invitation-button').addEventListener('click',()=>{$('invitation-dialog').showModal();speak('小公主收到邀请啦，想去哪里玩？');});
   $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook(entry.look,`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
-  const openOuting=window.PrincessOuting.init({getLook:()=>clone(look),selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime});
+  const openOuting=window.PrincessOuting.init({getLook:()=>clone(look),selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,readAlong:()=>settings.poetryVoice});
   $('outing-button').addEventListener('click',()=>openOuting($('outing-button')));
   $('photo-outing').addEventListener('click',()=>{$('photo-dialog').close();openOuting($('outing-button'));});
   $('photo-button').addEventListener('click',()=>takePhoto());$('photo-shortcut').addEventListener('click',()=>takePhoto());$('save-album-button').addEventListener('click',saveAlbum);$('download-button').addEventListener('click',downloadPhoto);$('album-button').addEventListener('click',openAlbum);$('reload-assets').addEventListener('click',renderLook);

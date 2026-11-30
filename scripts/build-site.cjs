@@ -13,16 +13,16 @@ fs.rmSync(output, {recursive: true, force: true});
 fs.mkdirSync(output, {recursive: true});
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'asset-manifest.json'), 'utf8'));
-const images = [...new Set(Object.values(manifest).flat())];
-for (const image of images) {
-  if (typeof image !== 'string' || !/^assets\/[a-zA-Z0-9/_.-]+\.webp$/.test(image) || image.split('/').includes('..')) {
-    throw new Error(`Invalid production asset: ${image}`);
+const media = [...new Set(Object.values(manifest).flat())];
+for (const file of media) {
+  if (typeof file !== 'string' || !/^assets\/[a-zA-Z0-9/_.-]+\.(?:webp|mp3)$/.test(file) || file.split('/').includes('..')) {
+    throw new Error(`Invalid production asset: ${file}`);
   }
 }
 const files = [
-  'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css', 'outing.css',
+  'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css', 'outing.css', 'playbook.css',
   'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'collection-data.js', 'fitting-data.js',
-  'garden-data.js', 'character-renderer.js', 'outing.js', 'app.js', 'LICENSE', ...images
+  'garden-data.js', 'character-renderer.js', 'playbook-data.js','poem-cues.js','playbook-games.js','playbook-sound.js','outing.js', 'app.js', 'LICENSE', ...media
 ];
 let bytes = 0;
 for (const file of files) {

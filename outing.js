@@ -2,18 +2,20 @@
 (() => {
   'use strict';
   const D = window.PrincessData, R = window.PrincessRenderer;
-  const names = ['牡丹','菊花','牵牛花','花篮','沙燕','蝴蝶','金鱼','线轴','圆圆灯','莲花灯','宫灯','灯芯'];
+  const book=window.PrincessPlaybook, activities=window.PrincessActivities;
+  const names = ['牡丹','菊花','牵牛花','花篮','沙燕','蝴蝶','金鱼','线轴','圆圆灯','莲花灯','宫灯','灯芯',...book.names];
   const games = {
     flowers: {name:'花篮采花', hint:'点三朵花，把花装进篮子。', cover:3, finish:'花篮装满啦'},
     kites: {name:'纸鸢配对', hint:'找一样的风筝，送它上天。', cover:4, finish:'三只风筝飞起来啦'},
-    lantern: {name:'做盏花灯', hint:'选灯形、贴花纹，再点亮。', cover:9, finish:'你的花灯亮啦'}
+    lantern: {name:'做盏花灯', hint:'选灯形、贴花纹，再点亮。', cover:9, finish:'你的花灯亮啦'},
+    ...book.games
   };
   const lanterns = [8, 9, 10], ornaments = [0, 5, 6];
   const bloomSpots = [[57,24], [84,41], [53,62]];
   const flightSpots = [[58,21], [84,34], [61,53]];
   const basketSpots = [[68,76], [82,76], [75,73.5]];
   const byId = id => document.getElementById(id);
-  const pieceUrl = id => R.files.playPieces[id];
+  const pieceUrl = id => id<12 ? R.files.playPieces[id] : R.files.learningPieces[id-12];
   const sprite = (id,x,y,size) => ({id,x,y,size});
   function shuffle(items) {
     const result = items.slice();
@@ -24,6 +26,7 @@
     return result;
   }
   function newRound(kind) {
+    if(book.games[kind])return activities.createRound(kind,shuffle);
     return {kind, collected:[], flowers:shuffle([0,1,2]), order:shuffle([4,5,6]),
       choices:shuffle([4,5,6]), shape:null, ornament:null, lit:false};
   }
@@ -33,6 +36,7 @@
       : round.collected.length;
   }
   function arrangement(round) {
+    if(round&&book.games[round.kind])return {sprites:activities.pieces(round),threads:[],light:false};
     const sprites = [], threads = [];
     let light = false;
     if (round?.kind === 'flowers') {
@@ -87,6 +91,7 @@
     }
     for (const s of sprites) {
       const image = toy(s.id); image.className='outing-prop'; position(image,s.x,s.y,s.size);
+      if(s.lift)image.style.transform='translate(-50%,'+(-50-100*s.lift)+'%)';
       if (s.frontFrom) image.style.clipPath='inset('+s.frontFrom*100+'% 0 0)';
       layers.append(image);
     }
@@ -110,7 +115,7 @@
         ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,2*r,2*r);
       }
       sprites.forEach((s,i) => {
-        const size=s.size*sx, x=s.x*sx-size/2, y=s.y*sy-size/2, start=s.frontFrom||0;
+        const size=s.size*sx, x=s.x*sx-size/2, y=s.y*sy-size*(.5+(s.lift||0)), start=s.frontFrom||0;
         const image=images[i], w=image.naturalWidth, h=image.naturalHeight;
         ctx.drawImage(image,0,h*start,w,h*(1-start),x,y+size*start,size,size*(1-start));
       });
@@ -147,12 +152,18 @@
     return row;
   }
 
-  function init({getLook, selectScene, takePhoto, describe, speak, chime}) {
+  function init({getLook, selectScene, takePhoto, describe, speak, chime, readAlong}) {
     const dialog=byId('outing-dialog'), field=byId('outing-field'), targets=byId('outing-targets'),
       controls=byId('outing-controls'), feedback=byId('outing-feedback'), prompt=byId('outing-prompt');
     const destinations=D.outingDestinations;
     let view='menu', round=null, placePage=0, artRequest=0, avatarKey='', avatarUrl='';
-    let opener=null;
+    let opener=null, group='garden';
+    const studio=activities.mount({controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
+      speak,chime,readAlong,getRound:()=>round, refresh:()=>render(false), advance:done=>{
+        view=done?'done':'play';render(true);
+        if(round.kind!=='music')chime(done);
+        if(done)speak(games[round.kind].finish);
+      }});
     function say(message) { feedback.textContent=message; speak(message); }
     async function refreshArt() {
       const request=++artRequest, look=getLook(), name=D.scene[look.scene].name;
@@ -178,14 +189,22 @@
       }
     }
     function menuCards() {
-      const group=el('div','outing-choices');
+      const cards=document.createDocumentFragment(),shelves=el('div','garden-shelves');
+      shelves.setAttribute('role','group');shelves.setAttribute('aria-label','选择游戏馆');
+      for(const shelf of book.groups){
+        const b=button('group',shelf.id,'garden-shelf',shelf.name);
+        b.setAttribute('aria-pressed',String(shelf.id===group));b.append(toy(shelf.cover),el('span','',shelf.name));shelves.append(b);
+      }
+      const list=el('div','outing-choices');
       for(const [id,game] of Object.entries(games)) {
+        if((game.group||'garden')!==group)continue;
         const card=button('start',id,'outing-choice',game.name), copy=el('span');
+        card.setAttribute('aria-description',game.hint);
         copy.append(el('strong','',game.name),el('small','',game.hint));
         const arrow=el('span','outing-chevron','›');arrow.setAttribute('aria-hidden','true');
-        card.append(toy(game.cover),copy,arrow);group.append(card);
+        card.append(toy(game.cover),copy,arrow);list.append(card);
       }
-      return group;
+      cards.append(shelves,list);return cards;
     }
     function placeCards() {
       const pageCount=Math.ceil(destinations.length/6), look=getLook();
@@ -236,18 +255,23 @@
       byId('outing-title-text').textContent=round?games[round.kind].name:'游园小游戏';
       if(view==='menu') { prompt.textContent='想玩什么？'; controls.append(menuCards()); }
       if(view==='places') { prompt.textContent='选一处风景'; placeCards(); }
-      if(view==='play')showPlay();
+      if(view==='play'){if(book.games[round.kind])studio.render(round,false);else showPlay();}
       if(view==='done') {
         prompt.textContent=games[round.kind].finish;
+        if(book.games[round.kind])studio.render(round,true);
         const actions=el('div','outing-actions');
         actions.append(textButton('photo','拍张游园照',true),textButton('replay','再玩一次')); controls.append(actions);
       }
       paintProps(byId('outing-props'),round);
-      if(focusPrompt)(targets.firstElementChild||prompt).focus({preventScroll:true});
+      if(focusPrompt){
+        controls.closest('.outing-panel').scrollTop=0;
+        (targets.querySelector('button')||prompt).focus({preventScroll:true});
+      }
     }
     function start(kind) {
-      round=newRound(kind); view='play'; render(true);
-      speak(kind==='kites'?'找一只相同的'+names[round.order[0]]+'风筝':prompt.textContent);
+      studio.stop();round=newRound(kind); view='play'; render(true);
+      if(book.poems[kind])studio.readingStep(round);
+      else speak(kind==='kites'?'找一只相同的'+names[round.order[0]]+'风筝':prompt.textContent);
     }
     function advance(message) {
       const finished=progress(round)===3; view=finished?'done':'play'; chime(finished); render(true);
@@ -256,7 +280,7 @@
       if(round.kind==='lantern')message+=' '+prompt.textContent+'。';
       say(message);
     }
-    function backToMenu() { view='menu';round=null;render(true);speak('选个喜欢的游戏。'); }
+    function backToMenu() { studio.stop();view='menu';round=null;render(true);speak('选个喜欢的游戏。'); }
     dialog.addEventListener('click',event=>{
       const b=event.target.closest('button[data-action]'); if(!b||!dialog.open||b.disabled)return;
       const action=b.dataset.action, value=b.dataset.value, id=Number(value);
@@ -269,13 +293,18 @@
         }
         return;
       }
+      if(view==='menu'&&action==='group'&&book.groups.some(s=>s.id===value)){
+        group=value;render();controls.querySelector('[data-action="group"][aria-pressed="true"]')?.focus({preventScroll:true});return;
+      }
       if(view==='menu' && action==='start' && Object.hasOwn(games,value)) {start(value);return;}
+      if(round&&book.games[round.kind]&&studio.act(round,action,value,view==='done'))return;
       if(view==='done') {
         if(action==='replay')start(round.kind);
-        if(action==='photo'){const souvenir=round;dialog.close();takePhoto(souvenir);}
+        if(action==='photo'){const souvenir=round;studio.stop();dialog.close();takePhoto(souvenir);}
         return;
       }
       if(view!=='play'||!round)return;
+      if(book.games[round.kind])return;
       if(round.kind==='flowers' && action==='pick' && round.flowers.includes(id) && !round.collected.includes(id)) {
         round.collected.push(id);advance(names[id]+'放进篮子啦。');
       }
@@ -297,16 +326,18 @@
     byId('outing-menu').addEventListener('click',backToMenu);
     byId('outing-retry').addEventListener('click',refreshArt);
     byId('outing-destination').addEventListener('click',()=>{view='places';placePage=0;render(true);});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)studio.stop();});
+    byId('break-dialog').addEventListener('garden-rest',studio.stop);
     dialog.addEventListener('close',()=>{
       if(dialog.open)return;
-      artRequest++;round=null;view='menu';avatarKey='';avatarUrl='';
+      studio.stop();artRequest++;round=null;view='menu';avatarKey='';avatarUrl='';
       byId('outing-princess').removeAttribute('src');byId('outing-background').removeAttribute('src');
       targets.replaceChildren();byId('outing-props').replaceChildren();controls.replaceChildren();
       if(!document.querySelector('dialog[open]'))opener?.focus({preventScroll:true});
     });
     return function open(trigger) {
       if(dialog.open)return;
-      opener=trigger;view='menu';round=null;field.dataset.ready='false';render();
+      opener=trigger;view='menu';group='garden';round=null;field.dataset.ready='false';render();
       dialog.showModal();byId('outing-title').focus({preventScroll:true});refreshArt();speak('想玩什么小游戏？');
     };
   }

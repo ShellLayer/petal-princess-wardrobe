@@ -3,22 +3,29 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const image = (file) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, file)).toString('base64');
+const embed = (file) => 'data:'+(file.endsWith('.mp3')?'audio/mpeg':'image/webp')+';base64,' + fs.readFileSync(path.join(root,file)).toString('base64');
 const manifest = JSON.parse(read('asset-manifest.json'));
 const context={window:{}};vm.createContext(context);
 vm.runInContext(read('game-data.js'),context);
-const originalCounts=Object.fromEntries(context.window.PrincessData.categories.map(({id})=>[id,context.window.PrincessData[id].length]));
 vm.runInContext(read('ancient-data.js'),context);
 vm.runInContext(read('beauty-data.js'),context);
 vm.runInContext(read('collection-data.js'),context);
 vm.runInContext(read('fitting-data.js'),context);
-const previousCounts=Object.fromEntries(context.window.PrincessData.categories.map(({id})=>[id,context.window.PrincessData[id].length]));
 vm.runInContext(read('garden-data.js'),context);
+vm.runInContext(read('playbook-data.js'),context);
+vm.runInContext(read('poem-cues.js'),context);
 const data=context.window.PrincessData;
 for(const [kind,asset] of [['dress','garments'],['hair','hair'],['scene','scenes']])if(data[kind].length!==manifest[asset].length)throw new Error(`${kind} catalog does not match its images.`);
 if(manifest.dresses.length!==data.dress.length||manifest.hairstyles.length!==data.hair.length)throw new Error('Thumbnail catalog does not match.');
 if(manifest.sceneThumbnails.length!==data.scene.length||manifest.playPieces?.length!==12)throw new Error('Outing art does not match the catalog.');
-const assets = Object.fromEntries(Object.entries(manifest).map(([key, value]) => [key, Array.isArray(value) ? value.map(image) : image(value)]));
+const book=context.window.PrincessPlaybook,poems=Object.entries(book.poems);
+if(manifest.learningPieces.length!==book.names.length)throw new Error('New play pieces do not match the games.');
+if(manifest.instrumentAudio?.length!==3)throw new Error('The illustrated instruments need three matching sound samples.');
+for(const [slug,poem] of poems){
+  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.5/audio/'+slug+'-'+take+'.mp3');
+  if(expected.some((file,i)=>manifest.poemAudio[poem.firstClip+i]!==file)||context.window.PrincessPoemCues[slug]?.length!==poem.lines.length)throw new Error('Poem recordings do not match '+slug);
+}
+const assets = Object.fromEntries(Object.entries(manifest).map(([key, value]) => [key, Array.isArray(value) ? value.map(embed) : embed(value)]));
 const source = read('index.html');
 const scriptTags = /\s*<script src="([a-z-]+\.js)" defer><\/script>/g;
 const scripts = [...source.matchAll(scriptTags)].map(match => match[1]).filter(file => file !== 'assets.js');
@@ -29,7 +36,4 @@ const html = source.replace(/<link rel="stylesheet" href="([a-z-]+\.css)">/g, (_
 }).replace(scriptTags, '').replace('</body>', () => '<script>' + script + '</script>\n</body>');
 const output = path.join(root, '花间小公主.html');
 fs.writeFileSync(output, html, 'utf8');
-const catalog={version:JSON.parse(read('package.json')).version,comparisonBaseline:'4.3.0',date:'2026-11-30',totalOptions:0,newOptions:0,historicalInspiredGarments:data.dress.filter((item,index)=>index>=originalCounts.dress&&item.group!=='myth').length,mythInspiredGarments:data.dress.filter((item,index)=>index>=originalCounts.dress&&item.group==='myth').length,rig:data.rig,colorPalettes:data.colorPalettes,categories:{},groups:data.groups};
-for(const {id,name} of data.categories){const old=previousCounts[id]||0;catalog.totalOptions+=data[id].length;catalog.newOptions+=data[id].length-old;catalog.categories[id]={name,count:data[id].length,newCount:data[id].length-old,items:data[id].map((item,index)=>({index,...item}))};}
-fs.writeFileSync(path.join(root,'docs/v4.4/素材清单.json'),JSON.stringify(catalog,null,2)+'\n');
-console.log(`已生成单文件离线版：${output} (${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MB)`);
+console.log(`已生成单文件离线版：${output} (${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MiB)`);

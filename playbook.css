@@ -1,0 +1,68 @@
+.garden-shelves { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:12px; padding:5px; border-radius:19px; background:#eee7d8; }
+.garden-shelf { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:var(--tap-size,56px); padding:4px; border:1px solid transparent; border-radius:15px; background:transparent; color:#655845; font-size:16px; font-weight:650; }
+.garden-shelf img { width:32px; height:32px; object-fit:contain; }
+.garden-shelf[aria-pressed=true] { color:#315a4d; background:#fffdf4; border-color:#a9b59b; box-shadow:0 2px 4px #4e603418; }
+.poem-card { margin:0 0 12px; padding:12px 16px; background:#fbf2df; background-image:linear-gradient(110deg,#fff6e6,#f5ead2); border:1px solid #dfcfad; border-left:4px solid #b16851; border-radius:4px 18px 18px 4px; color:#513b31; }
+.poem-byline, .poem-listen, .playbook-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.poem-byline { justify-content:space-between; color:#735944; font-size:15px; }
+.poem-current, .poem-lines { font-family:"STKaiti","KaiTi","Songti SC",serif; font-weight:600; letter-spacing:.04em; }
+.poem-current { margin:6px 0 10px; font-size:clamp(23px,2.5vw,31px); line-height:1.5; }
+.poem-line-row { display:flex; align-items:center; gap:9px; margin:4px 0 6px; }
+.poem-line-picture { display:grid; place-items:center; flex:0 0 43px; }
+.poem-line-picture img { width:43px; height:43px; object-fit:contain; }
+.poem-line-row .poem-current { margin:0; }
+.poem-lines { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 7px; margin:7px 0; font-size:clamp(19px,1.8vw,23px); line-height:1.5; }
+.poem-lines.long-lines { grid-template-columns:1fr; }
+.poem-replay-line { min-height:var(--tap-size,56px); padding:1px 2px; border:0; border-bottom:1px dotted #cbbb97; border-radius:0; color:inherit; text-align:left; font:inherit; letter-spacing:inherit; background:transparent; white-space:nowrap; }
+.poem-replay-line:hover { background:#fff7e8; }
+.poem-lines .reading { color:#963f29; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#ca8f68; }
+.poem-listen .outing-exit { border-color:#cbb68e; border-radius:14px; color:#365e52; }
+.poem-listen .outing-exit[aria-pressed=true] { background:#f0ead9; }
+.playbook-main { display:flex; align-items:center; gap:12px; width:100%; min-height:var(--tap-size,56px); padding:4px 14px; border-radius:16px; border:1px solid #b6c6af; background:#edf3e6; color:#344f42; font-size:19px; font-weight:650; }
+.playbook-main img { width:58px; height:58px; object-fit:contain; }
+.playbook-options { grid-template-columns:repeat(var(--choices),minmax(0,1fr)); }
+.playbook-options img { width:min(69px,92%); }
+.playbook-strip { display:flex; align-items:center; justify-content:center; gap:4px; padding:7px; margin:0 0 10px; border:1px solid #dcc9a5; background:#fcf1d9; border-radius:15px; }
+.pattern-cell { display:grid; place-items:center; flex:1; max-width:56px; min-width:0; min-height:40px; border-radius:8px; color:#8c5743; font-size:25px; font-weight:600; }
+.pattern-cell img { width:100%; max-height:48px; object-fit:contain; }
+.pattern-cell.next { box-shadow:inset 0 0 0 2px #ac7158; }
+.demo-beat { box-shadow:inset 0 0 0 3px #366a57; background:#e1edcf; }
+.playbook-actions, .playbook-actions + .outing-tiles { margin-top:9px; }
+.outing-dialog[data-game="music"] .playbook-options { margin-top:9px; }
+.poem-anchor { position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; }
+.poem-spot { position:absolute; display:grid; place-items:center; transform:translate(-50%,-50%); min-width:var(--tap-size,56px); height:var(--tap-size,56px); border:3px dashed #fff6c7; border-radius:50%; background:#ffefb31a; box-shadow:0 0 0 2px #6c6448, inset 0 0 0 1px #94773a; pointer-events:auto; color:#59432d; font-size:29px; font-weight:700; }
+.poem-spot:active:not(:disabled) { transform:translate(-50%,-50%) scale(.96); }
+.poem-spot:not(:empty) { background:#fff4cbdc; }
+.lotus-compass { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; max-width:335px; margin:auto; align-items:center; }
+.lotus-direction { display:flex; align-items:center; justify-content:center; gap:2px; min-height:var(--tap-size,56px); border:1px solid #b3c6ac; border-radius:15px; background:#f1f4e9; color:#3a5847; font-size:17px; font-weight:600; }
+.lotus-direction img { width:32px; height:32px; object-fit:contain; }
+.lotus-direction.suggested { outline:3px solid #64806b; outline-offset:-3px; background:#e4efda; }
+.lotus-direction[data-direction=north] { grid-area:1/2; }
+.lotus-direction[data-direction=west] { grid-area:2/1; }
+.lotus-direction[data-direction=east] { grid-area:2/3; }
+.lotus-direction[data-direction=south] { grid-area:3/2; }
+.compass-fish { grid-area:2/2; width:55px; height:46px; justify-self:center; object-fit:contain; }
+@media(max-width:680px) {
+  .garden-shelf { flex-direction:column; gap:0; line-height:1.2; font-size:15px; }
+  .garden-shelf img { width:28px; height:28px; }
+  .garden-shelves { margin-bottom:8px; }
+  .poem-card { padding:8px 12px; margin-bottom:8px; }
+  .poem-current { margin:3px 0 6px; }
+  .poem-lines { font-size:clamp(17px,5vw,23px); letter-spacing:0; }
+  .playbook-options img { width:min(52px,90%); }
+  .lotus-direction { padding:3px; }
+}
+@media(max-width:680px) and (orientation:portrait) {
+  dialog.outing-dialog[open] { display:flex; flex-direction:column; overflow:hidden; }
+  .outing-header { flex:none; }
+  .outing-layout, .outing-dialog[data-view=places] .outing-layout { display:flex; flex-direction:column; align-items:stretch; min-height:0; overflow:hidden; }
+  .outing-field { flex:none; min-height:145px; max-height:32svh; }
+  .outing-panel { min-height:0; overflow-y:auto; overscroll-behavior:contain; scroll-padding:4px; padding:2px; }
+}
+@media(max-width:400px) and (max-height:720px) and (orientation:portrait) {
+  .outing-dialog[data-view=menu] .outing-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .outing-dialog[data-view=menu] .outing-choice { grid-template-columns:40px minmax(0,1fr); padding:4px 5px; gap:4px; min-height:var(--tap-size,56px); }
+  .outing-dialog[data-view=menu] .outing-choice img { width:40px; height:40px; }
+  .outing-dialog[data-view=menu] .outing-choice strong { font-size:16px; }
+  .outing-dialog[data-view=menu] .outing-choice :is(small,.outing-chevron) { display:none; }
+}

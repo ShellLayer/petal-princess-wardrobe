@@ -1,4 +1,5 @@
 * text=auto eol=lf
 *.png -text
 *.webp -text
+*.mp3 -text
 *.zip -text

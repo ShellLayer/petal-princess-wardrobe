@@ -16,9 +16,8 @@ function dividers(start, end, pieces, countInk) {
   return [...cuts, end];
 }
 
-module.exports = async function preparePieces(root) {
-  const folder = 'assets/v4.4';
-  const {data, info} = await sharp(path.join(root, folder, 'play-pieces-original.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+module.exports = async function preparePieces(root, folder='assets/v4.4', source='play-pieces-original.png', prefix='play') {
+  const {data, info} = await sharp(path.join(root, folder, source)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const {width, height} = info;
   const opaque = (x, y) => data[(y * width + x) * 4 + 3] > 75;
   const rows = dividers(0, height, 3, y => {
@@ -37,7 +36,7 @@ module.exports = async function preparePieces(root) {
     for (let col = 0; col < 4; col++) {
       const cell = await sharp(data, {raw:info}).extract({left:cols[col], top, width:cols[col+1]-cols[col], height:bottom-top}).png().toBuffer();
       const trimmed = await sharp(cell).trim({background:'#00000000', threshold:18}).png().toBuffer();
-      const file = folder + '/play-' + files.length + '.webp';
+      const file = folder + '/' + prefix + '-' + files.length + '.webp';
       await sharp(trimmed).resize(248, 248, {fit:'contain', background:'#00000000'}).extend({top:4,bottom:4,left:4,right:4,background:'#00000000'}).webp({quality:86, alphaQuality:98, effort:6}).toFile(path.join(root,file));
       files.push(file);
     }
