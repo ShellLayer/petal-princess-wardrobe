@@ -47,6 +47,7 @@ function fillFeatureHoles(mask,minY){
  }
 }
 async function main(){
+ await require('./prepare-collection.cjs')(files);
  files.headMasks=[];files.garmentMasks=[];files.handMasks=[];
  const report={head:[],garment:[]};
  for(let i=0;i<files.hair.length;i++){
@@ -62,11 +63,13 @@ async function main(){
    if((brow||eyes)&&d[(y*W+x)*4+3]>128)skin[y*W+x]=255;
   }
   fillFeatureHoles(skin,133);
-  const file=`${dir}/hair-weight-${i}.webp`;await writeWeight(skin,file,d,true);files.headMasks.push(file);
+  const file=`${i < 30 ? dir : 'assets/v4.3'}/hair-weight-${i}.webp`;await writeWeight(skin,file,d,true);files.headMasks.push(file);
   report.head.push({index:i,skinPixels:skin.reduce((s,v)=>s+(v>0),0)});
  }
- for(let i=0;i<files.garments.length;i++){
-  const d=await sharp(path.join(root,files.garments[i])).ensureAlpha().raw().toBuffer(),skin=new Uint8Array(W*H),right=new Uint8Array(W*H);
+ const garments = [...files.garments, files.baseGarment];
+ for(let i=0;i<garments.length;i++){
+  const isBase = i === files.garments.length, maskFolder = i < 48 ? dir : 'assets/v4.3';
+  const d=await sharp(path.join(root,garments[i])).ensureAlpha().raw().toBuffer(),skin=new Uint8Array(W*H),right=new Uint8Array(W*H);
   for(const side of [0,1]){
    const parts=regions(p=>{
     const x=p%W,y=p/W|0,hx=side?W-x:x,dx=hx-60,dy=y-386,u=-.58*dx+.815*dy,v=.815*dx+.58*dy;
@@ -97,19 +100,22 @@ async function main(){
     if(y<=edge)skin[y*W+x]=255;
    }
   }
-  const file=`${dir}/fabric-weight-${i}.webp`;await writeWeight(skin,file);files.garmentMasks.push(file);
+  if (!isBase) {
+    const file=`${maskFolder}/fabric-weight-${i}.webp`;await writeWeight(skin,file);files.garmentMasks.push(file);
+  }
   // Foreground occlusion reuses the existing hand. No hand pixels are replaced.
   for(let p=0;p<right.length;p++)if(right[p]){const x=p%W,y=p/W|0;if(.58*(x-302)+.815*(y-386)<-3)right[p]=0;}
-  const handFile=`${dir}/right-hand-${i}.webp`,rgba=Buffer.alloc(W*H*4),soft=await smooth(expand(right,3),.4);
+  const handFile=`${maskFolder}/right-hand-${isBase ? 'base' : i}.webp`,rgba=Buffer.alloc(W*H*4),soft=await smooth(expand(right,3),.4);
   for(let p=0;p<W*H;p++){const x=p%W,y=p/W|0;rgba[p*4]=rgba[p*4+1]=rgba[p*4+2]=255;rgba[p*4+3]=.58*(x-302)+.815*(y-386)<-3?0:soft[p];}
-  await sharp(rgba,{raw:{width:W,height:H,channels:4}}).webp({lossless:true,effort:6}).toFile(path.join(root,handFile));files.handMasks.push(handFile);
-  report.garment.push({index:i,skinPixels:skin.reduce((s,v)=>s+(v>0),0)});
+  await sharp(rgba,{raw:{width:W,height:H,channels:4}}).webp({lossless:true,effort:6}).toFile(path.join(root,handFile));
+  if (isBase) files.baseHandMask = handFile; else files.handMasks.push(handFile);
+  report.garment.push({index:isBase ? -1 : i,skinPixels:skin.reduce((s,v)=>s+(v>0),0)});
  }
- const sceneVariants=path.join(root,'assets/v4.2/scene-variants.json');
- if(fs.existsSync(sceneVariants))Object.assign(files,JSON.parse(fs.readFileSync(sceneVariants,'utf8')));
+ const sceneVariants=path.join(root,'assets/v4.3/scene-variants.json');
+ Object.assign(files,JSON.parse(fs.readFileSync(sceneVariants,'utf8')));
  fs.writeFileSync(path.join(root,'asset-manifest.json'),JSON.stringify(files,null,2)+'\n');
  fs.writeFileSync(path.join(root,'assets.js'),'window.PrincessAssetFiles = '+JSON.stringify(files)+';\n');
- fs.writeFileSync(path.join(root,'docs/v4.1/材质检查.json'),JSON.stringify(report,null,2)+'\n');
- console.log('Prepared 30 hair contours, 48 fabric contours and hand masks.');
+ fs.writeFileSync(path.join(root,'docs/v4.3/材质检查.json'),JSON.stringify(report,null,2)+'\n');
+ console.log(`Prepared ${files.hair.length} hairstyles, ${files.garments.length} outfits, base clothes and bare feet.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

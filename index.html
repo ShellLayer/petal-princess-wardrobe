@@ -15,6 +15,7 @@
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
   <script src="beauty-data.js" defer></script>
+  <script src="collection-data.js" defer></script>
   <script src="fitting-data.js" defer></script>
   <script src="character-renderer.js" defer></script>
   <script src="app.js" defer></script>
@@ -48,7 +49,6 @@
             <div class="stage-topline"><span class="scene-label"><span data-icon="flower" aria-hidden="true"></span><span id="scene-name">玫瑰花园</span></span><button class="stage-round-button" id="undo-button" aria-label="撤销上一次搭配" title="撤销上一次搭配" disabled><span data-icon="undo" aria-hidden="true"></span></button></div>
             <div class="character" id="character" role="img" aria-label="穿着古风衣裳的小公主"></div>
             <div class="sparkles" id="sparkles" aria-hidden="true"></div>
-            <div class="story-bubble" id="story-bubble" role="status" hidden></div>
             <div class="stage-bottomline"><button class="detail-button" id="detail-button" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>放大看看</span></button><button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片"><span data-icon="camera" aria-hidden="true"></span></button></div>
             <div class="loading-note" id="loading-note" role="status">小公主正在走进花园…</div>
             <div class="asset-error" id="asset-error" hidden><p>图片还没准备好</p><button class="primary-button" id="reload-assets">再试一次</button></div>
@@ -58,14 +58,15 @@
 
         <section class="wardrobe" aria-labelledby="wardrobe-title">
           <div class="wardrobe-heading"><div><p class="eyebrow wardrobe-eyebrow">千年华服，随心搭配</p><h2 id="wardrobe-title">我的华服衣橱<span aria-hidden="true">✿</span></h2></div><button class="era-library-button" id="era-library-button"><span data-icon="story" aria-hidden="true"></span><span>朝代衣橱</span></button></div>
-          <span class="collection-tag" id="collection-count">48 件小美好</span>
+          <span class="collection-tag" id="collection-count">53 件小美好</span>
           <div class="category-tabs" id="category-tabs" role="tablist" aria-label="选择搭配类别"></div>
-          <div class="items-heading"><span id="category-description">选一条喜欢的裙子吧</span><span class="tiny-stars" aria-hidden="true">✧ ✦</span></div>
+          <div class="items-heading"><span id="category-description">选一件喜欢的衣裳吧</span><button type="button" class="remove-clothing" id="remove-clothing" aria-pressed="false">取下外装</button></div>
           <button class="filter-chip" id="filter-chip" hidden>显示全部衣裳</button>
           <div class="color-picker" id="color-picker" role="group" aria-label="选择衣裳颜色"><div class="color-heading"><span id="color-title">给衣裳挑个颜色</span><span id="color-name">原色</span></div><div class="color-swatches" id="color-swatches"></div></div>
           <div class="item-grid" id="item-grid" role="tabpanel" aria-labelledby="tab-dress" tabindex="0"></div>
           <div class="item-pager" id="item-pager"><button id="previous-page" aria-label="上一页配件"><span aria-hidden="true">←</span> 上一页</button><span id="page-status" role="status" aria-live="polite">1 / 6</span><button id="next-page" aria-label="下一页配件">下一页 <span aria-hidden="true">→</span></button></div>
           <div class="wardrobe-bottom"><button class="random-button" id="invitation-button"><span data-icon="story" aria-hidden="true"></span><span>游园请帖</span></button><button class="random-button" id="random-button"><span data-icon="wand" aria-hidden="true"></span><span>惊喜搭配</span></button><button class="primary-button photo-button" id="photo-button"><span data-icon="camera" aria-hidden="true"></span><span>拍张照片</span></button></div>
+          <p class="story-bubble" id="story-bubble" role="status" hidden></p>
           <p class="wardrobe-footnote"><span data-icon="sparkle" aria-hidden="true"></span> 没有对错，怎么搭都可爱</p>
         </section>
       </div>

@@ -35,9 +35,8 @@ function eye(data,w,h,side){
  if(!groups.length)throw new Error('No iris found');
  const points=groups[0];return [points.reduce((s,p)=>s+p%w,0)/points.length,points.reduce((s,p)=>s+Math.floor(p/w),0)/points.length];
 }
-async function heads(){
- for(const [pack,start]of [['legacy',0],['a',6],['b',12],['c',18],['d',24]])for(let item=0;item<6;item++){
-  const index=start+item,{data,info}=await cell(`assets/v4/head-${pack}-original.png`,item),w=info.width,h=info.height;
+async function registeredPortrait(file, item){
+  const {data,info}=await cell(file,item),w=info.width,h=info.height;
   clean(data,w,h);const left=eye(data,w,h,0),right=eye(data,w,h,1);
   const dx=right[0]-left[0],dy=right[1]-left[1],scale=57/Math.hypot(dx,dy),angle=-Math.atan2(dy,dx),a=scale*Math.cos(angle),b=scale*Math.sin(angle);
   const e=151-a*left[0]+b*left[1],f=156-b*left[0]-a*left[1];
@@ -46,6 +45,12 @@ async function heads(){
   const {data:portrait}=await sharp(Buffer.from(wrap)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   // Only a short central neck is needed; braids at the sides remain intact.
   for(let y=222;y<330;y++)for(let x=155;x<207;x++)portrait[(y*362+x)*4+3]=0;
+  return {portrait, left, right, scale, angle, a, b, e, f};
+}
+async function heads(){
+ for(const [pack,start]of [['legacy',0],['a',6],['b',12],['c',18],['d',24]])for(let item=0;item<6;item++){
+  const index=start+item;
+  const {portrait,left,right,scale,angle,a,b,e,f}=await registeredPortrait(`assets/v4/head-${pack}-original.png`,item);
   const hairMask=Buffer.alloc(362*724*4);
   for(let y=0;y<724;y++)for(let x=0;x<362;x++){
    const p=(y*362+x)*4,r=portrait[p],g=portrait[p+1],bb=portrait[p+2],alpha=portrait[p+3];
@@ -101,4 +106,5 @@ async function main(){
  fs.writeFileSync(path.join(root,'docs/v4/头部定位记录.json'),JSON.stringify(reports,null,2)+'\n');
  console.log(`Prepared ${files.garments.length} dresses, ${files.hair.length} registered heads, fabric/hair colour masks, and thumbnails.`);
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports = {cell, registeredPortrait};
+if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});

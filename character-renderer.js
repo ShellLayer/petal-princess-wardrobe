@@ -38,17 +38,47 @@
     }
     return dataUrls.get(source);
   }
-  const selectedSources = (look) => ({avatar: assetFiles.hair[look.hair], garment: assetFiles.garments[look.dress], scene: assetFiles.scenes[look.scene],
-    ...(look.colors?.dress ? {garmentMask:assetFiles.garmentMasks[look.dress]} : {}),
-    ...(look.colors?.hair||D.hatFor?.(look.headwear) ? {hairMask:assetFiles.headMasks[look.hair]} : {}),
-    ...(D.gripFor?.(look.accessory)?{handMask:assetFiles.handMasks[look.dress]}:{})});
+  function selectedSources(look) {
+    const base = look.dress === -1;
+    const sources = {
+      avatar: assetFiles.hair[look.hair],
+      garment: base ? assetFiles.baseGarment : assetFiles.garments[look.dress],
+      scene: assetFiles.scenes[look.scene]
+    };
+    if (!base && look.colors?.dress) sources.garmentMask = assetFiles.garmentMasks[look.dress];
+    if (look.colors?.hair || D.hatFor?.(look.headwear)) sources.hairMask = assetFiles.headMasks[look.hair];
+    if (D.gripFor?.(look.accessory)) sources.handMask = base ? assetFiles.baseHandMask : assetFiles.handMasks[look.dress];
+    if (look.shoes === -1) sources.feet = assetFiles.bareFeet;
+    return sources;
+  }
   const imageTag = (source, x, y, w, h, extra = '') => `<image href="${escape(source)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
+  const luma = (pixels, p) => Math.round(.2126 * pixels[p] + .7152 * pixels[p + 1] + .0722 * pixels[p + 2]);
+  function fabricTones(pixels, weights, rgb) {
+    // Make the middle tone of the actual cloth equal the button's sRGB colour.
+    const histogram = new Uint32Array(256);
+    let count = 0;
+    for (let p = 0; p < pixels.length; p += 4) {
+      if (pixels[p + 3] > 240 && weights[p + 3] > 245) {
+        histogram[luma(pixels, p)]++;
+        count++;
+      }
+    }
+    let middle = 0, sum = histogram[0];
+    while (sum < count / 2 && middle < 255) sum += histogram[++middle];
+    middle = Math.max(1, Math.min(254, middle));
+    return rgb.map(channel => Uint8Array.from({length: 256}, (_, value) => Math.round(
+      value <= middle
+        ? channel * (1 - .94 * (middle - value) / middle)
+        : channel + (255 - channel) * .94 * (value - middle) / (255 - middle)
+    )));
+  }
   async function recolour(source,maskSource,color,kind,options={}){
     const key=[source,maskSource,color,kind,JSON.stringify(options)].join('|');if(coloured.has(key))return coloured.get(key);
     const [original,mask]=await Promise.all([loadImage(source),loadImage(maskSource)]),canvas=document.createElement('canvas');canvas.width=362;canvas.height=724;
     const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(mask,0,0);const weights=c.getImageData(0,0,362,724).data;
     c.clearRect(0,0,362,724);c.drawImage(original,0,0);const frame=c.getImageData(0,0,362,724),pixels=frame.data;
     const rgb=color?.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
+    const tones = kind === 'dress' ? fabricTones(pixels, weights, rgb) : null;
     const lum=[];if(kind==='hair')for(let p=0;p<pixels.length;p+=4)if(weights[p+3]>235&&pixels[p+3]>200){const y=.2126*pixels[p]+.7152*pixels[p+1]+.0722*pixels[p+2];if(y>12&&y<170)lum.push([y,p]);}
     lum.sort((a,b)=>a[0]-b[0]);const mid=lum[Math.floor(lum.length*.52)],baseRGB=mid?[pixels[mid[1]],pixels[mid[1]+1],pixels[mid[1]+2]]:[70,53,40];
     for(let p=0;p<pixels.length;p+=4){
@@ -56,9 +86,9 @@
       const row=Math.floor(p/4/362);
       if(options.cutY&&row<options.cutY){pixels[p+3]=Math.round(pixels[p+3]*(1-amount));continue;}
       if(!rgb)continue;
-      const y=(.2126*pixels[p]+.7152*pixels[p+1]+.0722*pixels[p+2]);
+      const y=luma(pixels,p);
       for(let channel=0;channel<3;channel++){
-        const target=kind==='hair'?pixels[p+channel]+rgb[channel]-baseRGB[channel]:(rgb[channel]*.3+5)+(rgb[channel]*.42+66)*(y/255);
+        const target=tones ? tones[channel][y] : pixels[p+channel]+rgb[channel]-baseRGB[channel];
         pixels[p+channel]=Math.round(pixels[p+channel]+(target-pixels[p+channel])*amount);
       }
     }
@@ -76,8 +106,8 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art"><defs>${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${sources.handMask?`<mask id="hand-in-front" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="724">${imageTag(sources.handMask,0,0,362,724)}</mask>`:''}</defs>
       <g id="wings-layer">${layer('wings', look.wings, 'back')}</g>
       <g id="neck-layer"><path d="M158 202h46v51q-23 11-46 0Z" fill="#e8b996"/><path d="M151 625h21v33q-10 8-21 0Zm39 0h21v33q-10 8-21 0Z" fill="#e8b996"/></g>
-      <g id="shoes-layer" data-baseline="${D.rig.soleY}">${layer('shoes', look.shoes)}</g>
-      <g id="shoe-skin-layer">${inner(D.renderLayer('shoes',look.shoes,false,'skin'))}</g>
+      <g id="shoes-layer" data-baseline="${D.rig.soleY}">${look.shoes === -1 ? imageTag(sources.feet, 0, 0, 362, 724) : layer('shoes', look.shoes)}</g>
+      <g id="shoe-skin-layer">${look.shoes === -1 ? '' : inner(D.renderLayer('shoes',look.shoes,false,'skin'))}</g>
       <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${imageTag(sources.garment, 0, 0, 362, 724)}</g>
       <g id="shawl-front-layer">${layer('wings', look.wings, 'front')}</g>
       <g id="hair-sprite" data-hair="${look.hair}" data-color="${colors.hair||0}"><g id="avatar-layer">${imageTag(sources.avatar, 0, 0, 362, 724)}</g></g>
@@ -91,7 +121,7 @@
   async function prepare(look) {
     const sources=selectedSources(look);await Promise.all(Object.entries(sources).map(([key,source])=>key==='scene'?loadScene(source):loadImage(source)));
     let [garment,avatar]=await Promise.all([sources.garmentMask?recolour(sources.garment,sources.garmentMask,D.colorPalettes.dress[look.colors.dress].color,'dress'):sources.garment,sources.hairMask?recolour(sources.avatar,sources.hairMask,D.colorPalettes.hair[look.colors?.hair||0].color,'hair',D.hatFor?.(look.headwear)||{}):sources.avatar]);
-    return {garment,avatar,scene:sources.scene,...(sources.handMask?{handMask:sources.handMask}:{})};
+    return {garment,avatar,scene:sources.scene,...(sources.handMask?{handMask:sources.handMask}:{}),...(sources.feet?{feet:sources.feet}:{})};
   }
   async function forPhoto(look) {
     const sources = await prepare(look);

@@ -48,7 +48,12 @@
     "assets/v4/garment-44.webp",
     "assets/v4/garment-45.webp",
     "assets/v4/garment-46.webp",
-    "assets/v4/garment-47.webp"
+    "assets/v4/garment-47.webp",
+    "assets/v4.3/garment-0.webp",
+    "assets/v4.3/garment-1.webp",
+    "assets/v4.3/garment-2.webp",
+    "assets/v4.3/garment-3.webp",
+    "assets/v4.3/garment-4.webp"
   ],
   "dresses": [
     "assets/v3/dress-0.webp",
@@ -98,7 +103,12 @@
     "assets/v4/dress-44.webp",
     "assets/v4/dress-45.webp",
     "assets/v4/dress-46.webp",
-    "assets/v4/dress-47.webp"
+    "assets/v4/dress-47.webp",
+    "assets/v4.3/dress-0.webp",
+    "assets/v4.3/dress-1.webp",
+    "assets/v4.3/dress-2.webp",
+    "assets/v4.3/dress-3.webp",
+    "assets/v4.3/dress-4.webp"
   ],
   "hair": [
     "assets/v4/head-0.webp",
@@ -130,7 +140,13 @@
     "assets/v4/head-26.webp",
     "assets/v4/head-27.webp",
     "assets/v4/head-28.webp",
-    "assets/v4/head-29.webp"
+    "assets/v4/head-29.webp",
+    "assets/v4.3/head-0.webp",
+    "assets/v4.3/head-1.webp",
+    "assets/v4.3/head-2.webp",
+    "assets/v4.3/head-3.webp",
+    "assets/v4.3/head-4.webp",
+    "assets/v4.3/head-5.webp"
   ],
   "hairstyles": [
     "assets/v4/hair-thumb-0.webp",
@@ -162,7 +178,13 @@
     "assets/v4/hair-thumb-26.webp",
     "assets/v4/hair-thumb-27.webp",
     "assets/v4/hair-thumb-28.webp",
-    "assets/v4/hair-thumb-29.webp"
+    "assets/v4/hair-thumb-29.webp",
+    "assets/v4.3/hair-thumb-0.webp",
+    "assets/v4.3/hair-thumb-1.webp",
+    "assets/v4.3/hair-thumb-2.webp",
+    "assets/v4.3/hair-thumb-3.webp",
+    "assets/v4.3/hair-thumb-4.webp",
+    "assets/v4.3/hair-thumb-5.webp"
   ],
   "scenes": [
     "assets/v4.2/scene-0.webp",
@@ -176,7 +198,9 @@
     "assets/v4.2/scene-8.webp",
     "assets/v4.2/scene-9.webp",
     "assets/v4.2/scene-10.webp",
-    "assets/v4.2/scene-11.webp"
+    "assets/v4.2/scene-11.webp",
+    "assets/v4.3/scene-12.webp",
+    "assets/v4.3/scene-13.webp"
   ],
   "headMasks": [
     "assets/v4.1/hair-weight-0.webp",
@@ -208,7 +232,13 @@
     "assets/v4.1/hair-weight-26.webp",
     "assets/v4.1/hair-weight-27.webp",
     "assets/v4.1/hair-weight-28.webp",
-    "assets/v4.1/hair-weight-29.webp"
+    "assets/v4.1/hair-weight-29.webp",
+    "assets/v4.3/hair-weight-30.webp",
+    "assets/v4.3/hair-weight-31.webp",
+    "assets/v4.3/hair-weight-32.webp",
+    "assets/v4.3/hair-weight-33.webp",
+    "assets/v4.3/hair-weight-34.webp",
+    "assets/v4.3/hair-weight-35.webp"
   ],
   "garmentMasks": [
     "assets/v4.1/fabric-weight-0.webp",
@@ -258,8 +288,15 @@
     "assets/v4.1/fabric-weight-44.webp",
     "assets/v4.1/fabric-weight-45.webp",
     "assets/v4.1/fabric-weight-46.webp",
-    "assets/v4.1/fabric-weight-47.webp"
+    "assets/v4.1/fabric-weight-47.webp",
+    "assets/v4.3/fabric-weight-48.webp",
+    "assets/v4.3/fabric-weight-49.webp",
+    "assets/v4.3/fabric-weight-50.webp",
+    "assets/v4.3/fabric-weight-51.webp",
+    "assets/v4.3/fabric-weight-52.webp"
   ],
+  "baseGarment": "assets/v4.3/base-garment.webp",
+  "bareFeet": "assets/v4.3/bare-feet.webp",
   "handMasks": [
     "assets/v4.1/right-hand-0.webp",
     "assets/v4.1/right-hand-1.webp",
@@ -308,8 +345,14 @@
     "assets/v4.1/right-hand-44.webp",
     "assets/v4.1/right-hand-45.webp",
     "assets/v4.1/right-hand-46.webp",
-    "assets/v4.1/right-hand-47.webp"
+    "assets/v4.1/right-hand-47.webp",
+    "assets/v4.3/right-hand-48.webp",
+    "assets/v4.3/right-hand-49.webp",
+    "assets/v4.3/right-hand-50.webp",
+    "assets/v4.3/right-hand-51.webp",
+    "assets/v4.3/right-hand-52.webp"
   ],
+  "baseHandMask": "assets/v4.3/right-hand-base.webp",
   "sceneThumbnails": [
     "assets/v4.2/scene-thumb-0.webp",
     "assets/v4.2/scene-thumb-1.webp",
@@ -322,6 +365,8 @@
     "assets/v4.2/scene-thumb-8.webp",
     "assets/v4.2/scene-thumb-9.webp",
     "assets/v4.2/scene-thumb-10.webp",
-    "assets/v4.2/scene-thumb-11.webp"
+    "assets/v4.2/scene-thumb-11.webp",
+    "assets/v4.3/scene-thumb-12.webp",
+    "assets/v4.3/scene-thumb-13.webp"
   ]
 }

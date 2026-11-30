@@ -37,7 +37,7 @@
     ['小小雀斑','童趣'],['星星贴画','童趣'],['花瓣贴画','童趣'],['蝶翼贴画','童趣'],
     ['春日桃花妆','组合'],['杏雨梨花妆','组合'],['月宫小仙妆','神话'],['元宵梅花妆','节令']
   ]);
-  const fabric=[['原色',null],['丹砂','#c45f52'],['胭脂','#d695a8'],['竹青','#739b7e'],['晴蓝','#799fbc'],['藤紫','#ab8ebb'],['杏金','#d4b167'],['月白','#d9ddd4'],['墨青','#566e7b']];
+  const fabric=[['原色',null],['丹砂','#c45f52'],['胭脂','#d695a8'],['竹青','#739b7e'],['晴蓝','#799fbc'],['藤紫','#ab8ebb'],['杏金','#d4b167'],['月白','#d9ddd4'],['墨青','#566e7b'],['桃粉','#efa5bd'],['樱花粉','#f2c7d8']];
   const hairColors=[['原色',null],['墨黑','#292a2a'],['乌棕','#48372d'],['栗棕','#82513a'],['茶褐','#a07b53'],['银灰','#b7bab6'],['桑紫','#756178'],['雾蓝','#657d8a']];
   const makeupColors=[['原色',null],['桃粉','#d58c9a'],['杏橘','#d89b77'],['朱红','#bd6366'],['蔷薇','#b87996'],['紫荷','#a88ab1']];
   const colorPalettes=Object.freeze(Object.fromEntries(['dress','shoes','hair','headwear','mask','wings','accessory','makeup'].map((id)=>[id,(id==='hair'?hairColors:id==='makeup'?makeupColors:fabric).map(([name,color])=>({name,color}))])));

@@ -4,7 +4,14 @@
   const $=(id)=>document.getElementById(id);
   const KEYS={look:'petal-princess-look-v1',settings:'petal-princess-settings-v1',album:'petal-princess-album-v1',edition:'petal-princess-edition'};
   const clone=(look)=>({...Object.fromEntries(D.categories.map(({id})=>[id,look[id]??D.defaultLook[id]])),colors:Object.fromEntries(Object.entries(D.colorPalettes).map(([id,options])=>[id,Number.isInteger(look.colors?.[id])&&look.colors[id]>=0&&look.colors[id]<options.length?look.colors[id]:0]))});
-  const validLook=(value)=>value&&D.categories.every(({id})=>Number.isInteger(value[id])&&value[id]>=0&&value[id]<D[id].length);
+  const optionalClothing = {
+    dress: {action: '取下外装', name: '基础衣裤', icon: 'undershirt'},
+    shoes: {action: '脱下鞋子', name: '赤足', icon: 'barefoot'}
+  };
+  const validLook = (value) => value && D.categories.every(({id}) =>
+    Number.isInteger(value[id]) && (value[id] === -1 && id in optionalClothing ||
+      value[id] >= 0 && value[id] < D[id].length));
+  const clothingName = (kind, index) => index === -1 ? optionalClothing[kind].name : D[kind][index].name;
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
   function upgrade(value){
@@ -58,7 +65,10 @@
     }
     particleTimer=setTimeout(()=>holder.replaceChildren(),1100);
   }
-  function description(selected){return `${D.scene[selected.scene].name}里，穿着${D.dress[selected.dress].name}和${D.shoes[selected.shoes].name}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${selected.accessory?'，拿着'+D.accessory[selected.accessory].name:''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}`;}
+  function description(selected){
+    const shoes = selected.shoes === -1 ? '，赤着脚' : '和' + clothingName('shoes', selected.shoes);
+    return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${selected.accessory?'，拿着'+D.accessory[selected.accessory].name:''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}`;
+  }
   function renderView(){
     $('scene').dataset.detail=detailView?(category==='shoes'?'shoes':['hair','headwear','mask','makeup'].includes(category)?'face':'outfit'):'full';
     $('detail-button').setAttribute('aria-pressed',String(detailView));$('detail-button').innerHTML=`${D.icon(detailView?'collapse':'zoom')}<span>${detailView?'看全身':'放大看看'}</span>`;
@@ -85,7 +95,7 @@
   }
   const indices=()=>D.orderedIndices(category,category==='dress'?group:null);
   function revealSelection(){
-    if(category==='dress'&&group&&D.dress[look.dress].group!==group)group=null;
+    if(category==='dress'&&group&&look.dress!==-1&&D.dress[look.dress].group!==group)group=null;
     const all=indices();pageIndex=Math.max(0,Math.floor(all.indexOf(look[category])/6));
   }
   function thumbnail(kind,index){
@@ -106,6 +116,14 @@
     const all=indices(),pages=Math.max(1,Math.ceil(all.length/6));pageIndex=Math.min(pageIndex,pages-1);
     const current=D.categories.find((entry)=>entry.id===category);
     $('category-description').textContent=current.hint;
+    const removal = optionalClothing[category], removeButton = $('remove-clothing');
+    removeButton.hidden = !removal;
+    if (removal) {
+      const off = look[category] === -1;
+      removeButton.setAttribute('aria-pressed', String(off));
+      removeButton.setAttribute('aria-label', removal.action);
+      removeButton.innerHTML = D.icon(off ? 'check' : removal.icon) + '<span>' + (off ? removal.name : removal.action) + '</span>';
+    }
     $('collection-count').textContent=`${D[category].length} ${category==='scene'?'处小天地':'件小美好'}`;
     $('item-grid').setAttribute('aria-labelledby',`tab-${category}`);$('item-grid').classList.toggle('scene-items',category==='scene');
     $('filter-chip').hidden=!(category==='dress'&&group);
@@ -118,7 +136,9 @@
     $('item-pager').hidden=pages<=1;renderColors();
   }
   function renderColors(){
-    const palette=D.colorPalettes[category],picker=$('color-picker');picker.hidden=!palette;if(!palette)return;
+    const palette=D.colorPalettes[category],picker=$('color-picker');
+    picker.hidden = !palette || look[category] === -1;
+    if(picker.hidden)return;
     const label=D.categories.find(({id})=>id===category).name,selected=look.colors[category];
     picker.setAttribute('aria-label',`选择${label}颜色`);$('color-title').textContent=`给${label}挑个颜色`;$('color-name').textContent=palette[selected].name;
     $('color-swatches').innerHTML=palette.map((v,i)=>`<button class="color-swatch${i===0?' original-color':''}" data-color="${i}" aria-label="${label}颜色：${v.name}" aria-pressed="${i===selected}" title="${v.name}" style="--swatch:${v.color||'#e6c7ba'}"><span>${i===0?'原':D.icon('check')}</span></button>`).join('');
@@ -182,8 +202,9 @@
     const grid=$('album-grid');grid.replaceChildren();
     if(!album.length)grid.innerHTML=`<div class="album-empty">${D.icon('album')}<p>相册在等你的第一张照片。<br>换好衣裳，点一下“拍张照片”吧。</p></div>`;
     album.forEach((entry,index)=>{
-      const card=document.createElement('button');card.className='album-card';card.setAttribute('aria-label',`穿回第 ${index+1} 套搭配，${D.dress[entry.look.dress].name}`);
-      const image=new Image();image.src=entry.thumb;image.alt=D.dress[entry.look.dress].name;const text=document.createElement('p');text.textContent=D.dress[entry.look.dress].name;card.append(image,text);
+      const name = clothingName('dress', entry.look.dress);
+      const card=document.createElement('button');card.className='album-card';card.setAttribute('aria-label',`穿回第 ${index+1} 套搭配，${name}`);
+      const image=new Image();image.src=entry.thumb;image.alt=name;const text=document.createElement('p');text.textContent=name;card.append(image,text);
       card.addEventListener('click',()=>{applyLook(entry.look,'穿回了相册里的搭配');$('album-dialog').close();toast('相册里的小公主回来啦');});grid.append(card);
     });$('album-dialog').showModal();
   }
@@ -200,6 +221,12 @@
     if(next!==undefined){event.preventDefault();setCategory(D.categories[next].id,true);}
   });
   $('item-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-item]');if(!card)return;const index=Number(card.dataset.item);applyLook({...look,[category]:index},`已选择${D[category][index].name}`);speak(D[category][index].name);});
+  $('remove-clothing').addEventListener('click', () => {
+    const item = optionalClothing[category];
+    if (!item || look[category] === -1) return;
+    applyLook({...look, [category]: -1}, item.name);
+    speak(item.name);
+  });
   $('color-swatches').addEventListener('click',(event)=>{const button=event.target.closest('[data-color]');if(!button)return;const index=Number(button.dataset.color),name=D.colorPalettes[category][index].name;applyLook({...look,colors:{...look.colors,[category]:index}},`已换成${name}`);speak(name);});
   $('previous-page').addEventListener('click',()=>{pageIndex=Math.max(0,pageIndex-1);renderItems();chime();announce('翻到上一页配件');});
   $('next-page').addEventListener('click',()=>{pageIndex=Math.min(Math.ceil(indices().length/6)-1,pageIndex+1);renderItems();chime();announce('翻到下一页配件');});

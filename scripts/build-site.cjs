@@ -20,7 +20,7 @@ for (const image of images) {
 }
 const files = [
   'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css',
-  'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'fitting-data.js',
+  'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'collection-data.js', 'fitting-data.js',
   'character-renderer.js', 'app.js', 'LICENSE', ...images
 ];
 let bytes = 0;

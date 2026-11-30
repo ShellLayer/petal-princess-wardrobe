@@ -4,19 +4,19 @@
   const D=window.PrincessData;
   const svg=(body,thumb,box)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${thumb?box:'0 0 362 724'}" fill="none" stroke="none" aria-hidden="true">${body}</svg>`;
   const inside=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
-  const fans=new Set([6,7,8,9,10,30,31]);
+  const fans=new Set([6,7,8,9,10,30,31,42]);
   const supported=new Set([22,28,37]);
   const gripFor=(index)=>index&&!supported.has(index)?{type:fans.has(index)?'fan':'handle',x:314,y:400,sourceX:index<6?319:310,sourceY:index<6?401:400,angle:fans.has(index)?-13:0}:null;
   const hatFor=index=>index===17?{cutY:123}:index===25?{cutY:121}:null;
   const palettes=[['#d29aab','#956274','#f7d6de'],['#a8c5dc','#66879e','#e4f1f7'],['#e7d5ad','#ab956d','#fff2d1'],['#cead61','#9b773d','#f7e6ad'],['#9eb69a','#6c866b','#d6e1c7'],['#b3a0ca','#87739f','#e7dcf0']];
   const blossom=(color)=>`<g fill="${color}" stroke="#e9d4ad" stroke-width=".65">${Array.from({length:5},(_,i)=>`<ellipse cx="1" cy="12" rx="2.7" ry="4.4" transform="rotate(${72*i} 1 16)"/>`).join('')}<circle cx="1" cy="16" r="2.2" fill="#c6a363"/></g>`;
   function shoes(index,thumb,phase){
-    const local=index<6?index:index-6,kind=index<6?0:index<24?D.shoes[index].kind:(index===28||index===33?2:0),boot=kind===2;
+    const local=index<6?index:index-6,kind=index<6?0:index<24?D.shoes[index].kind:(index===28||index===33?2:0),boot=kind===2||D.shoes[index].boot;
     const [base,edge,light]=palettes[index<6?index:[2,0,4,1,5,3][local%6]],id=`fitted-shoe-${index}`;
     if(phase==='skin')return svg(boot?'':[161,201].map((x,i)=>`<g transform="translate(${x} 655) scale(${i?1:-1} 1)"><path d="M-8-2q9 5 17-1l-1 7q-8 5-14-1Z" fill="#e8b996" stroke="${edge}" stroke-width=".7"/></g>`).join(''),thumb,'130 608 104 85');
     const body=boot?'M-10-38q10 4 20-2v37l3 10c4 4 12 6 11 13-2 10-37 11-42 0-3-7 3-15 8-21Z':'M-10-1q10 7 20-2l3 10c4 4 12 6 11 13-2 10-37 11-42 0-3-7 3-15 8-21Z';
     const motif=index<6?[8,9,10,11,6,8][index]:index<24?[10,4,2,0,5,7,2,4,4,10,3,0,2,7,1,9,4,7][local]:local-18;
-    const decorations=[
+    const decorations=D.shoeStitches?.[D.shoes[index].design] ?? [
       blossom('#f4dbe1'),'<g fill="#edc98b" stroke="#b7904d"><circle cx="-4" cy="11" r="4"/><circle cx="6" cy="11" r="4"/></g><path d="m-4 17 5 2 5-2" stroke="#8d7049"/>',
       '<path d="M-3 7v14m6-15v14m-9-9h5m2 4h5m-12 3h5" stroke="#e4e8cd" stroke-width="1.2"/>',
       '<path d="M-5 14q2-9 7-2 6-7 7 2-6 9-14 0Z" fill="#c67e7c" stroke="#f2d7b1"/>',

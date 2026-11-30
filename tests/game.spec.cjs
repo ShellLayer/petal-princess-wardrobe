@@ -9,7 +9,7 @@ const tab=(page,name)=>page.getByRole('tab',{name,exact:true}).click();
 async function select(page,category,name){
   await tab(page,category);
   while(await page.locator('#previous-page').isEnabled())await page.locator('#previous-page').click();
-  for(let i=0;i<8;i++){
+  while(true){
     const button=page.getByRole('button',{name,exact:true});
     if(await button.count()){await button.click();return;}
     if(!(await page.locator('#next-page').isEnabled()))break;
@@ -21,11 +21,11 @@ async function select(page,category,name){
 test('Chinese default and every expanded choice are reachable through six-card pages',async({page})=>{
   const found=errors(page);await page.goto('/');await ready(page);
   await expect(page.locator('#character')).toHaveAttribute('aria-label',/西汉·云气曲裾.*墨色双丫髻/);
-  const expected={'衣裳':48,'鞋子':36,'发型':30,'妆容':16,'头饰':42,'面罩':24,'披帛':30,'小物':42,'场景':12};
+  const expected={'衣裳':53,'鞋子':42,'发型':36,'妆容':22,'头饰':48,'面罩':30,'披帛':36,'小物':48,'场景':14};
   for(const [name,count] of Object.entries(expected)){
     await tab(page,name);while(await page.locator('#previous-page').isEnabled())await page.locator('#previous-page').click();
     const seen=[];
-    for(let i=0;i<8;i++){
+    while(true){
       const ids=await page.locator('#item-grid [data-item]').evaluateAll((cards)=>cards.map((card)=>Number(card.dataset.item)));
       expect(ids.length).toBeLessThanOrEqual(6);seen.push(...ids);
       if(!(await page.locator('#next-page').isEnabled()))break;
@@ -44,7 +44,7 @@ test('dynasty wardrobe exposes all historical groups and correctly filters late 
   await page.getByRole('button',{name:'西夏·沙柳衣裙',exact:true}).click();await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress','27');
   await page.locator('#era-library-button').click();await page.locator('[data-group="preqin"]').click();
   await expect(page.locator('#item-grid .item-card')).toHaveCount(4);
-  await page.locator('#filter-chip').click();await expect(page.locator('#page-status')).toHaveText('1 / 8');
+  await page.locator('#filter-chip').click();await expect(page.locator('#page-status')).toHaveText('1 / 9');
 });
 
 test('all categories remain independent, removable, reversible and persistent',async({page})=>{
@@ -75,10 +75,10 @@ test('shoe alignment is verified from rendered pixels for every pair',async({pag
     }
     return result;
   });
-  expect(results).toHaveLength(36);
+  expect(results).toHaveLength(42);
   for(const {left,right} of results){expect(Math.abs(left-right)).toBeLessThanOrEqual(1);expect(left).toBeGreaterThanOrEqual(679);expect(left).toBeLessThanOrEqual(683);}
   expect(new Set(results.map(({left})=>left)).size).toBe(1);
-  fs.writeFileSync(path.join(root,'docs/v4/鞋履像素对齐.json'),JSON.stringify(results,null,2));
+  fs.writeFileSync(test.info().outputPath('鞋履像素对齐.json'),JSON.stringify(results,null,2));
 });
 
 test('every garment has no baked-in feet and the shared Chinese face stays fixed',async({page})=>{
@@ -90,7 +90,7 @@ test('every garment has no baked-in feet and the shared Chinese face stays fixed
       const pixels=c.getImageData(0,641,362,83).data;for(let k=3;k<pixels.length;k+=4)if(pixels[k]){bad.push(i);break;}
     }return{bad,avatar:R.files.avatar,count:R.files.garments.length};
   });
-  expect(result.bad).toEqual([]);expect(result.count).toBe(48);
+  expect(result.bad).toEqual([]);expect(result.count).toBe(53);
   const face=await page.locator('#avatar-layer image').getAttribute('href');
   await select(page,'衣裳','清·玉兰旗装');await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress','33');
   await expect(page.locator('#avatar-layer image')).toHaveAttribute('href',face);
@@ -104,7 +104,7 @@ test('live and exported photos include all layers, save a real PNG, and restore 
   await page.getByRole('button',{name:'拍张照片',exact:true}).click();await expect(page.locator('#download-button')).toBeEnabled();
   await page.getByRole('button',{name:'放进相册',exact:true}).click();await expect(page.locator('#album-count')).toHaveText('1');
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'保存图片',exact:true}).click()]);
-  const bytes=fs.readFileSync(await download.path());expect(bytes.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');expect(bytes.length).toBeGreaterThan(100000);await download.saveAs(path.join(root,'docs/v4/嫦娥搭配照片.png'));
+  const bytes=fs.readFileSync(await download.path());expect(bytes.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');expect(bytes.length).toBeGreaterThan(100000);await download.saveAs(test.info().outputPath('嫦娥搭配照片.png'));
   await page.getByRole('button',{name:'继续换装'}).click();await page.locator('#random-button').click();await page.locator('#album-button').click();await page.locator('.album-card').click();
   await expect(page.locator('#character')).toHaveAttribute('aria-label',/嫦娥·桂月仙裙.*月宫布偶兔/);
   await page.reload();await page.locator('#album-button').click();await expect(page.locator('.album-card')).toHaveCount(1);expect(found).toEqual([]);
@@ -166,14 +166,89 @@ test('mobile can browse later pages with the princess still visible',async({page
   await select(page,'鞋子','踏雪暖绒靴');await expect(page.locator('#character')).toHaveAttribute('aria-label',/踏雪暖绒靴/);
   const stage=await page.locator('.stage-panel').boundingBox();expect(stage.y).toBeGreaterThanOrEqual(0);expect(stage.y+stage.height).toBeLessThanOrEqual(801);
   for(const card of await page.locator('#item-grid .item-card').all()){const box=await card.boundingBox();expect(box.width).toBeGreaterThan(130);expect(box.height).toBeGreaterThan(170);}
-  await page.screenshot({path:path.join(root,'docs/v4/preview-mobile.png')});await page.locator('#era-library-button').click();await page.locator('[data-group="northsouth"]').click();await page.getByRole('button',{name:'北齐·间色长裙',exact:true}).click();
+  await page.screenshot({path:test.info().outputPath('preview-mobile.png')});await page.locator('#era-library-button').click();await page.locator('[data-group="northsouth"]').click();await page.getByRole('button',{name:'北齐·间色长裙',exact:true}).click();
   await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress','17');expect(found).toEqual([]);
 });
 
 test('desktop/tablet layouts and source payload stay compact without external requests',async({page})=>{
   const external=[];page.on('request',(request)=>{if(/^https?:/.test(request.url())&&!request.url().startsWith('http://127.0.0.1:4173/'))external.push(request.url());});
-  await page.goto('/');await ready(page);await page.screenshot({path:path.join(root,'docs/v4/preview-desktop.png'),fullPage:true});
+  await page.goto('/');await ready(page);await page.screenshot({path:test.info().outputPath('preview-desktop.png'),fullPage:true});
   const payload=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((total,r)=>total+r.decodedBodySize,0));expect(payload).toBeLessThan(1500000);expect(external).toEqual([]);
-  await page.setViewportSize({width:1024,height:768});await page.evaluate(()=>scrollTo(0,0));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:path.join(root,'docs/v4/preview-tablet.png'),fullPage:true});
+  await page.setViewportSize({width:1024,height:768});await page.evaluate(()=>scrollTo(0,0));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:test.info().outputPath('preview-tablet.png'),fullPage:true});
   await page.locator('#random-button').click();await expect(page.locator('#sparkles .magic-particle')).toHaveCount(0);
+});
+
+test('outer clothes and shoes can be removed separately, photographed, restored and worn again', async ({page, context}) => {
+  // The same fully embedded edition is the one distributed to offline players.
+  await context.setOffline(true);
+  await page.goto(pathToFileURL(path.join(root, '花间小公主.html')).href);
+  await ready(page);
+  await page.getByRole('button', {name: '衣裳颜色：桃粉', exact: true}).click();
+  await page.locator('#era-library-button').click();
+  await page.locator('[data-group="northsouth"]').click();
+  const remove = page.locator('#remove-clothing');
+  await remove.click();
+  await expect(remove).toHaveText('基础衣裤');
+  await expect(page.locator('#color-picker')).toBeHidden();
+  await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress', '-1');
+  await expect(page.locator('#shoes-layer [data-foot]')).toHaveCount(2);
+  await tab(page, '鞋子');
+  await remove.click();
+  await expect(remove).toHaveText('赤足');
+  await expect(page.locator('#shoes-layer image')).toHaveCount(1);
+  await page.locator('#undo-button').click();
+  await expect(page.locator('#shoes-layer [data-foot]')).toHaveCount(2);
+  await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress', '-1');
+  await remove.click();
+  await select(page, '小物', '海棠花鸟团扇');
+  await expect(page.locator('#holding-hand-layer image')).toHaveCount(1);
+  await page.reload();
+  await ready(page);
+  await expect(page.locator('#character')).toHaveAttribute('aria-label', /基础衣裤，赤着脚.*海棠花鸟团扇/);
+  await page.locator('#photo-button').click();
+  await expect(page.locator('#download-button')).toBeEnabled();
+  await page.locator('#save-album-button').click();
+  await page.getByRole('button', {name: '继续换装'}).click();
+  await page.locator('#random-button').click();
+  await page.locator('#album-button').click();
+  await page.locator('.album-card').click();
+  await expect(page.locator('#character')).toHaveAttribute('aria-label', /基础衣裤，赤着脚.*海棠花鸟团扇/);
+  await select(page, '衣裳', '初唐·柿花半臂间裙');
+  await expect(page.locator('#color-name')).toHaveText('桃粉');
+  await expect(page.locator('#character')).toHaveAttribute('aria-label', /初唐·柿花半臂间裙，赤着脚/);
+  await select(page, '鞋子', '菱格窄筒靴');
+  await expect(page.locator('#character')).toHaveAttribute('aria-label', /初唐·柿花半臂间裙和菱格窄筒靴/);
+});
+
+test('small phone controls accept real touch near their edges in both sizes', async ({browser, baseURL}) => {
+  const context = await browser.newContext({viewport: {width: 320, height: 568}, deviceScaleFactor: 2, hasTouch: true, isMobile: true});
+  try {
+    const p = await context.newPage();
+    await p.goto(baseURL);
+    await ready(p);
+    async function tapEdge(locator, minimum) {
+      await locator.scrollIntoViewIfNeeded();
+      const pt = await locator.evaluate(el => {
+        el.scrollIntoView({block: 'center'});
+        const rect = el.getBoundingClientRect();
+        const x = rect.left + rect.width / 2, y = rect.bottom - 7;
+        return {x, y, width: rect.width, height: rect.height, hit: el.contains(document.elementFromPoint(x, y))};
+      });
+      expect(Math.min(pt.width, pt.height)).toBeGreaterThanOrEqual(minimum);
+      expect(pt.hit).toBe(true);
+      await p.touchscreen.tap(pt.x, pt.y);
+    }
+    for (const size of [56,62]) {
+      if (size === 62) await tapEdge(p.locator('#size-button'), 56);
+      await tapEdge(p.locator('#tab-shoes'), size);
+      await tapEdge(p.locator('#remove-clothing'), size);
+      await expect(p.locator('#character')).toHaveAttribute('aria-label', /赤着脚/);
+      await tapEdge(p.locator('#item-grid .item-card').first(), size);
+      await expect(p.locator('#shoes-layer [data-foot]')).toHaveCount(2);
+      await tapEdge(p.locator('#color-swatches button').nth(2), size);
+      await expect(p.locator('#color-swatches button').nth(2)).toHaveAttribute('aria-pressed', 'true');
+      await tapEdge(p.locator('#next-page'), size);
+      expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  } finally { await context.close(); }
 });
