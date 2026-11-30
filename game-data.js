@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const iconPaths = {
+    'paper-kite': '<path d="m3 9 9-6 9 6-9 10Z"/><path d="m3 9 18 0M12 3v16c0 3 5 1 5 4M7 6l5 3 5-3"/>',
     undershirt: '<path d="m8 3-4 3-3 7 3 2 3-5-1 11h12l-1-11 3 5 3-2-3-7-4-3-4 3Z"/><path d="m8 3 7 9m1-9-6 7-3 9m4-6h6"/>',
     barefoot: '<path d="M10 10c-2 0-4 2-4 5 0 2 2 3 2 5 0 1 1 2 3 2s3-2 3-4c0-2 3-4 3-6s-3-4-7-2Z"/><ellipse cx="17" cy="5" rx="2.2" ry="3"/><ellipse cx="12.4" cy="4.2" rx="1.2" ry="1.8"/><circle cx="8.5" cy="5.3" r="1.1"/><circle cx="5.4" cy="7.6" r="1"/>',
     crown: '<path d="m3 7 5 5 4-8 4 8 5-5-2 13H5L3 7Z"/><path d="M6 17h12"/><circle cx="3" cy="6" r="1"/><circle cx="21" cy="6" r="1"/>',

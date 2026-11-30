@@ -21,7 +21,7 @@ async function select(page,category,name){
 test('Chinese default and every expanded choice are reachable through six-card pages',async({page})=>{
   const found=errors(page);await page.goto('/');await ready(page);
   await expect(page.locator('#character')).toHaveAttribute('aria-label',/西汉·云气曲裾.*墨色双丫髻/);
-  const expected={'衣裳':53,'鞋子':42,'发型':36,'妆容':22,'头饰':48,'面罩':30,'披帛':36,'小物':48,'场景':14};
+  const expected={'衣裳':53,'鞋子':42,'发型':36,'妆容':22,'头饰':48,'面罩':30,'披帛':36,'小物':48,'场景':24};
   for(const [name,count] of Object.entries(expected)){
     await tab(page,name);while(await page.locator('#previous-page').isEnabled())await page.locator('#previous-page').click();
     const seen=[];

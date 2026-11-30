@@ -11,13 +11,16 @@
   <link rel="stylesheet" href="large-play.css">
   <link rel="stylesheet" href="ancient-play.css">
   <link rel="stylesheet" href="beauty-play.css">
+  <link rel="stylesheet" href="outing.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
   <script src="beauty-data.js" defer></script>
   <script src="collection-data.js" defer></script>
   <script src="fitting-data.js" defer></script>
+  <script src="garden-data.js" defer></script>
   <script src="character-renderer.js" defer></script>
+  <script src="outing.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -38,7 +41,7 @@
 
     <main>
       <section class="welcome" aria-labelledby="page-title">
-        <div class="welcome-copy"><p class="eyebrow"><span></span> 一起逛逛千年华服小衣橱</p><h1 id="page-title">一袭华服，<em>千年童话。</em><span class="title-sparkle" aria-hidden="true">✧</span></h1><p class="welcome-description">点一点，穿上喜欢的衣裳去游园。</p></div>
+        <div class="welcome-copy"><p class="eyebrow"><span></span> 一起逛逛千年华服小衣橱</p><h1 id="page-title">一袭华服，<em>千年童话。</em><span class="title-sparkle" aria-hidden="true">✧</span></h1><p class="welcome-description">选好衣裳，点「去游园」玩小游戏。</p></div>
         <div class="welcome-note" aria-hidden="true"><span class="note-star">✦</span><span>每一袭衣裳<br>都藏着小故事</span><svg viewBox="0 0 100 45"><path d="M5 8q40 44 78 12m-13-5 15 4-8 13"/></svg></div>
       </section>
 
@@ -46,7 +49,7 @@
         <section class="stage-panel" aria-label="公主换装预览">
           <div class="scene" id="scene" data-ready="false">
             <div class="scene-background" id="scene-background"></div>
-            <div class="stage-topline"><span class="scene-label"><span data-icon="flower" aria-hidden="true"></span><span id="scene-name">玫瑰花园</span></span><button class="stage-round-button" id="undo-button" aria-label="撤销上一次搭配" title="撤销上一次搭配" disabled><span data-icon="undo" aria-hidden="true"></span></button></div>
+            <div class="stage-topline"><span class="scene-label"><span data-icon="flower" aria-hidden="true"></span><span id="scene-name">荷塘水榭</span></span><div class="stage-tools"><button class="outing-entry" id="outing-button" aria-label="装扮好了，去游园"><span data-icon="paper-kite" aria-hidden="true"></span>去游园</button><button class="stage-round-button" id="undo-button" aria-label="撤销上一次搭配" title="撤销上一次搭配" disabled><span data-icon="undo" aria-hidden="true"></span></button></div></div>
             <div class="character" id="character" role="img" aria-label="穿着古风衣裳的小公主"></div>
             <div class="sparkles" id="sparkles" aria-hidden="true"></div>
             <div class="stage-bottomline"><button class="detail-button" id="detail-button" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>放大看看</span></button><button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片"><span data-icon="camera" aria-hidden="true"></span></button></div>
@@ -84,7 +87,28 @@
     <div class="photo-print"><canvas id="photo-canvas" width="720" height="1040" hidden aria-label="公主搭配纪念照片"></canvas><img id="photo-preview" alt="你创造的小公主纪念照片" width="720" height="1040" hidden></div>
     <p class="photo-status" id="photo-status" role="status"></p>
     <div class="dialog-actions"><button class="secondary-button" id="save-album-button"><span data-icon="heart" aria-hidden="true"></span>放进相册</button><button class="primary-button" id="download-button"><span data-icon="download" aria-hidden="true"></span>保存图片</button></div>
-    <button class="text-button" data-close="photo-dialog">继续换装 <span aria-hidden="true">→</span></button>
+    <div class="photo-routes"><button class="text-button" data-close="photo-dialog">继续换装 <span aria-hidden="true">→</span></button><button class="outing-entry" id="photo-outing"><span data-icon="paper-kite" aria-hidden="true"></span>穿这身去游园</button></div>
+  </dialog>
+
+  <dialog class="outing-dialog" id="outing-dialog" aria-labelledby="outing-title">
+    <header class="outing-header"><h2 id="outing-title" tabindex="-1"><span data-icon="paper-kite" aria-hidden="true"></span><span id="outing-title-text">游园小游戏</span></h2><button class="outing-exit" id="outing-exit" type="button"><span aria-hidden="true">↩</span> 回衣橱</button></header>
+    <div class="outing-layout">
+      <div class="outing-field" id="outing-field" aria-label="游园画面">
+        <img id="outing-background" alt="" decoding="async" draggable="false">
+        <span class="outing-shadow" aria-hidden="true"></span>
+        <img id="outing-princess" alt="穿着当前搭配的小公主" draggable="false">
+        <div id="outing-props" aria-hidden="true"></div>
+        <div id="outing-targets"></div>
+        <span class="outing-location"><span data-icon="scene" aria-hidden="true"></span><span id="outing-location-name"></span></span>
+        <div class="outing-loading" id="outing-loading" role="status"><span id="outing-load-note"></span><button id="outing-retry" class="outing-exit" hidden>再试一次</button></div>
+      </div>
+      <section class="outing-panel" aria-labelledby="outing-prompt">
+        <div class="outing-panel-top"><h3 id="outing-prompt" tabindex="-1">想玩什么？</h3><button id="outing-destination" class="outing-link"><span data-icon="scene" aria-hidden="true"></span>换个地方</button></div>
+        <div id="outing-controls"></div>
+        <p class="outing-feedback" id="outing-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="outing-link outing-return" id="outing-menu" hidden><span aria-hidden="true">←</span> 选个游戏</button>
+      </section>
+    </div>
   </dialog>
 
   <dialog class="album-dialog" id="album-dialog" aria-labelledby="album-title"><button class="dialog-close" data-close="album-dialog" aria-label="关闭相册"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">把每一次喜欢，都收进相册</p><h2 id="album-title">我的童话相册</h2><p class="dialog-description">点一张照片，就能穿回那一套搭配。</p><div id="album-grid" class="album-grid"></div><p class="small-note">最多收藏 12 套搭配，保存在这台设备的当前浏览器里。</p></dialog>

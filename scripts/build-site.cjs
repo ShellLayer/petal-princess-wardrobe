@@ -20,9 +20,9 @@ for (const image of images) {
   }
 }
 const files = [
-  'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css',
+  'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css', 'outing.css',
   'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'collection-data.js', 'fitting-data.js',
-  'character-renderer.js', 'app.js', 'LICENSE', ...images
+  'garden-data.js', 'character-renderer.js', 'outing.js', 'app.js', 'LICENSE', ...images
 ];
 let bytes = 0;
 for (const file of files) {

@@ -111,7 +111,7 @@ async function main(){
   if (isBase) files.baseHandMask = handFile; else files.handMasks.push(handFile);
   report.garment.push({index:isBase ? -1 : i,skinPixels:skin.reduce((s,v)=>s+(v>0),0)});
  }
- const sceneVariants=path.join(root,'assets/v4.3/scene-variants.json');
+ const sceneVariants=path.join(root,'assets/v4.4/scene-variants.json');
  Object.assign(files,JSON.parse(fs.readFileSync(sceneVariants,'utf8')));
  fs.writeFileSync(path.join(root,'asset-manifest.json'),JSON.stringify(files,null,2)+'\n');
  fs.writeFileSync(path.join(root,'assets.js'),'window.PrincessAssetFiles = '+JSON.stringify(files)+';\n');
