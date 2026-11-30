@@ -50,6 +50,8 @@ test('small touch targets remain reachable and a wrong kite can be tried again',
     await page.goto(baseURL);await ready(page);
     await page.locator('#size-button').tap();await page.locator('#outing-button').tap();await fieldReady(page);
     await page.locator('[data-action="start"][data-value="flowers"]').tap();
+    const caption=await page.locator('#outing-location-name').boundingBox(), field=await page.locator('#outing-field').boundingBox();
+    expect(caption.y+caption.height).toBeLessThanOrEqual(field.y);
     for(let i=0;i<3;i++){
       const target=page.locator('.outing-flower').first();
       await target.scrollIntoViewIfNeeded();

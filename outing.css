@@ -15,6 +15,7 @@
 
 dialog.outing-dialog { width: min(920px, calc(100% - 32px)); max-width: 100%; max-height: calc(100vh - 30px); max-height: calc(100dvh - 30px); padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #d8c3a6; border-radius: 26px; background: #fffaf0; color: #573e32; }
 .outing-header { justify-content: space-between; gap: 12px; padding: 14px 22px; border-bottom: 1px solid #e8d9c1; background: #fffcf5; }
+.outing-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 18px; min-width: 0; }
 .outing-header h2 { display: flex; align-items: center; gap: 12px; font-family: "STKaiti","KaiTi","Songti SC",serif; line-height: 1.25; margin: 0; padding: 0; font-size: clamp(25px,3vw,36px); color: #523d32; }
 .outing-header h2 svg { width: 34px; height: 34px; color: #ad6554; }
 .outing-exit, .outing-link { border: 1px solid #d5c3a9; color: #49675a; background: #fffcf4; }
@@ -35,7 +36,7 @@ dialog.outing-dialog { width: min(920px, calc(100% - 32px)); max-width: 100%; ma
 .outing-flower { pointer-events: auto; display: grid; place-items: center; width: 22%; min-width: var(--tap-size,56px); min-height: var(--tap-size,56px); aspect-ratio: 1; padding: 4px; border-radius: 50%; border: 2px solid #fff6d5; background: #fffae8cc; box-shadow: 0 3px 9px #66554430; }
 .outing-flower img { width: 94%; height: 94%; object-fit: contain; pointer-events: none; }
 .outing-flower:active:not(:disabled) { transform: translate(-50%,-50%) scale(.96); }
-.outing-location { position: absolute; top: 11px; left: 14px; display: flex; align-items: center; gap: 6px; border: 1px solid #dbc6a7; border-radius: 20px; padding: 6px 10px; background: #fff9e9ef; color: #685039; font-size: 14px; pointer-events: none; }
+.outing-location { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dbc6a7; border-radius: 20px; padding: 6px 10px; background: #fff9e9; color: #685039; font-size: 14px; }
 .outing-location svg { width: 17px; height: 17px; }
 .outing-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: #f8f2e6f2; padding: 15px; }
 .outing-panel { min-width: 0; }
@@ -80,6 +81,9 @@ dialog.outing-dialog { width: min(920px, calc(100% - 32px)); max-width: 100%; ma
 @media (max-width:680px) {
   dialog.outing-dialog { width: calc(100% - 12px); max-height: calc(100dvh - 12px); border-radius: 20px; }
   .outing-header { padding: 7px 12px; }
+  .outing-heading { display: grid; gap: 1px; }
+  .outing-location { margin-left: 32px; padding: 0; border: 0; background: transparent; line-height: 1.35; }
+  .outing-location svg { display: none; }
   .outing-header h2 { font-size: 24px; gap: 6px; }
   .outing-header h2 svg { width: 26px; height: 26px; }
   .outing-layout { grid-template-columns: 1fr; gap: 12px; padding: 10px; }

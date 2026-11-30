@@ -91,7 +91,13 @@
   </dialog>
 
   <dialog class="outing-dialog" id="outing-dialog" aria-labelledby="outing-title">
-    <header class="outing-header"><h2 id="outing-title" tabindex="-1"><span data-icon="paper-kite" aria-hidden="true"></span><span id="outing-title-text">游园小游戏</span></h2><button class="outing-exit" id="outing-exit" type="button"><span aria-hidden="true">↩</span> 回衣橱</button></header>
+    <header class="outing-header">
+      <div class="outing-heading">
+        <h2 id="outing-title" tabindex="-1"><span data-icon="paper-kite" aria-hidden="true"></span><span id="outing-title-text">游园小游戏</span></h2>
+        <span class="outing-location"><span data-icon="scene" aria-hidden="true"></span><span id="outing-location-name"></span></span>
+      </div>
+      <button class="outing-exit" id="outing-exit" type="button"><span aria-hidden="true">↩</span> 回衣橱</button>
+    </header>
     <div class="outing-layout">
       <div class="outing-field" id="outing-field" aria-label="游园画面">
         <img id="outing-background" alt="" decoding="async" draggable="false">
@@ -99,7 +105,6 @@
         <img id="outing-princess" alt="穿着当前搭配的小公主" draggable="false">
         <div id="outing-props" aria-hidden="true"></div>
         <div id="outing-targets"></div>
-        <span class="outing-location"><span data-icon="scene" aria-hidden="true"></span><span id="outing-location-name"></span></span>
         <div class="outing-loading" id="outing-loading" role="status"><span id="outing-load-note"></span><button id="outing-retry" class="outing-exit" hidden>再试一次</button></div>
       </div>
       <section class="outing-panel" aria-labelledby="outing-prompt">
