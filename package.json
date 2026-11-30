@@ -1,6 +1,6 @@
 {
   "name": "petal-princess-wardrobe",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "private": true,
   "license": "MIT",
   "author": "ShellLayer",
@@ -13,6 +13,7 @@
     "assets:base": "node scripts/prepare-v4-assets.cjs",
     "assets:scenes": "node scripts/prepare-hd-scenes.cjs",
     "assets:learning": "node scripts/prepare-learning-assets.cjs",
+    "assets:primer": "node scripts/prepare-learning-assets.cjs --primer",
     "assets": "node scripts/prepare-fitting-assets.cjs",
     "build": "node scripts/build.cjs",
     "build:site": "npm run build && node scripts/build-site.cjs",

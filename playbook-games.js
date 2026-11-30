@@ -248,7 +248,7 @@
     }
     return {
       render(round,done){if(poems[round.kind])renderPoem(round,done);else if(!done)renderWorkshop(round);},
-      act,stop,readingStep
+      act,stop,readingStep,sound
     };
   }
   window.PrincessActivities=Object.freeze({createRound,pieces,mount});

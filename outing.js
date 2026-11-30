@@ -3,19 +3,31 @@
   'use strict';
   const D = window.PrincessData, R = window.PrincessRenderer;
   const book=window.PrincessPlaybook, activities=window.PrincessActivities;
-  const names = ['牡丹','菊花','牵牛花','花篮','沙燕','蝴蝶','金鱼','线轴','圆圆灯','莲花灯','宫灯','灯芯',...book.names];
+  const primer=window.PrincessPrimer, lessons=window.PrincessPrimerGames;
+  const groups=[...book.groups,...primer.groups], primerStart=12+book.names.length;
+  const names = ['牡丹','菊花','牵牛花','花篮','沙燕','蝴蝶','金鱼','线轴','圆圆灯','莲花灯','宫灯','灯芯',...book.names,...primer.names];
   const games = {
     flowers: {name:'花篮采花', hint:'点三朵花，把花装进篮子。', cover:3, finish:'花篮装满啦'},
     kites: {name:'纸鸢配对', hint:'找一样的风筝，送它上天。', cover:4, finish:'三只风筝飞起来啦'},
     lantern: {name:'做盏花灯', hint:'选灯形、贴花纹，再点亮。', cover:9, finish:'你的花灯亮啦'},
-    ...book.games
+    ...book.games,...primer.games
   };
   const lanterns = [8, 9, 10], ornaments = [0, 5, 6];
   const bloomSpots = [[57,24], [84,41], [53,62]];
   const flightSpots = [[58,21], [84,34], [61,53]];
   const basketSpots = [[68,76], [82,76], [75,73.5]];
   const byId = id => document.getElementById(id);
-  const pieceUrl = id => id<12 ? R.files.playPieces[id] : R.files.learningPieces[id-12];
+  const pieceUrl = id => id<12 ? R.files.playPieces[id] : id<primerStart ? R.files.learningPieces[id-12] : R.files.primerPieces[id-primerStart];
+  const wordCards=new Map();
+  function illustratedCard(s){
+    if(!wordCards.has(s.glyph)){
+      const ready=R.loadImage(pieceUrl(s.id)).then(image=>{
+        const card=document.createElement('canvas');lessons.drawCard(card,image,s.glyph);return card;
+      }).catch(error=>{wordCards.delete(s.glyph);throw error;});
+      wordCards.set(s.glyph,ready);
+    }
+    return wordCards.get(s.glyph);
+  }
   const sprite = (id,x,y,size) => ({id,x,y,size});
   function shuffle(items) {
     const result = items.slice();
@@ -26,6 +38,7 @@
     return result;
   }
   function newRound(kind) {
+    if(primer.games[kind])return lessons.createRound(kind,shuffle);
     if(book.games[kind])return activities.createRound(kind,shuffle);
     return {kind, collected:[], flowers:shuffle([0,1,2]), order:shuffle([4,5,6]),
       choices:shuffle([4,5,6]), shape:null, ornament:null, lit:false};
@@ -36,6 +49,7 @@
       : round.collected.length;
   }
   function arrangement(round) {
+    if(round&&primer.games[round.kind])return {sprites:lessons.pieces(round),threads:[],light:false};
     if(round&&book.games[round.kind])return {sprites:activities.pieces(round),threads:[],light:false};
     const sprites = [], threads = [];
     let light = false;
@@ -90,7 +104,12 @@
       position(glow,72,48,60); layers.append(glow);
     }
     for (const s of sprites) {
-      const image = toy(s.id); image.className='outing-prop'; position(image,s.x,s.y,s.size);
+      let image;
+      if(s.glyph){
+        image=document.createElement('canvas');image.width=image.height=256;
+        illustratedCard(s).then(card=>image.getContext('2d').drawImage(card,0,0)).catch(()=>{});
+      }else image=toy(s.id);
+      image.className='outing-prop'; position(image,s.x,s.y,s.size);
       if(s.lift)image.style.transform='translate(-50%,'+(-50-100*s.lift)+'%)';
       if (s.frontFrom) image.style.clipPath='inset('+s.frontFrom*100+'% 0 0)';
       layers.append(image);
@@ -100,7 +119,7 @@
 
   async function drawKeepsake(ctx, round, width, height) {
     const {threads,sprites,light} = arrangement(round), sx = width/100, sy = height/100;
-    const images = await Promise.all(sprites.map(s => R.loadImage(pieceUrl(s.id))));
+    const images = await Promise.all(sprites.map(s => s.glyph?illustratedCard(s):R.loadImage(pieceUrl(s.id))));
     ctx.save();
     try {
       ctx.strokeStyle=strokeColor; ctx.lineWidth=1.8;
@@ -116,7 +135,7 @@
       }
       sprites.forEach((s,i) => {
         const size=s.size*sx, x=s.x*sx-size/2, y=s.y*sy-size*(.5+(s.lift||0)), start=s.frontFrom||0;
-        const image=images[i], w=image.naturalWidth, h=image.naturalHeight;
+        const image=images[i], w=image.naturalWidth||image.width, h=image.naturalHeight||image.height;
         ctx.drawImage(image,0,h*start,w,h*(1-start),x,y+size*start,size,size*(1-start));
       });
     } finally { ctx.restore(); }
@@ -152,18 +171,20 @@
     return row;
   }
 
-  function init({getLook, selectScene, takePhoto, describe, speak, chime, readAlong}) {
+  function init({getLook, selectScene, takePhoto, describe, speak, chime, readAlong, readPrompts}) {
     const dialog=byId('outing-dialog'), field=byId('outing-field'), targets=byId('outing-targets'),
       controls=byId('outing-controls'), feedback=byId('outing-feedback'), prompt=byId('outing-prompt');
     const destinations=D.outingDestinations;
     let view='menu', round=null, placePage=0, artRequest=0, avatarKey='', avatarUrl='';
     let opener=null, group='garden';
-    const studio=activities.mount({controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
-      speak,chime,readAlong,getRound:()=>round, refresh:()=>render(false), advance:done=>{
+    const ui={controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
+      speak,chime,readAlong,readPrompts,getRound:()=>round,refresh:()=>render(false),advance:done=>{
         view=done?'done':'play';render(true);
         if(round.kind!=='music')chime(done);
         if(done)speak(games[round.kind].finish);
-      }});
+      }};
+    const studio=activities.mount(ui),school=lessons.mount(ui,studio.sound);
+    const controller=kind=>primer.games[kind]?school:book.games[kind]?studio:null;
     function say(message) { feedback.textContent=message; speak(message); }
     async function refreshArt() {
       const request=++artRequest, look=getLook(), name=D.scene[look.scene].name;
@@ -191,7 +212,7 @@
     function menuCards() {
       const cards=document.createDocumentFragment(),shelves=el('div','garden-shelves');
       shelves.setAttribute('role','group');shelves.setAttribute('aria-label','选择游戏馆');
-      for(const shelf of book.groups){
+      for(const shelf of groups){
         const b=button('group',shelf.id,'garden-shelf',shelf.name);
         b.setAttribute('aria-pressed',String(shelf.id===group));b.append(toy(shelf.cover),el('span','',shelf.name));shelves.append(b);
       }
@@ -251,26 +272,28 @@
     function render(focusPrompt=false) {
       dialog.dataset.view=view; dialog.dataset.game=round?.kind||'';
       field.hidden=view==='places'; targets.replaceChildren(); controls.replaceChildren(); feedback.textContent='';
+      prompt.parentElement.querySelector('.primer-toolbar')?.remove();
       byId('outing-destination').hidden=view!=='menu'; byId('outing-menu').hidden=view==='menu';
       byId('outing-title-text').textContent=round?games[round.kind].name:'游园小游戏';
       if(view==='menu') { prompt.textContent='想玩什么？'; controls.append(menuCards()); }
       if(view==='places') { prompt.textContent='选一处风景'; placeCards(); }
-      if(view==='play'){if(book.games[round.kind])studio.render(round,false);else showPlay();}
+      if(view==='play'){const activity=controller(round.kind);if(activity)activity.render(round,false);else showPlay();}
       if(view==='done') {
         prompt.textContent=games[round.kind].finish;
-        if(book.games[round.kind])studio.render(round,true);
+        controller(round.kind)?.render(round,true);
         const actions=el('div','outing-actions');
         actions.append(textButton('photo','拍张游园照',true),textButton('replay','再玩一次')); controls.append(actions);
       }
       paintProps(byId('outing-props'),round);
       if(focusPrompt){
         controls.closest('.outing-panel').scrollTop=0;
-        (targets.querySelector('button')||prompt).focus({preventScroll:true});
+        const firstTarget=[...targets.querySelectorAll('button')].find(node=>node.getClientRects().length);
+        (firstTarget||prompt).focus({preventScroll:true});
       }
     }
     function start(kind) {
       studio.stop();round=newRound(kind); view='play'; render(true);
-      if(book.poems[kind])studio.readingStep(round);
+      if(primer.games[kind]||book.poems[kind])controller(kind).readingStep(round);
       else speak(kind==='kites'?'找一只相同的'+names[round.order[0]]+'风筝':prompt.textContent);
     }
     function advance(message) {
@@ -293,18 +316,19 @@
         }
         return;
       }
-      if(view==='menu'&&action==='group'&&book.groups.some(s=>s.id===value)){
+      if(view==='menu'&&action==='group'&&groups.some(s=>s.id===value)){
         group=value;render();controls.querySelector('[data-action="group"][aria-pressed="true"]')?.focus({preventScroll:true});return;
       }
       if(view==='menu' && action==='start' && Object.hasOwn(games,value)) {start(value);return;}
-      if(round&&book.games[round.kind]&&studio.act(round,action,value,view==='done'))return;
+      const activity=round?controller(round.kind):null;
+      if(activity?.act(round,action,value,view==='done'))return;
       if(view==='done') {
         if(action==='replay')start(round.kind);
         if(action==='photo'){const souvenir=round;studio.stop();dialog.close();takePhoto(souvenir);}
         return;
       }
       if(view!=='play'||!round)return;
-      if(book.games[round.kind])return;
+      if(activity)return;
       if(round.kind==='flowers' && action==='pick' && round.flowers.includes(id) && !round.collected.includes(id)) {
         round.collected.push(id);advance(names[id]+'放进篮子啦。');
       }
@@ -322,7 +346,8 @@
         else if(action==='light' && round.ornament!==null && !round.lit) {round.lit=true;advance('');}
       }
     });
-    byId('outing-exit').addEventListener('click',()=>dialog.close());
+    byId('outing-exit').addEventListener('click',()=>{studio.stop();dialog.close();});
+    dialog.addEventListener('cancel',studio.stop);
     byId('outing-menu').addEventListener('click',backToMenu);
     byId('outing-retry').addEventListener('click',refreshArt);
     byId('outing-destination').addEventListener('click',()=>{view='places';placePage=0;render(true);});

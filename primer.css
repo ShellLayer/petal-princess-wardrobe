@@ -1,0 +1,78 @@
+/* Five picture shelves stay together above the selected games, even on a small phone. */
+.garden-shelves { grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; padding:4px; }
+.garden-shelf { flex-direction:column; gap:1px; line-height:1.25; padding:4px 0; }
+.garden-shelf span { white-space:nowrap; }
+.garden-shelf img { width:31px; height:31px; }
+.primer-toolbar { display:flex; flex:none; align-items:center; gap:9px; margin-left:auto; }
+.primer-toolbar .outing-exit { padding-inline:13px; color:#365d53; }
+.primer-sound-mark { font-size:22px; color:#a95940; }
+.primer-progress { color:#75624e; font:600 16px/1.2 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.primer-options { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); align-items:stretch; gap:8px; margin-bottom:10px; }
+.primer-choice, .primer-review-card { min-width:0; min-height:var(--tap-size,56px); color:#493e30; background:#fffaf0; border:1.5px solid #d8c6a4; border-radius:16px; }
+.primer-choice { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; padding:9px 4px; font-size:18px; }
+.primer-choice img { display:block; width:min(82px,90%); height:72px; object-fit:contain; pointer-events:none; }
+.primer-choice[data-hint=true] { outline:3px solid #4d7962; outline-offset:-3px; background:#edf4e4; }
+.primer-choice:hover, .primer-review-card:hover { border-color:#75927b; }
+.leaf-patch { max-width:350px; margin-inline:auto; padding:7px; border:1px solid #aec9bf; border-radius:25px; background:linear-gradient(145deg,#e6f1e6,#cee7e3); }
+.leaf-patch .primer-choice { min-height:var(--tap-size,56px); position:relative; padding:3px; background:#fafff758; border-color:#b2cdb8; border-radius:18px; }
+.leaf-patch .primer-choice img { width:73px; height:57px; }
+.leaf-patch .primer-choice[aria-pressed=true] { border-color:#73957c; background:#fcfff087; }
+.leaf-count { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:1px 7px; border:1px solid #ab745d; border-radius:30px; background:#fff8e5; color:#664b35; font:700 20px/1.2 system-ui,sans-serif; }
+.outing-field { container-type:size; }
+.primer-field-spot { position:absolute; width:var(--tap-size,56px); height:var(--tap-size,56px); padding:0; border:2px dashed #fff4c9; border-radius:50%; transform:translate(-50%,-50%); pointer-events:auto; background:transparent; box-shadow:0 0 0 1px #756846; }
+.primer-field-spot:active:not(:disabled) { transform:translate(-50%,-50%) scale(.96); }
+@container (max-height:228px) { .primer-field-spot[data-action=count-leaf] { display:none; } }
+@container (max-height:157px) { .primer-field-spot { display:none; } }
+.digit { font:650 36px/1.1 system-ui,sans-serif; color:#385c50; }
+.primer-dots { display:flex; align-items:center; justify-content:center; gap:4px; }
+.primer-dots i { width:8px; height:8px; border-radius:50%; background:#93603f; }
+.rabbit-table .primer-choice { background:linear-gradient(#fbf5e7 0 66%, #efe2c9 66% 100%); gap:0; }
+.rabbit-table .primer-choice>img { height:70px; }
+.peach-plate { position:relative; display:grid; place-items:center; width:100%; height:35px; }
+.peach-plate img { width:min(78px,92%); height:39px; }
+.peach-plate img+img { width:34px; height:34px; position:absolute; left:50%; bottom:7px; transform:translateX(-50%); }
+.shape-template { display:grid; place-items:center; height:115px; margin-bottom:9px; border:1px solid #c4cead; border-radius:18px; background:repeating-linear-gradient(0deg,#e8ecdc 0 10px,#e4e9d7 10px 11px); }
+.shape-template img { grid-area:1/1; width:103px; height:103px; object-fit:contain; }
+.shape-template .shape-shadow { width:65px; height:65px; filter:brightness(0) saturate(100%) invert(42%) sepia(19%) saturate(410%) hue-rotate(86deg); }
+.size-line .primer-choice { position:relative; justify-content:flex-end; padding:8px 3px 14px; height:145px; background:linear-gradient(to top,#e5ead7 0 12px,#fff8e9 12px); }
+.size-line .primer-choice img { max-width:100%; object-fit:contain; object-position:bottom; }
+.size-line .size-small { width:31%; height:32px; }
+.size-line .size-middle { width:57%; height:61px; }
+.size-line .size-big { width:87%; height:100px; }
+.primer-word-card { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 24px; min-height:106px; padding:10px 14px; margin-bottom:10px; border:1px solid #dac5a1; border-radius:5px 18px 18px 5px; border-left:5px solid #b86c52; color:#553f31; background:linear-gradient(105deg,#fff9ec,#f6ead4); }
+.primer-word-card img { height:83px; width:90px; object-fit:contain; }
+.big-glyph, .stamp-glyph, .primer-review-card strong, .primer-sentence { font-family:"Kaiti SC","KaiTi","Songti SC","Microsoft YaHei",serif; }
+.big-glyph { font-size:clamp(55px,6.2vw,76px); font-weight:600; line-height:1.1; }
+.stamp-glyph { font-size:clamp(36px,5vw,52px); font-weight:550; line-height:1.18; color:#964f3a; }
+.primer-sentence { width:100%; margin:0; text-align:center; line-height:1.5; font-size:clamp(21px,2.2vw,27px); font-weight:550; }
+.primer-sentence mark { padding:0 2px; border-radius:4px; color:#8d3828; background:#f5dbba; }
+.primer-review, .primer-pages { display:grid; gap:7px; margin:4px 0 12px; }
+.primer-review { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.primer-review-card { display:flex; align-items:center; justify-content:center; gap:9px; padding:5px 9px; text-align:left; }
+.primer-review-card img { flex:none; height:48px; width:48px; object-fit:contain; }
+.primer-review-card strong { font-size:32px; font-weight:600; color:#874f3d; }
+.primer-pages .primer-review-card { justify-content:flex-start; font-size:18px; }
+.primer-pages .primer-review-card span { flex:1; line-height:1.35; }
+@media(max-width:680px){
+  .garden-shelves { gap:2px; padding:2px; }
+  .garden-shelf { font-size:15px; }
+  .garden-shelf img { width:26px; height:26px; }
+  .primer-toolbar { gap:5px; }
+  .primer-toolbar .outing-exit { padding-inline:8px; }
+  .outing-panel-top:has(.primer-toolbar) { gap:5px; }
+  .primer-options { gap:6px; }
+  .primer-choice { padding:5px 3px; }
+  .primer-choice img { height:53px; }
+  .size-line .primer-choice { height:115px; }
+  .size-line .size-big { height:84px; }
+  .size-line .size-middle { height:53px; }
+  .size-line .size-small { height:28px; }
+  .shape-template { height:89px; }
+  .shape-template img { width:80px; height:80px; }
+  .shape-template .shape-shadow { width:51px; height:51px; }
+  .primer-word-card { gap:4px 18px; min-height:84px; padding:6px 10px; }
+  .primer-word-card img { width:70px; height:68px; }
+  .leaf-patch .primer-choice img { height:47px; }
+  .primer-pages .primer-review-card { font-size:16px; }
+  .primer-pages .primer-review-card img { width:35px; height:40px; }
+}

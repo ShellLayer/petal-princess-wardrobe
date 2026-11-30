@@ -88,7 +88,52 @@ def record(model):
         "window.PrincessPoemCues = " + json.dumps(cues, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 
+def record_primer(model):
+    script = ("global.window={};require('./playbook-data.js');require('./primer-data.js');"
+              "console.log(JSON.stringify(window.PrincessPrimer.voice))")
+    lines = json.loads(subprocess.check_output(["node", "-e", script], cwd=ROOT))
+    out = ROOT / "assets/v4.6/audio"
+    out.mkdir(parents=True, exist_ok=True)
+    text = "".join(lines.values())
+    # Keep relevant entries and specify the verb shǔ, classifier zhī and the contextual tones of 一.
+    overrides = {
+        "数": "sh u 3 3", "只": "zh ir 1 1", "一片": "y i p ian 2 2 4 4",
+        "一共": "y i g ong 2 2 4 4", "一样": "y i y ang 2 2 4 4",
+        "一下": "y i x ia 2 2 4 4", "一个": "y i g e 2 2 4 4",
+        "一座": "y i z uo 2 2 4 4", "一块": "y i k uai 2 2 4 4",
+        "一轮": "y i l un 4 4 2 2", "一颗": "y i k e 4 4 1 1",
+        "一张": "y i zh ang 4 4 1 1", "一朵": "y i d uo 4 4 3 3",
+        "找找": "zh ao zh ao 3 3 5 5", "找一找": "zh ao y i zh ao 3 3 5 5 3 3",
+        "看看": "k an k an 4 4 5 5", "小小": "x iao x iao 2 2 3 3"
+    }
+    entries = {}
+    for entry in (model / "lexicon.txt").read_text(encoding="utf-8").splitlines():
+        parts = entry.split(maxsplit=1)
+        if len(parts) == 2 and parts[0] in text:
+            entries[parts[0]] = parts[1]
+    entries.update(overrides)
+    with tempfile.TemporaryDirectory() as tmp:
+        lex = Path(tmp) / "primer.txt"
+        lex.write_text("".join(f"{word} {phones}\n" for word, phones in entries.items()), encoding="utf-8")
+        voice = sherpa_onnx.OfflineTtsVitsModelConfig(model=str(model/"model.onnx"),
+                tokens=str(model/"tokens.txt"), lexicon=str(lex), noise_scale=.5, noise_scale_w=.6)
+        tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(
+            model=sherpa_onnx.OfflineTtsModelConfig(vits=voice,num_threads=3,provider="cpu")))
+        for key, line in lines.items():
+            result = tts.generate(line.replace("“","").replace("”",""), sid=0, speed=.86)
+            samples, rate = np.asarray(result.samples), result.sample_rate
+            if not len(samples) or np.max(np.abs(samples)) < .004:
+                raise ValueError(f"Silent recording: {key}")
+            active = np.flatnonzero(np.abs(samples) > .02 * np.max(np.abs(samples)))
+            samples = samples[max(0,active[0]-rate//15):active[-1]+rate//8]
+            samples = np.pad(samples * (.78 / np.max(np.abs(samples))), (rate//25,rate//10))
+            encode(samples,rate,out/(key+".mp3"))
+    print(f"Recorded {len(lines)} short prompts and readings")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("model", type=Path, help="Extracted vits-melo-tts-zh_en directory")
-    record(parser.parse_args().model.resolve())
+    parser.add_argument("--primer", action="store_true", help="Record the math and word games")
+    args = parser.parse_args()
+    (record_primer if args.primer else record)(args.model.resolve())

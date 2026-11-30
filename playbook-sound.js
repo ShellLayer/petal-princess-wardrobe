@@ -1,4 +1,4 @@
-/* Only user-initiated poetry and instrument play use this media channel. */
+/* A single audio channel follows the current activity, including offline recordings. */
 (() => {
   'use strict';
   const {art,poems} = window.PrincessPlaybook;
@@ -25,11 +25,10 @@
       tones.clear();
       changed(null);
     }
-    function read(kind,index) {
+    function playRecording(kind,index,source,lines,cues) {
       stop();
       if (document.hidden) return;
       if ('speechSynthesis' in window) speechSynthesis.cancel();
-      const poem=poems[kind], source=window.PrincessRenderer.files.poemAudio[poem.firstClip+index+1];
       const track=new Audio(), request=ticket;
       audio=track; reading={kind,index,line:Math.max(0,index)};track.volume=.82;
       let retrying=false;
@@ -48,7 +47,7 @@
             node.buffer=buffer;volume.gain.value=.82;node.connect(volume);volume.connect(audioContext.destination);
             decodedSource=node;decodedGain=volume;node.onended=()=>{if(request===ticket)stop();};
             node.start();
-            if(index===-1)window.PrincessPoemCues[kind].slice(1).forEach((seconds,i)=>{
+            if(index===-1)cues.slice(1).forEach((seconds,i)=>{
               const id=setTimeout(()=>{timers.delete(id);if(request===ticket){reading.line=i+1;changed(reading);}},seconds*1000);
               timers.add(id);
             });
@@ -60,24 +59,31 @@
           const recite=line=>{
             if(request!==ticket)return;
             reading.line=line;changed(reading);
-            spoken=new SpeechSynthesisUtterance(poem.lines[line]);spoken.voice=voice;spoken.lang=voice.lang;spoken.rate=.78;
-            spoken.onend=()=>{if(request!==ticket)return;if(index===-1&&line+1<poem.lines.length)recite(line+1);else stop();};
-            spoken.onerror=()=>{if(request===ticket){stop();failed('可以继续看图，或用浏览器打开在线版听诗。');}};
+            spoken=new SpeechSynthesisUtterance(lines[line]);spoken.voice=voice;spoken.lang=voice.lang;spoken.rate=.78;
+            spoken.onend=()=>{if(request!==ticket)return;if(index===-1&&line+1<lines.length)recite(line+1);else stop();};
+            spoken.onerror=()=>{if(request===ticket){stop();failed('可以继续看图，或用浏览器打开在线版听朗读。');}};
             synth.speak(spoken);
           };
           recite(Math.max(0,index));return;
         }
-        stop();failed('这个浏览器没能播放录音。可以继续看图，或用浏览器打开在线版听诗。');
+        stop();failed('这个浏览器没能播放录音。可以继续看图，或用浏览器打开在线版听朗读。');
       };
       track.onended=()=>{if(audio===track)stop();};track.onerror=problem;
       if (index===-1) track.ontimeupdate=()=>{
         if(audio!==track)return;
-        const times=window.PrincessPoemCues[kind];
         let line=0;
-        while(line+1<times.length && track.currentTime>=times[line+1])line++;
+        while(line+1<cues.length && track.currentTime>=cues[line+1])line++;
         if(reading.line!==line){reading.line=line;changed(reading);}
       };
       track.src=source;changed(reading);track.play().catch(problem);
+    }
+    function read(kind,index){
+      const poem=poems[kind];
+      playRecording(kind,index,window.PrincessRenderer.files.poemAudio[poem.firstClip+index+1],poem.lines,window.PrincessPoemCues[kind]);
+    }
+    function sayWord(key){
+      const primer=window.PrincessPrimer, i=primer.voiceKeys.indexOf(key);
+      if(i>=0)playRecording('primer',0,window.PrincessRenderer.files.primerAudio[i],[primer.voice[key]]);
     }
     function instrument(id) {
       if(!contextClass){
@@ -113,7 +119,7 @@
       for(let i=1;i<sequence.length;i++)later(()=>beat(i),i*740);
       later(()=>mark(-1),sequence.length*740);
     }
-    return {stop,read,instrument,demo,get reading(){return reading;}};
+    return {stop,read,sayWord,instrument,demo,get reading(){return reading;}};
   }
   window.PrincessPlaySound = Object.freeze({create});
 })();

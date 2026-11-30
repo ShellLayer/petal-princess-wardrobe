@@ -13,6 +13,7 @@ vm.runInContext(read('collection-data.js'),context);
 vm.runInContext(read('fitting-data.js'),context);
 vm.runInContext(read('garden-data.js'),context);
 vm.runInContext(read('playbook-data.js'),context);
+vm.runInContext(read('primer-data.js'),context);
 vm.runInContext(read('poem-cues.js'),context);
 const data=context.window.PrincessData;
 for(const [kind,asset] of [['dress','garments'],['hair','hair'],['scene','scenes']])if(data[kind].length!==manifest[asset].length)throw new Error(`${kind} catalog does not match its images.`);
@@ -20,6 +21,9 @@ if(manifest.dresses.length!==data.dress.length||manifest.hairstyles.length!==dat
 if(manifest.sceneThumbnails.length!==data.scene.length||manifest.playPieces?.length!==12)throw new Error('Outing art does not match the catalog.');
 const book=context.window.PrincessPlaybook,poems=Object.entries(book.poems);
 if(manifest.learningPieces.length!==book.names.length)throw new Error('New play pieces do not match the games.');
+const primer=context.window.PrincessPrimer;
+if(manifest.primerPieces?.length!==primer.names.length||manifest.primerAudio?.length!==primer.voiceKeys.length||
+    primer.voiceKeys.some((key,i)=>manifest.primerAudio[i]!=='assets/v4.6/audio/'+key+'.mp3'))throw new Error('Math and literacy illustrations or recordings do not match their catalog.');
 if(manifest.instrumentAudio?.length!==3)throw new Error('The illustrated instruments need three matching sound samples.');
 for(const [slug,poem] of poems){
   const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.5/audio/'+slug+'-'+take+'.mp3');
