@@ -108,7 +108,10 @@ test('offline Mandarin recordings play, follow the recitation, stop on exit and 
   await page.locator('[data-close="parent-dialog"]').first().click();await page.reload();await ready(page);
   await enter(page,'玩古诗');await press(page,'小池');
   expect(await page.evaluate(()=>window.playedTracks.length)).toBe(0);
-  await press(page,'听这句');
+  const replay=page.getByRole('button',{name:'听这句',exact:true});
+  await expect(replay.locator('svg')).toBeVisible();
+  const hit=await replay.boundingBox();expect(Math.min(hit.width,hit.height)).toBeGreaterThanOrEqual(56);
+  await replay.locator('img').click();
   await expect.poll(()=>page.evaluate(()=>window.playedTracks.some(a=>a.currentTime>.08&&!a.paused))).toBe(true);
   await press(page,'听全诗');
   await expect(page.locator('.poem-now')).toContainText('树阴照水爱晴柔。',{timeout:7000});

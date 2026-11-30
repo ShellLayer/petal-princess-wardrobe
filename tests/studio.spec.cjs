@@ -31,6 +31,41 @@ test('rapid correct and incorrect picture taps allow a single whole poem to fini
   expect(await p.evaluate(()=>window.tracks.at(-1).url)).toMatch(/dawn-4\.mp3$/);
 });
 
+test('the four slow readings and their line replays allow time for the spoken syllables',async({page:p})=>{
+  await p.goto('/');
+  const recordings = await p.evaluate(async () => {
+    const context = new OfflineAudioContext(1, 1, 24000);
+    const files = window.PrincessRenderer.files.poemAudio;
+    const result = {};
+    for (const [key, poem] of Object.entries(window.PrincessPlaybook.poems)) {
+      const clips = [];
+      for (let i = 0; i <= poem.lines.length; i++) {
+        const response = await fetch(files[poem.firstClip + i]);
+        const buffer = await context.decodeAudioData(await response.arrayBuffer());
+        const samples = buffer.getChannelData(0);
+        let peak = 0;
+        for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+        const audible = sample => Math.abs(sample) > .024 * peak;
+        const first = samples.findIndex(audible);
+        const last = samples.findLastIndex(audible);
+        clips.push({duration: buffer.duration, spoken: (last-first) / buffer.sampleRate});
+      }
+      result[key] = clips;
+    }
+    return result;
+  });
+  const wholeMinimum = {goose: 9.7, dawn: 11, pond: 13.8, river: 18.7};
+  const lineMinimum = {goose: [1.05, 1.67, 1.67, 1.67], dawn: Array(4).fill(1.67),
+    pond: Array(4).fill(2.35), river: Array(7).fill(1.67)};
+  for (const [key, clips] of Object.entries(recordings)) {
+    expect(clips[0].duration, key+' as a whole').toBeGreaterThan(wholeMinimum[key]);
+    // Exclude head and tail silence so that padding a fast line does not pass this check.
+    for (const [index, clip] of clips.slice(1).entries()) {
+      expect(clip.spoken, key+' line '+(index+1)).toBeGreaterThan(lineMinimum[key][index]);
+    }
+  }
+});
+
 test('the three free strikes and the audio-clock score use identical recorded buffers',async({page:p})=>{
   await p.addInitScript(()=>{
     window.strikes=[];window.cutoffs=[];

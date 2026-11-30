@@ -10,6 +10,11 @@
 .poem-line-row { display:flex; align-items:center; gap:9px; margin:4px 0 6px; }
 .poem-line-picture { display:grid; place-items:center; flex:0 0 43px; }
 .poem-line-picture img { width:43px; height:43px; object-fit:contain; }
+.poem-picture-button { position:relative; flex:0 0 auto; display:grid; place-items:center; min-width:72px; min-height:var(--tap-size,56px); padding:5px 10px; line-height:1.15; background:#f3f4e6; color:#33584a; border:1.5px solid #a3b49b; border-radius:15px; }
+.poem-picture-button:hover,.poem-picture-button:focus-visible { background:#e6efdf; border-color:#54745f; }
+.poem-picture-speaker { position:absolute; right:3px; top:3px; width:23px; height:23px; padding:3px; border-radius:50%; background:#fff9e9; color:#33584a; }
+.poem-picture-speaker svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.poem-picture-caption { font-size:15px; font-weight:650; }
 .poem-line-row .poem-current { margin:0; }
 .poem-lines { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 7px; margin:7px 0; font-size:clamp(19px,1.8vw,23px); line-height:1.5; }
 .poem-lines.long-lines { grid-template-columns:1fr; }

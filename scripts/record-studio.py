@@ -16,13 +16,14 @@ import sherpa_onnx as so
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/v4.7/audio"
+POEM_OUT = ROOT / "assets/v4.7.1/audio"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def encode(samples, rate, filename, bitrate="64k"):
+def encode(samples, rate, filename, bitrate="64k", folder=OUT):
     subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le",
                     "-ar", str(rate), "-ac", "1", "-i", "pipe:0", "-c:a", "libmp3lame",
-                    "-b:a", bitrate, str(OUT / (filename + ".mp3"))],
+                    "-b:a", bitrate, str(folder / (filename + ".mp3"))],
                    input=np.asarray(samples, dtype="<f4").tobytes(), check=True)
 
 
@@ -56,63 +57,133 @@ def percussion():
         encode(s, rate, name, "96k")
 
 
-def make_tts(model, lexicon):
-    voice = so.OfflineTtsKokoroModelConfig(model=str(model/'model.int8.onnx'), voices=str(model/'voices.bin'),
+def make_tts(model, lexicon, weights='model.int8.onnx'):
+    voice = so.OfflineTtsKokoroModelConfig(model=str(model/weights), voices=str(model/'voices.bin'),
         tokens=str(model/'tokens.txt'), lexicon=str(lexicon), data_dir=str(model/'espeak-ng-data'), dict_dir=str(model/'dict'), lang='zh')
     return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=voice,num_threads=4),
                                             max_num_sentences=1,silence_scale=.7))
 
 
+def poetry_voice(book, model, tmp):
+    text = ''.join(''.join(poem['lines']) for poem in book.values())
+    entries = (model / 'lexicon-zh.txt').read_text('utf8').splitlines()
+    lexicon = {}
+    for entry in entries:
+        tokens = entry.split()
+        if tokens and tokens[0] in text:
+            lexicon[tokens[0]] = tokens[1:]
+    # These are Kokoro's Mandarin phoneme tokens. Phrase entries take precedence over individual characters.
+    chosen = {'曲': 'ㄑ ㄩ 1', '觉': 'ㄐ 月 2', '处': 'ㄔ ㄨ 4', '少': 'ㄕ ㄠ 3', '荷': 'ㄏ ㄜ 2',
+              '露': 'ㄌ ㄨ 4', '角': 'ㄐ 要 3', '头': 'ㄊ ㄡ 2', '间': 'ㄐ 言 1'}
+    lexicon.update({word: phones.split() for word, phones in chosen.items()})
+    for pair in ['曲项', '不觉', '处处', '多少', '小荷', '才露', '尖角', '上头', '叶间', '田田', '尖尖']:
+        lexicon[pair] = lexicon[pair[0]] + lexicon[pair[1]]
+    for pair in ['早有', '可采']:
+        lexicon[pair] = lexicon[pair[0]][:-1] + ['2'] + lexicon[pair[1]]
+    lexfile = tmp / 'poetry.txt'
+    lexfile.write_text(''.join(f"{word} {' '.join(phones)}\n" for word, phones in lexicon.items()), encoding='utf8')
+    return make_tts(model, lexfile, 'model.onnx')
+
+
+def characters(text):
+    return re.sub(r'[^\u4e00-\u9fff]', '', text)
+
+
+def transcription(rec, samples, rate):
+    stream = rec.create_stream()
+    stream.accept_waveform(rate, np.asarray(samples, dtype='float32'))
+    rec.decode_stream(stream)
+    return stream.result
+
+
+def quiet_point(wave, rate, previous, following):
+    # Token timestamps fall inside the syllables. Make edits at the intervening energy minimum.
+    start = round((previous + .09) * rate)
+    end = round((following - .055) * rate)
+    if end <= start:
+        raise ValueError('Cannot separate the two syllables cleanly')
+    width = round(.012 * rate)
+    places = np.arange(start, end + 1, max(1, rate // 250))
+    energy = np.array([np.mean(wave[k-width:k+width] ** 2) for k in places])
+    silence_tiebreak = 1e-8 * abs(places - (start + end) / 2) / (end - start)
+    return int(places[np.argmin(energy + silence_tiebreak)])
+
+
+def master_poem(samples, rate, slug, times):
+    wave = np.array(samples, dtype='float32', copy=True)
+    if slug == 'goose':
+        # An unbroken run of three é vowels can give the middle one a consonant-like onset.
+        # Echo the clean opening call once, then use the final call's own inflection.
+        cuts = [0] + [quiet_point(wave, rate, times[i-1], times[i]) for i in (1, 2, 3)]
+        first, _ = edges(wave[:cuts[1]], rate, .02, .035)
+        last, _ = edges(wave[cuts[2]:cuts[3]], rate, .02, .035)
+        short_gap = np.zeros(round(rate * .26), dtype='float32')
+        breath = np.zeros(round(rate * .40), dtype='float32')
+        wave = np.concatenate([first, short_gap, first, short_gap, last, breath, wave[cuts[3]:]])
+    # WSOLA slows the spoken syllables while preserving pitch. The light presence lift helps consonants.
+    filters = 'highpass=f=58,equalizer=f=2700:t=q:w=0.8:g=1.3,atempo=0.78'
+    raw = subprocess.check_output([FFMPEG, '-v', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1',
+                                   '-i', 'pipe:0', '-af', filters, '-f', 'f32le', 'pipe:1'],
+                                  input=wave.astype('<f4').tobytes())
+    wave, _ = edges(np.frombuffer(raw, dtype='<f4'), rate, .25, .55)
+    block = rate // 50
+    frames = wave[:len(wave) // block * block].reshape(-1, block)
+    rms = np.sqrt(np.mean(frames ** 2, axis=1))
+    audible = rms[rms > np.max(rms) * .055]
+    wave *= min(.85 / np.max(np.abs(wave)), .13 / np.sqrt(np.mean(audible ** 2)))
+    return wave
+
+
+def verse_boundaries(wave, rate, times, lines):
+    cuts, cues, position = [0], [0.], 0
+    hop = rate // 100
+    threshold = (.014 * np.max(np.abs(wave))) ** 2
+    for line in lines[:-1]:
+        position += len(characters(line))
+        cut = quiet_point(wave, rate, times[position-1], times[position])
+        cuts.append(cut)
+        end = round(times[position] * rate)
+        start = cut + (end - cut) % hop
+        frames = wave[start:end].reshape(-1, hop)
+        attack = np.flatnonzero(np.mean(frames ** 2, axis=1) > threshold)
+        onset = (start + attack[0] * hop) / rate if attack.size else times[position] - .14
+        cues.append(round(float(max(cut / rate, onset - .035)), 3))
+    return cuts + [len(wave)], cues
+
+
 def poems(book, model, asr_dir, tmp):
-    text = ''.join(''.join(p['lines']) for p in book.values())
-    lex = {s.split()[0]:s.split()[1:] for s in (model/'lexicon-zh.txt').read_text('utf8').splitlines() if s and s.split()[0] in text}
-    lex.update({'处处':lex['处']*2, '上头':lex['上']+lex['头'], '早有':lex['早'][:-1]+['2']+lex['有'],
-                '可采':lex['可'][:-1]+['2']+lex['采']})
-    lexfile = tmp/'poetry.txt'
-    lexfile.write_text(''.join(k+' '+' '.join(v)+'\n' for k,v in lex.items()),encoding='utf8')
-    tts = make_tts(model, lexfile)
-    asr = so.OfflineRecognizer.from_sense_voice(model=str(asr_dir/'model.int8.onnx'),tokens=str(asr_dir/'tokens.txt'),
-                                                num_threads=3,language='zh',use_itn=False)
+    tts = poetry_voice(book, model, tmp)
+    asr = so.OfflineRecognizer.from_sense_voice(model=str(asr_dir / 'model.int8.onnx'),
+                                                tokens=str(asr_dir / 'tokens.txt'),
+                                                num_threads=3, language='zh', use_itn=False)
     catalog = {}
-    for slug,poem in book.items():
+    for slug, poem in book.items():
         lines = poem['lines']
-        spoken = ''.join(lines)
-        if slug == 'goose':
-            spoken = spoken.replace('鹅，曲', '鹅。曲')
-        # The slightly quicker cadence keeps the repeated five-character lines of 江南 clearly articulated.
-        result = tts.generate(spoken,sid=3,speed=.88 if slug=='river' else .85)
-        wave,rate = np.asarray(result.samples),result.sample_rate
-        wave *= min(.82/np.max(np.abs(wave)), .14/max(.001,np.sqrt(np.mean(wave**2))))
-        stream=asr.create_stream()
-        stream.accept_waveform(rate,wave)
-        asr.decode_stream(stream)
-        expected = re.sub(r'[^\u4e00-\u9fff]', '', spoken)
-        read = stream.result
-        if ''.join(read.tokens) != expected:
-            raise ValueError(f"Check {slug}: {read.text} / {expected}")
-        segment = [0]
-        cues = [0.]
-        pos = 0
-        for line in lines[:-1]:
-            pos += len(re.sub(r'[^\u4e00-\u9fff]', '', line))
-            # ASR timestamps are token centres. Cut in the quietest 32 ms before the next onset.
-            lo = round((read.timestamps[pos-1]+.12)*rate)
-            hi = round((read.timestamps[pos]-.035)*rate)
-            span = round(.016*rate)
-            candidates = range(lo, max(lo+1,hi),max(1,round(.005*rate)))
-            middle = (lo+hi)/2
-            cut = min(candidates,key=lambda k: np.mean(wave[k-span:k+span]**2)+1e-8*abs(k-middle)/(hi-lo+1))
-            segment.append(cut)
-            cues.append(max(cut/rate, read.timestamps[pos]-.14))
-        segment.append(len(wave))
-        master, shift = edges(wave,rate)
-        encode(master,rate,slug+'-all')
-        catalog[slug]=[0]+[round(t+shift,3) for t in cues[1:]]
-        for i,(a,b) in enumerate(zip(segment,segment[1:]),1):
-            clip,_=edges(wave[a:b],rate,.14,.35)
-            encode(clip,rate,slug+'-'+str(i))
-        print(slug, read.text, catalog[slug],round(len(master)/rate,2),'s',flush=True)
-    (ROOT/'poem-cues.js').write_text('window.PrincessPoemCues = '+json.dumps(catalog, separators=(',',':'))+';\n',encoding='utf8')
+        spoken = ''.join(lines).replace('鹅，曲', '鹅。曲')
+        result = tts.generate(spoken, sid=3, speed=.84)
+        rate = result.sample_rate
+        original = np.asarray(result.samples)
+        first = transcription(asr, original, rate)
+        expected = characters(spoken)
+        if ''.join(first.tokens) != expected:
+            raise ValueError(f'Check the take for {slug}: {first.text}')
+        master = master_poem(original, rate, slug, first.timestamps)
+        final = transcription(asr, master, rate)
+        if ''.join(final.tokens) != expected:
+            raise ValueError(f'Check the slow reading of {slug}: {final.text}')
+        cuts, catalog[slug] = verse_boundaries(master, rate, final.timestamps, lines)
+        encode(master, rate, slug + '-all', '96k', tmp)
+        for index, (start, end) in enumerate(zip(cuts, cuts[1:]), 1):
+            clip, _ = edges(master[start:end], rate, .17, .36)
+            encode(clip, rate, f'{slug}-{index}', '96k', tmp)
+        print(slug, final.text, round(len(master) / rate, 2), 's', flush=True)
+    # Keep the last complete edition if any take or encoded clip fails its check.
+    verify(book, asr_dir, tmp)
+    POEM_OUT.mkdir(parents=True, exist_ok=True)
+    for file in tmp.glob('*.mp3'):
+        (POEM_OUT / file.name).write_bytes(file.read_bytes())
+    cues = json.dumps(catalog, separators=(',', ':'))
+    (ROOT / 'poem-cues.js').write_text(f'window.PrincessPoemCues = {cues};\n', encoding='utf8')
 
 
 def prompts(voice, model, missing):
@@ -129,18 +200,23 @@ def prompts(voice, model, missing):
     print("Word recordings ready",flush=True)
 
 
-def verify(book, asr_dir):
-    rec=so.OfflineRecognizer.from_sense_voice(model=str(asr_dir/'model.int8.onnx'),tokens=str(asr_dir/'tokens.txt'),
-                                              num_threads=3,language='zh',use_itn=False)
-    mismatches=[]
-    for key,p in book.items():
-        for take,text in [('all',''.join(p['lines'])),*enumerate(p['lines'],1)]:
-            filename=f'{key}-{take}.mp3'
-            raw=subprocess.check_output([FFMPEG,'-v','error','-i',str(OUT/filename),'-ac','1','-ar','16000','-f','f32le','-'])
-            stream=rec.create_stream();stream.accept_waveform(16000,np.frombuffer(raw,dtype='<f4'));rec.decode_stream(stream)
-            expected=re.sub(r'[^\u4e00-\u9fff]','',text)
-            if stream.result.text!=expected:mismatches.append((filename,expected,stream.result.text))
-    if mismatches:raise ValueError(f"Check the encoded readings: {mismatches}")
+def verify(book, asr_dir, folder=POEM_OUT):
+    rec = so.OfflineRecognizer.from_sense_voice(model=str(asr_dir / 'model.int8.onnx'),
+                                                tokens=str(asr_dir / 'tokens.txt'),
+                                                num_threads=3, language='zh', use_itn=False)
+    mismatches = []
+    for key, poem in book.items():
+        lines = poem['lines']
+        for take, text in [('all', ''.join(lines)), *enumerate(lines, 1)]:
+            filename = f'{key}-{take}.mp3'
+            raw = subprocess.check_output([FFMPEG, '-v', 'error', '-i', str(folder / filename),
+                                           '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'])
+            read = transcription(rec, np.frombuffer(raw, dtype='<f4'), 16000)
+            expected = characters(text)
+            if read.text != expected:
+                mismatches.append((filename, expected, read.text))
+    if mismatches:
+        raise ValueError(f'Check the encoded readings: {mismatches}')
     print("All four continuous recordings and their 19 line clips transcribed as written.")
 
 

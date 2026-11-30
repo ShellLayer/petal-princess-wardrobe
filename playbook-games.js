@@ -101,12 +101,13 @@
         box.append(lines);
       }else{
         const line=el('div','poem-line-row');
-        line.append(el('span','poem-line-picture'),el('p','poem-current',poem.lines[round.step]));box.append(line);
+        const listen=button('hear-line',null,'poem-picture-button','听这句');
+        const speaker=el('span','poem-picture-speaker');
+        speaker.innerHTML=window.PrincessData.icon('sound-on');
+        listen.append(el('span','poem-line-picture'),speaker,el('span','poem-picture-caption','听这句'));
+        line.append(listen,el('p','poem-current',poem.lines[round.step]));box.append(line);
       }
       const buttons=el('div','poem-listen');
-      if(!done){
-        const one=textButton('hear-line','听这句');one.textContent='♪ 听这句';buttons.append(one);
-      }
       const whole=textButton('hear-all','听全诗');whole.textContent='▷ 听全诗';buttons.append(whole);
       box.append(el('p','poem-now'),buttons);controls.append(box);markReading(sound.reading);
     }

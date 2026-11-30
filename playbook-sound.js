@@ -82,7 +82,8 @@
         const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^zh(?:-|_)(?:CN|Hans)/i.test(v.lang));
         if(voice){
           spoken=new SpeechSynthesisUtterance(index===-1?lines.join(''):lines[index]);
-          spoken.voice=voice;spoken.lang=voice.lang;spoken.rate=.78;
+          spoken.voice=voice;spoken.lang=voice.lang;
+          spoken.rate=kind==='primer' ? .78 : .62;
           if(index===-1)spoken.onboundary=e=>{
             if(request!==ticket)return;
             let offset=0,line=0;
