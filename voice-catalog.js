@@ -55,5 +55,17 @@
       if(step.place)add('sticker-'+id+'-'+i,step.place,poem.edition);
     });
   }
+  const performanceGuides={
+    'pose-choose':'选个喜欢的动作吧','pose-stand':'站好','pose-bow':'行礼','pose-sleeves':'舒袖',
+    'pose-step':'踏歌','pose-kite':'牵纸鸢','pose-turn':'侧身回望',
+    'festival-menu':'想放纸鸢，还是跳支舞？','festival-kite':'放纸鸢','festival-dance':'踏歌起舞',
+    'kite-choose':'挑一只喜欢的纸鸢。','kite-swallow':'燕子纸鸢','kite-butterfly':'蝴蝶纸鸢','kite-goldfish':'金鱼纸鸢',
+    'kite-lift':'迎着风，举起纸鸢。','kite-launch':'纸鸢飞起来了。点放线，让它飞高一点。',
+    'kite-higher':'飞得更高啦。','kite-reel':'收回一点线。','kite-finish':'纸鸢飞得真高。',
+    'kite-gather':'我们把纸鸢放上天啦。',
+    'dance-choose':'选三个舞步，排一支自己的舞。','dance-next':'再选一个舞步。',
+    'dance-ready':'舞步排好啦。点开始表演。','dance-play':'来跳我们编的舞。','dance-finish':'谢谢大家来看我跳舞。'
+  };
+  for(const [key,text] of Object.entries(performanceGuides))add(key,text,'v4.13');
   window.PrincessVoiceCatalog=Object.freeze({entries,indexOf:text=>lookup.get(canonical(text))});
 })();

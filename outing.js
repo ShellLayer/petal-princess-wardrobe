@@ -4,14 +4,15 @@
   const D = window.PrincessData, R = window.PrincessRenderer;
   const book=window.PrincessPlaybook, activities=window.PrincessActivities;
   const primer=window.PrincessPrimer, lessons=window.PrincessPrimerGames;
+  const festivalBook=window.PrincessFestival;
   const tales=window.PrincessTales.tales;
-  const groups=[...book.groups,...primer.groups,{id:'tales',name:'成语故事馆',cover:book.pictures.dragon}], primerStart=12+book.names.length;
+  const groups=[...book.groups,...primer.groups,{id:'tales',name:'成语故事馆',cover:book.pictures.dragon},{id:'festival',name:'古装表演',cover:4}], primerStart=12+book.names.length;
   const names = ['牡丹','菊花','牵牛花','花篮','沙燕','蝴蝶','金鱼','线轴','圆圆灯','莲花灯','宫灯','灯芯',...book.names,...primer.names];
   const games = {
     flowers: {name:'花篮采花', hint:'点三朵花，把花装进篮子。', cover:3, finish:'花篮装满啦'},
     kites: {name:'纸鸢配对', hint:'找一样的风筝，送它上天。', cover:4, finish:'三只风筝飞起来啦'},
     lantern: {name:'做盏花灯', hint:'选灯形、贴花纹，再点亮。', cover:9, finish:'你的花灯亮啦'},
-    ...book.games,...primer.games,...Object.fromEntries(Object.entries(tales).map(([id,tale])=>[id,{...tale,group:'tales',finish:'故事讲完啦'}]))
+    ...book.games,...primer.games,...festivalBook.games,...Object.fromEntries(Object.entries(tales).map(([id,tale])=>[id,{...tale,group:'tales',finish:'故事讲完啦'}]))
   };
   const lanterns = [8, 9, 10], ornaments = [0, 5, 6];
   const bloomSpots = [[57,24], [84,41], [53,62]];
@@ -40,6 +41,7 @@
     return result;
   }
   function newRound(kind) {
+    if(festivalBook.isGame(kind))return festivalBook.createRound(kind);
     if(tales[kind])return window.PrincessTheatre.createRound(kind,shuffle);
     if(primer.games[kind])return lessons.createRound(kind,shuffle);
     if(book.games[kind])return activities.createRound(kind,shuffle);
@@ -186,7 +188,7 @@
     const destinations=D.outingDestinations;
     let view='menu', round=null, placePage=0, artRequest=0, avatarKey='', avatarUrl='';
     let opener=null, group='garden',shelfPage=0;
-    const ui={controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
+    const ui={field,getLook,controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
       speak,chime,readAlong,readPrompts,readTales,voiceFailed:message=>{if(dialog.open)feedback.textContent=message;else toast(message);},
       getRound:()=>round,refresh:()=>render(false),resume:()=>{view='play';render(true);},advance:done=>{
         view=done?'done':'play';render(true);
@@ -196,19 +198,22 @@
       }};
     const studio=activities.mount(ui),school=lessons.mount(ui,studio.sound);
     const theatre=window.PrincessTheatre.mount(ui,studio.sound);
+    const festival=festivalBook.mount(ui,studio.sound);
     ui.readingChanged=reading=>{music.setVoice(Boolean(reading));theatre.readingChanged(reading);};
-    const controller=kind=>tales[kind]?theatre:primer.games[kind]?school:book.games[kind]?studio:null;
+    const controller=kind=>festivalBook.isGame(kind)?festival:tales[kind]?theatre:primer.games[kind]?school:book.games[kind]?studio:null;
     function say(message) { feedback.textContent=message; speak(message); }
     async function refreshArt() {
       const request=++artRequest, look=getLook();
+      const performance=festivalBook.isGame(round?.kind)?round:null;
+      if(performance)look.pose=festivalBook.photoPose(performance,look.pose);
       if(tales[round?.kind])look.scene=tales[round.kind].scene;
       const name=D.scene[look.scene].name;
       const waiting=byId('outing-loading'), retry=byId('outing-retry');
-      waiting.hidden=false; retry.hidden=true; byId('outing-load-note').textContent='小公主正在路上…';
+      waiting.hidden=field.dataset.ready==='true'; retry.hidden=true; byId('outing-load-note').textContent='小公主正在路上…';
       byId('outing-location-name').textContent=name;
       try {
         const key=JSON.stringify({...look,scene:0});
-        const doll=key===avatarKey ? Promise.resolve(avatarUrl) : R.forPhoto(look).then(async sources=>{
+        const doll=key===avatarKey ? Promise.resolve(avatarUrl) : performance ? R.poseImage(look,look.pose) : R.forPhoto(look).then(async sources=>{
           const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(look,sources));
           await R.loadImage(url); return url;
         });
@@ -217,31 +222,55 @@
         avatarKey=key; avatarUrl=url;
         const bg=byId('outing-background'); bg.style.objectPosition='50% '+(D.scene[look.scene].focusY*100)+'%';
         bg.src=background.src;bg.dataset.scene=String(look.scene);
-        const avatar=byId('outing-princess'); if(avatar.getAttribute('src')!==url)avatar.src=url;avatar.alt=describe(look);
+        const avatar=byId('outing-princess');
+        if(performance){
+          await festival.showActor(performance,look,url,()=>request===artRequest&&dialog.open);
+          if(request!==artRequest||!dialog.open)return;
+        }else if(avatar.getAttribute('src')!==url)avatar.src=url;
+        avatar.alt=describe(look);
         waiting.hidden=true; field.dataset.ready='true';
+        if(performance)festival.afterPose(performance,look.pose);
       } catch {
         if(request!==artRequest || !dialog.open)return;
         byId('outing-load-note').textContent='这处风景还没画好，点一下再试试。';
-        retry.hidden=false; field.dataset.ready='false';
+        waiting.hidden=false;retry.hidden=false; field.dataset.ready='false';
       }
     }
     function menuCards() {
       const cards=document.createDocumentFragment(),shelves=el('div','garden-shelves');
       shelves.setAttribute('role','group');shelves.setAttribute('aria-label','选择游戏馆');
       for(const shelf of groups){
+        if(shelf.id==='festival')continue;
         const b=button('group',shelf.id,'garden-shelf',shelf.name);
-        b.setAttribute('aria-pressed',String(shelf.id===group));b.append(toy(shelf.cover),el('span','',shelf.id==='tales'?'故事馆':shelf.name));shelves.append(b);
+        b.setAttribute('aria-pressed',String(shelf.id===group));b.append(toy(shelf.cover),el('span','',shelf.id==='tales'?'故事馆':shelf.name));
+        shelves.append(b);
       }
       const list=el('div','outing-choices');
+      if(group==='festival')list.classList.add('festival-cards');
       const selections=Object.entries(games).filter(([,game])=>(game.group||'garden')===group);
       for(const [id,game] of selections.slice(4*shelfPage,4*shelfPage+4)) {
         const card=button('start',id,'outing-choice',game.name), copy=el('span');
         card.setAttribute('aria-description',game.hint);
         copy.append(el('strong','',game.name),el('small','',game.hint));
         const arrow=el('span','outing-chevron','›');arrow.setAttribute('aria-hidden','true');
-        card.append(toy(game.cover),copy,arrow);list.append(card);
+        card.append(festivalBook.isGame(id)?festivalBook.cover(id,getLook()):toy(game.cover),copy,arrow);list.append(card);
       }
-      cards.append(shelves,list);
+      // The stage is a destination in the garden. Its large fourth activity
+      // card stays alongside the flowers, matching kites and lanterns on phones.
+      if(group==='garden'&&shelfPage===0){
+        const gate=button('group','festival','outing-choice festival-gate','古装表演');
+        const frame=new Image();frame.src=R.files.festivalArt[3];frame.alt='';frame.draggable=false;
+        const copy=el('span');copy.append(el('strong','','古装表演'),el('small','','放纸鸢，排舞步。'));
+        const arrow=el('span','outing-chevron','›');arrow.setAttribute('aria-hidden','true');
+        gate.append(frame,copy,arrow);list.append(gate);
+      }
+      if(group==='festival'){
+        const listen=textButton('festival-intro','听玩法');
+        listen.innerHTML=D.icon('sound-on')+'<span>听玩法</span>';
+        listen.classList.add('festival-action','festival-intro');
+        cards.append(list,listen,shelves);
+      }
+      else cards.append(shelves,list);
       if(selections.length>4){
         const nav=el('div','outing-pager'),previous=textButton('shelf-prev','上一组'),next=textButton('shelf-next','下一组');
         const count=Math.ceil(selections.length/4);
@@ -294,6 +323,10 @@
     }
     function render(focusPrompt=false) {
       dialog.dataset.view=view; dialog.dataset.game=round?.kind||'';
+      const onStage=festivalBook.isGame(round?.kind);
+      const focused=onStage&&controls.contains(document.activeElement)?document.activeElement:null;
+      dialog.toggleAttribute('data-festival',onStage);
+      if(!onStage)festival.clearScene();
       const listening=Boolean(round && (round.kind==='music'||book.poems[round.kind]||tales[round.kind]));
       music.setListening(listening);
       byId('outing-music').hidden=listening;
@@ -304,8 +337,8 @@
       field.hidden=view==='places'; targets.replaceChildren(); controls.replaceChildren(); feedback.textContent='';
       prompt.parentElement.querySelector('.primer-toolbar')?.remove();
       byId('outing-destination').hidden=view!=='menu'; byId('outing-menu').hidden=view==='menu';
-      byId('outing-title-text').textContent=round?games[round.kind].name:'游园小游戏';
-      if(view==='menu') { prompt.textContent='想玩什么？'; controls.append(menuCards()); }
+      byId('outing-title-text').textContent=round?games[round.kind].name:group==='festival'?'古装表演':'游园小游戏';
+      if(view==='menu') { prompt.textContent=group==='festival'?festivalBook.welcome:'想玩什么？'; controls.append(menuCards()); }
       if(view==='places') { prompt.textContent='选一处风景'; placeCards(); }
       if(view==='play'){const activity=controller(round.kind);if(activity)activity.render(round,false);else showPlay();}
       if(view==='done') {
@@ -315,14 +348,18 @@
         actions.append(textButton('photo','拍张游园照',true),textButton('replay','再玩一次')); controls.append(actions);
       }
       paintProps(byId('outing-props'),round);
+      if(onStage){festival.paint(round);refreshArt();}
       if(focusPrompt){
         controls.closest('.outing-panel').scrollTop=0;
         const firstTarget=[...targets.querySelectorAll('button')].find(node=>node.getClientRects().length);
         (firstTarget||prompt).focus({preventScroll:true});
+      }else if(focused?.dataset.action){
+        const match=[...controls.querySelectorAll('button')].find(b=>!b.disabled&&b.dataset.action===focused.dataset.action&&b.dataset.value===focused.dataset.value);
+        (match||controls.querySelector('button:not(:disabled)')||prompt).focus({preventScroll:true});
       }
     }
     function start(kind) {
-      studio.stop();round=newRound(kind); view='play'; render(true);
+      studio.stop();festival.clearScene();round=newRound(kind); view='play'; render(true);
       if(tales[kind]){field.dataset.ready='false';refreshArt();theatre.readingStep(round);}
       else if(primer.games[kind]||book.poems[kind])controller(kind).readingStep(round);
       else if(kind==='music')studio.sound.prepareMusic();
@@ -337,9 +374,10 @@
     }
     function backToMenu() {
       const leavingStory=!!tales[round?.kind];
+      const leavingStage=festivalBook.isGame(round?.kind);
       studio.stop();view='menu';round=null;render(true);
-      if(leavingStory){field.dataset.ready='false';refreshArt();}
-      speak('选个喜欢的游戏。');
+      if(leavingStory||leavingStage){field.dataset.ready='false';refreshArt();}
+      speak(group==='festival'?festivalBook.welcome:'选个喜欢的游戏。');
     }
     dialog.addEventListener('click',event=>{
       const b=event.target.closest('button[data-action]'); if(!b||!dialog.open||b.disabled)return;
@@ -353,8 +391,11 @@
         }
         return;
       }
+      if(view==='menu'&&group==='festival'&&action==='festival-intro'){studio.sound.guide(festivalBook.welcome);return;}
       if(view==='menu'&&action==='group'&&groups.some(s=>s.id===value)){
-        group=value;shelfPage=0;render();controls.querySelector('[data-action="group"][aria-pressed="true"]')?.focus({preventScroll:true});return;
+        group=value;shelfPage=0;render();
+        controls.querySelector(group==='festival'?'.festival-cards button':'[data-action="group"][aria-pressed="true"]')?.focus({preventScroll:true});
+        if(group==='festival')speak(festivalBook.welcome);return;
       }
       if(view==='menu'&&(action==='shelf-prev'||action==='shelf-next')){
         const total=Object.values(games).filter(game=>(game.group||'garden')===group).length;
@@ -393,19 +434,20 @@
     byId('outing-menu').addEventListener('click',backToMenu);
     byId('outing-retry').addEventListener('click',refreshArt);
     byId('outing-destination').addEventListener('click',()=>{view='places';placePage=0;render(true);});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)studio.stop();});
-    byId('break-dialog').addEventListener('garden-rest',studio.stop);
+    function suspend(){studio.stop();festival.suspend();}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else if(festivalBook.isGame(round?.kind))festival.paint(round);});
+    byId('break-dialog').addEventListener('garden-rest',suspend);
     dialog.addEventListener('close',()=>{
       if(dialog.open)return;
-      studio.stop();music.setListening(false);artRequest++;round=null;view='menu';avatarKey='';avatarUrl='';
+      studio.stop();festival.clearScene();music.setListening(false);artRequest++;round=null;view='menu';avatarKey='';avatarUrl='';
       byId('outing-princess').removeAttribute('src');byId('outing-background').removeAttribute('src');
       targets.replaceChildren();byId('outing-props').replaceChildren();controls.replaceChildren();
       if(!document.querySelector('dialog[open]'))opener?.focus({preventScroll:true});
     });
-    function open(trigger) {
+    function open(trigger,initialGroup='garden') {
       if(dialog.open)return;
-      opener=trigger;view='menu';group='garden';shelfPage=0;round=null;field.dataset.ready='false';render();
-      dialog.showModal();byId('outing-title').focus({preventScroll:true});refreshArt();speak('想玩什么小游戏？');
+      opener=trigger;view='menu';group=initialGroup==='festival'?'festival':'garden';shelfPage=0;round=null;field.dataset.ready='false';render();
+      dialog.showModal();byId('outing-title').focus({preventScroll:true});refreshArt();speak(group==='festival'?festivalBook.welcome:'想玩什么小游戏？');
     }
     return {open,sound:studio.sound};
   }

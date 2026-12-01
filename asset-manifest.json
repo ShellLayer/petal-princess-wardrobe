@@ -1558,7 +1558,32 @@
     "assets/v4.11/audio/guide/play-villageKites-0.mp3",
     "assets/v4.11/audio/guide/play-villageKites-1.mp3",
     "assets/v4.11/audio/guide/play-villageKites-2.mp3",
-    "assets/v4.11/audio/guide/play-villageKites-3.mp3"
+    "assets/v4.11/audio/guide/play-villageKites-3.mp3",
+    "assets/v4.13/audio/guide/pose-choose.mp3",
+    "assets/v4.13/audio/guide/pose-stand.mp3",
+    "assets/v4.13/audio/guide/pose-bow.mp3",
+    "assets/v4.13/audio/guide/pose-sleeves.mp3",
+    "assets/v4.13/audio/guide/pose-step.mp3",
+    "assets/v4.13/audio/guide/pose-kite.mp3",
+    "assets/v4.13/audio/guide/pose-turn.mp3",
+    "assets/v4.13/audio/guide/festival-menu.mp3",
+    "assets/v4.13/audio/guide/festival-kite.mp3",
+    "assets/v4.13/audio/guide/festival-dance.mp3",
+    "assets/v4.13/audio/guide/kite-choose.mp3",
+    "assets/v4.13/audio/guide/kite-swallow.mp3",
+    "assets/v4.13/audio/guide/kite-butterfly.mp3",
+    "assets/v4.13/audio/guide/kite-goldfish.mp3",
+    "assets/v4.13/audio/guide/kite-lift.mp3",
+    "assets/v4.13/audio/guide/kite-launch.mp3",
+    "assets/v4.13/audio/guide/kite-higher.mp3",
+    "assets/v4.13/audio/guide/kite-reel.mp3",
+    "assets/v4.13/audio/guide/kite-finish.mp3",
+    "assets/v4.13/audio/guide/kite-gather.mp3",
+    "assets/v4.13/audio/guide/dance-choose.mp3",
+    "assets/v4.13/audio/guide/dance-next.mp3",
+    "assets/v4.13/audio/guide/dance-ready.mp3",
+    "assets/v4.13/audio/guide/dance-play.mp3",
+    "assets/v4.13/audio/guide/dance-finish.mp3"
   ],
   "backgroundMusic": [
     "assets/v4.12/music/flower-window.mp3",
@@ -2058,5 +2083,11 @@
     "assets/v4.12/adornments/wings-33-dye.webp",
     "assets/v4.12/adornments/wings-34.webp",
     "assets/v4.12/adornments/wings-34-dye.webp"
+  ],
+  "festivalArt": [
+    "assets/v4.13/festival/swallow.webp",
+    "assets/v4.13/festival/butterfly.webp",
+    "assets/v4.13/festival/goldfish.webp",
+    "assets/v4.13/festival/stage.webp"
   ]
 }

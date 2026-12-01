@@ -1,0 +1,131 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/pose-choose": {
+      "text": "选个喜欢的动作吧",
+      "input": "选个喜欢的动作吧。",
+      "sha256": "8e029473fb2a953156c82328aa78bf43cdfb9e97b5184897ddf280a4911835ae"
+    },
+    "guide/pose-stand": {
+      "text": "站好",
+      "input": "小公主站好啦。",
+      "sha256": "fa7394bffdba07c584b8cda8e201b5681728dff8e36d74c7f7d8c458ef39b8dc"
+    },
+    "guide/pose-bow": {
+      "text": "行礼",
+      "input": "行礼。",
+      "sha256": "84158f738480068a7441353df6a741aa6130f797045208a5a7d4876c8f66d098"
+    },
+    "guide/pose-sleeves": {
+      "text": "舒袖",
+      "input": "舒袖。",
+      "sha256": "2c25e624fb982e678c1d1211c5e94805640dd9609a4d63551351f39551f9277b"
+    },
+    "guide/pose-step": {
+      "text": "踏歌",
+      "input": "踏歌。",
+      "sha256": "f6342aac7cd865e4a90b3d2c979ef0f4641d8278a91d14379a5144136f2242f8"
+    },
+    "guide/pose-kite": {
+      "text": "牵纸鸢",
+      "input": "牵纸鸢。",
+      "sha256": "ee6cff8393910e283c1eb3e3af30571f059fc4f0f9958269cf593c8a8a37038d"
+    },
+    "guide/pose-turn": {
+      "text": "侧身回望",
+      "input": "侧身回望。",
+      "sha256": "5fa2e6c42d52cdb92810d6aa531a12b2f6d360995fdc5a4302272fd44329dcb2"
+    },
+    "guide/festival-menu": {
+      "text": "想放纸鸢，还是跳支舞？",
+      "input": "想放纸鸢，还是跳支舞。",
+      "sha256": "4e6b326017c7286a7caea49f802ff589c7a07430f3d43d22499046f600e8f595"
+    },
+    "guide/festival-kite": {
+      "text": "放纸鸢",
+      "input": "放纸鸢。",
+      "sha256": "b909ae7891e80f60d5c2433cf2c1a295e8d6ff4c29bd64458ec60cc3245e2ee8"
+    },
+    "guide/festival-dance": {
+      "text": "踏歌起舞",
+      "input": "踏歌起舞。",
+      "sha256": "3a8afe4218bb37e3b2e03e45b47a3f942088e2bc9c834d55ca6abce6eec36f0c"
+    },
+    "guide/kite-choose": {
+      "text": "挑一只喜欢的纸鸢。",
+      "input": "挑一只喜欢的纸鸢。",
+      "sha256": "55856d9b28e1db7b70b0eb2a084aab1b95d9d4533e2de866a1beeae76996640d"
+    },
+    "guide/kite-swallow": {
+      "text": "燕子纸鸢",
+      "input": "燕子纸鸢。",
+      "sha256": "8a8515c043e48cd961845ec555606c1df21e298890e4f56a5f0b700fcafb655b"
+    },
+    "guide/kite-butterfly": {
+      "text": "蝴蝶纸鸢",
+      "input": "蝴蝶纸鸢。",
+      "sha256": "dab260234cff12ea8cac6f6b920cd9f76014dffc78a6886038133706aef381b1"
+    },
+    "guide/kite-goldfish": {
+      "text": "金鱼纸鸢",
+      "input": "金鱼纸鸢。",
+      "sha256": "cdd2d05a201a045f1098f7e9fe7a7355a0300162908f6e81240634db35ebb96b"
+    },
+    "guide/kite-lift": {
+      "text": "迎着风，举起纸鸢。",
+      "input": "迎着风，举起纸鸢。",
+      "sha256": "f8f9bb17d8103ab702f4857381043e63746f90ebb502ab5491a7d14f9e7eb279"
+    },
+    "guide/kite-launch": {
+      "text": "纸鸢飞起来了。点放线，让它飞高一点。",
+      "input": "纸鸢飞起来了。点放线，让它飞高一点。",
+      "sha256": "d5f2a54bff4acd97a78a3969d7c919e67cbce0f4c273e53e2b8779413c2cfd2c"
+    },
+    "guide/kite-higher": {
+      "text": "飞得更高啦。",
+      "input": "飞得更高啦。",
+      "sha256": "a909469c32e319cc18f93ae3f871ffe2c806d5abf0d1d35360cf313dcf1dec10"
+    },
+    "guide/kite-reel": {
+      "text": "收回一点线。",
+      "input": "收回一点线。",
+      "sha256": "7b31ff15dfbb9e3c0cfa9b20968ab295cc0568356134412fe155abbe727ed629"
+    },
+    "guide/kite-finish": {
+      "text": "纸鸢飞得真高。",
+      "input": "纸鸢飞得真高。",
+      "sha256": "5f86142b7a8f70e58c4c588b11a577dc73e073b6baf6d9c1897b882faa9dd46b"
+    },
+    "guide/kite-gather": {
+      "text": "我们把纸鸢放上天啦。",
+      "input": "我们把纸鸢放上天啦。",
+      "sha256": "25d102904917076e6c29b3d8e42c1ad28de9091bb557f8a26a56aa2ea65b8596"
+    },
+    "guide/dance-choose": {
+      "text": "选三个舞步，排一支自己的舞。",
+      "input": "选三个舞步，排一支自己的舞。",
+      "sha256": "20fb26174f46cd225b6a36e21c4655d3a7a728f761d78bbbc3820c06e1c85c6a"
+    },
+    "guide/dance-next": {
+      "text": "再选一个舞步。",
+      "input": "再选一个舞步。",
+      "sha256": "ce85afdab47cdb6fe586529386b9492be8da00cc43820efca4b88b880bc266b6"
+    },
+    "guide/dance-ready": {
+      "text": "舞步排好啦。点开始表演。",
+      "input": "舞步排好啦。点开始表演。",
+      "sha256": "e6081083bb58c89e78af610afc81c310a7aa9f54a2a69fb4933de306f2547c2d"
+    },
+    "guide/dance-play": {
+      "text": "来跳我们编的舞。",
+      "input": "来跳我们编的舞。",
+      "sha256": "2be604e18ed04a0d5a28038cfd8c562680c6b17790abe772d231eb9fdab5c17a"
+    },
+    "guide/dance-finish": {
+      "text": "谢谢大家来看我跳舞。",
+      "input": "谢谢大家来看我跳舞。",
+      "sha256": "4decf1e942fbdf5d5c3c84a2d8c6d2f227136bc55c004b4b539e23e572a8c3a7"
+    }
+  }
+}

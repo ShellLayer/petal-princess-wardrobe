@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="primer.css">
   <link rel="stylesheet" href="theatre.css">
   <link rel="stylesheet" href="background-music.css">
+  <link rel="stylesheet" href="pose.css">
+  <link rel="stylesheet" href="festival.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -27,6 +29,7 @@
   <script src="footwear-art.js" defer></script>
   <script src="adornment-layout.js" defer></script>
   <script src="adornment-art.js" defer></script>
+  <script src="pose-rig.js" defer></script>
   <script src="character-renderer.js" defer></script>
   <script src="playbook-data.js" defer></script>
   <script src="primer-data.js" defer></script>
@@ -39,6 +42,7 @@
   <script src="origin-game.js" defer></script>
   <script src="primer-games.js" defer></script>
   <script src="theatre.js" defer></script>
+  <script src="festival-games.js" defer></script>
   <script src="outing.js" defer></script>
   <script src="background-music.js" defer></script>
   <script src="app.js" defer></script>
@@ -78,11 +82,15 @@
             <div class="stage-topline"><span class="scene-label"><span data-icon="flower" aria-hidden="true"></span><span id="scene-name">荷塘水榭</span></span><div class="stage-tools"><button class="outing-entry" id="outing-button" aria-label="装扮好了，去游园"><span data-icon="paper-kite" aria-hidden="true"></span>去游园</button><button class="stage-round-button" id="undo-button" aria-label="撤销上一次搭配" title="撤销上一次搭配" disabled><span data-icon="undo" aria-hidden="true"></span></button></div></div>
             <div class="character" id="character" role="img" aria-label="穿着古风衣裳的小公主"></div>
             <div class="sparkles" id="sparkles" aria-hidden="true"></div>
-            <div class="stage-bottomline"><button class="detail-button" id="detail-button" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>放大看看</span></button><button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片"><span data-icon="camera" aria-hidden="true"></span></button></div>
+            <div class="stage-bottomline">
+              <button class="detail-button" id="detail-button" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>放大看看</span></button>
+              <button type="button" id="pose-button" class="detail-button pose-launch" aria-haspopup="dialog" aria-controls="pose-dialog"><span data-icon="flower" aria-hidden="true"></span><span>摆动作</span></button>
+              <button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片"><span data-icon="camera" aria-hidden="true"></span></button>
+            </div>
             <div class="loading-note" id="loading-note" role="status">小公主正在走进花园…</div>
             <div class="asset-error" id="asset-error" hidden><p>图片还没准备好</p><button class="primary-button" id="reload-assets">再试一次</button></div>
           </div>
-          <div class="stage-caption"><span class="caption-flower" data-icon="flower" aria-hidden="true"></span><span>从商周到明清，把喜欢的故事穿在身上</span><span class="caption-flower" data-icon="flower" aria-hidden="true"></span></div>
+          <div class="stage-festival-entry"><button type="button" class="outing-entry" id="festival-button"><span data-icon="paper-kite" aria-hidden="true"></span>去表演</button><span>放纸鸢 · 踏歌起舞</span></div>
         </section>
 
         <section class="wardrobe" aria-labelledby="wardrobe-title">
@@ -107,6 +115,11 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <dialog id="pose-dialog" aria-labelledby="pose-heading">
+    <button type="button" class="dialog-close" data-close="pose-dialog" aria-label="关闭动作选择"><span data-icon="close" aria-hidden="true"></span></button>
+    <h2 id="pose-heading">摆个动作</h2>
+    <div id="pose-options" class="pose-options" role="group" aria-label="选择动作"></div>
+  </dialog>
   <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title">
     <button class="dialog-close" data-close="photo-dialog" aria-label="关闭照片"><span data-icon="close" aria-hidden="true"></span></button>
     <p class="dialog-eyebrow">留下一张自己的华服小像</p><h2 id="photo-title">把这一刻，装进童话里</h2><p class="dialog-description">这是你创造的小公主呀！</p>

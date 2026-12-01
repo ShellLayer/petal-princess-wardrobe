@@ -44,8 +44,8 @@ async function main(){
   }
   for(const file of Object.values(media).flat())fs.accessSync(path.join(root,file));
   const manifest={...read('asset-manifest.json'),...media};
-  for (const folder of ['footwear','adornments','music']) {
-    const additions=read('assets/v4.12/'+folder+'/media.json');
+  for (const collection of ['v4.12/footwear','v4.12/adornments','v4.12/music','v4.13/festival']) {
+    const additions=read('assets/'+collection+'/media.json');
     for (const files of Object.values(additions)) {
       for (const file of files) fs.accessSync(path.join(root,file));
     }

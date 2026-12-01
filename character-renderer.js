@@ -7,6 +7,8 @@
   const dataUrls = new Map();
   const coloured = new Map();
   const scenesLoaded = new Map();
+  const poseImages = new Map();
+  const P = window.PrincessPoses;
   const keep=(cache,key,value,limit)=>{cache.set(key,value);while(cache.size>limit)cache.delete(cache.keys().next().value);return value;};
   const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const inner = (source) => source.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
@@ -105,6 +107,8 @@
   }
   function render(look, sources = selectedSources(look)) {
     const colors=look.colors||D.defaultColors;
+    const rig=P.articulated(look)?P.skeleton(look):null;
+    const transform=(m,art)=>m&&art?`<g transform="${P.matrix(m)}">${art}</g>`:art;
     function layer(kind,value,phase) {
       const color=D.colorPalettes[kind]?.[colors[kind]]?.color;
       const tint=colors[kind]&&color ? {color,filter:`url(#color-${kind})`} : null;
@@ -120,31 +124,58 @@
     }
     const heldItem=layer('accessory',look.accessory);
     const gripTransform=D.handheldTransform?.(look.accessory,look.dress);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art"><defs>${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>
-      <g id="wings-layer">${layer('wings', look.wings, 'back')}</g>
-      <g id="neck-layer"><path d="M158 202h46v51q-23 11-46 0Z" fill="#e8b996"/><path d="M151 625h21v33q-10 8-21 0Zm39 0h21v33q-10 8-21 0Z" fill="#e8b996"/></g>
-      <g id="shoes-layer" data-baseline="${D.rig.soleY}">${look.shoes === -1 ? imageTag(sources.feet, 0, 0, 362, 724) : layer('shoes', look.shoes)}</g>
+    const neck='<path d="M158 202h46v51q-23 11-46 0Z" fill="#e8b996"/>';
+    const ankles=[151,190].map(x=>'<path d="M'+x+' 625h21v33q-10 8-21 0Z" fill="#e8b996"/>');
+    let shoes=look.shoes === -1 ? imageTag(sources.feet,0,0,362,724) : layer('shoes',look.shoes);
+    if(rig){
+      const halves=rig.feet.map((m,i)=>transform(m,`<g clip-path="url(#posed-foot-${i})"><use href="#posed-feet-pair"/></g>`)).join('');
+      shoes=`<defs><clipPath id="posed-foot-0"><rect width="181" height="724"/></clipPath><clipPath id="posed-foot-1"><rect x="181" width="181" height="724"/></clipPath><g id="posed-feet-pair">${shoes}</g></defs>${halves}`;
+    }
+    const layers=`
+      <g id="wings-layer">${transform(rig?.trunk,layer('wings',look.wings,'back'))}</g>
+      <g id="neck-layer">${transform(rig?.trunk,neck)}${ankles.map((a,i)=>transform(rig?.feet[i],a)).join('')}</g>
+      <g id="shoes-layer" data-baseline="${D.rig.soleY}">${shoes}</g>
       <g id="shoe-skin-layer">${look.shoes === -1 ? '' : inner(D.renderLayer('shoes',look.shoes,false,'skin',sources))}</g>
-      <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${imageTag(sources.garment, 0, 0, 362, 724)}</g>
-      <g id="shawl-front-layer">${layer('wings', look.wings, 'front')}</g>
+      <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${sources.posedGarment?imageTag(sources.posedGarment,-P.pad,0,362+P.pad*2,724):imageTag(sources.garment,0,0,362,724)}</g>
+      <g id="shawl-front-layer">${transform(rig?.trunk,layer('wings',look.wings,'front'))}</g>
+      ${rig?`<g transform="${P.matrix(rig.head)}">`:''}
       <g id="hair-sprite" data-hair="${look.hair}" data-color="${colors.hair||0}"><g id="avatar-layer">${imageTag(sources.avatar, 0, 0, 362, 724)}</g></g>
       <g id="makeup-layer" data-makeup="${look.makeup||0}">${layer('makeup',look.makeup||0)}</g>
       <g id="mask-layer">${layer('mask', look.mask)}</g>
       <g id="headwear-layer">${layer('headwear', look.headwear)}</g>
-      <g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}">${gripTransform?`<g transform="${gripTransform}">${heldItem}</g>`:heldItem}</g>
-      <g id="holding-hand-layer" data-original-hand="true">${sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):''}</g>
-    </svg>`;
+      ${rig?'</g>':''}
+      <g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}">${transform(rig?.arms.right.wrist,gripTransform?`<g transform="${gripTransform}">${heldItem}</g>`:heldItem)}</g>
+      <g id="holding-hand-layer" data-original-hand="true">${transform(rig?.arms.right.wrist,sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):'')}</g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art" data-pose="${rig?.id||'stand'}"><defs>${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>${transform(rig?.fit,layers)}</svg>`;
   }
   async function prepare(look) {
     const sources=selectedSources(look);await Promise.all(Object.entries(sources).map(([key,source])=>key==='scene'?loadScene(source):loadImage(source)));
     let [garment,avatar]=await Promise.all([sources.garmentMask?recolour(sources.garment,sources.garmentMask,D.colorPalettes.dress[look.colors.dress].color,'dress'):sources.garment,sources.hairMask?recolour(sources.avatar,sources.hairMask,D.colorPalettes.hair[look.colors?.hair||0].color,'hair',D.hatFor?.(look.headwear)||{}):sources.avatar]);
     const {garmentMask,hairMask,...prepared}=sources;
-    return {...prepared,garment,avatar};
+    const result={...prepared,garment,avatar};
+    if(P.articulated(look)){
+      const handSource=look.dress===-1?assetFiles.baseHandMask:assetFiles.handMasks[look.dress];
+      result.posedGarment=await P.garment(look,garment,handSource,loadImage);
+    }
+    return result;
   }
   async function forPhoto(look) {
     const sources = await prepare(look);
     const entries = await Promise.all(Object.entries(sources).map(async ([key, source]) => [key, key==='scene'?source:await asData(source)]));
     return Object.fromEntries(entries);
   }
-  window.PrincessRenderer = Object.freeze({render, prepare, forPhoto, loadImage, loadScene, files: assetFiles, sources: selectedSources});
+  function poseImage(look,id=look.pose){
+    const selected={...look,pose:P.normalize(id)};
+    const key=JSON.stringify({...selected,scene:0});
+    if(poseImages.has(key))return poseImages.get(key);
+    const pending=forPhoto(selected).then(async sources=>{
+      const svg=render(selected,sources);
+      const img=await loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+      const canvas=document.createElement('canvas');canvas.width=362;canvas.height=724;
+      canvas.getContext('2d').drawImage(img,0,0,362,724);
+      return canvas.toDataURL('image/webp',.94);
+    }).catch(error=>{poseImages.delete(key);throw error;});
+    return keep(poseImages,key,pending,8);
+  }
+  window.PrincessRenderer = Object.freeze({render,prepare,forPhoto,poseImage,poseHand:P.hand,loadImage,loadScene,files:assetFiles,sources:selectedSources});
 })();

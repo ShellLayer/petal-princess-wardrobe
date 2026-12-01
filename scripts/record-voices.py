@@ -96,6 +96,7 @@ def alternatives(key, line):
         "guide/mask-25": "鱼鳞绫面罩，花纹像鱼鳞。",
         "guide/invitation-13": "带上彩丝做的小梭子，去看看织机上的菱形花纹。",
         "guide/finish-brocade": "看，你把漂亮的花纹织好啦！",
+        "guide/pose-stand": "小公主站好啦。",
     }.get(key)
     forms = (normal, to_speech(clearer)) if clearer else (normal,)
     separated = {"guide/hair-31": "斜，折，小髻。", "guide/headwear-46": "菱，锦，编发带。"}.get(key)
@@ -137,6 +138,7 @@ def hear(rec, second, wave, text):
             ("纸鸢坊", "纸鸢房"),
             ("织锦坊", "织锦房"),
             ("看得更远", "看的更远"),
+            ("飞得真高", "飞的真高"),
             ("哪一个字", "哪个字"),
         ]:
             s = s.replace(a, b)
@@ -169,7 +171,7 @@ def save(row, file, log, work, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
-    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11"],default="v4.9")
+    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11","v4.13"],default="v4.9")
     parser.add_argument("recognizer", type=Path)
     parser.add_argument(
         "--work",
@@ -277,7 +279,10 @@ def main():
     def extended(row):
         return row["seconds"] > max(4.1, 0.65 * len(studio.characters(row["spoken"])) + 1.3)
 
-    pending = (k for k, v in chosen.items() if (v and extended(v) if args.refine_pace else v is None))
+    if args.refine_pace:
+        pending = (k for k, take in chosen.items() if take and (args.keys_file or extended(take)))
+    else:
+        pending = (k for k, take in chosen.items() if take is None)
     remaining = sorted(pending, key=lambda k: len(rows[k]), reverse=args.order == "long")
     if not remaining:
         return

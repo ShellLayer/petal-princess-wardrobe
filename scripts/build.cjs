@@ -6,8 +6,8 @@ const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const embed = (file) => 'data:'+(file.endsWith('.mp3')?'audio/mpeg':'image/webp')+';base64,' + fs.readFileSync(path.join(root,file)).toString('base64');
 const manifest = JSON.parse(read('asset-manifest.json'));
-for(const collection of ['footwear','adornments','music']){
-  const media=JSON.parse(read('assets/v4.12/'+collection+'/media.json'));
+for(const collection of ['v4.12/footwear','v4.12/adornments','v4.12/music','v4.13/festival']){
+  const media=JSON.parse(read('assets/'+collection+'/media.json'));
   for(const [group,files] of Object.entries(media)){
     if(!Array.isArray(files)||!files.length||JSON.stringify(manifest[group])!==JSON.stringify(files)){
       throw new Error('Rebuild the media catalog for '+group+' with npm run assets:studio.');

@@ -104,5 +104,5 @@
     const view=thumbnail?[x-margin,y-margin,w+2*margin,h+2*margin].join(' '):'0 0 362 724';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" aria-hidden="true"><defs>${defs}</defs>${art}</svg>`;
   }
-  window.PrincessData=Object.freeze({...previous,layerAssets,handlesLayerTint,gripFor,handheldTransform,handOverlapPath,renderLayer});
+  window.PrincessData=Object.freeze({...previous,layerAssets,handlesLayerTint,gripFor,handheldTransform,handOverlapPath,handOffsetFor:offsetFor,renderLayer});
 })();
