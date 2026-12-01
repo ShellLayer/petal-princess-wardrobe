@@ -25,7 +25,7 @@ async function main(){
   const learningPieces=[...oldBook.learningPieces];learningPieces.splice(20,3,studio[3],studio[4],studio[2]);
   const sources=read(folder+'/forms/sources.json');
   const media={learningPieces,primerPieces:[...oldPrimer.primerPieces,...objects,studio[0],studio[1],studio[5]],
-    poemAudio:oldBook.poemAudio.map(f=>f.replace('v4.5','v4.7.1')),
+    poemAudio:oldBook.poemAudio.map(f=>f.replace('v4.5','v4.7.2')),
     instrumentAudio:['drum','bell','sticks'].map(name=>folder+'/audio/'+name+'.mp3'),
     primerAudio:voiceKeys.map(key=>{
       const old='assets/v4.6/audio/'+key+'.mp3';return oldPrimer.primerAudio.includes(old)?old:folder+'/audio/'+key+'.mp3';

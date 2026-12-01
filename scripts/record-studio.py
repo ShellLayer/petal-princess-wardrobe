@@ -1,7 +1,7 @@
-"""Build continuous Mandarin readings, new word prompts and real percussion samples.
+"""Prepare the game's Mandarin poetry, word prompts and percussion samples.
 
-Run with extracted Kokoro zh v1.1 and SenseVoice model directories, respectively.
-Development dependencies: numpy, sherpa-onnx, imageio-ffmpeg and Node.js.
+Poetry uses Qwen3-TTS CustomVoice. Kokoro supplies the independent word prompts.
+The static game plays the exported MP3 files.
 """
 import argparse
 import json
@@ -16,8 +16,16 @@ import sherpa_onnx as so
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/v4.7/audio"
-POEM_OUT = ROOT / "assets/v4.7.1/audio"
+POEM_OUT = ROOT / "assets/v4.7.2/audio"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+
+NARRATOR = 'Serena'
+POEM_TAKES = {
+    'goose': (203, '用标准普通话，像和身旁的小朋友一起在河边发现了一只大白鹅，带着笑意念出这首诗。开头三声有呼应，读得清楚。接下来的每一句连贯轻快，句尾自然收住。'),
+    'dawn': (314, '用清亮温柔的普通话，像面对面给三四岁的小朋友念一首诗。语速舒缓，按照意思把词连起来，句与句之间停一口气。声音有轻重和起伏，句末自然收住。'),
+    'pond': (92, '用温暖、平常的普通话给一个孩子念诗，字音清楚，语速舒缓，词与词自然连起来。像在分享眼前的小发现，读出每句话的意思。'),
+    'river': (152, '用清亮自然的普通话给小朋友念这首采莲的小诗。语速舒缓，句子连贯，像眼睛跟着小鱼游动一样，读到不同方向时带一点发现的喜悦，每一句之间从容换气。'),
+}
 
 
 def encode(samples, rate, filename, bitrate="64k", folder=OUT):
@@ -64,25 +72,30 @@ def make_tts(model, lexicon, weights='model.int8.onnx'):
                                             max_num_sentences=1,silence_scale=.7))
 
 
-def poetry_voice(book, model, tmp):
-    text = ''.join(''.join(poem['lines']) for poem in book.values())
-    entries = (model / 'lexicon-zh.txt').read_text('utf8').splitlines()
-    lexicon = {}
-    for entry in entries:
-        tokens = entry.split()
-        if tokens and tokens[0] in text:
-            lexicon[tokens[0]] = tokens[1:]
-    # These are Kokoro's Mandarin phoneme tokens. Phrase entries take precedence over individual characters.
-    chosen = {'曲': 'ㄑ ㄩ 1', '觉': 'ㄐ 月 2', '处': 'ㄔ ㄨ 4', '少': 'ㄕ ㄠ 3', '荷': 'ㄏ ㄜ 2',
-              '露': 'ㄌ ㄨ 4', '角': 'ㄐ 要 3', '头': 'ㄊ ㄡ 2', '间': 'ㄐ 言 1'}
-    lexicon.update({word: phones.split() for word, phones in chosen.items()})
-    for pair in ['曲项', '不觉', '处处', '多少', '小荷', '才露', '尖角', '上头', '叶间', '田田', '尖尖']:
-        lexicon[pair] = lexicon[pair[0]] + lexicon[pair[1]]
-    for pair in ['早有', '可采']:
-        lexicon[pair] = lexicon[pair[0]][:-1] + ['2'] + lexicon[pair[1]]
-    lexfile = tmp / 'poetry.txt'
-    lexfile.write_text(''.join(f"{word} {' '.join(phones)}\n" for word, phones in lexicon.items()), encoding='utf8')
-    return make_tts(model, lexfile, 'model.onnx')
+def generate_poetry(book, model):
+    # Only the recording workstation loads the speech generator.
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    torch.set_num_threads(8)
+    torch.set_num_interop_threads(1)
+    narrator = Qwen3TTSModel.from_pretrained(
+        str(model), device_map='cpu', dtype=torch.bfloat16, attn_implementation='sdpa')
+    for slug, poem in book.items():
+        seed, direction = POEM_TAKES[slug]
+        torch.manual_seed(seed)
+        recordings, rate = narrator.generate_custom_voice(
+            text='\n'.join(poem['lines']), language='Chinese', speaker=NARRATOR, instruct=direction,
+            non_streaming_mode=True, temperature=.8, max_new_tokens=460)
+        yield slug, recordings[0], rate
+
+
+def load_poetry(book, folder):
+    for slug in book:
+        path = folder / f'{slug}.wav'
+        raw = subprocess.check_output([FFMPEG, '-v', 'error', '-i', str(path), '-ac', '1',
+                                       '-ar', '24000', '-f', 'f32le', '-'])
+        yield slug, np.frombuffer(raw, dtype='<f4'), 24000
 
 
 def characters(text):
@@ -109,28 +122,14 @@ def quiet_point(wave, rate, previous, following):
     return int(places[np.argmin(energy + silence_tiebreak)])
 
 
-def master_poem(samples, rate, slug, times):
-    wave = np.array(samples, dtype='float32', copy=True)
-    if slug == 'goose':
-        # An unbroken run of three é vowels can give the middle one a consonant-like onset.
-        # Echo the clean opening call once, then use the final call's own inflection.
-        cuts = [0] + [quiet_point(wave, rate, times[i-1], times[i]) for i in (1, 2, 3)]
-        first, _ = edges(wave[:cuts[1]], rate, .02, .035)
-        last, _ = edges(wave[cuts[2]:cuts[3]], rate, .02, .035)
-        short_gap = np.zeros(round(rate * .26), dtype='float32')
-        breath = np.zeros(round(rate * .40), dtype='float32')
-        wave = np.concatenate([first, short_gap, first, short_gap, last, breath, wave[cuts[3]:]])
-    # WSOLA slows the spoken syllables while preserving pitch. The light presence lift helps consonants.
-    filters = 'highpass=f=58,equalizer=f=2700:t=q:w=0.8:g=1.3,atempo=0.78'
-    raw = subprocess.check_output([FFMPEG, '-v', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1',
-                                   '-i', 'pipe:0', '-af', filters, '-f', 'f32le', 'pipe:1'],
-                                  input=wave.astype('<f4').tobytes())
-    wave, _ = edges(np.frombuffer(raw, dtype='<f4'), rate, .25, .55)
+def master_poem(samples, rate):
+    # A single gain adjustment preserves the narrator's phrasing and dynamics within the poem.
+    wave, _ = edges(np.asarray(samples, dtype='float32'), rate, .20, .48)
     block = rate // 50
     frames = wave[:len(wave) // block * block].reshape(-1, block)
     rms = np.sqrt(np.mean(frames ** 2, axis=1))
     audible = rms[rms > np.max(rms) * .055]
-    wave *= min(.85 / np.max(np.abs(wave)), .13 / np.sqrt(np.mean(audible ** 2)))
+    wave *= min(.91 / np.max(np.abs(wave)), .13 / np.sqrt(np.mean(audible ** 2)))
     return wave
 
 
@@ -151,30 +150,22 @@ def verse_boundaries(wave, rate, times, lines):
     return cuts + [len(wave)], cues
 
 
-def poems(book, model, asr_dir, tmp):
-    tts = poetry_voice(book, model, tmp)
+def poems(book, model, asr_dir, tmp, takes=None):
+    source = load_poetry(book, takes) if takes else generate_poetry(book, model)
     asr = so.OfflineRecognizer.from_sense_voice(model=str(asr_dir / 'model.int8.onnx'),
                                                 tokens=str(asr_dir / 'tokens.txt'),
                                                 num_threads=3, language='zh', use_itn=False)
     catalog = {}
-    for slug, poem in book.items():
-        lines = poem['lines']
-        spoken = ''.join(lines).replace('鹅，曲', '鹅。曲')
-        result = tts.generate(spoken, sid=3, speed=.84)
-        rate = result.sample_rate
-        original = np.asarray(result.samples)
-        first = transcription(asr, original, rate)
-        expected = characters(spoken)
-        if ''.join(first.tokens) != expected:
-            raise ValueError(f'Check the take for {slug}: {first.text}')
-        master = master_poem(original, rate, slug, first.timestamps)
+    for slug, samples, rate in source:
+        lines = book[slug]['lines']
+        master = master_poem(samples, rate)
         final = transcription(asr, master, rate)
-        if ''.join(final.tokens) != expected:
-            raise ValueError(f'Check the slow reading of {slug}: {final.text}')
+        if ''.join(final.tokens) != characters(''.join(lines)):
+            raise ValueError(f'Check the recording of {slug}: {final.text}')
         cuts, catalog[slug] = verse_boundaries(master, rate, final.timestamps, lines)
         encode(master, rate, slug + '-all', '96k', tmp)
         for index, (start, end) in enumerate(zip(cuts, cuts[1:]), 1):
-            clip, _ = edges(master[start:end], rate, .17, .36)
+            clip, _ = edges(master[start:end], rate, .14, .34)
             encode(clip, rate, f'{slug}-{index}', '96k', tmp)
         print(slug, final.text, round(len(master) / rate, 2), 's', flush=True)
     # Keep the last complete edition if any take or encoded clip fails its check.
@@ -200,6 +191,24 @@ def prompts(voice, model, missing):
     print("Word recordings ready",flush=True)
 
 
+def excerpt_similarity(master, clip):
+    # Compare the voiced span so different amounts of leading/trailing silence are harmless.
+    active = np.flatnonzero(np.abs(clip) > .024 * np.max(np.abs(clip)))
+    if not active.size:
+        return 0.
+    phrase = clip[active[0]:active[-1]+1]
+    if len(phrase) > len(master):
+        return 0.
+    # All possible alignments in one convolution, normalised for the local signal level.
+    length = 1 << (len(master) + len(phrase) - 2).bit_length()
+    spectrum = np.fft.rfft(master, length) * np.fft.rfft(phrase[::-1], length)
+    matches = np.fft.irfft(spectrum, length)[len(phrase)-1:len(master)]
+    energy = np.concatenate(([0.], np.cumsum(master**2, dtype=np.float64)))
+    windows = energy[len(phrase):] - energy[:-len(phrase)]
+    norms = np.sqrt(np.maximum(windows, 0) * np.dot(phrase, phrase))
+    return float(np.max(matches / np.maximum(norms, 1e-9)))
+
+
 def verify(book, asr_dir, folder=POEM_OUT):
     rec = so.OfflineRecognizer.from_sense_voice(model=str(asr_dir / 'model.int8.onnx'),
                                                 tokens=str(asr_dir / 'tokens.txt'),
@@ -207,24 +216,32 @@ def verify(book, asr_dir, folder=POEM_OUT):
     mismatches = []
     for key, poem in book.items():
         lines = poem['lines']
+        master = None
         for take, text in [('all', ''.join(lines)), *enumerate(lines, 1)]:
             filename = f'{key}-{take}.mp3'
             raw = subprocess.check_output([FFMPEG, '-v', 'error', '-i', str(folder / filename),
                                            '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'])
-            read = transcription(rec, np.frombuffer(raw, dtype='<f4'), 16000)
+            samples = np.frombuffer(raw, dtype='<f4')
+            read = transcription(rec, samples, 16000)
             expected = characters(text)
             if read.text != expected:
                 mismatches.append((filename, expected, read.text))
+            if take == 'all':
+                master = samples
+            elif excerpt_similarity(master, samples) < .90:
+                mismatches.append((filename, 'line from its whole recording', 'different waveform'))
     if mismatches:
         raise ValueError(f'Check the encoded readings: {mismatches}')
-    print("All four continuous recordings and their 19 line clips transcribed as written.")
+    print('Verified the text and matching verse excerpts for', len(book), 'whole recordings.')
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('model',type=Path)
+    parser.add_argument('model',type=Path,help='Qwen3-TTS CustomVoice for poetry, Kokoro for word prompts')
     parser.add_argument('asr',type=Path)
     parser.add_argument('--only',choices=['poems','prompts','instruments','verify'])
+    parser.add_argument('--poetry-model', type=Path, help='Separate Qwen3-TTS directory when also recording word prompts')
+    parser.add_argument('--takes', type=Path, help='Master four recorded WAV files named goose, dawn, pond and river')
     parser.add_argument('--missing',action='store_true',help='Only record new word cues that have no MP3 yet')
     args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
@@ -234,7 +251,7 @@ if __name__ == '__main__':
         percussion()
     if args.only in (None,'poems'):
         with tempfile.TemporaryDirectory() as tmp:
-            poems(book,args.model.resolve(),args.asr.resolve(),Path(tmp))
+            poems(book, (args.poetry_model or args.model).resolve(), args.asr.resolve(), Path(tmp), args.takes)
     if args.only in (None,'prompts'):
         prompts(voice,args.model.resolve(),args.missing)
     if args.only=='verify':
