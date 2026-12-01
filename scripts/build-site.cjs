@@ -20,9 +20,9 @@ for (const file of media) {
   }
 }
 const files = [
-  'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css', 'outing.css', 'playbook.css','primer.css','theatre.css',
+  'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css', 'outing.css', 'playbook.css','primer.css','theatre.css','background-music.css',
   'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'collection-data.js', 'heritage-data.js', 'fitting-data.js',
-  'garden-data.js', 'character-renderer.js', 'playbook-data.js','primer-data.js','voice-catalog.js','tales-data.js','poem-cues.js','playbook-games.js','percussion.js','playbook-sound.js','origin-game.js','primer-games.js','theatre.js','outing.js', 'app.js', 'LICENSE', ...media
+  'garden-data.js','footwear-art.js','adornment-layout.js','adornment-art.js','character-renderer.js','playbook-data.js','primer-data.js','voice-catalog.js','tales-data.js','poem-cues.js','playbook-games.js','percussion.js','playbook-sound.js','origin-game.js','primer-games.js','theatre.js','outing.js','background-music.js','app.js','LICENSE', ...media
 ];
 let bytes = 0;
 for (const file of files) {

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="playbook.css">
   <link rel="stylesheet" href="primer.css">
   <link rel="stylesheet" href="theatre.css">
+  <link rel="stylesheet" href="background-music.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -23,6 +24,9 @@
   <script src="heritage-data.js" defer></script>
   <script src="fitting-data.js" defer></script>
   <script src="garden-data.js" defer></script>
+  <script src="footwear-art.js" defer></script>
+  <script src="adornment-layout.js" defer></script>
+  <script src="adornment-art.js" defer></script>
   <script src="character-renderer.js" defer></script>
   <script src="playbook-data.js" defer></script>
   <script src="primer-data.js" defer></script>
@@ -36,6 +40,7 @@
   <script src="primer-games.js" defer></script>
   <script src="theatre.js" defer></script>
   <script src="outing.js" defer></script>
+  <script src="background-music.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -47,7 +52,7 @@
       </a>
       <nav class="header-tools" aria-label="游戏工具">
         <button class="size-button" id="size-button" aria-label="再放大一点" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>再大一点</span></button>
-        <button class="tool-button" id="sound-button" aria-label="开启声音" aria-pressed="false" title="开启声音"><span data-icon="sound-off" aria-hidden="true"></span></button>
+        <button class="tool-button" id="sound-button" aria-label="开启点按音效" aria-pressed="false" title="开启点按音效"><span data-icon="sound-off" aria-hidden="true"></span></button>
         <button class="tool-button fullscreen-tool" id="fullscreen-button" aria-label="进入全屏" title="进入全屏"><span data-icon="expand" aria-hidden="true"></span></button>
         <span class="tool-divider" aria-hidden="true"></span>
         <button class="parent-button" id="parent-button"><span data-icon="leaf" aria-hidden="true"></span><span>家长小角落</span></button>
@@ -57,7 +62,13 @@
     <main>
       <section class="welcome" aria-labelledby="page-title">
         <div class="welcome-copy"><p class="eyebrow"><span></span> 一起逛逛千年华服小衣橱</p><h1 id="page-title">一袭华服，<em>千年童话。</em><span class="title-sparkle" aria-hidden="true">✧</span></h1><p class="welcome-description">选好衣裳，点「去游园」玩小游戏。</p></div>
-        <div class="welcome-note" aria-hidden="true"><span class="note-star">✦</span><span>每一袭衣裳<br>都藏着小故事</span><svg viewBox="0 0 100 45"><path d="M5 8q40 44 78 12m-13-5 15 4-8 13"/></svg></div>
+        <div class="wardrobe-music" role="group" aria-label="换装音乐">
+          <button type="button" id="music-toggle" class="music-toggle" data-bgm-toggle aria-label="听音乐" aria-pressed="false">
+            <span class="music-emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16V7l11-3v10M8 10l11-3"/><ellipse cx="5.5" cy="17.5" rx="2.5" ry="1.9"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="1.9"/></svg></span>
+            <span class="music-copy"><strong data-bgm-action>听音乐</strong><small data-bgm-title>花窗小调</small></span>
+          </button>
+          <button type="button" id="music-next" class="music-next" data-bgm-next aria-label="换一首背景音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5 15 12l-9 6.5ZM18 5.5v13"/></svg><span>换一首</span></button>
+        </div>
       </section>
 
       <div class="play-layout">
@@ -127,6 +138,11 @@
         <div id="outing-controls"></div>
         <p class="outing-feedback" id="outing-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
         <button class="outing-link outing-return" id="outing-menu" hidden><span aria-hidden="true">←</span> 选个游戏</button>
+        <div id="outing-music" class="outing-music" role="group" aria-label="游园背景音乐">
+          <button type="button" class="outing-link" data-bgm-toggle aria-label="听音乐" aria-pressed="false"><span class="outing-note" aria-hidden="true">♫</span><span data-bgm-action>听音乐</span></button>
+          <span class="outing-track-name" data-bgm-title>花窗小调</span>
+          <button type="button" class="outing-link" data-bgm-next aria-label="换一首背景音乐">换一首</button>
+        </div>
       </section>
     </div>
   </dialog>
@@ -135,6 +151,8 @@
 
   <dialog class="parent-dialog" id="parent-dialog" aria-labelledby="parent-title"><button class="dialog-close" data-close="parent-dialog" aria-label="关闭家长设置"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">给陪伴孩子的大人</p><h2 id="parent-title">家长小角落</h2><p class="dialog-description">陪孩子聊聊颜色，编一个小公主的故事。</p>
     <div class="setting-row"><label for="sound-setting"><strong>轻柔音效</strong><span>点选时响起一小段铃音</span></label><input class="switch" type="checkbox" id="sound-setting"></div>
+    <div class="setting-row"><label for="music-setting"><strong>背景音乐</strong><span>默认关闭。换装和游园时可听，听人声、读诗或敲乐器时自动暂停</span></label><input class="switch" type="checkbox" id="music-setting"></div>
+    <div class="setting-row music-choice"><label for="music-track"><strong>选首音乐</strong><span>换一首就开始播放</span></label><select id="music-track"><option value="0">花窗小调</option><option value="1">柳岸摇舟</option><option value="2">月下小星星</option></select></div>
     <div class="setting-row"><label for="voice-setting"><strong>语音小提示</strong><span id="voice-note">听 Vivian 读衣裳、配饰和颜色的名字，带孩子游园</span></label><input class="switch" type="checkbox" id="voice-setting"></div>
     <div class="setting-row"><label for="poetry-setting"><strong>古诗自动朗读</strong><span>进场时慢慢读完整首。点诗句旁带小喇叭的图，可以重听这句</span></label><input class="switch" type="checkbox" id="poetry-setting"></div>
     <div class="setting-row"><label for="primer-setting"><strong>数学和认字语音</strong><span>在数学园和认字馆自动读出玩法、字音和故事，也可以自己点听</span></label><input class="switch" type="checkbox" id="primer-setting"></div>

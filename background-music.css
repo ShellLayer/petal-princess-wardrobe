@@ -1,0 +1,86 @@
+.wardrobe-music {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #d5c9ab;
+  border-radius: 21px;
+  background: #faf8ed;
+  box-shadow: 0 2px 0 #e9e0cc;
+  color: #385d51;
+}
+.music-toggle, .music-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-height: 58px;
+  border-radius: 17px;
+  cursor: pointer;
+}
+.music-toggle { gap: 10px; padding: 4px 12px 4px 5px; text-align: left; }
+.music-emblem {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: #fdf6dc;
+  background: #466a5f;
+}
+.music-emblem svg, .music-next svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.music-emblem ellipse { fill: currentColor; }
+.music-copy { display: grid; gap: 3px; }
+.music-copy strong { font-size: 17px; line-height: 1.15; }
+.music-copy small { color: #626751; font-size: 13px; line-height: 1.2; }
+.music-next {
+  position: relative;
+  width: 60px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+.music-next::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 1px;
+  height: 30px;
+  background: #d9d3b9;
+}
+.music-next svg { width: 20px; height: 20px; }
+.music-toggle[aria-pressed="true"], .outing-music button[aria-pressed="true"] { background: #e4edda; }
+.music-toggle:focus-visible, .music-next:focus-visible { outline: 3px solid #97713e; outline-offset: -2px; }
+@media (hover:hover) {
+  .music-toggle:hover, .music-next:hover { background: #eaf0e2; }
+}
+.outing-music { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.outing-music[hidden] { display: none; }
+.outing-music .outing-link { min-height: 48px; padding: 7px 15px; }
+.outing-note { font-size: 21px; }
+.outing-track-name { color: #596650; font-size: 14px; }
+.music-choice select { min-height: 48px; padding: 6px 9px; font: inherit; }
+@media (max-width: 560px) {
+  .welcome { flex-wrap: wrap; gap: 7px; justify-content: flex-start; }
+  .welcome-copy { flex: 1 1 184px; }
+  .wardrobe-music { padding: 2px; border-radius: 16px; }
+  .music-toggle, .music-next { min-height: 48px; border-radius: 13px; }
+  .music-toggle { padding: 3px 5px; gap: 5px; }
+  .music-emblem { width: 28px; height: 28px; }
+  .music-emblem svg { width: 18px; height: 18px; }
+  .music-copy strong { font-size: 15px; }
+  .music-copy small, .music-next { font-size: 12px; }
+  .music-next { width: 48px; }
+}

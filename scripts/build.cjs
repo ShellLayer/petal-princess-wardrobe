@@ -6,6 +6,14 @@ const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const embed = (file) => 'data:'+(file.endsWith('.mp3')?'audio/mpeg':'image/webp')+';base64,' + fs.readFileSync(path.join(root,file)).toString('base64');
 const manifest = JSON.parse(read('asset-manifest.json'));
+for(const collection of ['footwear','adornments','music']){
+  const media=JSON.parse(read('assets/v4.12/'+collection+'/media.json'));
+  for(const [group,files] of Object.entries(media)){
+    if(!Array.isArray(files)||!files.length||JSON.stringify(manifest[group])!==JSON.stringify(files)){
+      throw new Error('Rebuild the media catalog for '+group+' with npm run assets:studio.');
+    }
+  }
+}
 const context={window:{}};vm.createContext(context);
 vm.runInContext(read('game-data.js'),context);
 vm.runInContext(read('ancient-data.js'),context);
@@ -20,6 +28,19 @@ vm.runInContext(read('voice-catalog.js'),context);
 vm.runInContext(read('tales-data.js'),context);
 vm.runInContext(read('poem-cues.js'),context);
 const data=context.window.PrincessData;
+if(['footwearArt','footwearDyes','footwearFits'].some(key=>manifest[key]?.length!==data.shoes.length)||
+    manifest.backgroundMusic.length!==3)throw new Error('Footwear or background music is missing from the game.');
+vm.runInContext(read('adornment-layout.js'),context);
+for(const kind of ['headwear','mask','wings','accessory']){
+  const rows=context.window.PrincessAdornmentLayout[kind];
+  if(rows.length!==data[kind].length||rows[0]!==null)throw new Error('Incomplete accessory catalog for '+kind);
+  for(let index=1;index<rows.length;index++){
+    const row=rows[index],base='assets/v4.12/adornments/'+kind+'-'+index;
+    if(!row||manifest.adornmentPieces[row[0]]!==base+'.webp'||manifest.adornmentPieces[row[0]+1]!==base+'-dye.webp'){
+      throw new Error('Missing painted accessory or dye mask for '+kind+' '+index);
+    }
+  }
+}
 for(const [kind,asset] of [['dress','garments'],['hair','hair'],['scene','scenes']])if(data[kind].length!==manifest[asset].length)throw new Error(`${kind} catalog does not match its images.`);
 if(manifest.dresses.length!==data.dress.length||manifest.hairstyles.length!==data.hair.length)throw new Error('Thumbnail catalog does not match.');
 if(manifest.sceneThumbnails.length!==data.scene.length||manifest.playPieces?.length!==12)throw new Error('Outing art does not match the catalog.');

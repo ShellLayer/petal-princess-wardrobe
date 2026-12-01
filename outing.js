@@ -180,7 +180,7 @@
     return row;
   }
 
-  function init({getLook, selectScene, takePhoto, describe, speak, chime, toast, readAlong, readPrompts,readTales}) {
+  function init({getLook, selectScene, takePhoto, describe, speak, chime, toast, music, readAlong, readPrompts,readTales}) {
     const dialog=byId('outing-dialog'), field=byId('outing-field'), targets=byId('outing-targets'),
       controls=byId('outing-controls'), feedback=byId('outing-feedback'), prompt=byId('outing-prompt');
     const destinations=D.outingDestinations;
@@ -196,7 +196,7 @@
       }};
     const studio=activities.mount(ui),school=lessons.mount(ui,studio.sound);
     const theatre=window.PrincessTheatre.mount(ui,studio.sound);
-    ui.readingChanged=theatre.readingChanged;
+    ui.readingChanged=reading=>{music.setVoice(Boolean(reading));theatre.readingChanged(reading);};
     const controller=kind=>tales[kind]?theatre:primer.games[kind]?school:book.games[kind]?studio:null;
     function say(message) { feedback.textContent=message; speak(message); }
     async function refreshArt() {
@@ -294,6 +294,9 @@
     }
     function render(focusPrompt=false) {
       dialog.dataset.view=view; dialog.dataset.game=round?.kind||'';
+      const listening=Boolean(round && (round.kind==='music'||book.poems[round.kind]||tales[round.kind]));
+      music.setListening(listening);
+      byId('outing-music').hidden=listening;
       const page=tales[round?.kind]?.pages[round.step];
       if(!round?.acting)delete field.dataset.actionScene;
       field.dataset.pose=view==='play'&&page?page.pose:'';
@@ -394,7 +397,7 @@
     byId('break-dialog').addEventListener('garden-rest',studio.stop);
     dialog.addEventListener('close',()=>{
       if(dialog.open)return;
-      studio.stop();artRequest++;round=null;view='menu';avatarKey='';avatarUrl='';
+      studio.stop();music.setListening(false);artRequest++;round=null;view='menu';avatarKey='';avatarUrl='';
       byId('outing-princess').removeAttribute('src');byId('outing-background').removeAttribute('src');
       targets.replaceChildren();byId('outing-props').replaceChildren();controls.replaceChildren();
       if(!document.querySelector('dialog[open]'))opener?.focus({preventScroll:true});

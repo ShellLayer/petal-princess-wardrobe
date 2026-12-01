@@ -56,7 +56,7 @@ test('all categories remain independent, removable, reversible and persistent',a
   const look=await page.evaluate(()=>JSON.parse(localStorage.getItem('petal-princess-look-v1')));
   expect(look).toEqual({dress:31,shoes:12,hair:14,headwear:22,mask:17,wings:18,accessory:12,scene:9,makeup:0,colors:{dress:0,shoes:0,hair:0,headwear:0,mask:0,wings:0,accessory:0,makeup:0}});
   await select(page,'面罩','不戴面罩');await expect(page.locator('#mask-layer > *')).toHaveCount(0);
-  await page.locator('#undo-button').click();await expect(page.locator('#mask-layer path')).not.toHaveCount(0);
+  await page.locator('#undo-button').click();await expect(page.locator('#mask-layer image').first()).toBeVisible();
   await select(page,'披帛','轻轻取下');await expect(page.locator('#shawl-front-layer > *')).toHaveCount(0);
   await page.locator('#undo-button').click();await page.reload();await ready(page);
   await expect(page.locator('#character')).toHaveAttribute('aria-label',/明·桃夭马面裙.*辽风锦童靴.*三环小高髻.*明风凤钗.*童趣戏曲面罩.*四合如意云肩.*六角宫灯/);
@@ -66,10 +66,11 @@ test('all categories remain independent, removable, reversible and persistent',a
 test('shoe alignment is verified from rendered pixels for every pair',async({page})=>{
   await page.goto('/');await ready(page);
   const results=await page.evaluate(async()=>{
-    const D=window.PrincessData,R=window.PrincessRenderer,look={...D.defaultLook};const sources=await R.forPhoto(look);
+    const D=window.PrincessData,R=window.PrincessRenderer,look={...D.defaultLook};
     const canvas=document.createElement('canvas');canvas.width=362;canvas.height=724;const c=canvas.getContext('2d',{willReadFrequently:true});const result=[];
     for(let shoe=0;shoe<D.shoes.length;shoe++){
-      const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render({...look,shoes:shoe},sources)));
+      const selected={...look,shoes:shoe};
+      const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(selected,await R.forPhoto(selected))));
       c.clearRect(0,0,362,724);c.drawImage(image,0,0);const data=c.getImageData(0,0,362,724).data;
       const bottom=(x0,x1)=>{let max=-1;for(let y=644;y<704;y++)for(let x=x0;x<x1;x++)if(data[(y*362+x)*4+3]>64)max=y;return max;};
       result.push({shoe,left:bottom(140,181),right:bottom(182,223)});
@@ -95,8 +96,15 @@ test('every garment has no baked-in feet and the shared Chinese face stays fixed
   const face=await page.locator('#avatar-layer image').getAttribute('href');
   await select(page,'衣裳','清·玉兰旗装');await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress','33');
   await expect(page.locator('#avatar-layer image')).toHaveAttribute('href',face);
-  await expect(page.locator('#character [data-foot="left"]')).toHaveAttribute('transform','translate(161 655)');
-  await expect(page.locator('#character [data-foot="right"]')).toHaveAttribute('transform','translate(201 655)');
+  const soles=await page.locator('#character [data-foot]').evaluateAll(feet=>feet.map(foot=>{
+    const sole=new DOMPoint(50,100).matrixTransform(foot.transform.baseVal.consolidate().matrix);
+    return [sole.x,sole.y];
+  }));
+  expect(soles).toHaveLength(2);
+  for(const [i,[x,y]] of soles.entries()){
+    expect(Math.abs(x-[161,201][i])).toBeLessThan(3);
+    expect(y).toBeCloseTo(682,3);
+  }
 });
 
 test('live and exported photos include all layers, save a real PNG, and restore from the album',async({page})=>{
@@ -150,6 +158,8 @@ test('keyboard, large mode, detail focus and repeated invitations work',async({p
   await page.keyboard.press('End');await expect(page.getByRole('tab',{name:'场景',exact:true})).toBeFocused();
   const before=await page.locator('.item-card').first().boundingBox();await page.locator('#size-button').click();const after=await page.locator('.item-card').first().boundingBox();expect(after.height).toBeGreaterThan(before.height);
   await tab(page,'鞋子');await page.locator('#detail-button').click();await expect(page.locator('#scene')).toHaveAttribute('data-detail','shoes');await tab(page,'面罩');await expect(page.locator('#scene')).toHaveAttribute('data-detail','face');
+  await tab(page,'小物');await expect(page.locator('#scene')).toHaveAttribute('data-detail','hand');
+  await tab(page,'披帛');await expect(page.locator('#scene')).toHaveAttribute('data-detail','shoulders');
   await page.locator('#invitation-button').click();await page.getByRole('button',{name:'去汉风春游',exact:true}).click();await expect(page.locator('#scene')).toHaveAttribute('data-detail','full');
   await page.locator('#detail-button').click();await page.locator('#invitation-button').click();await page.getByRole('button',{name:'去汉风春游',exact:true}).click();await expect(page.locator('#scene')).toHaveAttribute('data-detail','full');
   await page.locator('#parent-button').click();await page.getByLabel('安静画面',{exact:false}).check();await page.keyboard.press('Escape');await page.reload();await expect(page.locator('body')).toHaveClass(/quiet/);await expect(page.locator('body')).toHaveClass(/extra-large/);

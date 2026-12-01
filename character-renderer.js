@@ -49,6 +49,9 @@
     if (look.colors?.hair || D.hatFor?.(look.headwear)) sources.hairMask = assetFiles.headMasks[look.hair];
     if (D.gripFor?.(look.accessory)) sources.handMask = base ? assetFiles.baseHandMask : assetFiles.handMasks[look.dress];
     if (look.shoes === -1) sources.feet = assetFiles.bareFeet;
+    for (const kind of ['shoes','headwear','mask','wings','accessory']) {
+      if (look[kind] >= 0) Object.assign(sources,D.layerAssets?.(kind,look[kind],look.colors?.[kind]||0));
+    }
     return sources;
   }
   const imageTag = (source, x, y, w, h, extra = '') => `<image href="${escape(source)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
@@ -102,26 +105,41 @@
   }
   function render(look, sources = selectedSources(look)) {
     const colors=look.colors||D.defaultColors;
-    const layer = (kind, value, phase) => {const art=inner(D.renderLayer(kind,value,false,phase));return art&&colors[kind]?`<g filter="url(#color-${kind})">${art}</g>`:art;};
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art"><defs>${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${sources.handMask?`<mask id="hand-in-front" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="724">${imageTag(sources.handMask,0,0,362,724)}</mask>`:''}</defs>
+    function layer(kind,value,phase) {
+      const color=D.colorPalettes[kind]?.[colors[kind]]?.color;
+      const tint=colors[kind]&&color ? {color,filter:`url(#color-${kind})`} : null;
+      const art=inner(D.renderLayer(kind,value,false,phase,sources,tint));
+      return art&&tint&&!D.handlesLayerTint?.(kind,value) ? `<g filter="${tint.filter}">${art}</g>` : art;
+    }
+    let handMask='';
+    if(sources.handMask){
+      const fingerPath=D.handOverlapPath?.(look.accessory,look.dress);
+      const clip=fingerPath?'clip-path="url(#held-fingers)"':'';
+      const fingers=fingerPath?`<clipPath id="held-fingers"><path d="${fingerPath}"/></clipPath>`:'';
+      handMask=fingers+`<mask id="hand-in-front" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="724">${imageTag(sources.handMask,0,0,362,724,clip)}</mask>`;
+    }
+    const heldItem=layer('accessory',look.accessory);
+    const gripTransform=D.handheldTransform?.(look.accessory,look.dress);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art"><defs>${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>
       <g id="wings-layer">${layer('wings', look.wings, 'back')}</g>
       <g id="neck-layer"><path d="M158 202h46v51q-23 11-46 0Z" fill="#e8b996"/><path d="M151 625h21v33q-10 8-21 0Zm39 0h21v33q-10 8-21 0Z" fill="#e8b996"/></g>
       <g id="shoes-layer" data-baseline="${D.rig.soleY}">${look.shoes === -1 ? imageTag(sources.feet, 0, 0, 362, 724) : layer('shoes', look.shoes)}</g>
-      <g id="shoe-skin-layer">${look.shoes === -1 ? '' : inner(D.renderLayer('shoes',look.shoes,false,'skin'))}</g>
+      <g id="shoe-skin-layer">${look.shoes === -1 ? '' : inner(D.renderLayer('shoes',look.shoes,false,'skin',sources))}</g>
       <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${imageTag(sources.garment, 0, 0, 362, 724)}</g>
       <g id="shawl-front-layer">${layer('wings', look.wings, 'front')}</g>
       <g id="hair-sprite" data-hair="${look.hair}" data-color="${colors.hair||0}"><g id="avatar-layer">${imageTag(sources.avatar, 0, 0, 362, 724)}</g></g>
       <g id="makeup-layer" data-makeup="${look.makeup||0}">${layer('makeup',look.makeup||0)}</g>
       <g id="mask-layer">${layer('mask', look.mask)}</g>
       <g id="headwear-layer">${layer('headwear', look.headwear)}</g>
-      <g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}">${layer('accessory', look.accessory)}</g>
+      <g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}">${gripTransform?`<g transform="${gripTransform}">${heldItem}</g>`:heldItem}</g>
       <g id="holding-hand-layer" data-original-hand="true">${sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):''}</g>
     </svg>`;
   }
   async function prepare(look) {
     const sources=selectedSources(look);await Promise.all(Object.entries(sources).map(([key,source])=>key==='scene'?loadScene(source):loadImage(source)));
     let [garment,avatar]=await Promise.all([sources.garmentMask?recolour(sources.garment,sources.garmentMask,D.colorPalettes.dress[look.colors.dress].color,'dress'):sources.garment,sources.hairMask?recolour(sources.avatar,sources.hairMask,D.colorPalettes.hair[look.colors?.hair||0].color,'hair',D.hatFor?.(look.headwear)||{}):sources.avatar]);
-    return {garment,avatar,scene:sources.scene,...(sources.handMask?{handMask:sources.handMask}:{}),...(sources.feet?{feet:sources.feet}:{})};
+    const {garmentMask,hairMask,...prepared}=sources;
+    return {...prepared,garment,avatar};
   }
   async function forPhoto(look) {
     const sources = await prepare(look);

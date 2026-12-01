@@ -22,12 +22,77 @@ test('collars and cuffs change colour while ankle skin remains unchanged',async(
   async function pixels(look,points){const img=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(look,await R.forPhoto(look))));g.clearRect(0,0,362,724);g.drawImage(img,0,0);return points.map(([x,y])=>Array.from(g.getImageData(x,y,1,1).data));}
   const look={...D.defaultLook,headwear:0,accessory:0,colors:{...D.defaultColors}},pts=[[164,245],[202,245],[70,373],[290,373]],clothing=[];
   for(let i=6;i<48;i++){const a=await pixels({...look,dress:i},pts),b=await pixels({...look,dress:i,colors:{...look.colors,dress:4}},pts);clothing.push({dress:i,differences:a.map((v,k)=>v.slice(0,3).reduce((s,n,j)=>s+Math.abs(n-b[k][j]),0))});}
-  const skin=[];for(let i=0;i<D.shoes.length;i++){const boot=!D.renderLayer('shoes',i,false,'skin').includes('M-8-2'),points=[[161,656],[201,656]],a=await pixels({...look,shoes:i},points),b=await pixels({...look,shoes:i,colors:{...look.colors,shoes:4}},points);skin.push({shoe:i,boot,difference:Math.max(...a.flatMap((v,k)=>v.slice(0,3).map((n,j)=>Math.abs(n-b[k][j]))))});}
+  const skin=[];for(let i=0;i<D.shoes.length;i++){
+    const boot=D.shoeIsBoot(i);
+    const points=boot?[[154,652],[163,657],[197,652],[206,657]]:[[161,649],[201,649]];
+    const a=await pixels({...look,shoes:i},points),b=await pixels({...look,shoes:i,colors:{...look.colors,shoes:4}},points);
+    skin.push({shoe:i,boot,difference:Math.max(...a.flatMap((v,k)=>v.slice(0,3).map((n,j)=>Math.abs(n-b[k][j]))))});
+  }
   return{clothing,skin};
  });
  for(const row of results.clothing)expect(row.differences.filter(v=>v>12).length,JSON.stringify(row)).toBeGreaterThanOrEqual(3);
  for(const row of results.skin)if(row.boot)expect(row.difference,JSON.stringify(row)).toBeGreaterThan(5);else expect(row.difference,JSON.stringify(row)).toBeLessThanOrEqual(3);
  fs.writeFileSync(test.info().outputPath('领袖与鞋口配色.json'),JSON.stringify(results,null,2));
+});
+test('painted shoe photos dye the cloth to the swatch and preserve the soles',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
+ const report=await page.evaluate(async()=>{
+  const D=window.PrincessData,R=window.PrincessRenderer;
+  const base={...D.defaultLook,dress:-1,headwear:0,mask:0,wings:0,accessory:0};
+  const palette=D.colorPalettes.shoes;
+  const pink=palette.findIndex(swatch=>swatch.name==='桃粉');
+  const ink=palette.findIndex(swatch=>swatch.name==='墨青');
+  const target=palette[pink].color.slice(1).match(/../g).map(value=>parseInt(value,16));
+  const canvas=document.createElement('canvas');
+  canvas.width=362;canvas.height=724;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  const channels=[0,1,2];
+  async function photo(shoes,color) {
+   const look={...base,shoes,colors:{...D.defaultColors,shoes:color}};
+   const sources=await R.forPhoto(look);
+   const required=[sources.footwearTile,sources.footwearFit];
+   if(color)required.push(sources.footwearDye);
+   if(required.some(source=>!source?.startsWith('data:image/'))||(!color&&sources.footwearDye)){
+    throw new Error('Wrong embedded art for shoe '+shoes+' in colour '+color);
+   }
+   const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(look,sources)));
+   ctx.clearRect(0,0,362,724);ctx.drawImage(image,0,0);
+   return ctx.getImageData(131,657,100,25).data;
+  }
+  const items=[];
+  for(let shoe=0;shoe<D.shoes.length;shoe++){
+   const original=await photo(shoe,0),rose=await photo(shoe,pink),dark=await photo(shoe,ink);
+   let closestPink=255,changed=0,fixedSole=0,soleDifference=0;
+   for(let pixel=0;pixel<original.length;pixel+=4){
+    if(original[pixel+3]<245)continue;
+    const row=Math.floor(pixel/4/100);
+    if(row<22){
+     const difference=Math.max(...channels.map(ch=>Math.abs(rose[pixel+ch]-dark[pixel+ch])));
+     if(difference>30){
+      changed++;
+      closestPink=Math.min(closestPink,Math.max(...channels.map(ch=>Math.abs(rose[pixel+ch]-target[ch]))));
+     }
+    }else if(row===24){
+     fixedSole++;
+     for(const current of [rose,dark]){
+      soleDifference=Math.max(soleDifference,...channels.map(ch=>Math.abs(current[pixel+ch]-original[pixel+ch])));
+     }
+    }
+   }
+   items.push({shoe,changed,closestPink,fixedSole,soleDifference});
+  }
+  const barefoot=R.sources({...base,shoes:-1,colors:D.defaultColors});
+  return {items,barefootArt:Object.keys(barefoot).filter(key=>key.startsWith('footwear'))};
+ });
+ expect(report.barefootArt).toEqual([]);
+ for(const row of report.items){
+  expect(row.changed,JSON.stringify(row)).toBeGreaterThan(120);
+  expect(row.closestPink,JSON.stringify(row)).toBeLessThanOrEqual(12);
+  expect(row.fixedSole,JSON.stringify(row)).toBeGreaterThan(5);
+  expect(row.soleDifference,JSON.stringify(row)).toBeLessThanOrEqual(1);
+ }
+ fs.writeFileSync(test.info().outputPath('鞋面染色与原色鞋底.json'),JSON.stringify(report.items,null,2));
 });
 test('fan handles sit behind the original hand and hats contain tall hairstyles',async({page})=>{
  await page.goto('/');await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');

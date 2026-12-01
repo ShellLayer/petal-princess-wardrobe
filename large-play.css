@@ -77,6 +77,8 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
 .scene[data-detail=face] .character { transform: translateX(-50%) scale(1.7); transform-origin: 50% 17%; }
 .scene[data-detail=shoes] .character { transform: translateX(-50%) scale(2.4); transform-origin: 50% 98%; }
 .scene[data-detail=outfit] .character { transform: translateX(-50%) scale(1.2); transform-origin: 50% 60%; }
+.scene[data-detail=hand] .character { transform: translateX(-50%) scale(1.8); transform-origin: 94% 56%; }
+.scene[data-detail=shoulders] .character { transform: translateX(-50%) scale(1.55); transform-origin: 50% 37%; }
 .scene:not([data-detail=full]) .character { animation: none; }
 .stage-caption { font-size: 14px; margin-top: 17px; letter-spacing: .4px; color: #9f8570; }
 .stage-caption svg { width: 18px; height: 18px; }
