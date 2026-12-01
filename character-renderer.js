@@ -112,7 +112,7 @@
     function layer(kind,value,phase) {
       const color=D.colorPalettes[kind]?.[colors[kind]]?.color;
       const tint=colors[kind]&&color ? {color,filter:`url(#color-${kind})`} : null;
-      const art=inner(D.renderLayer(kind,value,false,phase,sources,tint));
+      const art=inner(D.renderLayer(kind,value,false,phase,sources,tint,look));
       return art&&tint&&!D.handlesLayerTint?.(kind,value) ? `<g filter="${tint.filter}">${art}</g>` : art;
     }
     let handMask='';
@@ -123,7 +123,7 @@
       handMask=fingers+`<mask id="hand-in-front" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="724">${imageTag(sources.handMask,0,0,362,724,clip)}</mask>`;
     }
     const heldItem=layer('accessory',look.accessory);
-    const gripTransform=D.handheldTransform?.(look.accessory,look.dress);
+    const gripTransform=D.handheldTransform?.(look.accessory,look.dress,rig?.arms.right.wrist);
     const neck='<path d="M158 202h46v51q-23 11-46 0Z" fill="#e8b996"/>';
     const ankles=[151,190].map(x=>'<path d="M'+x+' 625h21v33q-10 8-21 0Z" fill="#e8b996"/>');
     let shoes=look.shoes === -1 ? imageTag(sources.feet,0,0,362,724) : layer('shoes',look.shoes);
@@ -132,19 +132,20 @@
       shoes=`<defs><clipPath id="posed-foot-0"><rect width="181" height="724"/></clipPath><clipPath id="posed-foot-1"><rect x="181" width="181" height="724"/></clipPath><g id="posed-feet-pair">${shoes}</g></defs>${halves}`;
     }
     const layers=`
-      <g id="wings-layer">${transform(rig?.trunk,layer('wings',look.wings,'back'))}</g>
+      <g id="wings-layer">${transform(look.wings>5?null:rig?.trunk,layer('wings',look.wings,'back'))}</g>
       <g id="neck-layer">${transform(rig?.trunk,neck)}${ankles.map((a,i)=>transform(rig?.feet[i],a)).join('')}</g>
       <g id="shoes-layer" data-baseline="${D.rig.soleY}">${shoes}</g>
       <g id="shoe-skin-layer">${look.shoes === -1 ? '' : inner(D.renderLayer('shoes',look.shoes,false,'skin',sources))}</g>
       <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${sources.posedGarment?imageTag(sources.posedGarment,-P.pad,0,362+P.pad*2,724):imageTag(sources.garment,0,0,362,724)}</g>
-      <g id="shawl-front-layer">${transform(rig?.trunk,layer('wings',look.wings,'front'))}</g>
+      <g id="shawl-front-layer">${layer('wings',look.wings,'front')}</g>
       ${rig?`<g transform="${P.matrix(rig.head)}">`:''}
+      <g id="headwear-back-layer">${layer('headwear',look.headwear,'back')}</g>
       <g id="hair-sprite" data-hair="${look.hair}" data-color="${colors.hair||0}"><g id="avatar-layer">${imageTag(sources.avatar, 0, 0, 362, 724)}</g></g>
       <g id="makeup-layer" data-makeup="${look.makeup||0}">${layer('makeup',look.makeup||0)}</g>
       <g id="mask-layer">${layer('mask', look.mask)}</g>
-      <g id="headwear-layer">${layer('headwear', look.headwear)}</g>
+      <g id="headwear-layer">${layer('headwear', look.headwear,'front')}</g>
       ${rig?'</g>':''}
-      <g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}">${transform(rig?.arms.right.wrist,gripTransform?`<g transform="${gripTransform}">${heldItem}</g>`:heldItem)}</g>
+      <g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}">${gripTransform?`<g transform="${gripTransform}">${heldItem}</g>`:heldItem}</g>
       <g id="holding-hand-layer" data-original-hand="true">${transform(rig?.arms.right.wrist,sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):'')}</g>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art" data-pose="${rig?.id||'stand'}"><defs>${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>${transform(rig?.fit,layers)}</svg>`;
   }
@@ -153,11 +154,13 @@
     let [garment,avatar]=await Promise.all([sources.garmentMask?recolour(sources.garment,sources.garmentMask,D.colorPalettes.dress[look.colors.dress].color,'dress'):sources.garment,sources.hairMask?recolour(sources.avatar,sources.hairMask,D.colorPalettes.hair[look.colors?.hair||0].color,'hair',D.hatFor?.(look.headwear)||{}):sources.avatar]);
     const {garmentMask,hairMask,...prepared}=sources;
     const result={...prepared,garment,avatar};
-    if(P.articulated(look)){
-      const handSource=look.dress===-1?assetFiles.baseHandMask:assetFiles.handMasks[look.dress];
-      result.posedGarment=await P.garment(look,garment,handSource,loadImage);
-    }
-    return result;
+    const handSource=look.dress===-1?assetFiles.baseHandMask:assetFiles.handMasks[look.dress];
+    const [posedGarment,silks]=await Promise.all([
+      P.articulated(look)?P.garment(look,garment,handSource,loadImage):null,
+      look.wings>5?window.PrincessShoulderwear.prepare(look,sources.paintedShoulderwear,sources.paintedShoulderwearDye,loadImage):null
+    ]);
+    if(posedGarment)result.posedGarment=posedGarment;
+    return Object.assign(result,silks);
   }
   async function forPhoto(look) {
     const sources = await prepare(look);

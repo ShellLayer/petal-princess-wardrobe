@@ -84,6 +84,11 @@
   function renderView(){
     const focus={shoes:'shoes',hair:'face',headwear:'face',mask:'face',makeup:'face',accessory:'hand',wings:'shoulders'};
     $('scene').dataset.detail=detailView?(focus[category]||'outfit'):'full';
+    if(detailView&&category==='accessory'){
+      const palm=P.hand(look);
+      $('character').style.setProperty('--held-x',Math.min(96,100*palm.x/362)+'%');
+      $('character').style.setProperty('--held-y',100*palm.y/724+'%');
+    }
     $('detail-button').setAttribute('aria-pressed',String(detailView));$('detail-button').innerHTML=`${D.icon(detailView?'collapse':'zoom')}<span>${detailView?'看全身':'放大看看'}</span>`;
     $('pose-button').setAttribute('aria-description','当前动作是'+P.moves.find(({id})=>id===look.pose).name);
   }

@@ -61,12 +61,18 @@ test('wardrobe, photos and palette share all 174 registered adornments within th
           missing.push([kind,i]);continue;
         }
         sources.add(url);
-        const photo=await R.forPhoto({...D.defaultLook,[kind]:i});
+        const look={...D.defaultLook,[kind]:i};
+        const photo=await R.forPhoto(look);
         if(!Object.entries(D.layerAssets(kind,i)).every(([key])=>photo[key].startsWith('data:image/'))){
           missing.push([kind,i,'photo']);
         }
         if(kind!=='wings'&&kind!=='accessory')continue;
         let xml=D.renderLayer(kind,i,false,undefined,photo);
+        if(kind==='wings'){
+          const parts=['back','front'].map(phase=>D.renderLayer(kind,i,false,phase,photo,null,look)
+            .replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''));
+          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724">'+parts.join('')+'</svg>';
+        }
         // Dress 14 places the original right hand furthest to the right.
         // Apply its normal worn transform before looking for cropped pixels.
         const frame=kind==='accessory'&&D.handheldTransform(i,14);

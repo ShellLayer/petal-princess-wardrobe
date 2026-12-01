@@ -4,8 +4,7 @@
   const previous=window.PrincessData;
   const layout=window.PrincessAdornmentLayout;
   const files=(window.PRINCESS_ASSETS||window.PrincessAssetFiles)?.adornmentPieces;
-  const fans=new Set([6,7,8,9,10,30,31,42,48]);
-  const hanging=new Set([11,12,13,21,26,29,32,33,36,41,44,45,46,49,50,51]);
+  const fit=window.PrincessWearableFit;
   // Register to the crease between the original thumb and fingers on each
   // garment. Index zero is the base outfit, then follow the saved dress IDs.
   const handOffsets=[
@@ -17,10 +16,6 @@
     [-4,-2],[5,-1],[4,-2]
   ];
   const offsetFor=dress=>handOffsets[dress+1]||[0,0];
-  const heldAgainstPalm=new Set([22,28,37]);
-  // The decorative end stays visible while the fastening disappears into hair.
-  const horizontalPins=new Set([6,7,8,9,12,13,14,15,22,23,27,30,31,34,35,37,43,45,48,51]);
-  const combs=new Set([32,39,42,49]);
   const slot={
     headwear:'paintedHeadwear',mask:'paintedMask',
     wings:'paintedShoulderwear',accessory:'paintedProp'
@@ -36,21 +31,18 @@
     return !!(files&&rowFor(kind,index))||!!previous.handlesLayerTint?.(kind,index);
   }
   function gripFor(index){
-    if(heldAgainstPalm.has(index))return {type:'cradle',x:314,y:400};
-    return previous.gripFor(index);
+    return fit.grip(index);
   }
-  function handheldTransform(index,dress){
+  function handheldTransform(index,dress,wrist){
     if(!files||!rowFor('accessory',index))return previous.handheldTransform?.(index,dress);
-    const [dx,dy]=offsetFor(dress);
-    const cx=fans.has(index)?316:314,cy=fans.has(index)?406:hanging.has(index)?408:400;
-    const edge=window.PrincessAdornmentRightEdges[index];
-    const scale=edge>cx ? Math.min(1,(359-dx-cx)/(edge-cx)) : 1;
-    const shift=dx||dy ? `translate(${dx} ${dy})` : '';
-    return scale<1 ? `${shift} translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})` : shift;
+    return window.PrincessPoses.matrix(fit.propMount(index,dress,wrist).matrix);
   }
   function handOverlapPath(index,dress){
-    if(!files||!fans.has(index))return previous.handOverlapPath?.(index,dress);
+    if(!files||!gripFor(index))return previous.handOverlapPath?.(index,dress);
     const [dx,dy]=offsetFor(dress);
+    if(fit.cradle(index)){
+      return `M${311+dx} ${409+dy}q5 3 9 2t10 5l12 8v15h-28Z`;
+    }
     // Keep the original thumb and curled fingertips above the fan. The shaft
     // passes in front of the cuff and the proximal palm before disappearing
     // along the existing crease. The player's original hand supplies the edge.
@@ -60,10 +52,24 @@
     const [x,y,w,h]=rect;
     return `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${attributes}/>`;
   };
-  // The outer ends of long scarves fall behind the forearms. The collar and
-  // central panels fall over the bodice. Two disjoint clips preserve gauze alpha.
-  const shoulderFront='M0 0H362V335H276L260 422 252 724H110L102 422 86 335H0Z';
-  function renderLayer(kind,index,thumbnail=false,phase,sources,tint){
+  function wornHead(index,hair,phase,art,id){
+    let defs='',pieces='';
+    fit.headMounts(index,hair).forEach(({box,matrix,depth,cut},i)=>{
+      const [x,y,w,h]=box,f=x+w*cut,t=y+h*cut;
+      if(depth==='all'&&phase==='back')return;
+      const full=`M${x} ${y}h${w}v${h}h${-w}Z`;
+      let rear='';
+      if(depth==='shaft')rear=`M${x} ${y}H${f}V${y+h}H${x}Z`;
+      if(depth==='teeth')rear=`M${x} ${t}Q${x+w*.5} ${t+h*.17} ${x+w} ${t}V${y+h}H${x}Z`;
+      if(depth==='circlet')rear=`M${x} ${y}h${w}v${h*.14}Q${x+w*.52} ${y+h*.65} ${x} ${y+h*.18}Z`;
+      const region=phase==='back'?rear:phase==='front'?full+' '+rear:full;
+      const clip=id+'-'+i;
+      defs+=`<clipPath id="${clip}"><path clip-rule="evenodd" d="${region}"/></clipPath>`;
+      pieces+=`<g transform="${window.PrincessPoses.matrix(matrix)}"><g clip-path="url(#${clip})">${art}</g></g>`;
+    });
+    return pieces?`<defs>${defs}</defs>${pieces}`:'';
+  }
+  function renderLayer(kind,index,thumbnail=false,phase,sources,tint,look){
     const row=rowFor(kind,index);
     if(!row||!files)return previous.renderLayer(kind,index,thumbnail,phase,sources,tint);
     const [source,...rect]=row,name=slot[kind];
@@ -76,28 +82,28 @@
       defs+=`<mask id="${id}-dye" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}" mask-type="alpha">${picture(maskURL,rect)}</mask>`;
       art+=`<g mask="url(#${id}-dye)">${picture(artURL,rect,`filter="${tint.filter}"`)}</g>`;
     }
-    if(!thumbnail&&kind==='accessory'&&fans.has(index))art=`<g transform="rotate(-13 314 400)">${art}</g>`;
-    if(!thumbnail&&kind==='accessory'&&(index===14||index===34))art=`<g transform="rotate(-16 314 400)">${art}</g>`;
-    if(!thumbnail&&kind==='headwear'&&(horizontalPins.has(index)||index===44||combs.has(index))){
-      const horizontal=horizontalPins.has(index);
-      const gradient=horizontal?'x1="0%" y1="0%" x2="100%" y2="0%"':'x1="0%" y1="100%" x2="0%" y2="0%"';
-      const start=horizontal ? .38 : index===44 ? .31 : .17;
-      defs+=`<linearGradient id="${id}-fade" ${gradient}><stop offset="${start}" stop-color="white" stop-opacity="0"/><stop offset="${start+.14}" stop-color="white"/></linearGradient><mask id="${id}-fastener" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}" mask-type="alpha"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-fade)"/></mask>`;
-      art=`<g mask="url(#${id}-fastener)">${art}</g>`;
+    if(!thumbnail&&kind==='headwear'){
+      art=wornHead(index,look?.hair??previous.defaultLook.hair,phase,art,id);
+      if(!art)return '';
     }
     if(!thumbnail&&kind==='wings'&&phase){
-      if(index<=5){
-        if(phase==='front')return '';
-      }else{
-        const region=phase==='front'?shoulderFront:'M0 0H362V724H0Z '+shoulderFront;
-        defs+=`<clipPath id="${id}-sides"><path clip-rule="evenodd" d="${region}"/></clipPath>`;
-        art=`<g clip-path="url(#${id}-sides)">${art}</g>`;
-        if(phase==='front'){
-          // The rear lip of a collar disappears behind the child's neck.
-          const neck='M161 212a20 16.5 0 1 0 40 0a20 16.5 0 1 0-40 0';
-          defs+=`<clipPath id="${id}-neck"><path clip-rule="evenodd" d="M0 0H362V724H0Z ${neck}Z"/></clipPath>`;
-          art=`<g clip-path="url(#${id}-neck)">${art}</g>`;
-        }
+      if(index<=5&&phase==='front')return '';
+      if(index>5){
+        const fitted=phase==='front'?sources?.wornSilkFront:sources?.wornSilkBack;
+        if(!fitted)return '';
+        const pad=window.PrincessPoses.pad;
+        art=picture(fitted,[-pad,0,362+2*pad,724]);defs='';
+      }
+    }
+    if(!thumbnail&&kind==='accessory'){
+      // An open folding fan's pivot is in the blade. Its two short guard
+      // sticks continue past the pivot, between the thumb and fingertips.
+      if([9,10,31].includes(index)){
+        const cx=x+w*.506;
+        art=`<path d="M${cx-2} ${y+h*.88}l1 ${h*.36} 3.2 .1 -.3 ${-h*.36}Z" fill="#9d6638" stroke="#795735" stroke-width=".8"/><path d="M${cx+.3} ${y+h*.94}l.8 ${h*.28}" fill="none" stroke="#e8c686" stroke-width="1.2"/>${art}`;
+      }
+      if(index===27){
+        art=`<path d="M${x+w*.50} ${y+h*.32}Q${x+w*.42} ${y+h*.80} ${x+w*.52} ${y+h*1.23}" fill="none" stroke="#8e7359" stroke-width="1.6"/>${art}`;
       }
     }
     const margin=Math.max(w,h)*.055;

@@ -40,8 +40,8 @@
       feet:defaults.map((base,i)=>values(from.feet?.[i],to.feet?.[i],base))
     };
   }
-  const articulated=look=>normalize(look.pose)!=='stand'||!!look._poseFrom;
-  const fans=new Set([6,7,8,9,10,30,31,42,48]);
+  const wear=window.PrincessWearableFit;
+  const articulated=look=>normalize(look.pose)!=='stand'||!!look._poseFrom||wear.cradle(look.accessory);
   const grip=(look,side)=>{
     const [dx,dy]=window.PrincessData.handOffsetFor(look.dress);
     return [side==='left'?47-dx:315+dx,405+dy];
@@ -58,7 +58,11 @@
     const arms={};
     for(const side of ['left','right']){
       const right=side==='right',shoulderX=right?241:121,elbowX=right?279:83;
-      const [upper,fore]=m[side]||[0,0];
+      let [upper,fore]=m[side]||[0,0];
+      if(right&&wear.cradle(look.accessory)){
+        upper+=8;
+        fore+=Math.max(0,58-fore*.63);
+      }
       const shoulder=around(shoulderX,254,upper);
       const wrist=times(trunk,times(shoulder,around(elbowX,327,fore-upper)));
       arms[side]={wrist,map(x,y){
@@ -109,17 +113,15 @@
         const [,x,y,w,h]=row;
         for(const xx of [x,x+w])for(const yy of [y,y+h])bounds.push(point(matrix,xx,yy));
       }
-      rectangularBounds(window.PrincessAdornmentLayout?.headwear?.[look.headwear],head);
-      rectangularBounds(window.PrincessAdornmentLayout?.wings?.[look.wings],trunk);
-      const row=window.PrincessAdornmentLayout?.accessory?.[look.accessory];
-      if(row){
-        const [,x,y,w,h]=row;
-        const gripAdjustment=window.PrincessData.handheldTransform(look.accessory,look.dress);
-        const slide=gripAdjustment?.match(/^translate\(([-.\d]+) ([-.\d]+)\)/);
-        const local=around(314,400,fans.has(look.accessory)?-13:[14,34].includes(look.accessory)?-16:0);
-        const transform=times(arms.right.wrist,times(around(0,0,0,slide?+slide[1]:0,slide?+slide[2]:0),local));
-        for(const xx of [x,x+w])for(const yy of [y,y+h])bounds.push(point(transform,xx,yy));
+      for(const piece of wear.headMounts(look.headwear,look.hair)){
+        for(const p of piece.bounds)bounds.push(point(head,...p));
       }
+      if(look.wings>5){
+        const silk=window.PrincessShoulderwear.geometry(look.wings,look.dress,{arms,body,cloth});
+        for(const v of [.25,.48,.66,.84,.97])for(const u of [.06,.22,.78,.94])bounds.push(silk.posed(u,v));
+      }else rectangularBounds(window.PrincessAdornmentLayout.wings[look.wings],trunk);
+      const prop=wear.propMount(look.accessory,look.dress,arms.right.wrist);
+      if(prop)bounds.push(...prop.bounds);
       for(const side of ['left','right']){
         const sign=side==='left'?-1:1;
         for(const y of [283,322,351,380,403,425]){
@@ -222,7 +224,7 @@
     return skirt;
   }
   async function garment(look,source,handSource,load){
-    const key=[look.dress,look.pose,look.colors?.dress||0,look._poseFrom||'',look._poseT||0].join('/');
+    const key=[look.dress,look.pose,look.colors?.dress||0,look._poseFrom||'',look._poseT||0,wear.cradle(look.accessory)].join('/');
     if(garmentCache.has(key))return garmentCache.get(key);
     const [img,handMask]=await Promise.all([load(source),load(handSource)]);
     const r=skeleton(look),out=canvas();out.width=W+2*pad;
@@ -252,5 +254,5 @@
     }
     return save(garmentCache,key,out.toDataURL('image/png'),7);
   }
-  window.PrincessPoses=Object.freeze({moves,normalize,articulated,skeleton,hand,garment,matrix,pad});
+  window.PrincessPoses=Object.freeze({moves,normalize,articulated,skeleton,hand,garment,matrix,pad,paintMesh});
 })();
