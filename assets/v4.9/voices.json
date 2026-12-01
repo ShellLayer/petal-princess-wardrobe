@@ -1,0 +1,3636 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "primer/count-start": {
+      "text": "每片荷叶点一下，一起慢慢数吧。",
+      "input": "每片荷叶点一下，一起慢慢数吧。",
+      "sha256": "8a6b73b9779b2957aa743893c2606d85cd07b13f94e324b94d5a55f867832797"
+    },
+    "primer/count-help": {
+      "text": "看看圆点，哪一组和荷叶一样多？",
+      "input": "看看圆点，哪一组和荷叶一样多。",
+      "sha256": "71f4400b70f3981f1fb2616e5f075f8ffbd00dc781b2bef12aa50a27237f80d4"
+    },
+    "primer/share-start": {
+      "text": "给小兔分桃吧。点一个空盘子，放一颗桃。",
+      "input": "给小兔分桃吧。点一个空盘子，放一颗桃。",
+      "sha256": "3b3d0daf5c5b5b80b1875c04e667844e2dbbb7083fa2a47f900870e9d2b1decb"
+    },
+    "primer/share-full": {
+      "text": "这只小兔已经有桃子啦。找一找空盘子。",
+      "input": "这只小兔已经有桃子啦。找一找空盘子。",
+      "sha256": "679e60b625e257c06c79b9e919a2e5d252432126309fb6da04feb2d2147d0145"
+    },
+    "primer/share-done": {
+      "text": "每只小兔都有桃子啦！",
+      "input": "每只小兔都有桃子啦。",
+      "sha256": "8992b31d62229a0746bfd4900bb1b9f0fb8301d2f391a4a11e121230757bef9c"
+    },
+    "primer/size-big": {
+      "text": "仔细看看，点最大的一个。",
+      "input": "仔细看看，点最大的一个。",
+      "sha256": "8c965cf5dcff493b1882ae17275cc7c30874fc4df9df648667f7e4f563bd0c20"
+    },
+    "primer/size-small": {
+      "text": "仔细看看，点最小的一个。",
+      "input": "仔细看看，点最小的一个。",
+      "sha256": "70103c54a59b68504a7977e99a5da95a7962cfbe3ec65bee19d592a399016dad"
+    },
+    "primer/picture-help": {
+      "text": "看一看亮起来的图画，再试一次。",
+      "input": "看一看亮起来的图画，再试一次。",
+      "sha256": "d83f08f167a5647657832aec14b69c4ed3b35a1b1357ddb01762546c5cda335a"
+    },
+    "primer/seal-help": {
+      "text": "看看字样，找出一样的字。",
+      "input": "看看字样，找出一样的字。",
+      "sha256": "99a0d398ebf6c17bb3c9f9d65402b2fbb5707277dfaaf0612e27308e097200ad"
+    },
+    "primer/shape-help": {
+      "text": "看看木片的边，再看看花窗里的轮廓。",
+      "input": "看看木片的边，再看看花窗里的轮廓。",
+      "sha256": "78b77b4ea1e1bc6bf94ccf9379dfaea8678042889986d1c0df2c966dbd1e017f"
+    },
+    "primer/size-help": {
+      "text": "从底边往上看，再比一比。",
+      "input": "从底边往上看，再比一比。",
+      "sha256": "6ae3ee216237845602bb659c5d0a7d41e34ac4de813dab9665c69638cbd558e9"
+    },
+    "primer/number-1": {
+      "text": "第一片。",
+      "input": "第一片。",
+      "sha256": "799377e41b995b0a70c019919e738ae93d352cba0dbcd5af0ca3300ac65a3897"
+    },
+    "primer/total-1": {
+      "text": "一共有一片荷叶。找找一样多的点点。",
+      "input": "一共有一片荷叶。找找一样多的点点。",
+      "sha256": "05b5c8d27c1f5d0017133f7d190c613b362c6267c82cdb88a50a3dc7140b8433"
+    },
+    "primer/number-2": {
+      "text": "第二片。",
+      "input": "第二片。",
+      "sha256": "5bf216dd8786388bb39a5ce791d000a1909ab6f243bf0a37a1b8dd235fe3e4f6"
+    },
+    "primer/total-2": {
+      "text": "一共有两片荷叶。找找一样多的点点。",
+      "input": "一共有两片荷叶。找找一样多的点点。",
+      "sha256": "8daa077edd68f9caab7c05c45fb70df32792e61f98a89b35396dadf3996ed225"
+    },
+    "primer/number-3": {
+      "text": "第三片。",
+      "input": "第三片。",
+      "sha256": "b1d93363385efecaf24ca3dde0f0befacb6c2df112fcbe762ff35fd50b732978"
+    },
+    "primer/total-3": {
+      "text": "一共有三片荷叶。找找一样多的点点。",
+      "input": "一共有三片荷叶。找找一样多的点点。",
+      "sha256": "11426affee8ed00de563dc5f2dee01738bb17610b20601d6ed2ae5a57ca86f46"
+    },
+    "primer/number-4": {
+      "text": "第四片。",
+      "input": "第四片。",
+      "sha256": "b23439f2e44a5b419d2476727287c6f2a5c1ae61dba811fe67833fddb9ae95d4"
+    },
+    "primer/total-4": {
+      "text": "一共有四片荷叶。找找一样多的点点。",
+      "input": "一共有四片荷叶。找找一样多的点点。",
+      "sha256": "063dc42d4714d920f31a8b60b65ab3414f884ba94023877c1cfcd4d71c6cb298"
+    },
+    "primer/number-5": {
+      "text": "第五片。",
+      "input": "第五片。",
+      "sha256": "518cf53f0e21b7012f846a925389242d69c487ca8d552ab439203c3a33313ac6"
+    },
+    "primer/total-5": {
+      "text": "一共有五片荷叶。找找一样多的点点。",
+      "input": "一共有五片荷叶。找找一样多的点点。",
+      "sha256": "87ffa0b3fcd0e9606ff3a7ed5778f9c97067b7b3cd201473e346801ad7fdeaeb"
+    },
+    "primer/shape-circle": {
+      "text": "找一块圆形的木片。",
+      "input": "找一块圆形的木片。",
+      "sha256": "c6f6b5c9471811d6b7f3df268c9af9b7b45a053c4ea0d6b92b6f6647a0650db2"
+    },
+    "primer/shape-square": {
+      "text": "找一块正方形的木片。",
+      "input": "找一块正方形的木片。",
+      "sha256": "8827e73416250ef014690778abc4e2761a6bd5cd3faf864046c131369343b338"
+    },
+    "primer/shape-triangle": {
+      "text": "找一块三角形的木片。",
+      "input": "找一块三角形的木片。",
+      "sha256": "404eecefdee7dc79ce9d2808800c3dd41e1a47451383a00c468576ea169a559c"
+    },
+    "primer/word-sun": {
+      "text": "日，日出的日。",
+      "input": "日，日出的日。",
+      "sha256": "fe4ed9ea479849be5050b6ea360c5f45f3bbc0f9f497ea4c970b584596312091"
+    },
+    "primer/find-sun": {
+      "text": "日，日出的日。找找太阳的图画。",
+      "input": "日，日出的日。找找太阳的图画。",
+      "sha256": "e7714d69c72509086ef0117779c60022ba6821bf5b1276a05c3b0cfab2618cd2"
+    },
+    "primer/stamp-sun": {
+      "text": "画上是太阳。找出“日”字，盖在画上。",
+      "input": "画上是太阳。找出日字，盖在画上。",
+      "sha256": "fe5b40e6d3d1e9b40a469ddbf9429c68463a26ba00155d7190a29b85de8b4940"
+    },
+    "primer/page-sun": {
+      "text": "一轮红日照着花园。",
+      "input": "一轮红日照着花园。",
+      "sha256": "141a5d46103a84077687f27cf189479782ceddf20cedb50e70651b8b1777a5c5"
+    },
+    "primer/word-moon": {
+      "text": "月，月亮的月。",
+      "input": "月，月亮的月。",
+      "sha256": "041116dd9e47fc89fd92c1612d56a3c9e5903b06ba651d787f1f7c035abaaf84"
+    },
+    "primer/find-moon": {
+      "text": "月，月亮的月。找找月亮的图画。",
+      "input": "月，月亮的月。找找月亮的图画。",
+      "sha256": "3030de52c99df5de08959380d053c136b8c72356cdde64dba125c7a246b0af92"
+    },
+    "primer/stamp-moon": {
+      "text": "画上是月亮。找出“月”字，盖在画上。",
+      "input": "画上是月亮。找出月字，盖在画上。",
+      "sha256": "32993420bfffb4991510e88f21c611d30cca709bd188e53f9a2d185be2986432"
+    },
+    "primer/page-moon": {
+      "text": "弯弯的月亮挂在天边。",
+      "input": "弯弯的月亮挂在天边。",
+      "sha256": "c37dfe98389b8950b04fb37d91d26860322ae4f95f72193844c49bd86ef0e956"
+    },
+    "primer/word-mountain": {
+      "text": "山，青山的山。",
+      "input": "山，青山的山。",
+      "sha256": "bfa009dcded9cba66fcefe8d6590630bcc74e3292b75c579e360061b372f1a27"
+    },
+    "primer/find-mountain": {
+      "text": "山，青山的山。找找青山的图画。",
+      "input": "听一听，山，青山的山。找找青山的图画。",
+      "sha256": "cc7146c58c3d1f77748b3b740c4480823cbe00b5ba1f58063500ca83d607f61a"
+    },
+    "primer/stamp-mountain": {
+      "text": "画上是青山。找出“山”字，盖在画上。",
+      "input": "画上是青山。找出山字，盖在画上。",
+      "sha256": "f9d42c53f44ee706d93145eb24411c0b3194a1f6e0f5f68f74f509b3411667e0"
+    },
+    "primer/page-mountain": {
+      "text": "远处有一座青山。",
+      "input": "远处有一座青山。",
+      "sha256": "fb5f4c3ce89047db33feff729e8e35782ef3c1991b4707ff7e3cc8531cd78877"
+    },
+    "primer/word-water": {
+      "text": "水，清水的水。",
+      "input": "水，清水的水。",
+      "sha256": "a20ed1d6860f184e1bbe3ced4b49298b9a8f74afe5b3a41b13422dfc477c6e5d"
+    },
+    "primer/find-water": {
+      "text": "水，清水的水。找找清水的图画。",
+      "input": "水，清水的水。找找清水的图画。",
+      "sha256": "bb28394a934b291623cdbf8b9bd385860bf02b6d8ed64ca61c7beb88536d2927"
+    },
+    "primer/stamp-water": {
+      "text": "画上是清水。找出“水”字，盖在画上。",
+      "input": "画上是清水。找出水字，盖在画上。",
+      "sha256": "fcd1d623af5f15d05cf69bb280470fd97acbeb885e0dcb6d5bc13e459760d519"
+    },
+    "primer/page-water": {
+      "text": "池水泛起小小的波纹。",
+      "input": "池水泛起小小的波纹。",
+      "sha256": "4efa201831e1f65ddfc2bb1c484ea65d6b001300348537f4b96771941b738f10"
+    },
+    "primer/word-flower": {
+      "text": "花，荷花的花。",
+      "input": "花，荷花的花。",
+      "sha256": "b5a4bfcb570d391bebae56bd3b504b605448da3b890a0d90cad742804b0965f9"
+    },
+    "primer/find-flower": {
+      "text": "花，荷花的花。找找荷花的图画。",
+      "input": "花，荷花的花。找找荷花的图画。",
+      "sha256": "09bccc9e7a898e15b392617b6f8e620b82ce554d671c78efe6cd4526ba855dfe"
+    },
+    "primer/stamp-flower": {
+      "text": "画上是荷花。找出“花”字，盖在画上。",
+      "input": "听一听，画上是荷花。找出花字，盖在画上。",
+      "sha256": "4986f5fa40c51277c44d5fc6a9df3053564a0cbe01670d858a89f4fa8a5c36f0"
+    },
+    "primer/page-flower": {
+      "text": "一朵荷花开了。",
+      "input": "一朵荷花开了。",
+      "sha256": "9694233888d615f70e58c456462ccca62d45ad424139295c9a83eaacc1d607d3"
+    },
+    "primer/word-bird": {
+      "text": "鸟，小鸟的鸟。",
+      "input": "鸟，小鸟的鸟。",
+      "sha256": "cbdf30ccdad09a975a3bebe7d1ed4430ce2739358cf6b499f5a0b2358ef468ad"
+    },
+    "primer/find-bird": {
+      "text": "鸟，小鸟的鸟。找找小鸟的图画。",
+      "input": "鸟，小鸟的鸟。找找小鸟的图画。",
+      "sha256": "89925d3d8c2766ad00a76576d470c94194f852f6cd0a64a3c897f533256889da"
+    },
+    "primer/stamp-bird": {
+      "text": "画上是小鸟。找出“鸟”字，盖在画上。",
+      "input": "画上是小鸟。找出鸟字，盖在画上。",
+      "sha256": "f142a6daa40785c21c385ccb6a4313f53242e0706cb88a36a87bcf92718d30a5"
+    },
+    "primer/page-bird": {
+      "text": "小鸟在枝头唱歌。",
+      "input": "小鸟在枝头唱歌。",
+      "sha256": "4991650f72d090e4383a436ad99b12e5abf62de8f22b430ab235cfe049d5ab20"
+    },
+    "primer/word-fish": {
+      "text": "鱼，小鱼的鱼。",
+      "input": "鱼，小鱼的鱼。",
+      "sha256": "bd512b71145f928ac2a0b22625dc8a2c38e8aa637f650ca5a6c572c64264c7d8"
+    },
+    "primer/find-fish": {
+      "text": "鱼，小鱼的鱼。找找小鱼的图画。",
+      "input": "鱼，小鱼的鱼。找找小鱼的图画。",
+      "sha256": "b7d6f6f659835d111c8eab05b1a15e7a3513cfb19d4c2b958938322862183c46"
+    },
+    "primer/stamp-fish": {
+      "text": "画上是小鱼。找出“鱼”字，盖在画上。",
+      "input": "画上是小鱼。找出鱼字，盖在画上。",
+      "sha256": "d6501595be13bfa9266bba591c65c54ecdcfe4fd5eb56884d13840698821a82d"
+    },
+    "primer/page-fish": {
+      "text": "小鱼在池塘里游。",
+      "input": "小鱼在池塘里游。",
+      "sha256": "0e7d843aba96fac8f18a1e85c1c4184772662a89ea90329c8600639c4022388a"
+    },
+    "primer/word-leaf": {
+      "text": "叶，树叶的叶。",
+      "input": "叶，树叶的叶。",
+      "sha256": "2d16a2a8d0d6670b1963de27ca66e1cce864ce55d9836f72ce6587ed7f5ae33a"
+    },
+    "primer/find-leaf": {
+      "text": "叶，树叶的叶。找找树叶的图画。",
+      "input": "叶，树叶的叶。找找树叶的图画。",
+      "sha256": "09d1374abcae01ad58c870b9dca9af4d13363b8c440d3537d5291d19a57c95ba"
+    },
+    "primer/stamp-leaf": {
+      "text": "画上是树叶。找出“叶”字，盖在画上。",
+      "input": "画上是树叶。哪个字念叶？找出来，盖在画上。",
+      "sha256": "400b444524796d956ab7225dc8b5cae427e32371dd65091b82cd8a0235aa9fa9"
+    },
+    "primer/page-leaf": {
+      "text": "一片绿叶随风摇。",
+      "input": "一片绿叶随风摇。",
+      "sha256": "3e733b4cf98a5765f37a7a11ce90119a41edb984c2247a0cd27e5693a279b456"
+    },
+    "primer/word-tree": {
+      "text": "木，树木的木。",
+      "input": "木，树木的木。",
+      "sha256": "e569adbf2bbfbb639129c0b57e3380d1564d7bda1107379e1fbd25fef2d6c3db"
+    },
+    "primer/find-tree": {
+      "text": "木，树木的木。找找树木的图画。",
+      "input": "木，树木的木。找找树木的图画。",
+      "sha256": "df05631352a7f5f6d011298325c5892be7ff40accaef304d0616c60d3143e2ef"
+    },
+    "primer/stamp-tree": {
+      "text": "画上是树木。找出“木”字，盖在画上。",
+      "input": "画上是树木。找出木字，盖在画上。",
+      "sha256": "84fdbff8800799c403a462204b2d3fcf8ad53b609a50961e5f8547d3f304f348"
+    },
+    "primer/page-tree": {
+      "text": "树木长出新叶。",
+      "input": "树木长出新叶。",
+      "sha256": "60859a67b31b5906136135333c17a285a009540d09d93b70e0d0f28f4b2a1188"
+    },
+    "primer/word-fire": {
+      "text": "火，火焰的火。",
+      "input": "火，火焰的火。",
+      "sha256": "93c9f8b61ebf1c219429b7c47d06763f5f79f05a2cfa7af43b757ecf3e517381"
+    },
+    "primer/find-fire": {
+      "text": "火，火焰的火。找找火焰的图画。",
+      "input": "火，火焰的火。找找火焰的图画。",
+      "sha256": "ef4e488194f6c0985e91ce01fdef3356b0819d6bd32d06cb931006165e83d235"
+    },
+    "primer/stamp-fire": {
+      "text": "画上是火焰。找出“火”字，盖在画上。",
+      "input": "画上是火焰。找出火字，盖在画上。",
+      "sha256": "074c0e2fd26c50398b4c4fdf09be2e5588eb822100e14ceac6d1f41536c73c2e"
+    },
+    "primer/page-fire": {
+      "text": "火苗轻轻跳。",
+      "input": "火苗轻轻跳。",
+      "sha256": "bab55c3ed05a0448e7537b5bf6efb3d262a1606d4a85c8bbe530a29899b69770"
+    },
+    "primer/word-person": {
+      "text": "人，一个人的人。",
+      "input": "听一听，人，一个人的人。",
+      "sha256": "14a810e850512a2fa4416f73f5c065c7b1ad812f985c44f2edda2f0ac258398c"
+    },
+    "primer/find-person": {
+      "text": "人，一个人的人。找找人的图画。",
+      "input": "人，一个人的人。找找人的图画。",
+      "sha256": "65b671c72893a7d6945881b34efba726bf752f8aefb18aa47a15dd6319ea5b88"
+    },
+    "primer/stamp-person": {
+      "text": "画上是人。找出“人”字，盖在画上。",
+      "input": "画上是人。找出人字，盖在画上。",
+      "sha256": "6d0851e16424c74c13e83167ea3cef771706a9748224792f82643f4d133955bd"
+    },
+    "primer/page-person": {
+      "text": "一个人走来了。",
+      "input": "一个人走来了。",
+      "sha256": "6b5385dbd867df423fa6c2e98d8b2eea9aa5cb700c70b78ecddfda11ffe64693"
+    },
+    "primer/word-mouth": {
+      "text": "口，张开口的口。",
+      "input": "口，张开口的口。",
+      "sha256": "da1346f8f143fd594869d35b4e683159dc7f7fd227b08d8187caa0deab6f2f7f"
+    },
+    "primer/find-mouth": {
+      "text": "口，张开口的口。找找嘴巴的图画。",
+      "input": "口，张开口的口。找找嘴巴的图画。",
+      "sha256": "caf419c60638f5d65e34b9b86873f1b5139708a061ad1cff70d823da19f94f7e"
+    },
+    "primer/stamp-mouth": {
+      "text": "画上是嘴巴。找出“口”字，盖在画上。",
+      "input": "画上是嘴巴。找出口字，盖在画上。",
+      "sha256": "85f86a98c55b491e9ba1aec6a62b494422afe2bbba01f715fa97b83a94d35ae5"
+    },
+    "primer/page-mouth": {
+      "text": "张开小口喝水。",
+      "input": "张开小口喝水。",
+      "sha256": "e8d1005c36c57c64796420ac913062bb32c5a26d6bb8826ab4d8a7390da9df18"
+    },
+    "primer/word-eye": {
+      "text": "目，目光的目。",
+      "input": "目，目光的目。",
+      "sha256": "e411eb97d88dde31d16047632e8ea9bedd22ca139dcd411e9f29e8d43651d2a8"
+    },
+    "primer/find-eye": {
+      "text": "目，目光的目。找找眼睛的图画。",
+      "input": "目，目光的目。找找眼睛的图画。",
+      "sha256": "dc6eb52d3379f240e961002717e13ea93b540a96eb714ed08789b293fc08c85d"
+    },
+    "primer/stamp-eye": {
+      "text": "画上是眼睛。找出“目”字，盖在画上。",
+      "input": "画上是眼睛。找出目字，盖在画上。",
+      "sha256": "6ee067c729459cc902f88ed696fffbe75c56748e1cfad00b1855ff5c5367ca85"
+    },
+    "primer/page-eye": {
+      "text": "目光跟着小鸟走。",
+      "input": "目光跟着小鸟走。",
+      "sha256": "94bc32b071e4fddfae3d61b79b87220b621209f63203a81f395a23ab303d5f78"
+    },
+    "primer/word-ear": {
+      "text": "耳，耳朵的耳。",
+      "input": "耳，耳朵的耳。",
+      "sha256": "aa255a6454f31f49af241e1a98733725b840f2af3714a043bb3675f43376f5b2"
+    },
+    "primer/find-ear": {
+      "text": "耳，耳朵的耳。找找耳朵的图画。",
+      "input": "耳，耳朵的耳。找找耳朵的图画。",
+      "sha256": "efff1039bdbc634f8925e108d32950439b490a17a45c5d72854a9295d24c57b4"
+    },
+    "primer/stamp-ear": {
+      "text": "画上是耳朵。找出“耳”字，盖在画上。",
+      "input": "画上是耳朵。找出耳字，盖在画上。",
+      "sha256": "057e835b1884b7da083da6441c55fd294b441aa1826221d62c7b54cced15ba23"
+    },
+    "primer/page-ear": {
+      "text": "小耳朵听见了。",
+      "input": "小耳朵听见了。",
+      "sha256": "2b77045d015a69ce06cac769e0c4a1bcd0d8c122623bf539630c84a2eccea8b8"
+    },
+    "primer/word-ox": {
+      "text": "牛，小牛的牛。",
+      "input": "牛，小牛的牛。",
+      "sha256": "eb67b50f305b362246b2071b3de93c9cb080ce9f0d28368d5c2eb42b732cb128"
+    },
+    "primer/find-ox": {
+      "text": "牛，小牛的牛。找找牛的图画。",
+      "input": "牛，小牛的牛。找找牛的图画。",
+      "sha256": "f4655a03e45bfb533f5050aeb418d89b2ff62c933135b12c9e471e531c3b26df"
+    },
+    "primer/stamp-ox": {
+      "text": "画上是牛。找出“牛”字，盖在画上。",
+      "input": "画上是牛。找出牛字，盖在画上。",
+      "sha256": "647cb6ea04346b0e7c4b135f6990d23160affb019e7e00504da5ea4d8cd6dc52"
+    },
+    "primer/page-ox": {
+      "text": "牛在河边吃草。",
+      "input": "牛在河边吃草。",
+      "sha256": "eba37060171a3fdb04727e8f4ee560b81d9d70d2ef0cc53fa3defbc0330246c0"
+    },
+    "primer/word-sheep": {
+      "text": "羊，小羊的羊。",
+      "input": "羊，小羊的羊。",
+      "sha256": "5f710fb4bbcf80fdba8ebefc3e987496e1cfa72f0e3744477d9e600d9c6c0f41"
+    },
+    "primer/find-sheep": {
+      "text": "羊，小羊的羊。找找羊的图画。",
+      "input": "羊，小羊的羊。找找羊的图画。",
+      "sha256": "da55ac426530065097cd63b640c63a1268eb8a601a7a13fabb37a5d74a599953"
+    },
+    "primer/stamp-sheep": {
+      "text": "画上是羊。找出“羊”字，盖在画上。",
+      "input": "画上是羊。找出羊字，盖在画上。",
+      "sha256": "88109041cc2f7fc037897077bddf53b3a22e0ab2ae3e0e3aaa41d282ff495651"
+    },
+    "primer/page-sheep": {
+      "text": "羊低头吃青草。",
+      "input": "羊低头吃青草。",
+      "sha256": "d6b240dabd0cfd78e05f5bfa0209ce8532473f355152d86fcc8631e9d27f0df0"
+    },
+    "primer/word-horse": {
+      "text": "马，小马的马。",
+      "input": "马，小马的马。",
+      "sha256": "efb79b020e27bf6b720d9dbf463c36253289e093674625ee619a1e012b808c4c"
+    },
+    "primer/find-horse": {
+      "text": "马，小马的马。找找马的图画。",
+      "input": "马，小马的马。找找马的图画。",
+      "sha256": "c8d79c6be338c4ea8b5eba30a26f0cd49c3981a4ae6a013b8351ef56c8acaa1f"
+    },
+    "primer/stamp-horse": {
+      "text": "画上是马。找出“马”字，盖在画上。",
+      "input": "画上是马。找出马字，盖在画上。",
+      "sha256": "a6ec146289e40ec5e1d5afb2f6f2202cad16e40548fca0f78fb8b2479b40ec96"
+    },
+    "primer/page-horse": {
+      "text": "小马慢慢走。",
+      "input": "小马慢慢走。",
+      "sha256": "72854df68a6c5881edcab9c1c43e383e37b04e7cbb276f62a3487aa3cc3d7ae9"
+    },
+    "primer/word-turtle": {
+      "text": "龟，乌龟的龟。",
+      "input": "龟，乌龟的龟。",
+      "sha256": "26b7e747e5e162baa7d132c5424f0469eefbd954b3dc0436734cff700289ab5a"
+    },
+    "primer/find-turtle": {
+      "text": "龟，乌龟的龟。找找乌龟的图画。",
+      "input": "龟，乌龟的龟。找找乌龟的图画。",
+      "sha256": "d13d7387aa41fcc12443aed6bfc7f5c8b32f4ef5245021da33b20788f32badc2"
+    },
+    "primer/stamp-turtle": {
+      "text": "画上是乌龟。找出“龟”字，盖在画上。",
+      "input": "画上是乌龟。找出龟字，盖在画上。",
+      "sha256": "354958c37cf1d47b8fbb13a5a20d1317959c49667049ec1a72cbb4f354e4075b"
+    },
+    "primer/page-turtle": {
+      "text": "乌龟伸出头。",
+      "input": "乌龟伸出头。",
+      "sha256": "ff02a78b0a8326bea3b9655529e02ec54163c8e8d8446f3f5e9ffa4c9f3b921b"
+    },
+    "primer/word-boat": {
+      "text": "舟，一叶小舟的舟。",
+      "input": "舟，一叶小舟的舟。",
+      "sha256": "249212748542f43037d1d8e948c5f67a1d510edd45425f6aeb3aa7417e4c2f48"
+    },
+    "primer/find-boat": {
+      "text": "舟，一叶小舟的舟。找找小舟的图画。",
+      "input": "舟，一叶小舟的舟。找找小舟的图画。",
+      "sha256": "0f67aa8c4937b18cbb612a99c44fba42cc885e0de26333e82e236c7a0b3a5a85"
+    },
+    "primer/stamp-boat": {
+      "text": "画上是小舟。找出“舟”字，盖在画上。",
+      "input": "听一听，画上是小舟。找出舟字，盖在画上。",
+      "sha256": "161c7852ae8bdad103c3e5df3e452c8926a58be3942857b9998c95d51fcc9d44"
+    },
+    "primer/page-boat": {
+      "text": "小舟漂在水上。",
+      "input": "小舟漂在水上。",
+      "sha256": "01bbc25d387d5a92d96016ffc9fbea91eddad405aa610e38fa2b178c60fc1fa9"
+    },
+    "primer/word-gate": {
+      "text": "门，木门的门。",
+      "input": "门，木门的门。",
+      "sha256": "dd0ffd0ec562d241bbe3b4c29deb54cba88615365020a9f424f7d44b381526f2"
+    },
+    "primer/find-gate": {
+      "text": "门，木门的门。找找木门的图画。",
+      "input": "门，木门的门。找找木门的图画。",
+      "sha256": "1bd5af12bfb2697a305e4542021f2412717802b7000990d3b17902b21f652ec1"
+    },
+    "primer/stamp-gate": {
+      "text": "画上是木门。找出“门”字，盖在画上。",
+      "input": "画上是木门。找出门字，盖在画上。",
+      "sha256": "c93af74dbe10529705a23471b2b3be6e496b420ecff8416a8bd744bb859fc6b2"
+    },
+    "primer/page-gate": {
+      "text": "木门轻轻开。",
+      "input": "木门轻轻开。",
+      "sha256": "d3c20a8d2750f1eb9c6f4bb77b2b0b4ff6180189b38b94918a82a0efeeb2ed5a"
+    },
+    "primer/word-rain": {
+      "text": "雨，雨滴的雨。",
+      "input": "雨，雨滴的雨。",
+      "sha256": "4968490d2d69aeb92064b998ead24a494dbd7ab4ee83d6386547fa1ea231e6ce"
+    },
+    "primer/find-rain": {
+      "text": "雨，雨滴的雨。找找雨滴的图画。",
+      "input": "雨，雨滴的雨。找找雨滴的图画。",
+      "sha256": "b2d18abc011d3d7b4f762cbaf9421d960f659fe0699ad449bbaa6678534a6045"
+    },
+    "primer/stamp-rain": {
+      "text": "画上是雨滴。找出“雨”字，盖在画上。",
+      "input": "画上是雨滴。找出雨字，盖在画上。",
+      "sha256": "c9a0c0f277fe73f3e41cbb0456eab3b703259e6c49853bc007d26a230920da88"
+    },
+    "primer/page-rain": {
+      "text": "细雨落下来。",
+      "input": "细雨落下来。",
+      "sha256": "6798d366be682c782722cf7a1039fe4bfc84b71706fa3897eb0763cdc0112029"
+    },
+    "primer/word-rabbit": {
+      "text": "兔，小兔的兔。",
+      "input": "兔，小兔的兔。",
+      "sha256": "e57088adf59989a2cd57ca39e4067039922e35beceabca873e7dc71e6c018283"
+    },
+    "primer/find-rabbit": {
+      "text": "兔，小兔的兔。找找小兔的图画。",
+      "input": "兔，小兔的兔。找找小兔的图画。",
+      "sha256": "bb952e9f994836ee2a54db993ab4710ae6d297c3e2f5d34d17713f7fe7133cc6"
+    },
+    "primer/stamp-rabbit": {
+      "text": "画上是小兔。找出“兔”字，盖在画上。",
+      "input": "画上是小兔。哪个字念兔？找出来，盖在画上。",
+      "sha256": "fd887f4959b76c1e9b762ff46227a32f83added2744fe08324f879f7430e9e67"
+    },
+    "primer/page-rabbit": {
+      "text": "小兔竖起耳朵。",
+      "input": "小兔竖起耳朵。",
+      "sha256": "d9b9b7787c1a9eac5c47fdab460b64684740574a0f8dbe9d57f879de56bb2503"
+    },
+    "primer/word-bamboo": {
+      "text": "竹，竹子的竹。",
+      "input": "竹，竹子的竹。",
+      "sha256": "c56ad1f147f5bceaa8311bb1ed85ee5eedc0a750efd7368b63fab805058f632c"
+    },
+    "primer/find-bamboo": {
+      "text": "竹，竹子的竹。找找竹子的图画。",
+      "input": "竹，竹子的竹。找找竹子的图画。",
+      "sha256": "ff4be446d662930352d51191b70994a3ef6d68d385a25bfaecb6114a5c04f561"
+    },
+    "primer/stamp-bamboo": {
+      "text": "画上是竹子。找出“竹”字，盖在画上。",
+      "input": "画上是竹子。哪个字念竹？找出来，盖在画上。",
+      "sha256": "154406a0893cf479c1311bc2b60cd215dca7272b93fe85d3f4f73c17511482a1"
+    },
+    "primer/page-bamboo": {
+      "text": "竹叶沙沙响。",
+      "input": "竹叶沙沙响。",
+      "sha256": "2cca2b1ff79cf941e93fbd9812689ae9c466b73fb95787f7882bfd9fdd74204c"
+    },
+    "primer/word-cart": {
+      "text": "车，木车的车。",
+      "input": "车，木车的车。",
+      "sha256": "e1d2a5fe6a7b7b8c8aade59b11ad3742f3f7830a3c4cca4e5c285337ac5af8db"
+    },
+    "primer/find-cart": {
+      "text": "车，木车的车。找找木车的图画。",
+      "input": "车，木车的车。找找木车的图画。",
+      "sha256": "289ebcd95071fc1f161adf9bf9b53fe083e70fc83ff2b54d97a8af1f9107338c"
+    },
+    "primer/stamp-cart": {
+      "text": "画上是木车。找出“车”字，盖在画上。",
+      "input": "画上是木车。哪个字念车？找出来，盖在画上。",
+      "sha256": "24bbccc2daff65f393af8f533a30f80ecde8f9a51895fe66dfe062dfd70aa75a"
+    },
+    "primer/page-cart": {
+      "text": "木车的轮子转呀转。",
+      "input": "木车的轮子转呀转。",
+      "sha256": "4f329e4e94605b3846971cc3e9296495a7528489a6ef91978fb7357ad0b6f479"
+    },
+    "primer/word-hand": {
+      "text": "手，小手的手。",
+      "input": "手，小手的手。",
+      "sha256": "a8586384a3a69e8756b6d395241d75f689afacf6240a41fd898b0ea93664e64f"
+    },
+    "primer/find-hand": {
+      "text": "手，小手的手。找找小手的图画。",
+      "input": "手，小手的手。找找小手的图画。",
+      "sha256": "d8ad9aa5ce11b376ee78c994255c8e7301007d0f385c3fba2db73375e930a3a0"
+    },
+    "primer/stamp-hand": {
+      "text": "画上是小手。找出“手”字，盖在画上。",
+      "input": "画上是小手。找出手字，盖在画上。",
+      "sha256": "2816d70f21b6955465ba14723aee4b51e48527462a92df89a8367c9795d1271c"
+    },
+    "primer/page-hand": {
+      "text": "小手轻轻拍一拍。",
+      "input": "小手轻轻拍一拍。",
+      "sha256": "59eb6713a32a5599c453cfb2c399b920645dec86a98b66ab831373367ae2611c"
+    },
+    "primer/word-foot": {
+      "text": "足，赤足的足。",
+      "input": "足，赤足的足。",
+      "sha256": "c542667da40fbd5cd8032a35ac825d8dd4fb5cba62912ed7cdd3cce115c7d076"
+    },
+    "primer/find-foot": {
+      "text": "足，赤足的足。找找小脚的图画。",
+      "input": "足，赤足的足。找找小脚的图画。",
+      "sha256": "27452eaa2fc07997a590063b4fe4ff5b0e819657cabcebfbde04dba5fe13bd42"
+    },
+    "primer/stamp-foot": {
+      "text": "画上是小脚。找出“足”字，盖在画上。",
+      "input": "画上是小脚。找出足字，盖在画上。",
+      "sha256": "f4947a3b3d34ff2e362d2239bbf375e6e9ec6db529e49632d806d27d20098ce7"
+    },
+    "primer/page-foot": {
+      "text": "赤足踩在软软的沙上。",
+      "input": "赤足踩在软软的沙上。",
+      "sha256": "8fe8d3385a67430182529fdae1647d1c4097c36597684ad27e2a331e2535f4c3"
+    },
+    "primer/word-grain": {
+      "text": "禾，禾苗的禾。",
+      "input": "禾，禾苗的禾。",
+      "sha256": "4e99510657f5be302c323f94be500908346929e6e3103cd66af860ecd486dd15"
+    },
+    "primer/find-grain": {
+      "text": "禾，禾苗的禾。找找禾苗的图画。",
+      "input": "禾，禾苗的禾。找找禾苗的图画。",
+      "sha256": "75ae3a8ba27f41b39d1de5898b17b89040711d0fb5d76ec1ae4d32537f9dccf9"
+    },
+    "primer/stamp-grain": {
+      "text": "画上是禾苗。找出“禾”字，盖在画上。",
+      "input": "画上是禾苗。找出禾字，盖在画上。",
+      "sha256": "619aad21da0f5a3176546790419ed4bf3f1085d64a480354eb0a48111d984a23"
+    },
+    "primer/page-grain": {
+      "text": "田里的禾苗长高了。",
+      "input": "田里的禾苗长高了。",
+      "sha256": "a77e02ce74ce28219c607d1d33d8c9a6227568b1d5f5790f0d70f70e80765378"
+    },
+    "primer/word-field": {
+      "text": "田，稻田的田。",
+      "input": "田，稻田的田。",
+      "sha256": "f731afea39ffdcbdb1d96142690d3d91b1e9d658c07b5fbe87cc9b4b60d4a0a1"
+    },
+    "primer/find-field": {
+      "text": "田，稻田的田。找找稻田的图画。",
+      "input": "田，稻田的田。找找稻田的图画。",
+      "sha256": "8ed971843e6b97364a89b57da827d1c012ce9fc8eb49dfd3a2f759b758d3ed79"
+    },
+    "primer/stamp-field": {
+      "text": "画上是稻田。找出“田”字，盖在画上。",
+      "input": "画上是稻田。找出田字，盖在画上。",
+      "sha256": "70cc082786fdcbeaf9f89f51ff197e89af7feb355b3fc0bdd5c11e7116d698e3"
+    },
+    "primer/page-field": {
+      "text": "田里种着绿油油的秧苗。",
+      "input": "田里种着绿油油的秧苗。",
+      "sha256": "348ea2197926b4eced771095e3c2877a61e982b4ef269c97febf5f2d0d8910e6"
+    },
+    "primer/word-rice": {
+      "text": "米，米饭的米。",
+      "input": "米，米饭的米。",
+      "sha256": "f5bacf8cb4c1edbadd2c5c218f91c031102a38c0482bae840af35975c4c9de46"
+    },
+    "primer/find-rice": {
+      "text": "米，米饭的米。找找米饭的图画。",
+      "input": "米，米饭的米。找找米饭的图画。",
+      "sha256": "641320d0cd20299c1157c33bdefcaca0028ce2e59cafe9ad33f76f6fe566ed3b"
+    },
+    "primer/stamp-rice": {
+      "text": "画上是米饭。找出“米”字，盖在画上。",
+      "input": "听一听，画上是米饭。找出米字，盖在画上。",
+      "sha256": "84d10f406e6022eecb4c4e35109fe313c44069f23359f796e036bd1625aad907"
+    },
+    "primer/page-rice": {
+      "text": "碗里盛着白米饭。",
+      "input": "听一听，碗里盛着白米饭。",
+      "sha256": "36056e0bab334cca50d9703f37de7797e24aa53dbc698a227fa362edf5345ad8"
+    },
+    "primer/word-stone": {
+      "text": "石，石头的石。",
+      "input": "石，石头的石。",
+      "sha256": "f7b395de2752607796295264e92abf1b401f55a85b5aa3c15e2635f37a96c861"
+    },
+    "primer/find-stone": {
+      "text": "石，石头的石。找找石头的图画。",
+      "input": "石，石头的石。找找石头的图画。",
+      "sha256": "608e88523f9cf289f2a8be48b087d4ebb2873973da17ba785a2d603af3957e75"
+    },
+    "primer/stamp-stone": {
+      "text": "画上是石头。找出“石”字，盖在画上。",
+      "input": "画上是石头。找出石字，盖在画上。",
+      "sha256": "f5aca3278b994329efe0bf91683e32faeca4e654a13e7ea22b19adfbc9c20e7a"
+    },
+    "primer/page-stone": {
+      "text": "石头躺在小河边。",
+      "input": "石头躺在小河边。",
+      "sha256": "e9af2a2e582de4b91995565e2416a493f1a9c581763a88dffc9d726a2c150ba3"
+    },
+    "primer/story-0": {
+      "text": "抬头看看，天上有什么？选一张图吧。",
+      "input": "抬头看看，天上有什么？选一张图吧。",
+      "sha256": "19fabe7c1b56b839eb062451b5c34e94b4a5ed90f88291762178d5ef391b527f"
+    },
+    "primer/story-1": {
+      "text": "向前走走，你看见什么？选一张图吧。",
+      "input": "向前走走，你看见什么？选一张图吧。",
+      "sha256": "46b7b21705b721ef53cbad41dc2e3ed19e6c01b7c21319553ca76029e085cbc8"
+    },
+    "primer/story-2": {
+      "text": "来到池边，你想画什么？选一张图吧。",
+      "input": "来到池边，你想画什么？选一张图吧。",
+      "sha256": "9f7d7d581c06ee018573d05a908d248382afb0a4092dfeaf9314207635876caf"
+    },
+    "primer/origin-tree": {
+      "text": "木。往上看是树枝，往下看是树根。",
+      "input": "木。往上看是树枝，往下看是树根。",
+      "sha256": "669d95cb74fa9bded7da3c40c8ee48c8a08c660e86baf11accdd4737adf39695"
+    },
+    "primer/seal-note-tree": {
+      "text": "小篆。正中是树干。上面的树枝和下面的树根都弯了。",
+      "input": "小篆。正中是树干。上面的树枝和下面的树根都弯了。",
+      "sha256": "9a720f28cd1486410e1e0df17deaaa5128be08f25ec505b5251f26d5481cebd4"
+    },
+    "primer/origin-bamboo": {
+      "text": "竹。看看两边垂下来的竹叶。",
+      "input": "竹。看看两边垂下来的竹叶。",
+      "sha256": "83205e09b0baa59d091d22e2033a545969def2bcf484d46859c7663aec70e7b5"
+    },
+    "primer/seal-note-bamboo": {
+      "text": "小篆。两枝竹子排在一起，竹叶往下垂。",
+      "input": "听一听，小篆。两枝竹子排在一起，竹叶往下垂。",
+      "sha256": "4d7f7d8eb7ce121b01325d73c00856d6209ee867011cf5193dfc286f8761d668"
+    },
+    "primer/origin-boat": {
+      "text": "舟。看看长长的船身，中间还隔成了小格。",
+      "input": "舟。看看长长的船身，中间还隔成了小格。",
+      "sha256": "ed17ab50cf4601f2160361111cc89ea0015395cf4314def14192d128c1d11977"
+    },
+    "primer/seal-note-boat": {
+      "text": "小篆。船身竖起来了。看看中间的横线。",
+      "input": "小篆。船身竖起来了。看看中间的横线。",
+      "sha256": "aad6e25d2e8c7660869e83dc47c14b988d45a3a1a00faf17400932eec27e13bf"
+    },
+    "primer/origin-gate": {
+      "text": "门。左一扇，右一扇，两扇门合在一起。",
+      "input": "门。左一扇，右一扇，两扇门合在一起。",
+      "sha256": "d2c32e6541d8764e361626ec6031323cfc4d4f0288488f688762ec9c365d4990"
+    },
+    "primer/seal-note-gate": {
+      "text": "小篆。左边一扇，右边一扇。门里面各有一条短线。",
+      "input": "小篆。左边一扇，右边一扇。门里面各有一条短线。",
+      "sha256": "934c4071eafbc23b75edb2cba421cf305f058ac87722aa7818b31773a707f89a"
+    },
+    "primer/origin-cart": {
+      "text": "车。找找圆圆的车轮，车轴把轮子连起来。",
+      "input": "车。找找圆圆的车轮，车轴把轮子连起来。",
+      "sha256": "a0b021bd92ce243888c80aeeeed26c98eb8c3f46cee6a5afb11ac79ab42d3959"
+    },
+    "primer/seal-note-cart": {
+      "text": "小篆。顺着中间的长线找找，车轮和车身画到了一起。",
+      "input": "小篆。顺着中间的长线找找，车轮和车身画到了一起。",
+      "sha256": "9f8bd3ca064d39b14e645a334d93451d064377d692c82f4f6506049d7cf9b5dd"
+    },
+    "primer/origin-sun": {
+      "text": "日。看看太阳的轮廓，里面还有一笔。",
+      "input": "日。看看太阳的轮廓，里面还有一笔。",
+      "sha256": "5379d3a77f36cb6b1e9632d10f2a3622dc57169b0259482271a5bf96ee90c3fc"
+    },
+    "primer/seal-note-sun": {
+      "text": "小篆。太阳里面的短线变长了，连到了两边。",
+      "input": "小篆。太阳里面的短线变长了，连到了两边。",
+      "sha256": "3841dddfbfd1820c346ec95b4840bec8b89899f32bf105f91898d234961844ee"
+    },
+    "primer/origin-moon": {
+      "text": "月。弯弯的轮廓，像一弯月亮。",
+      "input": "月。弯弯的轮廓，像一弯月亮。",
+      "sha256": "8fec2342c7c56b66cbd59d00612fc6c169a5fc39b060e5a838c8e255320c2a86"
+    },
+    "primer/seal-note-moon": {
+      "text": "小篆。弯月竖了起来，里面能看到短短的线。",
+      "input": "小篆。弯月竖了起来，里面能看到短短的线。",
+      "sha256": "39199de13b3889d8bd9a6b308aeb5f3394fe929c1d863ddd5e9efa178ba348a9"
+    },
+    "primer/origin-mountain": {
+      "text": "山。顺着线往上看，一座座山峰连在一起。",
+      "input": "山。顺着线往上看，一座座山峰连在一起。",
+      "sha256": "b1a5d48eb0293744ad39e20afb3a766650eb66d246598411539f06435d7c02b3"
+    },
+    "primer/seal-note-mountain": {
+      "text": "小篆。三座山峰变成三条竖线，中间的最高。",
+      "input": "小篆。三座山峰变成三条竖线，中间的最高。",
+      "sha256": "c54906c554c179860f69f0bcd283c4221a1ecca767b5fae7e4f6c4bf917ad907"
+    },
+    "primer/origin-water": {
+      "text": "水。中间是弯弯的水流，两边还有水花。",
+      "input": "水。中间是弯弯的水流，两边还有水花。",
+      "sha256": "1489c3a9939e3ee54067606933ec56ba24d0d56633a77a742bae071f6f93d645"
+    },
+    "primer/seal-note-water": {
+      "text": "小篆。用手指顺着中间的长线，学水流拐个弯。",
+      "input": "小篆。手指沿着中间的长线走，像小河水一样拐个弯。",
+      "sha256": "81a0d56cb4be3af9677cb255461a1923a78bd9e9ba33ee95cd45927c94ece6a6"
+    },
+    "primer/origin-fire": {
+      "text": "火。看看中间向上冒的火苗。",
+      "input": "火。看看中间向上冒的火苗。",
+      "sha256": "105411b9854dd3875d61c23b8af1a7f5d4be75b04eef0286e9107630823fd5aa"
+    },
+    "primer/seal-note-fire": {
+      "text": "小篆。中间的火苗直直往上，两边各有一条短线。",
+      "input": "小篆。中间的火苗直直往上，两边各有一条短线。",
+      "sha256": "236c594c24dc8562c6406c7eaa470456a985bdc9a4169161cee44c6f285e3d98"
+    },
+    "primer/origin-rain": {
+      "text": "雨。上面是天，下面一滴滴的是雨。",
+      "input": "雨。上面是天，下面一滴滴的是雨。",
+      "sha256": "eea5c69fad7a2008a738b9067efb034d2f7819395b2ff55fc1ab1ac63537220b"
+    },
+    "primer/seal-note-rain": {
+      "text": "小篆。屋顶一样的线下面，雨点变成了短横。",
+      "input": "小篆。屋顶一样的线下面，雨点变成了短横。",
+      "sha256": "893d98694956906df7084bb0941634b6c9a2f396cdf0cd9b317967a296c81a0a"
+    },
+    "primer/origin-person": {
+      "text": "人。古人从侧面看人，画下了身子和垂下的手臂。",
+      "input": "人。古人从侧面看人，画下了身子和垂下的手臂。",
+      "sha256": "13ba4657a2fa785e0991596edd62252034e65b44cb81c1cab97b1232a47d2468"
+    },
+    "primer/seal-note-person": {
+      "text": "小篆。看看下面分开的两笔，再看看今天的“人”。",
+      "input": "小篆。看看下面分开的两笔，再看看今天的人。",
+      "sha256": "99efbe71f6a1758a52cea0646ca08255e87ffedd6ac5383a009219b0cb778f45"
+    },
+    "primer/origin-mouth": {
+      "text": "口。这个轮廓，像一张张开的嘴。",
+      "input": "听一听，口。这个轮廓，像一张张开的嘴。",
+      "sha256": "cd024981ee9321d2fcba7f3c36b600724b516a4df4d347aa5d07741e169403ac"
+    },
+    "primer/seal-note-mouth": {
+      "text": "小篆。下边圆圆的，像嘴巴。再看今天的“口”，拐角变方了。",
+      "input": "小篆。下边圆圆的，像嘴巴。再看今天的口，拐角变方了。",
+      "sha256": "55e8a488dac79354160f5fbc2b163227949699b4f2a6cb5955819d844244c769"
+    },
+    "primer/origin-eye": {
+      "text": "目。瞧，眼睛的轮廓里还有眼珠。",
+      "input": "目。瞧，眼睛的轮廓里还有眼珠。",
+      "sha256": "7ace8e2698fbc53d7f158745211508c841ff17bf093b2d1aaaabb7f3e0c8989f"
+    },
+    "primer/seal-note-eye": {
+      "text": "小篆。眼睛竖了起来。数一数，里面有两道横线。",
+      "input": "小篆。眼睛竖了起来。数一数，里面有两道横线。",
+      "sha256": "8f30cb25a662941687ad129e6f19455c572671f7e05e807953ae943c4fe4cc7c"
+    },
+    "primer/origin-ear": {
+      "text": "耳。顺着弯曲的线，看耳朵的外形。",
+      "input": "耳。顺着弯曲的线，看耳朵的外形。",
+      "sha256": "ac02d12c03c6a870167f22abb03b0353ac29619f3c198e14bbdcaef61e469f3c"
+    },
+    "primer/seal-note-ear": {
+      "text": "小篆。沿着耳朵的边找一找，里面多了横线。",
+      "input": "小篆。沿着耳朵的边找一找，里面多了横线。",
+      "sha256": "a1dd07ac5daad3b36a2d90514e3993c2c584c5b363f5e455b6f639e56c8473cf"
+    },
+    "primer/origin-bird": {
+      "text": "鸟。找一找小鸟的嘴、身子和尾巴。",
+      "input": "听一听，鸟。找一找小鸟的嘴、身子和尾巴。",
+      "sha256": "82d90d2c978e677bc32245269d6807c01417db5dbe946fe00579d8545cecd46d"
+    },
+    "primer/seal-note-bird": {
+      "text": "小篆。从鸟头往下看，翅膀和尾巴变成了弯弯的线。",
+      "input": "小篆。从鸟头往下看，翅膀和尾巴变成了弯弯的线。",
+      "sha256": "fa79659c81c76132da34a8a10a8228b4f1eb6bf9f10b24b44640e9290778d1c0"
+    },
+    "primer/origin-fish": {
+      "text": "鱼。从鱼头往下找，能看到鱼身和鱼尾。",
+      "input": "鱼。从鱼头往下找，能看到鱼身和鱼尾。",
+      "sha256": "1343166f5e0ea13ba76db3c9b7dc8b6affd55330767a117fa01cc9ba47336030"
+    },
+    "primer/seal-note-fish": {
+      "text": "小篆。鱼身竖着写，下面分开的线就像鱼尾。",
+      "input": "小篆。鱼身竖着写，下面分开的线就像鱼尾。",
+      "sha256": "bbf22f06cb2cbc58f748162a14ef039f983f1292afb718a0aac183be30f4ded4"
+    },
+    "primer/origin-ox": {
+      "text": "牛。古人从正面看牛，画下了牛角和牛头。",
+      "input": "牛。古人从正面看牛，画下了牛角和牛头。",
+      "sha256": "f605e3542b4c652fb3651c6f834986c7a083cc1dc04e2d363870052d5e346f44"
+    },
+    "primer/seal-note-ox": {
+      "text": "小篆。上头两道弯弯的笔画，还能看出牛角。",
+      "input": "小篆。上头两道弯弯的笔画，还能看出牛角。",
+      "sha256": "4ae62a22b1feef445e6fef78b365b0b790151afec1d756e513d7c872f7b3c607"
+    },
+    "primer/origin-sheep": {
+      "text": "羊。从正面看看，羊头上有一对弯角。",
+      "input": "羊。从正面看看，羊头上有一对弯角。",
+      "sha256": "88f36e5660144ff7f3ac1b21944dd9e70ea51af12f46ee327aaf957ec4134b61"
+    },
+    "primer/seal-note-sheep": {
+      "text": "小篆。上面是羊的两只角，往下看，多了几道横线。",
+      "input": "小篆。上面是羊的两只角，往下看，多了几道横线。",
+      "sha256": "95984662d7b2fa2f9c50b1a5ef287e59ccb8d863a988db09bfba421eb04b3ea8"
+    },
+    "primer/origin-horse": {
+      "text": "马。找一找马头、马鬃和尾巴。",
+      "input": "马。找一找马头、马鬃和尾巴。",
+      "sha256": "57fdf80a526cba3326c567ed4268f9e1f42aad860de00e54fa7f525b4d3472d4"
+    },
+    "primer/seal-note-horse": {
+      "text": "小篆。看看马头旁边，一排短线还能让人想到马鬃。",
+      "input": "小篆。看看马头旁边，一排短线还能让人想到马鬃。",
+      "sha256": "a041c0c0eb0f2470122245c77fe43b6e1f0487a11a162e4d085a0e16466d264f"
+    },
+    "primer/origin-turtle": {
+      "text": "龟。找到龟壳了吗？再找找头和尾巴。",
+      "input": "龟。找到龟壳了吗？再找找头和尾巴。",
+      "sha256": "6dda5927d2e69161e7e83dfe2d0e2a8de17ce1df4bbcc65bee021751b6189fb7"
+    },
+    "primer/seal-note-turtle": {
+      "text": "小篆。看中间的龟壳，里面有交叉的线。",
+      "input": "小篆。看中间的龟壳，里面有交叉的线。",
+      "sha256": "e22447e99810915d0e9c71f3210acc85477eb2945a165439785cae13f78bf655"
+    },
+    "primer/origin-rabbit": {
+      "text": "兔。找找兔子的长耳朵和短尾巴。",
+      "input": "兔。找找兔子的长耳朵和短尾巴。",
+      "sha256": "560d6ea815118d7b7098a3d4b63c1633d52474bbbe983b01aa22dc60fc9caf0c"
+    },
+    "primer/seal-note-rabbit": {
+      "text": "小篆。侧着身子的小兔子，耳朵和脚都变成了笔画。",
+      "input": "小篆。侧着身子的小兔子，耳朵和脚都变成了笔画。",
+      "sha256": "57604d7b1a0eae0b3ef1055a4ff071a67e978497f3fe54f3b9c5fbb869299951"
+    },
+    "primer/origin-foot": {
+      "text": "足。顺着长长的小腿往下看，下面伸出了脚趾。",
+      "input": "足。顺着长长的小腿往下看，下面伸出了脚趾。",
+      "sha256": "38820c3d7beadab3d8c648cd8628cae0074f7400ee6984f48736963e8ed54896"
+    },
+    "primer/seal-note-foot": {
+      "text": "小篆。上面的轮廓方起来了，下面还伸出一笔，像脚底。",
+      "input": "小篆。上面变得方方的，下面伸出一笔，好像脚底。",
+      "sha256": "867eea1cd30c2d34befb660ae4be5e4dbf20640c5a16b1bdf21b6a88f07c782c"
+    },
+    "primer/origin-grain": {
+      "text": "禾。看弯下来的谷穗，再顺着秆往下找根。",
+      "input": "听一听，禾。看弯下来的谷穗，再顺着秆往下找根。",
+      "sha256": "e03c4462dc8b126fb5b0562ccb73726855facda0f97d151f9310c948c11dd063"
+    },
+    "primer/seal-note-grain": {
+      "text": "小篆。上面的穗子垂向一边，下面的线条弯下来。",
+      "input": "小篆。上面的穗子垂向一边，下面的线条弯下来。",
+      "sha256": "9c13d9f6dc79ee6ee3f06997d4e52d2a7f887581d67a0c2d721c8fcca41c1a14"
+    },
+    "primer/origin-field": {
+      "text": "田。外面围了一圈，里面的线分出一块块田。",
+      "input": "田。外面围了一圈，里面的线分出一块块田。",
+      "sha256": "a750df8f488201438b992de2d70d0d3da1bb7319953435872e5eb292823b9716"
+    },
+    "primer/seal-note-field": {
+      "text": "小篆。外面的田埂变圆了，中间的两条路还是交叉的。",
+      "input": "小篆。外面的田埂变圆了，中间的两条路还是交叉的。",
+      "sha256": "2b9d5bc8d6b0bbce4bfc413621e5a58a4f3352879f91f9f111c8de6009bb5277"
+    },
+    "primer/origin-rice": {
+      "text": "米。中间一条斜线，两边的小点像一粒粒米。",
+      "input": "米。中间一条斜线，两边的小点像一粒粒米。",
+      "sha256": "1b6ab84bfc5892a93dae0a413e608887ffb35ee04391702ec117fb82df099f03"
+    },
+    "primer/seal-note-rice": {
+      "text": "小篆。中间是一横，旁边的小线一条条拉长了。",
+      "input": "小篆。中间是一横，旁边的小线一条条拉长了。",
+      "sha256": "8e21a47cd13bdbb59f5b9474e2bccb290b1f68aed969edf58e8906985752d6f5"
+    },
+    "primer/origin-stone": {
+      "text": "石。看看左边的折线，再找找右边那块石头的轮廓。",
+      "input": "石。看看左边的折线，再找找右边那块石头的轮廓。",
+      "sha256": "811736ecb0d27a8711c705688b3498f2b61ba011f783c3d54f079c053587024e"
+    },
+    "primer/seal-note-stone": {
+      "text": "小篆。左边像一个拐角，右边的轮廓围成了小方块。",
+      "input": "小篆。左边像一个拐角，右边的轮廓围成了小方块。",
+      "sha256": "5b3ec0bc80f834603ab2401c98be0e0ce7ee480550b09a70d454092adb341e8f"
+    },
+    "primer/origin-quiz": {
+      "text": "看看图画，哪一个是它的甲骨文？",
+      "input": "看看图画，哪一个是它的甲骨文。",
+      "sha256": "40570e5db35920b5334e65d7f98106438c065bc7903e9cef1203613286620a6d"
+    },
+    "primer/origin-again": {
+      "text": "看看形状，再试试看。",
+      "input": "看看形状，再试试看。",
+      "sha256": "d456997b0575f4708b8b5b3cfee1498e4b85370e44e6a1715c83311885a4980e"
+    },
+    "primer/origin-seal": {
+      "text": "这是后来的小篆。看看哪里变了。",
+      "input": "这是后来的小篆。看看哪里变了。",
+      "sha256": "8d766aea9d8f78710d159e1c234204a5d0aa8e2a3dd9c414dbc097ee15776460"
+    },
+    "primer/compare-more": {
+      "text": "从左往右，一对一地数一数。哪盘更多？",
+      "input": "听一听，从左往右，一对一地数一数。哪盘更多。",
+      "sha256": "88b6e9b2f1b1d3f0a238f4f9adc345d916dcf279eae2da66d6b0498e731676bb"
+    },
+    "primer/compare-less": {
+      "text": "一对一地比一比。哪盘更少？",
+      "input": "听一听，一对一地比一比。哪盘更少。",
+      "sha256": "f230543bab5982e1c5e2b135a00ed496aa65fd55db2425a322f342900f39d5f6"
+    },
+    "primer/compare-help": {
+      "text": "上下对齐看一看。哪一盘多出来了？",
+      "input": "上下对齐看一看。哪一盘多出来了。",
+      "sha256": "c832bafbf2be6d9b49854631a494a8b9901c7943a61c5d255223bb570271b52c"
+    },
+    "primer/school-retry": {
+      "text": "看看亮起来的那张，再试试。",
+      "input": "看看亮起来的那张，再试试。",
+      "sha256": "2232ef77fe1280b0359cf72378749a01a477b954bfe7de39b7b760a667e3fd96"
+    },
+    "primer/join-start": {
+      "text": "左边一群，右边一群。点一下，让两群小鱼游到一起。",
+      "input": "左边一群，右边一群。点一下，让两群小鱼游到一起。",
+      "sha256": "0105670302b1a14d061ac4add5e160b5f95f011f41990625842dc32b2ff7633a"
+    },
+    "primer/join-count": {
+      "text": "两群小鱼游到一起了。数一数，现在一共有几条鱼？",
+      "input": "两群小鱼游到一起了。数一数，现在一共有几条鱼。",
+      "sha256": "00f1cdf9e0a2b6889ba758515623e39b0e9dbe27472affa6c8176a612e375b26"
+    },
+    "primer/join-help": {
+      "text": "先数左边的小鱼，再接着数右边的小鱼。",
+      "input": "先数左边的小鱼，再接着数右边的小鱼。",
+      "sha256": "41a3ba99fb4bf05ab001eb62b690bb57c2be82361fab162352b63911b5b3c22e"
+    },
+    "primer/parade-1": {
+      "text": "从左边的小旗开始，点第一盏花灯。",
+      "input": "从左边的小旗开始，点第一盏花灯。",
+      "sha256": "05fcf727bf6523b883262377e7d52c50531ab288ad627952f5bc55fb09e84de0"
+    },
+    "primer/parade-2": {
+      "text": "从左边的小旗开始，点第二盏花灯。",
+      "input": "从左边的小旗开始，点第二盏花灯。",
+      "sha256": "8868f5ebe91ab149d1d2133a324e0c54a054952f2b44cb760960a2454eaab4de"
+    },
+    "primer/parade-3": {
+      "text": "从左边的小旗开始，点第三盏花灯。",
+      "input": "从左边的小旗开始，点第三盏花灯。",
+      "sha256": "d72dd2a47339dbcd7845c35feb3a7fcfb025c40582d26fb22c4eddaed39a6d0d"
+    },
+    "primer/part-grove": {
+      "text": "两个木字肩并肩，拼成树林的林。找出空着的那一块。",
+      "input": "两个木字肩并肩，拼成树林的林。找出空着的那一块。",
+      "sha256": "c434970d46cf5ba4988da326df39bd50a119c7e97e70db2f7da65231d2f844ac"
+    },
+    "primer/built-grove": {
+      "text": "林，树林的林。",
+      "input": "林，树林的林。",
+      "sha256": "d87de5364a645aff3ad10ca9f393aed2c83713ccb1622503c840002703762284"
+    },
+    "primer/part-forest": {
+      "text": "上面一个木，下面一个林，拼成森林的森。找出空着的那一块。",
+      "input": "上面一个木，下面一个林，拼成森林的森。找出空着的那一块。",
+      "sha256": "5c11b4ecee318b8baef2c2b2ef827a7a9398c6e1a2cdc89a2902ca25b420748a"
+    },
+    "primer/built-forest": {
+      "text": "森，森林的森。",
+      "input": "森，森林的森。",
+      "sha256": "a2d34ae1110fd9955a371d883168d0ac701e847e80dfe1a482292f422cb5ac8b"
+    },
+    "primer/part-bright": {
+      "text": "左边日，右边月，拼成明亮的明。找出空着的那一块。",
+      "input": "左边日，右边月，拼成明亮的明。找出空着的那一块。",
+      "sha256": "2a8198982f992c2c02b71e801fa9642250f2f89c0a22fd20405a6dd59d2187ee"
+    },
+    "primer/built-bright": {
+      "text": "明，明亮的明。",
+      "input": "明，明亮的明。",
+      "sha256": "04cd9533b92085978854e90bfb6e90ab6f0fee04f64528c9102d912d242df583"
+    },
+    "primer/part-follow": {
+      "text": "两个人字一前一后，拼成跟从的从。找出空着的那一块。",
+      "input": "两个人字一前一后，拼成跟从的从。找出空着的那一块。",
+      "sha256": "8af7b9b3d7dc6211ccd2ebea71b0655482e2334484a74533eb6c54a967ebdd9c"
+    },
+    "primer/built-follow": {
+      "text": "从，跟从的从。",
+      "input": "从，跟从的从。",
+      "sha256": "c081dd22ddb3cb2dea7bb114b3568ad0dbcf8f96b218471bd2f24f29106b7afa"
+    },
+    "primer/part-crowd": {
+      "text": "上面一个人，下面一个从，拼成众人的众。找出空着的那一块。",
+      "input": "上面一个人，下面一个从，拼成众人的众。找出空着的那一块。",
+      "sha256": "e2782c0c032019cd1fe2df455615828991cdc876667629477480a78f687f91f3"
+    },
+    "primer/built-crowd": {
+      "text": "众，众人的众。",
+      "input": "听一听，众，众人的众。",
+      "sha256": "40b2caa8721ba7b78461a076f3ecc2e459f9d7822c6b250396e217d78d5c1204"
+    },
+    "primer/part-rest": {
+      "text": "单人旁，加一个木，拼成休息的休。找出空着的那一块。",
+      "input": "单人旁，加一个木，拼成休息的休。找出空着的那一块。",
+      "sha256": "29e370ef13dcf4c92f3c7887c10316215d6eb611a0cd13098a84ae9c3eea97d1"
+    },
+    "primer/built-rest": {
+      "text": "休，休息的休。",
+      "input": "休，休息的休。",
+      "sha256": "265fae3562342ab33fd64bce88afa948c80a9bcff5c51ef03ce30c721c781343"
+    },
+    "guide/tab-dress": {
+      "text": "点一件喜欢的衣裳，穿上就出发",
+      "input": "点一件喜欢的衣裳，穿上就出发。",
+      "sha256": "29a1fcec5abe35df39769611a3cccc79f460b73d6030fefa870b8a1ee03148e5"
+    },
+    "guide/dress-0": {
+      "text": "玫瑰公主裙",
+      "input": "玫瑰公主裙。",
+      "sha256": "8d8689059da50815b11104afdaf51ce34b87e5d5efade8ec3001c41529c738ea"
+    },
+    "guide/dress-1": {
+      "text": "云朵蓝纱裙",
+      "input": "云朵蓝纱裙。",
+      "sha256": "7247ba9798b1375380289e8ba37ed762e53073a79767804341ac23976b9bf6b8"
+    },
+    "guide/dress-2": {
+      "text": "月光紫罗裙",
+      "input": "月光紫罗裙。",
+      "sha256": "8b6d03803c153f743216418278cc7f211baed1b8ba28ed963eb38c058cd0c6ff"
+    },
+    "guide/dress-3": {
+      "text": "暖阳雏菊裙",
+      "input": "暖阳雏菊裙。",
+      "sha256": "0bcd861216124c809bc99e7391b2923caa8532059238ba807d01c9c04a15dbe6"
+    },
+    "guide/dress-4": {
+      "text": "森林精灵裙",
+      "input": "森林精灵裙。",
+      "sha256": "7e1fdb70db3936da3fa0420b646b346a23132f2fa58e9c72f590245f269eab41"
+    },
+    "guide/dress-5": {
+      "text": "蜜桃蝴蝶裙",
+      "input": "蜜桃蝴蝶裙。",
+      "sha256": "c7b3b48933ac461b69fa22940bc2a3a6fba700fac7c76ad0fd140c32306ad24b"
+    },
+    "guide/dress-6": {
+      "text": "商周·云纹衣裳",
+      "input": "商周，云纹衣裳。",
+      "sha256": "6022213feeb5627e645253545c0905a86c3bdb10a237069a0585d05c1d2506cc"
+    },
+    "guide/dress-7": {
+      "text": "春秋·青黛衣裳",
+      "input": "春秋，青黛衣裳。",
+      "sha256": "055b5843d1f446a51b3f077e44cb6773ad61e82ad9d413819124118c345e70eb"
+    },
+    "guide/dress-8": {
+      "text": "战国·楚韵长衣",
+      "input": "战国，楚韵长衣。",
+      "sha256": "94814e26591160abc0b4c8601f205d47ce0e35e4d370ab175f06ed069684ac5b"
+    },
+    "guide/dress-9": {
+      "text": "秦风·玄色长袍",
+      "input": "秦风，玄色长袍。",
+      "sha256": "f5d2470496967b5d54d6132acaa6345796d450f299a2b6f7cda4328ab6c397bb"
+    },
+    "guide/dress-10": {
+      "text": "西汉·云气曲裾",
+      "input": "西汉，云气曲裾。",
+      "sha256": "a3ab0519e8ff0863ca08a20dbb8376487c05740beceb4c716dd095bbf9d4c1c4"
+    },
+    "guide/dress-11": {
+      "text": "东汉·兰芽襦裙",
+      "input": "东汉，兰芽襦裙。",
+      "sha256": "e8bc377592871f0a8a1bb93aa311700aef057f3d063e018efb6cdc329c92e3cc"
+    },
+    "guide/dress-12": {
+      "text": "三国·紫苏襦裙",
+      "input": "这件衣裳叫，三国，紫苏襦裙。",
+      "sha256": "d8aee56a048ec873cdab88730f2fb2dd1fe91e1466accbbf30706e47f433eaa6"
+    },
+    "guide/dress-13": {
+      "text": "西晋·竹影宽袖",
+      "input": "这件衣裳叫，西晋，竹影宽袖。",
+      "sha256": "4d157fdc4c6345e9566dffd9b40d7c302fb70aa03ffd591ac884fdebac7c59df"
+    },
+    "guide/dress-14": {
+      "text": "东晋·清风衣裙",
+      "input": "东晋，清风衣裙。",
+      "sha256": "198088e112aaefa7ebff8fa8defc0a1c1854e810f732cbb225520ea1a8ba0b8f"
+    },
+    "guide/dress-15": {
+      "text": "南朝·流霞杂裾",
+      "input": "南朝，流霞杂裾。",
+      "sha256": "d0d030ef42bd7047e87f04cd345a6e87fb1c171ba0f3bfa6a541b75ac569cde8"
+    },
+    "guide/dress-16": {
+      "text": "北魏·云纹袍裙",
+      "input": "北魏，云纹袍裙。",
+      "sha256": "ff53b5af115093b0404f0b48492188c67b2f9d5b84ace35b4f5057f76c9b9066"
+    },
+    "guide/dress-17": {
+      "text": "北齐·间色长裙",
+      "input": "这件衣裳叫，北齐，渐色长裙。",
+      "sha256": "f9738f197c635a74806ac9da63bf00ad6d4993a4157d115d0ad01bfe9fb2f555"
+    },
+    "guide/dress-18": {
+      "text": "隋·杏雨间色裙",
+      "input": "这件衣裳叫，隋，杏雨渐色裙。",
+      "sha256": "d385f748d67f447ef6fe63acc78216a13f38648bf74c3ec1fec65a4efdd82734"
+    },
+    "guide/dress-19": {
+      "text": "初唐·半臂春衫",
+      "input": "这件衣裳叫，初唐，半臂春衫。",
+      "sha256": "e28caa19db9661084250848e974f70390f9be74d2d3637e448293e803aa8b084"
+    },
+    "guide/dress-20": {
+      "text": "盛唐·海棠高腰裙",
+      "input": "盛唐，海棠高腰裙。",
+      "sha256": "3de889d987d60164e4f279d0f7cb5ae3608abfc90962ef14a2c1a8662077d1a5"
+    },
+    "guide/dress-21": {
+      "text": "晚唐·月白大袖",
+      "input": "晚唐，月白大袖。",
+      "sha256": "33ecbf32b14f69148f14dfb902e588a459a5240805cc0b23b444438638606a2a"
+    },
+    "guide/dress-22": {
+      "text": "五代·烟霞衣裙",
+      "input": "五代，烟霞衣裙。",
+      "sha256": "7e128e78c054fe22ec21ef8cdf5094b235fd6d0c16f0a104d5c46140ca26e9b1"
+    },
+    "guide/dress-23": {
+      "text": "敦煌·莲华舞衣",
+      "input": "敦煌，莲华舞衣。",
+      "sha256": "413ee7196dedf901ca5d555a4691aca9a329ddb25dbc52b5bf4dbbc3d4328ca5"
+    },
+    "guide/dress-24": {
+      "text": "北宋·茶青褙子",
+      "input": "北宋，茶青褙子。",
+      "sha256": "31f18345985d0236ab93e1af7de730ff72f47b2feeb9ff70515a57e2b167b0dc"
+    },
+    "guide/dress-25": {
+      "text": "南宋·桂香罗衫",
+      "input": "南宋，桂香罗衫。",
+      "sha256": "3740b6816d0154668d1b714beb0c5db5001a37556859148a8718bfef311a722b"
+    },
+    "guide/dress-26": {
+      "text": "辽·雁锦长袍",
+      "input": "辽，雁锦长袍。",
+      "sha256": "d5afcbb15d28da6ea8f29d26daf48641091704cf4173cef742c3835d2a13ca37"
+    },
+    "guide/dress-27": {
+      "text": "西夏·沙柳衣裙",
+      "input": "西夏，沙柳衣裙。",
+      "sha256": "436ab27d78700c229f5bd764ae71020d692b462429d6f267019d29285a418b40"
+    },
+    "guide/dress-28": {
+      "text": "金·紫金袍裙",
+      "input": "金，紫金袍裙。",
+      "sha256": "999fc62470a2714f49e411cc9928a289c6ba680c2a75cb468de4588c07375bdc"
+    },
+    "guide/dress-29": {
+      "text": "元·云锦腰线袍",
+      "input": "元，云锦腰线袍。",
+      "sha256": "6d2e7716bda0054c0a16fdc79c4ca39deddb0d01feae8f093240f186c9c1ddf7"
+    },
+    "guide/dress-30": {
+      "text": "明·兰庭袄裙",
+      "input": "这件衣裳叫，明，兰庭袄裙。",
+      "sha256": "0b6da9db9d890730d592b7a585b8ec99fe7711def4ec2756a4c92169c368f4b3"
+    },
+    "guide/dress-31": {
+      "text": "明·桃夭马面裙",
+      "input": "明，桃夭马面裙。",
+      "sha256": "4c8020fba2cfa9a163431b0b1fb9443ab5f8baf9b8512366dc8280ddb5f33c11"
+    },
+    "guide/dress-32": {
+      "text": "明·葵花比甲",
+      "input": "明，葵花比甲。",
+      "sha256": "c331045681b752cb9de6ec9b3263390a9e0ee62f4a49ce6323419b122b778ccc"
+    },
+    "guide/dress-33": {
+      "text": "清·玉兰旗装",
+      "input": "清，玉兰旗装。",
+      "sha256": "bb024a14485be02ffdfcf1020c60a40ab8d7518655239db4767847f00ce501b3"
+    },
+    "guide/dress-34": {
+      "text": "清·海棠袄裙",
+      "input": "清，海棠袄裙。",
+      "sha256": "4188b93a03b1931b9993828ba4caca7d434097e5cc186c765a803eb012b2c418"
+    },
+    "guide/dress-35": {
+      "text": "嫦娥·桂月仙裙",
+      "input": "嫦娥，桂月仙裙。",
+      "sha256": "218a5a8ebc6ea824b77b723a2b06c4890bb2a905755fc454d11d72e1f0b3b8e1"
+    },
+    "guide/dress-36": {
+      "text": "战国·青竹长衣",
+      "input": "战国，青竹长衣。",
+      "sha256": "16ea6544a5dbe857e8302e50cb007135b087a31fce34601eb60c573f14a70e5f"
+    },
+    "guide/dress-37": {
+      "text": "东汉·朱华襦裙",
+      "input": "东汉，朱华襦裙。",
+      "sha256": "568b47383606b9fda39b293b149904b57fcab0d019c3257a26cc6c9aeab9f47b"
+    },
+    "guide/dress-38": {
+      "text": "东晋·青岚广袖",
+      "input": "东晋，青岚广袖。",
+      "sha256": "483693748d7dab181760af3d0d23970f574cd01c90b0e04e8ae2eb0a8fd803ee"
+    },
+    "guide/dress-39": {
+      "text": "北朝·杏锦圆领袍",
+      "input": "北朝，杏锦圆领袍。",
+      "sha256": "a988e95c0459601ef3f0491179d5fe96190a08b2f0554a0dc16f323dd97529be"
+    },
+    "guide/dress-40": {
+      "text": "隋·碧波间色裙",
+      "input": "这件衣裳叫，隋，碧波渐色裙。",
+      "sha256": "042d335a99e9e80df4679315b924927c43ec4d4e07e0c4f30a625d3aae7bac1e"
+    },
+    "guide/dress-41": {
+      "text": "唐·蹴鞠圆领袍",
+      "input": "唐，蹴鞠圆领袍。",
+      "sha256": "94f10f44a1a39de5d2ca7a0cfe26ca6bcaaef6705635ba23a7956a04890229a0"
+    },
+    "guide/dress-42": {
+      "text": "宋·菊香短褙子",
+      "input": "宋，菊香短褙子。",
+      "sha256": "82e2a3b95ebe05f8bc6811d38ffc964e8c5a497699f9c310cd283650c5796525"
+    },
+    "guide/dress-43": {
+      "text": "辽·丹霞雁锦袍",
+      "input": "这件衣裳叫，辽，丹霞雁锦袍。",
+      "sha256": "c20d7cf011eec439752853d5b138d2de3cc9296064f8bfdebc62f0928f331aba"
+    },
+    "guide/dress-44": {
+      "text": "元·青玉长比甲",
+      "input": "元，青玉长比甲。",
+      "sha256": "f94457ba0c2e3511e36a3d7c07db8f8cec2e5c700038a0a7afc5244c5178efcf"
+    },
+    "guide/dress-45": {
+      "text": "明·玉兰圆领袍",
+      "input": "明，玉兰圆领袍。",
+      "sha256": "f748b379c7a968ac0a9e0ded96089de502592786ab6d6e9a9d93a08c2fbdb560"
+    },
+    "guide/dress-46": {
+      "text": "清·迎春小马甲",
+      "input": "清，迎春小马甲。",
+      "sha256": "4aeafb1975adb7c32ba0fcda6461e2a863407b8eaedb96c597531b59e0b1610a"
+    },
+    "guide/dress-47": {
+      "text": "花神·莲心仙裙",
+      "input": "花神，莲心仙裙。",
+      "sha256": "10940c3276f07825127aac3ccb2a6a205a0766ed8a4a4a3d92daa3f627308b76"
+    },
+    "guide/dress-48": {
+      "text": "西汉·菱纹直裾",
+      "input": "西汉，菱纹直裾。",
+      "sha256": "951a7d91ea09a8612ea0a103d8e67485e3e6860d3cb171d8b57f30b7dbdd3110"
+    },
+    "guide/dress-49": {
+      "text": "北朝·秋锦袴褶",
+      "input": "这件衣裳叫，北朝，秋锦裤习。",
+      "sha256": "571c5aad463463bc02956e074968032f5ebb47687b4a6a053748775d16910c9e"
+    },
+    "guide/dress-50": {
+      "text": "初唐·柿花半臂间裙",
+      "input": "这件衣裳叫，初唐，柿花半臂渐裙。",
+      "sha256": "7188ae5ef34ff551df92f8bc45be08bd5e5cda1d4bb64fecee8ec9f5b0a8ca82"
+    },
+    "guide/dress-51": {
+      "text": "元初·蜂荷花罗衫",
+      "input": "元初，蜂荷花罗衫。",
+      "sha256": "61a262a061b23f3f971401df46b7a784b15c4673f111361f519e0401b13bc136"
+    },
+    "guide/dress-52": {
+      "text": "明·翠鸟长比甲",
+      "input": "明，翠鸟长比甲。",
+      "sha256": "a74a89d589f6666ebcbe00d689489420c056b0fd38e62cf3a339a2b7aa47f822"
+    },
+    "guide/tab-shoes": {
+      "text": "给小脚丫挑一双漂亮鞋子",
+      "input": "给小脚丫挑一双漂亮鞋子。",
+      "sha256": "7a888705c6848b3c5475ed918723e21214a5efc7ff7de52f9369981ddd9d2ea6"
+    },
+    "guide/shoes-0": {
+      "text": "玫瑰蝴蝶鞋",
+      "input": "这双鞋叫，玫瑰蝴蝶鞋。",
+      "sha256": "4c1513bcf6643427b2012df2f2f85446768dfb51ac6b53ee7279b7ffca995612"
+    },
+    "guide/shoes-1": {
+      "text": "蓝色水晶鞋",
+      "input": "蓝色水晶鞋。",
+      "sha256": "ca06f763ef0412a374fe7b488a913d3210134acaed1bebeb56866ab4adcbf9c7"
+    },
+    "guide/shoes-2": {
+      "text": "奶油珍珠鞋",
+      "input": "奶油珍珠鞋。",
+      "sha256": "67648c00b25229a9e6464de3e86f735d164f459da9ae51195d3f575e6b50991e"
+    },
+    "guide/shoes-3": {
+      "text": "金色星星鞋",
+      "input": "金色星星鞋。",
+      "sha256": "1c5eb993cbaa3a2d278d2fb222ee82ceaf623735cfc65330a332129bbd0cc5de"
+    },
+    "guide/shoes-4": {
+      "text": "森林叶子鞋",
+      "input": "森林叶子鞋。",
+      "sha256": "04c9776c8558bb5d3e6095021fe790f41f20ab91eb92b6f5325ca1febc131edb"
+    },
+    "guide/shoes-5": {
+      "text": "紫色芭蕾鞋",
+      "input": "紫色芭蕾鞋。",
+      "sha256": "50e091ac1288a50643b70295af831fd097501e6696cd5f29b3fab10ed5b36618"
+    },
+    "guide/shoes-6": {
+      "text": "素绢圆头履",
+      "input": "这双鞋叫，素眷圆头旅。",
+      "sha256": "c4e7d19ef518bfe27dcb5cd8130b5d10b7d41cdd93f259b09d56202863ce4048"
+    },
+    "guide/shoes-7": {
+      "text": "云纹翘头履",
+      "input": "云纹翘头履。",
+      "sha256": "ee2e6ce06caec176f03edb7e3e5ee02dca488d500d97bd2cdba4d442d245791d"
+    },
+    "guide/shoes-8": {
+      "text": "青竹软底履",
+      "input": "青竹软底履。",
+      "sha256": "102b782621d6031692e10b37e8db84332b155545cb9a001cc0d041b805989eef"
+    },
+    "guide/shoes-9": {
+      "text": "桃花绣鞋",
+      "input": "桃花绣鞋。",
+      "sha256": "51ea929b0c7459b590669b463ce88f0d1b010acafb030d1e70b336c696dcf89c"
+    },
+    "guide/shoes-10": {
+      "text": "莲瓣锦鞋",
+      "input": "莲瓣锦鞋。",
+      "sha256": "2da3bdff8a494fda81d34add0a4665822490341234e3a8d532457b3e96ec5353"
+    },
+    "guide/shoes-11": {
+      "text": "桂花绣鞋",
+      "input": "桂花绣鞋。",
+      "sha256": "d3dfc74b07c923a030a38dcac3990ca3dd1285db8ea316bbe6ff71edb7facf39"
+    },
+    "guide/shoes-12": {
+      "text": "辽风锦童靴",
+      "input": "辽风锦童靴。",
+      "sha256": "1db0899593896a18390fe3e4e5dac5f64f13ed201245039346e4e5821c3b15d8"
+    },
+    "guide/shoes-13": {
+      "text": "草原织锦靴",
+      "input": "这双鞋叫，草原织锦靴。",
+      "sha256": "7131a413cacdf287c3d0b006db682e583a692480044c58d4bddbdc8bd69e4bde"
+    },
+    "guide/shoes-14": {
+      "text": "元风云纹靴",
+      "input": "这双鞋叫，元风云纹靴。",
+      "sha256": "d620875f11dd89e8a800ea35d194a14abab406921925c4f9b7782e84f96ab25c"
+    },
+    "guide/shoes-15": {
+      "text": "月白绢履",
+      "input": "这双鞋叫，月白绢履。",
+      "sha256": "c5e0d08b8d9fc251de55ad3b0ee0f3391b7ce60b06ed28e6c2312063cc648e35"
+    },
+    "guide/shoes-16": {
+      "text": "朱砂如意履",
+      "input": "这双鞋叫，朱砂如意履。",
+      "sha256": "675f2e596bd1f20341e4c46352a48e64883c9f3d1ae39e0f85cdab1d424e8622"
+    },
+    "guide/shoes-17": {
+      "text": "海棠花鞋",
+      "input": "海棠花鞋。",
+      "sha256": "0a67649ad663050dbbc0f801372c6e0f8d63e1923959f604ae1841509e57ea53"
+    },
+    "guide/shoes-18": {
+      "text": "明风兰草鞋",
+      "input": "明风兰草鞋。",
+      "sha256": "7d0690ff23a430fb46d7da4681013099bf903b8ed2cc6beb5b5f502afaa6e4c2"
+    },
+    "guide/shoes-19": {
+      "text": "清风软绣鞋",
+      "input": "清风软绣鞋。",
+      "sha256": "09cbafbe8268553f00f85378a3a54b72a3f60fdd282fef362ce8674aa1df124b"
+    },
+    "guide/shoes-20": {
+      "text": "儿童虎头鞋",
+      "input": "儿童虎头鞋。",
+      "sha256": "20d99447a25d37766fb5524fc8972135f33241cf5981310f726a5411760d9588"
+    },
+    "guide/shoes-21": {
+      "text": "锦鲤绣花鞋",
+      "input": "锦鲤绣花鞋。",
+      "sha256": "47f039d5d83112d84f79c7be1875156a8230728988c86d33d58a3d74d080a7ba"
+    },
+    "guide/shoes-22": {
+      "text": "金线云头履",
+      "input": "金线云头履。",
+      "sha256": "0d873fc0339b76faf599dfdfe86ebb8f83f9ee9182194eda17d60836f50c0177"
+    },
+    "guide/shoes-23": {
+      "text": "踏雪暖绒靴",
+      "input": "踏雪暖绒靴。",
+      "sha256": "4289c23f6279328ee6a3b4b13f4d51c76807f62b706541d4c03fb006b29745e7"
+    },
+    "guide/shoes-24": {
+      "text": "玉兰软绢履",
+      "input": "这双鞋叫，玉兰软眷旅。",
+      "sha256": "2d8bac1c2bb66e5a684338eb6ebbe7666f32c4c96e927450e247dc14fb674c91"
+    },
+    "guide/shoes-25": {
+      "text": "绒球锦童鞋",
+      "input": "绒球锦童鞋。",
+      "sha256": "9c30630cf5e822ffc1c702992362706a721185c862e7ec3973fbfbf70a3a42b2"
+    },
+    "guide/shoes-26": {
+      "text": "竹纹小方履",
+      "input": "竹纹小方履。",
+      "sha256": "fe9e189f4e8528170a9da3861bc0809810f75ff9cbacb58c762aefab08706e0c"
+    },
+    "guide/shoes-27": {
+      "text": "红豆结绣鞋",
+      "input": "红豆结绣鞋。",
+      "sha256": "60e50e67cc575fb6a76c9967f7c4779aecb01fe7e423e81861b00a7f753f8546"
+    },
+    "guide/shoes-28": {
+      "text": "祥云织锦靴",
+      "input": "祥云织锦靴。",
+      "sha256": "02c7936c53179084c4dbf710218c313c4ad969d8f9680c92d45ccfab198ea7fd"
+    },
+    "guide/shoes-29": {
+      "text": "桃瓣双带履",
+      "input": "这双鞋叫，桃瓣双带履。",
+      "sha256": "2256db3f861c970160f367f2b93a4ae587ab35ec8d113895337ddd1bd3f3a869"
+    },
+    "guide/shoes-30": {
+      "text": "荷叶小绢鞋",
+      "input": "这双鞋叫，荷叶小眷鞋。",
+      "sha256": "45b4edbcdc17eeeec93f7257bff93c5bbd33d9b9d1c47efb95639085938bb782"
+    },
+    "guide/shoes-31": {
+      "text": "梅花暖绒履",
+      "input": "这双鞋叫，梅花暖绒履。",
+      "sha256": "f621e159c9b45152b359d31e8232ac4359966f76a079f4e415c9ffcbc7762a40"
+    },
+    "guide/shoes-32": {
+      "text": "蝴蝶结绣鞋",
+      "input": "蝴蝶结绣鞋。",
+      "sha256": "2227ba8bfd82d986839b3ee055b51b1264affb12e4da39161b04586a7d595f66"
+    },
+    "guide/shoes-33": {
+      "text": "石榴花童靴",
+      "input": "石榴花童靴。",
+      "sha256": "8254ba289e1fbdfa68659159cfec08d1f46fe19decc40e0696e9ab7dd1ee1f3e"
+    },
+    "guide/shoes-34": {
+      "text": "如意盘扣履",
+      "input": "这双鞋叫，如意盘扣履。",
+      "sha256": "9d97570a1f272711b67e9a3b6d5902dac1d156fcce558afd46e84751f9c948c8"
+    },
+    "guide/shoes-35": {
+      "text": "燕尾小云履",
+      "input": "燕尾小云履。",
+      "sha256": "b04b78c98f743dd1f91cc58f0c1ae78bf2736e37fc4db2e17191fcb4fc834bf1"
+    },
+    "guide/shoes-36": {
+      "text": "海棠盘花履",
+      "input": "这双鞋叫，海棠盘花履。",
+      "sha256": "e9e2da45fe4b0ed56810ec05ee7a698e1e158c6d0293426495e4bb8ff13d40cf"
+    },
+    "guide/shoes-37": {
+      "text": "青篾交带履",
+      "input": "这双鞋叫，青篾交带履。",
+      "sha256": "a77e8f4a8fa5c722cb832e711c45e59a1ca3258c2114cb86793f1fc93fda8f85"
+    },
+    "guide/shoes-38": {
+      "text": "柿蒂云头履",
+      "input": "这双鞋叫，柿蒂云头履。",
+      "sha256": "7c255d4908b4dc97d3803307b6ab1ae734c8af0573f37bb32f5396362694d817"
+    },
+    "guide/shoes-39": {
+      "text": "菱格窄筒靴",
+      "input": "菱格窄筒靴。",
+      "sha256": "0aaccf0053cfb51bb3319c0b9fe22f630eaf47586c0488035eac4cb2401344d7"
+    },
+    "guide/shoes-40": {
+      "text": "双鱼贴绣履",
+      "input": "这双鞋叫，双鱼贴绣履。",
+      "sha256": "d033ed6e3c73f16946487f665721755b6aede88cc30e52f05bedc7970a0f3d5b"
+    },
+    "guide/shoes-41": {
+      "text": "秋叶翻边靴",
+      "input": "这双鞋叫，秋叶翻边靴。",
+      "sha256": "52329e8a6473650d75514a076c6565305726a013e02b1da8f8000232e0a04254"
+    },
+    "guide/tab-hair": {
+      "text": "给小公主梳一个漂亮的发髻",
+      "input": "给小公主梳一个漂亮的发髻。",
+      "sha256": "69c9876405341ae31b246eb5a425fa0f5d592e02a28b024ea2f308c1d1013bc7"
+    },
+    "guide/hair-0": {
+      "text": "栗色长卷发",
+      "input": "这个发型叫，栗色长卷发。",
+      "sha256": "090ee690bc6d034a729ee5daf3705b51f74592b0fbb827d3e4a7b18208baec74"
+    },
+    "guide/hair-1": {
+      "text": "巧克力双辫",
+      "input": "巧克力双辫。",
+      "sha256": "b54ead5912625011282b4dd38155258618162296675713e0ad8b450f85f00e44"
+    },
+    "guide/hair-2": {
+      "text": "金色小短发",
+      "input": "金色小短发。",
+      "sha256": "7faa1c03c61a1a39fd50092c1e5de1c885a42a8fb820e35a0f5a8051e534b125"
+    },
+    "guide/hair-3": {
+      "text": "可爱丸子头",
+      "input": "可爱丸子头。",
+      "sha256": "f51d5632ac78151ea091a81fec5a2b2fa267ff717025a77c74a27afbaef99217"
+    },
+    "guide/hair-4": {
+      "text": "蜜糖高马尾",
+      "input": "蜜糖高马尾。",
+      "sha256": "2ff4bc2f8b42a1196e0d7044848021153a8a03ba8d8bd0c87dfd6bc97c616cfe"
+    },
+    "guide/hair-5": {
+      "text": "黑亮长直发",
+      "input": "黑亮长直发。",
+      "sha256": "dc186ffe6d0e3f9a4d663d6bbf64f5b270e278c18b1d3b84a155ee5ddb1c44c0"
+    },
+    "guide/hair-6": {
+      "text": "墨色双丫髻",
+      "input": "墨色双丫髻。",
+      "sha256": "afbcee69d073cf85c1451030a52bffda62e656c02f4724efbda17687fde64fd1"
+    },
+    "guide/hair-7": {
+      "text": "灵巧双环髻",
+      "input": "这个发型叫，灵巧双环髻。",
+      "sha256": "308fd5448cb674947fe50c79f7b03208d433653386adf20d6cfd05d460c500c9"
+    },
+    "guide/hair-8": {
+      "text": "清雅低绾髻",
+      "input": "清雅低绾髻。",
+      "sha256": "3adb31e2d99089b856e2fbd77e06ca2b62df8fec52eb33ce9bcf7877e5c804f0"
+    },
+    "guide/hair-9": {
+      "text": "小小单螺髻",
+      "input": "小小单螺髻。",
+      "sha256": "d43fe715afd9e270bc305642bc713ff54591bf353096e39785e2960493f7d764"
+    },
+    "guide/hair-10": {
+      "text": "垂辫双髻",
+      "input": "垂辫双髻。",
+      "sha256": "01a8aded9601e1a3452ff2c9c892b1d2b88a5e17a07be75cc30399bd33049d81"
+    },
+    "guide/hair-11": {
+      "text": "飞仙双鬟",
+      "input": "飞仙双鬟。",
+      "sha256": "e7c5f50184d3b5baffdfac134627412c9bf9d08ed8f3a72d5d1c1af045a494a9"
+    },
+    "guide/hair-12": {
+      "text": "双螺小发髻",
+      "input": "双螺小发髻。",
+      "sha256": "d4a4b14674dda9a129df95c6ffebb72d30058820ae8f2495dd5cda052b19918e"
+    },
+    "guide/hair-13": {
+      "text": "轻垂双鬟",
+      "input": "轻垂双鬟。",
+      "sha256": "fba9778bfb749fbfdff74c1219c8dcb3a174e0675f1fae495e307a92db373157"
+    },
+    "guide/hair-14": {
+      "text": "三环小高髻",
+      "input": "三环小高髻。",
+      "sha256": "67332f1e2b5d59e747fb4151e5865c1fba5a4fb52c49238066ee668481f6ff49"
+    },
+    "guide/hair-15": {
+      "text": "宋韵低髻",
+      "input": "宋韵低髻。",
+      "sha256": "507e7bbcc248d5f12462d7a203f9dcdb091f533eebb15e6d59eb978c68644676"
+    },
+    "guide/hair-16": {
+      "text": "明韵盘髻",
+      "input": "明韵盘髻。",
+      "sha256": "ceac70776a4f1ff4aea52dbad87be433eea51001decc0412f44e14d99b353984"
+    },
+    "guide/hair-17": {
+      "text": "清韵辫髻",
+      "input": "清韵辫髻。",
+      "sha256": "db494f9d296565156b261e02c04ba7da129ba9003239807ecef28660947557be"
+    },
+    "guide/hair-18": {
+      "text": "轻刘海长直发",
+      "input": "轻刘海长直发。",
+      "sha256": "b9cbf8840896f51f6b97d5e00688d3d077d4da17739d20a52716b9638291084b"
+    },
+    "guide/hair-19": {
+      "text": "细辫双垂发",
+      "input": "细辫双垂发。",
+      "sha256": "dd47b0f38a9804e94520c5b082d11a450d5bceb053382b796a77e97608057522"
+    },
+    "guide/hair-20": {
+      "text": "清风低马尾",
+      "input": "清风低马尾。",
+      "sha256": "bf835d0f534310c903f0bd742ed7404ab44936760edfc64d41eb0f255faf4ebf"
+    },
+    "guide/hair-21": {
+      "text": "小小单环髻",
+      "input": "小小单环髻。",
+      "sha256": "edee27f2c7f0933fb26057f65b5cf4902949af3c0518498369e7bdf74fb55956"
+    },
+    "guide/hair-22": {
+      "text": "俏皮双束发",
+      "input": "这个发型叫，俏皮双束发。",
+      "sha256": "192f04bba127e82e62fd2053e3dfb040764398fd2f7567864f7ccab017da534b"
+    },
+    "guide/hair-23": {
+      "text": "编辫绕冠髻",
+      "input": "这个发型叫，编辫绕冠髻。",
+      "sha256": "f00503dc0b0958e7ffdb540f4cce7f5dc56d4822302ffbd7f7b1b70fa4270cfb"
+    },
+    "guide/hair-24": {
+      "text": "半绾双丸髻",
+      "input": "半绾双丸髻。",
+      "sha256": "2ddc9941090f0b552bab7012f40c814ac1d2b18ce19c18ac3d21aaa1fd597898"
+    },
+    "guide/hair-25": {
+      "text": "莲心小发髻",
+      "input": "这个发型叫，莲心小发髻。",
+      "sha256": "970864672d1b6e2df98e8b95968182a0337cf71ec8de54c294379e99f69af2fa"
+    },
+    "guide/hair-26": {
+      "text": "一侧小长辫",
+      "input": "这个发型叫，一侧小常辫。",
+      "sha256": "2a5578e8b7b23dd0c0867934260a25d06dc0d6e30fff45abab0a5a99214e30a3"
+    },
+    "guide/hair-27": {
+      "text": "叠云小盘髻",
+      "input": "叠云小盘髻。",
+      "sha256": "f92103eb215a1b860e20fec61d3f6e2f9b844a96d86204e45546187055e5efcd"
+    },
+    "guide/hair-28": {
+      "text": "轻盈齐耳发",
+      "input": "轻盈齐耳发。",
+      "sha256": "eec1947ebdb7286f8ba090a5e4077658a2b2fb9b85502a7737943ea225905182"
+    },
+    "guide/hair-29": {
+      "text": "回环小发髻",
+      "input": "回环小发髻。",
+      "sha256": "9a713c1f57cb7bea30a19acd62317a8b597b2f3f8dd2fd5abd4d1425202aaefd"
+    },
+    "guide/hair-30": {
+      "text": "双螺盘髻",
+      "input": "双螺盘髻。",
+      "sha256": "d896be18cca2971a3a7b96adb96675ab00c1ec8f0953aaf76da21e390769d5ad"
+    },
+    "guide/hair-31": {
+      "text": "斜折小髻",
+      "input": "斜，折，小记。",
+      "sha256": "1a54171251866b4be165516a04f51643a90e8dfae0e59e1bcac937624782e538"
+    },
+    "guide/hair-32": {
+      "text": "对环双鬟",
+      "input": "这个发型叫，对环双鬟。",
+      "sha256": "a5a2df44f7c9cf33657c8f7f876b7a36e8f8b3268a500119cd8563e34d76927f"
+    },
+    "guide/hair-33": {
+      "text": "侧绾编辫",
+      "input": "侧绾编辫。",
+      "sha256": "c41c46cfb7169901cf140039951d22fcab7f6d87cce823b492d74aa52cb61766"
+    },
+    "guide/hair-34": {
+      "text": "花苞低双髻",
+      "input": "花苞低双髻。",
+      "sha256": "58b43620a6bf0d9bc05641af0bcec760f6c3426ca55c73d60979ab4d861ded1d"
+    },
+    "guide/hair-35": {
+      "text": "垂云偏髻",
+      "input": "垂云偏髻。",
+      "sha256": "e55a5ea5be23422428dad06c44c8b7732a5e74b4df47e18a4c3b74ed10b72d65"
+    },
+    "guide/tab-makeup": {
+      "text": "淡淡的红脸颊，点一朵小花钿",
+      "input": "淡淡的红脸颊，点一朵小花钿。",
+      "sha256": "8cfc49b637ad1a1d956d1dfde188ec30a2794357c8bce73c0d81dcc3fb609695"
+    },
+    "guide/makeup-0": {
+      "text": "素颜",
+      "input": "素颜。",
+      "sha256": "a2835b01068e128b50e062e3922069488b528a55c9eb0b6066430127fc31d636"
+    },
+    "guide/makeup-1": {
+      "text": "桃花淡颊",
+      "input": "这个妆容叫，桃花淡颊。",
+      "sha256": "16ee41eab8cb214eaa6c21955f4d1279dd200fcd4b6154198039ff8003a90232"
+    },
+    "guide/makeup-2": {
+      "text": "杏子淡颊",
+      "input": "这个妆容叫，杏子淡颊。",
+      "sha256": "43d9dc7049841a7a6eff97e1151818d9d9657a271f3dbb84e8d96b6351e41624"
+    },
+    "guide/makeup-3": {
+      "text": "樱桃点唇",
+      "input": "这个妆容叫，樱桃点唇。",
+      "sha256": "d50c555a52748f6a32e4b8539e14d2608fb3c36cf8fe188c1d8b4932f690cb80"
+    },
+    "guide/makeup-4": {
+      "text": "桃花花钿",
+      "input": "桃花花钿。",
+      "sha256": "cf54f272aaafcd2a48a50e7b95f404c8bfbe2545251f52de5df7b394e4a5122d"
+    },
+    "guide/makeup-5": {
+      "text": "梅心花钿",
+      "input": "梅心花钿。",
+      "sha256": "58db0f0290f51f70ebd1f368ddc2a3a34ff03a1d21b346e32183f67d05903025"
+    },
+    "guide/makeup-6": {
+      "text": "月牙花钿",
+      "input": "月牙花钿。",
+      "sha256": "64268a3cb68d52308384fbab160b4c6185378bae0a6f745af38dcc1e8a7374be"
+    },
+    "guide/makeup-7": {
+      "text": "莲瓣花钿",
+      "input": "莲瓣花钿。",
+      "sha256": "d4419b86e64bd208045dbd3ec2049f1114147a84c40c59870a401e8d6ed4fb39"
+    },
+    "guide/makeup-8": {
+      "text": "小小雀斑",
+      "input": "小小雀斑。",
+      "sha256": "35c45964037ef74486f2fa3b8143b9d4204a9a9fe25cf9ee0f0e65b707d00d1e"
+    },
+    "guide/makeup-9": {
+      "text": "星星贴画",
+      "input": "星星贴画。",
+      "sha256": "fd55977483440f4ea0ae8de6b9050b8f2b301100e612865f96112de9d8f1fd9a"
+    },
+    "guide/makeup-10": {
+      "text": "花瓣贴画",
+      "input": "花瓣贴画。",
+      "sha256": "4bf1630a7126c05eed3096e13f2329ce1a5375eaeb3dc794a7a58244138496be"
+    },
+    "guide/makeup-11": {
+      "text": "蝶翼贴画",
+      "input": "蝶翼贴画。",
+      "sha256": "3bde68c3ccb6ad6b824a4edb66c0e90f47740be76f634b1b7c0a76650b3fdcf6"
+    },
+    "guide/makeup-12": {
+      "text": "春日桃花妆",
+      "input": "春日桃花妆。",
+      "sha256": "0c0486deb0d5089ee592abfa0554ef6e524b3a6dbcf05110f6d072c8d5cb81ab"
+    },
+    "guide/makeup-13": {
+      "text": "杏雨梨花妆",
+      "input": "杏雨梨花妆。",
+      "sha256": "44e6affe888807a3c1b724a08accb4420f7401d7274497653848924c6ba69856"
+    },
+    "guide/makeup-14": {
+      "text": "月宫小仙妆",
+      "input": "这个妆容叫，月宫小仙妆。",
+      "sha256": "c0d110fecf42a93f99f78be981bacb59042a1d013d0459ce9559fd9521ecfe2f"
+    },
+    "guide/makeup-15": {
+      "text": "元宵梅花妆",
+      "input": "元宵梅花妆。",
+      "sha256": "a5df0c39c8f6c104dbd71ccca4ca0562d34a7838965fe9769c35250c5d4bbb06"
+    },
+    "guide/makeup-16": {
+      "text": "海棠点额",
+      "input": "海棠点额。",
+      "sha256": "f8d60cf5a2e26d53a74586984ee27ef5f354dcea9bc74cd11b970b66013278d6"
+    },
+    "guide/makeup-17": {
+      "text": "米珠双靥",
+      "input": "米珠双靥。",
+      "sha256": "210fabaace77424e3354c214e4ba1eef46bfe64eaa85b2b2649fc9a1104f339a"
+    },
+    "guide/makeup-18": {
+      "text": "小蝶颊贴",
+      "input": "这个妆容叫，小蝶颊贴。",
+      "sha256": "fc3aa094afcfe10358544e4162732f3ceac80c7d98a364c8eb60f50ac85a45de"
+    },
+    "guide/makeup-19": {
+      "text": "莲子花心",
+      "input": "莲子花心。",
+      "sha256": "90d3c8c9f3631883b91026ff7a313159eab101e99a8fdb191d0d8b3fa59151e6"
+    },
+    "guide/makeup-20": {
+      "text": "桂蕊淡颊",
+      "input": "这个妆容叫，桂蕊淡颊。",
+      "sha256": "8b35e2a718fbb78b41bcdd0e5159898964a1a7efcb79bc4d226188266dc38c4b"
+    },
+    "guide/makeup-21": {
+      "text": "燕尾花钿",
+      "input": "燕尾花钿。",
+      "sha256": "b43014e8012040ce7142b75a03eed945dbfe133d802f5798a03afaf8824fcd62"
+    },
+    "guide/tab-headwear": {
+      "text": "给小公主戴上小美好",
+      "input": "给小公主戴上小美好。",
+      "sha256": "8b53cd66cf68a4a7feb8fc014fdda55ddadc7a00212adf60f0a720817ff8109b"
+    },
+    "guide/headwear-0": {
+      "text": "轻轻摘下来",
+      "input": "轻轻摘下来。",
+      "sha256": "1f536e10555974f59615feb908d9747a0ce68bb0ffd1c38514efb1addbca57f3"
+    },
+    "guide/headwear-1": {
+      "text": "珍珠小王冠",
+      "input": "珍珠小王冠。",
+      "sha256": "d0489e0b00305394b066243af4ce0e156348b678cf2ddb5b5301707f0ed13506"
+    },
+    "guide/headwear-2": {
+      "text": "玫瑰小花环",
+      "input": "玫瑰小花环。",
+      "sha256": "a20f7bfb979ed59a0ea54d0da84ea4ec789bbaf29e87ddb81d442e980262be52"
+    },
+    "guide/headwear-3": {
+      "text": "星星小皇冠",
+      "input": "星星小皇冠。",
+      "sha256": "5d30e7b2e1bef87ba0b6a0f23571301a9b43f00b1fd3cc16de5b3b8ab6764763"
+    },
+    "guide/headwear-4": {
+      "text": "紫色蝴蝶结",
+      "input": "紫色蝴蝶结。",
+      "sha256": "05efb965266752f0342a4ad7691fc3c796cac40cf4f308ea5a390b67fd9a9730"
+    },
+    "guide/headwear-5": {
+      "text": "雏菊小发箍",
+      "input": "雏菊小发箍。",
+      "sha256": "5528af48e6770fcfe1f2f12a179e0c21730314c1d02f6829eee7d42fbaffd688"
+    },
+    "guide/headwear-6": {
+      "text": "白玉兰簪",
+      "input": "白玉兰簪。",
+      "sha256": "f7ddb4765d41132877b3d5c9745f6877a777a40db9c01ab2a90545c244d8ee50"
+    },
+    "guide/headwear-7": {
+      "text": "碧玉双钗",
+      "input": "碧玉双钗。",
+      "sha256": "d7d9f8978ece7a012b1dbc484e74e2d8e80e8a2e0a05a27dd26aa0e478ad8733"
+    },
+    "guide/headwear-8": {
+      "text": "桃花步摇",
+      "input": "桃花步摇。",
+      "sha256": "9ae345d3e998574a52ddfdc64f964525150827b3cc7722116c8145b990ab819b"
+    },
+    "guide/headwear-9": {
+      "text": "金叶步摇",
+      "input": "金叶步摇。",
+      "sha256": "c751eeaea77c20f5652f9b46683b5f2d0fc47b070efca72c168b4e2821b8ed02"
+    },
+    "guide/headwear-10": {
+      "text": "珠翠小冠",
+      "input": "这件头饰叫，珠翠小关。",
+      "sha256": "6d7ddfdefe916df526f199f27af55005eeac6fbd6d9e7dbe7411a3192697fa72"
+    },
+    "guide/headwear-11": {
+      "text": "莲花额饰",
+      "input": "这件头饰叫，莲花鹅饰。",
+      "sha256": "a4d97615ea6c891980ad35fc31602715e22aedb7358fa01fdd015b4748bc0177"
+    },
+    "guide/headwear-12": {
+      "text": "红梅发簪",
+      "input": "红梅发簪。",
+      "sha256": "c5689a3850bd863c799c4f0e91efcbc257aa0af465019b8392969f0a83543da8"
+    },
+    "guide/headwear-13": {
+      "text": "竹叶银簪",
+      "input": "竹叶银簪。",
+      "sha256": "a5d65c5bb7af112ade1b924afee3cc233475d06bbd9d3d536f35c05df42c3311"
+    },
+    "guide/headwear-14": {
+      "text": "桂花绒花",
+      "input": "桂花绒花。",
+      "sha256": "f78ee0e70bf720b31ac01a6efbb557c55392d13a912fff5b9057f38bc920a4b7"
+    },
+    "guide/headwear-15": {
+      "text": "牡丹花钗",
+      "input": "牡丹花钗。",
+      "sha256": "229ea14808992aacfdbb47785570e9deea5710c9c0d279a3ca417967d36c7178"
+    },
+    "guide/headwear-16": {
+      "text": "小兔绒花",
+      "input": "小兔绒花。",
+      "sha256": "6ad9ea966aa49402b294471ecd639629d443afadff1ace99c502de9fe3697e13"
+    },
+    "guide/headwear-17": {
+      "text": "祥瑞虎头帽",
+      "input": "祥瑞虎头帽。",
+      "sha256": "f8aa557d8595974c7248bb2fcb0a6b276c3bed5fd913f500d4be8b3e797e1528"
+    },
+    "guide/headwear-18": {
+      "text": "锦绒小花球",
+      "input": "锦绒小花球。",
+      "sha256": "d5eaf8dc2c6d310d930d6e7f7cbaa113acd77d75b7a09630c9f7bbef66d9245b"
+    },
+    "guide/headwear-19": {
+      "text": "锦缎发带",
+      "input": "这件头饰叫，锦缎发带。",
+      "sha256": "2968e19c982e3b1953be2c8d9120827fc24422ab3cc5c8fe0dce09ec1f74c499"
+    },
+    "guide/headwear-20": {
+      "text": "蝶恋花额饰",
+      "input": "蝶恋花额饰。",
+      "sha256": "931b5c071b81de8527c365422174501e1b0214059a2dddd2bb81761b93565c53"
+    },
+    "guide/headwear-21": {
+      "text": "宋风珠冠",
+      "input": "宋风珠冠。",
+      "sha256": "f4cf77e918e1e12c2d70b12f0fdee4ff717afee4f896055a0eb66dae8c3f83be"
+    },
+    "guide/headwear-22": {
+      "text": "明风凤钗",
+      "input": "这件头饰叫，明风凤钗。",
+      "sha256": "37754e6c17dcbfba475d08d8fbdeb2d565b45d97ae0faea9be7e078f6378acc4"
+    },
+    "guide/headwear-23": {
+      "text": "双燕金簪",
+      "input": "双燕金簪。",
+      "sha256": "01ab5afea21c54fd28d60e1b85053a0e92b768cb58a5e8623e8e80d495d7a8f8"
+    },
+    "guide/headwear-24": {
+      "text": "云纹小冠",
+      "input": "这件头饰叫，云纹小关。",
+      "sha256": "a54542fea0d4f5cff0115d429c5d1f5bba88c31762dc73445deda1b762de959c"
+    },
+    "guide/headwear-25": {
+      "text": "莲瓣小帽",
+      "input": "莲瓣小帽。",
+      "sha256": "e46efbe74457be7c2a86eb438e65502ae92fd7b34ee32486402eb6c43c36a7e1"
+    },
+    "guide/headwear-26": {
+      "text": "盘长发结",
+      "input": "盘长发结。",
+      "sha256": "6c61ccd72af6bf62caf1e58c3a853597d680ca3a9697a2e59a5a9f6aa9c19b3f"
+    },
+    "guide/headwear-27": {
+      "text": "海棠花簪",
+      "input": "海棠花簪。",
+      "sha256": "a8703e89ee87ed7bb00fbf107d54f808db223073e5869887113e305f7f385fd5"
+    },
+    "guide/headwear-28": {
+      "text": "珍珠流苏",
+      "input": "珍珠流苏。",
+      "sha256": "f746e018719561e49d6e9caa5e9b9ddb926638273539d18dd49135c5dc17ef13"
+    },
+    "guide/headwear-29": {
+      "text": "小鹿绒角",
+      "input": "小鹿绒角。",
+      "sha256": "fcb04e717e2838a591e82b8380f7ee4f316344d173063cee6ab3dca63271cf8b"
+    },
+    "guide/headwear-30": {
+      "text": "杏花双簪",
+      "input": "杏花双簪。",
+      "sha256": "ed18d63becffa631408c92fe22745a5163cd11b8e9e234d861f3553fc642e22d"
+    },
+    "guide/headwear-31": {
+      "text": "莲叶小钗",
+      "input": "这件头饰叫，莲叶小钗。",
+      "sha256": "5814e2184f75edd65cb12bedab93862094d34a2d7f2233aba5f779a3fecd8e53"
+    },
+    "guide/headwear-32": {
+      "text": "石榴花发梳",
+      "input": "石榴花发梳。",
+      "sha256": "27478fc1346b1ba77737d7d78dd29028fb7499829f3b1366a76c66f1b472af88"
+    },
+    "guide/headwear-33": {
+      "text": "海棠双绒花",
+      "input": "海棠双绒花。",
+      "sha256": "fb9c4608c654507e2e57e683e62e7416b08a1ff55732e23b0e355696bdc95b23"
+    },
+    "guide/headwear-34": {
+      "text": "竹节玉簪",
+      "input": "竹节玉簪。",
+      "sha256": "4169570f8cd3c94a2ba86b2794272a69cdbdf0f3586ef94bd60822112f3a1a54"
+    },
+    "guide/headwear-35": {
+      "text": "金鱼小发钗",
+      "input": "金鱼小发钗。",
+      "sha256": "5d8c0317f63fed19ec8eca61aab7a0e2043a2229af5a358bba8a17baa1aceca9"
+    },
+    "guide/headwear-36": {
+      "text": "银杏叶发冠",
+      "input": "银杏叶发冠。",
+      "sha256": "93354dc70005e06edaebd1e6589bee5b9524044f3f7d832999024d79e47f63f1"
+    },
+    "guide/headwear-37": {
+      "text": "小燕衔花簪",
+      "input": "小燕衔花簪。",
+      "sha256": "06dfea14e9e086369e4d5468492778a8d5232ba920ec0d39ecefeb6af0c426c0"
+    },
+    "guide/headwear-38": {
+      "text": "牡丹绒花冠",
+      "input": "牡丹绒花冠。",
+      "sha256": "d9858dbbefb4be1b849903d1c99fdebb2871b734c81672c0ab0b20651789ec6d"
+    },
+    "guide/headwear-39": {
+      "text": "点翠灵感花梳",
+      "input": "点翠灵感花梳。",
+      "sha256": "6f39c596f9e324bc5ef2c9b608ea20b28c52818d3ecba50283e87861bbbc1276"
+    },
+    "guide/headwear-40": {
+      "text": "红绳双穗结",
+      "input": "红绳双穗结。",
+      "sha256": "ca427a465a47e3909808192ec7cc47a5e81f837b45e10218842343034b38e366"
+    },
+    "guide/headwear-41": {
+      "text": "玉兔小发冠",
+      "input": "玉兔小发冠。",
+      "sha256": "d366fa5b0a175da13d0870e4e99457214e2dcd90a4d94f9e88b52b522d7502ed"
+    },
+    "guide/headwear-42": {
+      "text": "钿花月牙梳",
+      "input": "钿花月牙梳。",
+      "sha256": "f1ad1aeca67a31f93071dd3ee74b700b55aa16236256a893590d79e9cc09e907"
+    },
+    "guide/headwear-43": {
+      "text": "海棠绢花簪",
+      "input": "海棠绢花簪。",
+      "sha256": "b98e4cb8d517226235d274376ad337ccefa5377d240acbd1638abb1ca16ccfbc"
+    },
+    "guide/headwear-44": {
+      "text": "双蝶金钗",
+      "input": "双蝶金钗。",
+      "sha256": "825e8f439da0080be643ca497f086894c73353a35a0f1dc0006c6e1315937b92"
+    },
+    "guide/headwear-45": {
+      "text": "银叶坠珠步摇",
+      "input": "银叶坠珠步摇。",
+      "sha256": "2d053cd7fdb384af82317cae836d1701e8ac2965a7ce13184e1b4f0f8f7728e8"
+    },
+    "guide/headwear-46": {
+      "text": "菱锦编发带",
+      "input": "零，紧，编发带。",
+      "sha256": "ba48d547755f5aa8f3bde2c13ec4ac73f02a7a157a09d408a02117a9300654c9"
+    },
+    "guide/headwear-47": {
+      "text": "葫芦双绳结",
+      "input": "这件头饰叫，葫芦双绳结。",
+      "sha256": "e064af095da1306d93240c96f30cf22032eed0a8554b3614fc0a61ee768e34f8"
+    },
+    "guide/tab-mask": {
+      "text": "一起参加童话化装舞会吧",
+      "input": "一起参加童话化装舞会吧。",
+      "sha256": "b556bec31b7c8dee9be3f6ae316d47f1e7e6edabb7eb5826c6cae94cb8d8193d"
+    },
+    "guide/mask-0": {
+      "text": "不戴面罩",
+      "input": "不戴面罩。",
+      "sha256": "1d13b328e4413ed4e5b2f06c12cae58d7649dd09a0c49eb9853f84fe0cd3ec32"
+    },
+    "guide/mask-1": {
+      "text": "蝴蝶舞会面罩",
+      "input": "蝴蝶舞会面罩。",
+      "sha256": "eafa55165fcd4829fda4f1acbe0ee1287447ce1c4749378b107dccf317342a0c"
+    },
+    "guide/mask-2": {
+      "text": "小猫咪面罩",
+      "input": "小猫咪面罩。",
+      "sha256": "b40c68e12bf2941c67cbe2c6a2ace129195d7821a8dfef68d0da29331a42bba2"
+    },
+    "guide/mask-3": {
+      "text": "星星舞会面罩",
+      "input": "星星舞会面罩。",
+      "sha256": "0717bd8667bd802fc15e5cd2acb756adbf7aa7f9e8cf0a4fa08bdd3f26ffa832"
+    },
+    "guide/mask-4": {
+      "text": "小兔兔面罩",
+      "input": "小兔兔面罩。",
+      "sha256": "dbc1f77331ee4c023bc78451ef2d48f9f8ea787964cbfa59a93f4cb0a5a54a4b"
+    },
+    "guide/mask-5": {
+      "text": "月亮舞会面罩",
+      "input": "月亮舞会面罩。",
+      "sha256": "18886b14bf1736b67467cb6978834c02025ad2315638b167906811f0ad9795e2"
+    },
+    "guide/mask-6": {
+      "text": "瑞兔月宫面罩",
+      "input": "瑞兔月宫面罩。",
+      "sha256": "ace1b8358a7fa8ffd85267f896a0ab80813e5afec406eb89dd90359a8b8190d0"
+    },
+    "guide/mask-7": {
+      "text": "小狮迎春面罩",
+      "input": "小狮迎春面罩。",
+      "sha256": "2de8244f0142a85cc2e476f63642aaf10a92030b9c790490b1481ecc13614100"
+    },
+    "guide/mask-8": {
+      "text": "锦鲤戏水面罩",
+      "input": "锦鲤戏水面罩。",
+      "sha256": "b480360534a8aa3ebf5fe4e6572b8ec3677323e36abd9a03224b6ea34a6cb791"
+    },
+    "guide/mask-9": {
+      "text": "荷莲花瓣面罩",
+      "input": "荷莲花瓣面罩。",
+      "sha256": "476320ee9a9ed839c497dd59d4c9ce64f11a91149363fd37f9c45080b6b15dfc"
+    },
+    "guide/mask-10": {
+      "text": "青云小龙面罩",
+      "input": "青云小龙面罩。",
+      "sha256": "408e6628f17df9fdbcae2ff3090e715ddd1812333a6f499b765dcf2667f35e8c"
+    },
+    "guide/mask-11": {
+      "text": "熊猫竹影面罩",
+      "input": "熊猫竹影面罩。",
+      "sha256": "e88abbaa7e64b6b3c50daf45eb42ac65853133cfb86847939dc15a35cdfead41"
+    },
+    "guide/mask-12": {
+      "text": "丹顶鹤羽面罩",
+      "input": "丹顶鹤羽面罩。",
+      "sha256": "0f1c4d0d0b5734e2307e45b7ba3070b85b5927f8b0d29e866f405b9cf0ed96ac"
+    },
+    "guide/mask-13": {
+      "text": "玄鸟云纹面罩",
+      "input": "玄鸟云纹面罩。",
+      "sha256": "159b83555fca9a675e27dbcc840628dcfb24fd49d1deeb950b776fa2b8ef3361"
+    },
+    "guide/mask-14": {
+      "text": "祥瑞虎头面罩",
+      "input": "祥瑞虎头面罩。",
+      "sha256": "f4e97aea61bc07b6876d485ce11a4b19e6440e4c358d9ce28ca84cebead25dfa"
+    },
+    "guide/mask-15": {
+      "text": "灵鹿花枝面罩",
+      "input": "灵鹿花枝面罩。",
+      "sha256": "a12bc82324055c81d98250a22a88fb8342d68f071035d9eee99efe7268ab1d00"
+    },
+    "guide/mask-16": {
+      "text": "彩蝶绣纹面罩",
+      "input": "彩蝶绣纹面罩。",
+      "sha256": "0201544a7ee96deb4dd1af7f8e30f974957b2c5c4f96c43d1b3939c5cefae5b9"
+    },
+    "guide/mask-17": {
+      "text": "童趣戏曲面罩",
+      "input": "童趣戏曲面罩。",
+      "sha256": "5fb131dc6a17b2484b4fd98e80ed88699197df9715efbb7a9e3459992006b137"
+    },
+    "guide/mask-18": {
+      "text": "海棠绣纹面罩",
+      "input": "海棠绣纹面罩。",
+      "sha256": "1d4b4e271fe34ad4c0c392337a208c61ab9e8e94ce4dbb29dd373807a29a0197"
+    },
+    "guide/mask-19": {
+      "text": "银杏叶面罩",
+      "input": "银杏叶面罩。",
+      "sha256": "85299fb914fac28cf0776b8495ea892da44d6bf4b77973222a5ee0454a5e241e"
+    },
+    "guide/mask-20": {
+      "text": "荷叶小蛙面罩",
+      "input": "荷叶小蛙面罩。",
+      "sha256": "38db447e980b82877fb2aa2f555e272b9fdd5911905b1ec7b92013f7cc23bda2"
+    },
+    "guide/mask-21": {
+      "text": "云月小狐面罩",
+      "input": "这件面饰叫，云月小狐面罩。",
+      "sha256": "d46aa195c3ec3c530032354413d3603518de6ca0810e47d741460c5dbddd22d9"
+    },
+    "guide/mask-22": {
+      "text": "桃枝花面罩",
+      "input": "桃枝花面罩。",
+      "sha256": "1071f52eec3362d1bb6aba8633330a30a56df9f393e06a32de9309993697757c"
+    },
+    "guide/mask-23": {
+      "text": "星河小鱼面罩",
+      "input": "星河小鱼面罩。",
+      "sha256": "cc3fbc1e7f100fbb93c3b99792bc9fe9f61d82a43d21578daf0a275fe411b825"
+    },
+    "guide/mask-24": {
+      "text": "海棠花窗面罩",
+      "input": "海棠花窗面罩。",
+      "sha256": "d2862e4ab850a9aa56536049db0ed1179125eb7b59c16ebae471eea2e2031196"
+    },
+    "guide/mask-25": {
+      "text": "鱼鳞绫面罩",
+      "input": "鱼鳞，绫面罩，花纹像鱼鳞。",
+      "sha256": "c1a66b4b377f95da19a429887b85a616ca32c8fb7bc47564b81cb5704865408d"
+    },
+    "guide/mask-26": {
+      "text": "折扇纹面罩",
+      "input": "折扇纹面罩。",
+      "sha256": "b5c465e0b2039d75ab2fb86edfe543bb3934cebe915ac4bfedcd064776323112"
+    },
+    "guide/mask-27": {
+      "text": "绒兔游园面罩",
+      "input": "绒兔游园面罩。",
+      "sha256": "0fac81caf76c00446233d14bde17e6bc358d2ba1129473fb873d7bdd23a1d7fc"
+    },
+    "guide/mask-28": {
+      "text": "小燕剪影面罩",
+      "input": "小燕剪影面罩。",
+      "sha256": "2a8515969dc789b4c7fbd64c5115d3b3861b63f84ed3a30379019fd346e74fae"
+    },
+    "guide/mask-29": {
+      "text": "菱格织锦面罩",
+      "input": "菱格织锦面罩。",
+      "sha256": "5ccf73834c63d5ceb8480904a939c654c9245c7e8974adab416bf0ac3c630ec8"
+    },
+    "guide/tab-wings": {
+      "text": "披帛、云肩、斗篷，轻轻搭一件",
+      "input": "听一听，披博、云肩、斗篷，轻轻搭一件。",
+      "sha256": "52756a739321bb10164a254b762171e90e8f9d5cfd4f88f3f6c8270d6919f707"
+    },
+    "guide/wings-0": {
+      "text": "轻轻取下",
+      "input": "轻轻取下。",
+      "sha256": "79f9c7eb98b5d94ee246e72a479ef773b76011e6e6c2314f746ad70be43607b7"
+    },
+    "guide/wings-1": {
+      "text": "花瓣蝴蝶翅",
+      "input": "花瓣蝴蝶翅。",
+      "sha256": "66f910091c78404d02b451797847995f2b9bc85431a2fd75f7eafba0347f5c25"
+    },
+    "guide/wings-2": {
+      "text": "蓝天精灵翅",
+      "input": "蓝天精灵翅。",
+      "sha256": "d19860abfae4b84e3cead3686bc744298f43fd236991686b63c2fd31f9d8caf8"
+    },
+    "guide/wings-3": {
+      "text": "森林叶子翅",
+      "input": "森林叶子翅。",
+      "sha256": "4a1ff7da186f7173295ecfbc62688d16d3fe0dd7bd8d4d0c2cf40e09d1722e7a"
+    },
+    "guide/wings-4": {
+      "text": "月光仙子翅",
+      "input": "月光仙子翅。",
+      "sha256": "e91e7aff8acbf2b110069c9ab997d0c854afba4cca8a9e8f360145982839b52d"
+    },
+    "guide/wings-5": {
+      "text": "暖阳小天使翅",
+      "input": "暖阳小天使翅。",
+      "sha256": "ceb34be885982ca6aca19dd23724c341fffc934ed089611fca0771d25152b756"
+    },
+    "guide/wings-6": {
+      "text": "桃花轻披帛",
+      "input": "这件配饰叫，桃花轻披博。",
+      "sha256": "38301310747b9732fb2704d224f77c1dbde9f56f0b1bd5b5888e51b118d7db6b"
+    },
+    "guide/wings-7": {
+      "text": "青莲流云帛",
+      "input": "青莲流云帛。",
+      "sha256": "8fd0fe007384d55c7a6cf1e245561fdfcbbab2c60238a2689e47b4be9c35e8e3"
+    },
+    "guide/wings-8": {
+      "text": "桂月蓝纱帛",
+      "input": "这件配饰叫，桂月蓝纱博。",
+      "sha256": "471f54433726c665ddc6f81a5bccfd2fff9e72757052b686a6eb4fc06e99e772"
+    },
+    "guide/wings-9": {
+      "text": "朱砂长披帛",
+      "input": "这件配饰叫，朱砂长披帛。",
+      "sha256": "7bccebf08bec46da8fb0027c538391de14cea36d94ba6acfa9193078250630fe"
+    },
+    "guide/wings-10": {
+      "text": "竹影翠披帛",
+      "input": "这件配饰叫，竹影翠披博。",
+      "sha256": "a0a3908985a809f6b2946a110f34bd748be330796ccd4d0da738cef0bc2956f8"
+    },
+    "guide/wings-11": {
+      "text": "杏雨织金帛",
+      "input": "杏雨织金帛。",
+      "sha256": "653d80c227e6686f4cf71173d7553806984ded217f24af0fe73bffdb681eba21"
+    },
+    "guide/wings-12": {
+      "text": "紫藤双绸带",
+      "input": "紫藤双绸带。",
+      "sha256": "a4284f58973d27348ab8770ad75d20b3c60625ba9d871685a4fd2abecdbb063e"
+    },
+    "guide/wings-13": {
+      "text": "月白云锦帛",
+      "input": "这件配饰叫，月白云锦帛。",
+      "sha256": "a3eac4f62032c135914f1bb6b096f62e4b4c8c9c33481027acfd2105dfbd4b91"
+    },
+    "guide/wings-14": {
+      "text": "海棠绣斗篷",
+      "input": "海棠绣斗篷。",
+      "sha256": "7a872a94218ba19dcbe4d77ded6edca6c873b31d27afc5a0d18e7e4b337f429b"
+    },
+    "guide/wings-15": {
+      "text": "梅雪暖斗篷",
+      "input": "梅雪暖斗篷。",
+      "sha256": "11b433fce6cdc71df533ef531806189d5f3170dbe20e7febf69dd3fc78d3868f"
+    },
+    "guide/wings-16": {
+      "text": "竹青小披风",
+      "input": "竹青小披风。",
+      "sha256": "843fb74a8427f298dfe77151a067ca09c55b32549d4f66148e6e7e118e10392c"
+    },
+    "guide/wings-17": {
+      "text": "锦绒冬披风",
+      "input": "锦绒冬披风。",
+      "sha256": "a7233c3e11e219072ebff068a364dbb7ddb1557b6f0cd0585a2f7281ab7ab2a8"
+    },
+    "guide/wings-18": {
+      "text": "四合如意云肩",
+      "input": "四合如意云肩。",
+      "sha256": "0bfa249ff370023dd878d0b83b11aba7034ef4749016eb0daaf1ffba501628b9"
+    },
+    "guide/wings-19": {
+      "text": "莲瓣小云肩",
+      "input": "莲瓣小云肩。",
+      "sha256": "5b49c290d9b86e8e7a580409dee6a83d63cba9679be6ecda5865ef12dc74255c"
+    },
+    "guide/wings-20": {
+      "text": "金绣花云肩",
+      "input": "金绣花云肩。",
+      "sha256": "04b987ff789c6a0ce6b257d39101ecad8b75da0edc4286348f3e67a27b79049f"
+    },
+    "guide/wings-21": {
+      "text": "玉兰珠云肩",
+      "input": "玉兰珠云肩。",
+      "sha256": "1c18f6a121bbac0b6c1f19affa465c29ab79d1c6037a2b10c68271a846b18e72"
+    },
+    "guide/wings-22": {
+      "text": "桂月仙纱",
+      "input": "桂月仙纱。",
+      "sha256": "1b32a34ef65d771e47fa7c8791ef194d28b7c2b3d7a63f76780740f198ed0747"
+    },
+    "guide/wings-23": {
+      "text": "祥云羽衣",
+      "input": "这件配饰叫，祥云羽衣。",
+      "sha256": "bd325299becaf3b86e75f3579de8ee0b91b5bf691abc07256427589d071726bd"
+    },
+    "guide/wings-24": {
+      "text": "银杏叶轻披帛",
+      "input": "银杏叶轻披帛。",
+      "sha256": "1b85c247b65e775dcf186f53d1d4acc4b20479e2801fdfe46d17028dced274a4"
+    },
+    "guide/wings-25": {
+      "text": "荷叶小披肩",
+      "input": "荷叶小披肩。",
+      "sha256": "0514b783f604936e3671b5307bee67cbc74ba1ac23e6817d3c938b46ff9a2d98"
+    },
+    "guide/wings-26": {
+      "text": "春燕双绸带",
+      "input": "春燕双绸带。",
+      "sha256": "714a577547b2f8bd24692e021a8d624823c360ff2300a45721e80b81884decfe"
+    },
+    "guide/wings-27": {
+      "text": "石榴花云肩",
+      "input": "石榴花云肩。",
+      "sha256": "75567291e4deff44d803967ca44eea32385be72bc4b6e75b9166f3e9c261acf1"
+    },
+    "guide/wings-28": {
+      "text": "桃枝薄纱帛",
+      "input": "桃枝薄纱帛。",
+      "sha256": "29723f16f2f2bc6ae5d2733e276674724f1c5243cb967864632f84eb17777f64"
+    },
+    "guide/wings-29": {
+      "text": "小兔暖斗篷",
+      "input": "小兔暖斗篷。",
+      "sha256": "6eb330a7d741ac3a15de9a7cad3056ad01991e9b83cff982c80fa2acc97a0f89"
+    },
+    "guide/wings-30": {
+      "text": "海棠双绦披帛",
+      "input": "这件配饰叫，海棠双绦披博。",
+      "sha256": "24f34b0f5e310fb77d6fc4beb5a9deedca6e01422ded50a409f4a00e3c0b23e0"
+    },
+    "guide/wings-31": {
+      "text": "扇褶四合云肩",
+      "input": "扇褶四合云肩。",
+      "sha256": "845ae1f111b73e8220694d63f6c9abd0814c2bd0973fe514f390853fe3315990"
+    },
+    "guide/wings-32": {
+      "text": "荷叶斜披",
+      "input": "荷叶斜披。",
+      "sha256": "b182a24e3a899cf3222afe25e0c899d2a942086c384a1ec553feb87fddb2f701"
+    },
+    "guide/wings-33": {
+      "text": "银杏秋斗篷",
+      "input": "银杏秋斗篷。",
+      "sha256": "29a165cc60d2f920caf22ff916801c9c6ac5b327410825e0c892d766c827d9dc"
+    },
+    "guide/wings-34": {
+      "text": "蝶翅短围肩",
+      "input": "蝶翅短围肩。",
+      "sha256": "5dbea86712412c01d231d4b7f3f1550a2ebedb6a9ca83727a617c4026a91db65"
+    },
+    "guide/wings-35": {
+      "text": "双鱼锦绣霞帔",
+      "input": "双鱼锦绣霞帔。",
+      "sha256": "24301d026fcfeedc678c484460201d6693114fa62bacc242b19a9266d9ce87c0"
+    },
+    "guide/tab-accessory": {
+      "text": "带上一点点魔法吧",
+      "input": "带上一点点魔法吧。",
+      "sha256": "c44fc6b6009522ba4454b3b83be43ed0f7ae343c4b5a6bf88e67f9885b2878e4"
+    },
+    "guide/accessory-0": {
+      "text": "轻轻放下来",
+      "input": "轻轻放下来。",
+      "sha256": "ff4cb251fa8ce6eb0b3b966b9922ef30c015a84049ac619d97d3d2be8c3dfc76"
+    },
+    "guide/accessory-1": {
+      "text": "星星魔法棒",
+      "input": "星星魔法棒。",
+      "sha256": "68fb6a9510d84a3cb81fd1b4626a14b430a54644d5528942d67297373776601d"
+    },
+    "guide/accessory-2": {
+      "text": "月亮魔法棒",
+      "input": "月亮魔法棒。",
+      "sha256": "2bc1714a43566bcfdd35e14a8570502cadff2dc7638ee5c17958f14b3cc73d0e"
+    },
+    "guide/accessory-3": {
+      "text": "花园小花束",
+      "input": "花园小花束。",
+      "sha256": "e167da60d6ccc59ae2a025300edefe92881e72265fdd90b8d766ba51f82196fa"
+    },
+    "guide/accessory-4": {
+      "text": "爱心小气球",
+      "input": "爱心小气球。",
+      "sha256": "74d86e56941877752d4374a17f831b08257dbdcc44b6625bdca8fadbf4efa4eb"
+    },
+    "guide/accessory-5": {
+      "text": "蝴蝶魔法棒",
+      "input": "蝴蝶魔法棒。",
+      "sha256": "d00a8794c3aa8f3694879785be48b2df24c2ca28005919d1d5b6929d1c905f47"
+    },
+    "guide/accessory-6": {
+      "text": "荷花小团扇",
+      "input": "荷花小团扇。",
+      "sha256": "18b028df46cea637270a06b161b5d8b8889160748d3a6c48bf9ca911bf0f524e"
+    },
+    "guide/accessory-7": {
+      "text": "梅花小团扇",
+      "input": "梅花小团扇。",
+      "sha256": "a36bfb8d154080a2f0a16b5c2cb95b8d8f335c9c20bf80f28fc28c5151a68ce0"
+    },
+    "guide/accessory-8": {
+      "text": "竹叶小团扇",
+      "input": "竹叶小团扇。",
+      "sha256": "8910ffdc727bc5f06872590fa26025ffef3c369727ef48f985ab2ee906d399b3"
+    },
+    "guide/accessory-9": {
+      "text": "金边小折扇",
+      "input": "金边小折扇。",
+      "sha256": "87b0e8aa6aa7723707d1330c6c99e5f91f18f5d30de0f279621093572b66dfe9"
+    },
+    "guide/accessory-10": {
+      "text": "双燕小折扇",
+      "input": "双燕小折扇。",
+      "sha256": "7e4e88265ccac2970b883faf131a6ff1a107caaee13259aee23c45faf124195e"
+    },
+    "guide/accessory-11": {
+      "text": "元宵圆灯笼",
+      "input": "元宵圆灯笼。",
+      "sha256": "34802250648b1d2a5beed93985e4bb9084f0e1b7c375582f2ad0569cec101750"
+    },
+    "guide/accessory-12": {
+      "text": "六角宫灯",
+      "input": "六角宫灯。",
+      "sha256": "fd07eac8f7f698fd6a33d177dfd1d57b109c0f8d554a2b920e0b73bcce4f0c78"
+    },
+    "guide/accessory-13": {
+      "text": "荷花小花灯",
+      "input": "荷花小花灯。",
+      "sha256": "21c8049ac9e8d0c4c580c271964be585ba0ca9806d69b6de0492e164b620dd89"
+    },
+    "guide/accessory-14": {
+      "text": "桃花油纸伞",
+      "input": "桃花油纸伞。",
+      "sha256": "415ed587413cb79bad4d2c8f07963f24ccf185c587e615599085a665efe195e7"
+    },
+    "guide/accessory-15": {
+      "text": "青竹收拢伞",
+      "input": "青竹收拢伞。",
+      "sha256": "3f48a6a2196a06e1def4061c701d349083ff0a871c799fdeb692458eb3a24fae"
+    },
+    "guide/accessory-16": {
+      "text": "碧玉小如意",
+      "input": "碧玉小如意。",
+      "sha256": "2c128f8b3cfd871e949e2ad800967062424e6898b8e0217004a9d0df1dc28c81"
+    },
+    "guide/accessory-17": {
+      "text": "白玉小如意",
+      "input": "白玉小如意。",
+      "sha256": "cfefe2198c82071485f877ac0a58b522893f8d1e72aa316a576d4a02ddd4e062"
+    },
+    "guide/accessory-18": {
+      "text": "一枝红梅",
+      "input": "一枝红梅。",
+      "sha256": "c0ccf7fe8abdeb3b902edf7cbeee9cc26699c7d179728e2ea26ba3f460c00d84"
+    },
+    "guide/accessory-19": {
+      "text": "一枝桂花",
+      "input": "一枝桂花。",
+      "sha256": "5021709357d038328e43985f6e8361ac1149628649fec795223a0a9adf95a388"
+    },
+    "guide/accessory-20": {
+      "text": "亭亭小荷花",
+      "input": "亭亭小荷花。",
+      "sha256": "7d9c90e5ce080a7adbe19e6991b3edca42e36d2397ed9ee5a9a0c2f4ad07517d"
+    },
+    "guide/accessory-21": {
+      "text": "春日小花篮",
+      "input": "春日小花篮。",
+      "sha256": "1f10b96e95f68cf0fa904ebd7587e6abab37220ea2d8e8e28ff454dd041044f9"
+    },
+    "guide/accessory-22": {
+      "text": "月宫布偶兔",
+      "input": "这件小物叫，月宫布偶兔。",
+      "sha256": "b7c712e5a11aef2cac042fe97c77153d13b68e552719a09f37c7a3385b1984a9"
+    },
+    "guide/accessory-23": {
+      "text": "小小拨浪鼓",
+      "input": "小小拨浪鼓。",
+      "sha256": "7cb61701e9d3f430157f406c66e20cc584725cba7bb024960a7fcd82c0b563dc"
+    },
+    "guide/accessory-24": {
+      "text": "文房小毛笔",
+      "input": "文房小毛笔。",
+      "sha256": "9b6e04d0c92078663bc88aab629a2d0045c0c28e4e81529e490e78e8a6c2fda4"
+    },
+    "guide/accessory-25": {
+      "text": "锦绣小书卷",
+      "input": "锦绣小书卷。",
+      "sha256": "95320f69466fa8e765ea14cebd7dc57b3b1af349985e47556d2658731704b129"
+    },
+    "guide/accessory-26": {
+      "text": "平安中国结",
+      "input": "平安中国结。",
+      "sha256": "5057034c767e1fe8341c1facc1a5a9d91d847854d7d8713e5d120d6dbe05fccd"
+    },
+    "guide/accessory-27": {
+      "text": "蝴蝶小纸鸢",
+      "input": "蝴蝶小纸鸢。",
+      "sha256": "791388195fbae01d2381f49599f4544d0b201da218cf5fa79577c5ccf41e65c9"
+    },
+    "guide/accessory-28": {
+      "text": "绣球蹴鞠",
+      "input": "绣球蹴鞠。",
+      "sha256": "fa0dc65aed4365b15cc064549e96568ab61f404628cc6897f8c1a2ccab961fa1"
+    },
+    "guide/accessory-29": {
+      "text": "锦囊玉佩",
+      "input": "锦囊玉佩。",
+      "sha256": "10c9755b2d185f59bdf9dac5133062e15ebe9dd5e0d3c0f1c2b75c04692b124c"
+    },
+    "guide/accessory-30": {
+      "text": "银杏叶小团扇",
+      "input": "银杏叶小团扇。",
+      "sha256": "39e7e55773f9e6b04a715f52073610b0d864a29a5ab89ce8743e526d62c05fc1"
+    },
+    "guide/accessory-31": {
+      "text": "桃花小折扇",
+      "input": "桃花小折扇。",
+      "sha256": "6299f2a5f47faab84243a4eb823c59edefbd9b65b1f62c07ed5c3f243c371826"
+    },
+    "guide/accessory-32": {
+      "text": "兔子小花灯",
+      "input": "兔子小花灯。",
+      "sha256": "ced411637f4b681ffbf395e3f0e0e5ff0a9c6a242a583bcb4dc11233b2142170"
+    },
+    "guide/accessory-33": {
+      "text": "锦鲤小花灯",
+      "input": "锦鲤小花灯。",
+      "sha256": "c0bcb7d4d750ea9ec6e53a0395a49f529312b4950be94ba9674f1a0608e163c0"
+    },
+    "guide/accessory-34": {
+      "text": "莲叶小纸伞",
+      "input": "莲叶小纸伞。",
+      "sha256": "d2a252346dc4d43ae95bf68d4b7708299de241318357be72a86d8fcef54dcc61"
+    },
+    "guide/accessory-35": {
+      "text": "春燕小纸鸢",
+      "input": "春燕小纸鸢。",
+      "sha256": "210ea00049f6a1a28ccd71dc8d8cf9edeeffc31125835691aec919d5a277b849"
+    },
+    "guide/accessory-36": {
+      "text": "荷包小香囊",
+      "input": "荷包小香囊。",
+      "sha256": "11bfa598076a0ebd29d60d624a4414f4d36932774d6b4ec806cc8c56f9f81060"
+    },
+    "guide/accessory-37": {
+      "text": "小熊猫布偶",
+      "input": "小熊猫布偶。",
+      "sha256": "3b36d2ed331c1b2035fea57fa7e9904809a7ab26fbd70177af5f46b908db134a"
+    },
+    "guide/accessory-38": {
+      "text": "一串冰糖葫芦",
+      "input": "一串冰糖葫芦。",
+      "sha256": "b93a9c3969f331d72739cdfeab41f74f13f106bb2cf90bbadab821200217dbbd"
+    },
+    "guide/accessory-39": {
+      "text": "小小竹笛",
+      "input": "小小竹笛。",
+      "sha256": "7d47937cef951e3a66e6a96ee423c81d9d73505f1ccdc77d5e4ad1b5ac944756"
+    },
+    "guide/accessory-40": {
+      "text": "如意小风车",
+      "input": "如意小风车。",
+      "sha256": "75dfe37fd2002211d567e1f762906a77567549b4d7ed19e3200b5f4f53fe08f4"
+    },
+    "guide/accessory-41": {
+      "text": "荷叶小花篮",
+      "input": "荷叶小花篮。",
+      "sha256": "e769a48432816405c4868e863057715ea88ea6641ae5b537c2c6b5a05b0c9bd2"
+    },
+    "guide/accessory-42": {
+      "text": "海棠花鸟团扇",
+      "input": "海棠花鸟团扇。",
+      "sha256": "8b6c5be8d0063ef8627471b7553a0a7cc26df35f7f9890b62f6b9c5cc2322504"
+    },
+    "guide/accessory-43": {
+      "text": "菱花小铜镜",
+      "input": "菱花小铜镜。",
+      "sha256": "0cb7926699337bb2f7b6494b399addf7034a58287a804f05147ce72f51680c39"
+    },
+    "guide/accessory-44": {
+      "text": "绣葫芦香包",
+      "input": "绣葫芦香包。",
+      "sha256": "9fd0d0979034efca7e06d2b834d9322d53da77ecb107c4b02fc9e4365a411e5d"
+    },
+    "guide/accessory-45": {
+      "text": "采茧小丝篮",
+      "input": "采茧小丝篮。",
+      "sha256": "302e1eefbd2a579832384ecdfb7e72d4de4f4cf1d72d9ccb18ac50b4ad1aa3df"
+    },
+    "guide/accessory-46": {
+      "text": "红鱼纱灯",
+      "input": "红鱼纱灯。",
+      "sha256": "2ef8a945cd18896161d72de3a5df28453fdc9a53e7c7047b380770b555cfae75"
+    },
+    "guide/accessory-47": {
+      "text": "彩丝小梭",
+      "input": "这件小物叫，彩丝小梭。",
+      "sha256": "3008f2907e34b00241cc09a24336ab998692f25213c5ee30e77e5ad724ca4da7"
+    },
+    "guide/tab-scene": {
+      "text": "今天，去哪里玩呢？",
+      "input": "今天，去哪里玩呢。",
+      "sha256": "b4c627944ea4d13ee5726d87838a3c9ce357fcf287d3b31507f7c7e7d59a3a6d"
+    },
+    "guide/scene-0": {
+      "text": "玫瑰花园",
+      "input": "玫瑰花园。",
+      "sha256": "017a948b0308163ee5ae2a4bb43a504a5d82a743cf945f0d285c7042dd9e2f86"
+    },
+    "guide/scene-1": {
+      "text": "云上城堡",
+      "input": "云上城堡。",
+      "sha256": "e1275c4651b5a18c2f5d167c2db23355eb00762c92993b4dfe8b2d4059815e03"
+    },
+    "guide/scene-2": {
+      "text": "月光仙境",
+      "input": "月光仙境。",
+      "sha256": "a3c5f9a38fe5ea4219fa4f81584fc9d72871b907ec4d6d204318a33109a01507"
+    },
+    "guide/scene-3": {
+      "text": "竹林小径",
+      "input": "竹林小径。",
+      "sha256": "eb6b263044f81bb200dfca1e81f2f5aa09268a378cb13f16b00c694f7f5ce842"
+    },
+    "guide/scene-4": {
+      "text": "荷塘水榭",
+      "input": "荷塘水榭。",
+      "sha256": "c94222eca4ddd0b4b58798fe0823bfb0e93e00af4f46a903da664fe2febb6b38"
+    },
+    "guide/scene-5": {
+      "text": "宫苑牡丹",
+      "input": "这处风景叫，宫苑牡丹。",
+      "sha256": "0a74e0d9f1131ba172d601fd43d417b9b5de61a13db2ba14e196ae24e1b1ad36"
+    },
+    "guide/scene-6": {
+      "text": "宋院茶亭",
+      "input": "宋院茶亭。",
+      "sha256": "88d37baf6a8de7b30d3260c397f85724e0513ccac567ad87110adb8f99c45ddf"
+    },
+    "guide/scene-7": {
+      "text": "江南小桥",
+      "input": "江南小桥。",
+      "sha256": "9de6e97b978252079666df555211bde511d55d2924341326e9ea6ffacd3fc0ba"
+    },
+    "guide/scene-8": {
+      "text": "塞北草原",
+      "input": "塞北草原。",
+      "sha256": "086e468f792af193fc092456fb8c496cd775ec5ad578baac50c194f6046e0bba"
+    },
+    "guide/scene-9": {
+      "text": "元宵灯街",
+      "input": "元宵灯街。",
+      "sha256": "4bbb94a723f7e65c040ea5372caed11d82b61aeaf185c2fbe6b10289267d221e"
+    },
+    "guide/scene-10": {
+      "text": "梅雪庭院",
+      "input": "梅雪庭院。",
+      "sha256": "0683c4795321b696c578319526347af8671eb96048dbaf703105d5e27366033b"
+    },
+    "guide/scene-11": {
+      "text": "月宫桂树",
+      "input": "月宫桂树。",
+      "sha256": "8b43bf4935826a6be09b6c75f45fb10444e2ee6ce0a75e41e1752e18213479fb"
+    },
+    "guide/scene-12": {
+      "text": "海棠花窗",
+      "input": "海棠花窗。",
+      "sha256": "779498dbbac33e974bce63636ca824d38dc1da526db810b99197b70652ceb1fc"
+    },
+    "guide/scene-13": {
+      "text": "秋日织锦坊",
+      "input": "这处风景叫，秋日织锦坊。",
+      "sha256": "f3325f366a80614986157a8e840b8d4ab58a7b022fb96cd4fa5be90ace2b25e8"
+    },
+    "guide/scene-14": {
+      "text": "桃溪花渡",
+      "input": "桃溪花渡。",
+      "sha256": "0256a474af4f480d0096af34957aa2d5c91763bff437e9155bcb3ddf3ffe181a"
+    },
+    "guide/scene-15": {
+      "text": "燕子纸鸢坊",
+      "input": "燕子纸鸢坊。",
+      "sha256": "4eb056636a04b9da55c0a2729f0afc5c363454252b96a8d5498af4681e0c19cc"
+    },
+    "guide/scene-16": {
+      "text": "青瓷小窑",
+      "input": "青瓷小窑。",
+      "sha256": "d130b60cc12052e772def03c36bffea4dcb3631739c8fc91c8e7b57509e57186"
+    },
+    "guide/scene-17": {
+      "text": "敦煌月牙泉",
+      "input": "敦煌月牙泉。",
+      "sha256": "95000ab7e7d25fa1cd1a93ac4a9bfc241c8eeb5af722ae996da909a31c33fa1c"
+    },
+    "guide/scene-18": {
+      "text": "云海松台",
+      "input": "云海松台。",
+      "sha256": "1771400279caed2d7916d5efd425218ee45a8e98c5c8be4deb7a28946fd32332"
+    },
+    "guide/scene-19": {
+      "text": "桂香书院",
+      "input": "桂香书院。",
+      "sha256": "a09a919e9e9cf9083a05018d1f5e490d907aac51d2f4e235f09058680f84ad0d"
+    },
+    "guide/scene-20": {
+      "text": "海港归帆",
+      "input": "海港归帆。",
+      "sha256": "78255adc1d5d85f05bc3d16141bd90de3a913978f406d553c5fc7bda171ac0c8"
+    },
+    "guide/scene-21": {
+      "text": "雪窗暖阁",
+      "input": "雪窗暖阁。",
+      "sha256": "a0a61e1d32ae5ff4de09900aa178fbe7adfee9d0d57091b1f0d05fa1b95a894f"
+    },
+    "guide/scene-22": {
+      "text": "山村梯田",
+      "input": "山村梯田。",
+      "sha256": "465e3b37e65e99aeb9c074dbc209e8521f2d0ac36118f1908d815b9324f586f4"
+    },
+    "guide/scene-23": {
+      "text": "流萤溪谷",
+      "input": "流萤溪谷。",
+      "sha256": "26a1a8c6eb9cfdee647e07ea3e2d657f7bf8daa36d6486ffd9ff5fa0c40508d1"
+    },
+    "guide/color-dress-0": {
+      "text": "原色",
+      "input": "原色。",
+      "sha256": "72e000e6455f093dd502d7748e85daa311987691ecc5fea737c71d518778f67a"
+    },
+    "guide/color-dress-1": {
+      "text": "丹砂",
+      "input": "这个颜色叫，丹砂。",
+      "sha256": "ac5c44493dd62791e4da6217576f356d9cbd0579d2054bd565cd5577cb3c2acf"
+    },
+    "guide/color-dress-2": {
+      "text": "胭脂",
+      "input": "胭脂。",
+      "sha256": "1f506c4ad978bf041fa00931f1c87739924da3c1f845984354ad4367577d771c"
+    },
+    "guide/color-dress-3": {
+      "text": "竹青",
+      "input": "竹青。",
+      "sha256": "af7ab9430bd9c2b12ffa89854b31bd871605365a0dea3167e15a3bb157b0521e"
+    },
+    "guide/color-dress-4": {
+      "text": "晴蓝",
+      "input": "晴蓝。",
+      "sha256": "b8e7c6e1ca51ff235713acb1b54a110b8198d130d56b128c64a4a6b75c9d2068"
+    },
+    "guide/color-dress-5": {
+      "text": "藤紫",
+      "input": "这个颜色叫，藤紫。",
+      "sha256": "8610e514cbfb2e4413a614cc056771e52d19811be4fc15c91fdc559b8d2978d8"
+    },
+    "guide/color-dress-6": {
+      "text": "杏金",
+      "input": "杏金。",
+      "sha256": "418e2e3a19d5b86cc24caabd2e87d383f29eda3ad9d43322969a3b59b6993949"
+    },
+    "guide/color-dress-7": {
+      "text": "月白",
+      "input": "月白。",
+      "sha256": "7e9fe20795e13d3773fc6b4a00dca1e20e110bfa3dc18d3375f58f6a62e9a2c8"
+    },
+    "guide/color-dress-8": {
+      "text": "墨青",
+      "input": "墨青。",
+      "sha256": "89bef0033cd7f01be9af85facc676a4b54cc88866ac422eee61b41c5a2f36197"
+    },
+    "guide/color-dress-9": {
+      "text": "桃粉",
+      "input": "桃粉。",
+      "sha256": "4361983f45c6e5542c64b35e932a1dd0f5a9f635f52170c259c0bcab9a8a0495"
+    },
+    "guide/color-dress-10": {
+      "text": "樱花粉",
+      "input": "樱花粉。",
+      "sha256": "7ae7ca257e3b4a0e54c292d52127b7e38d59089fbe070dfa55b6a072e78d341b"
+    },
+    "guide/color-hair-1": {
+      "text": "墨黑",
+      "input": "墨黑。",
+      "sha256": "6788dfb9ef007686fd29543fc69f86daabc050cc7c7247df4209c7099abf5694"
+    },
+    "guide/color-hair-2": {
+      "text": "乌棕",
+      "input": "乌棕。",
+      "sha256": "929ea240ec3e3f5f3582a023e49b034184d3187cbdcc2b84214c55e02e0a7c5d"
+    },
+    "guide/color-hair-3": {
+      "text": "栗棕",
+      "input": "栗棕。",
+      "sha256": "e07fef4128fdbb680c4edfad088a3127c16e944a71e8f0c00042c810c101956f"
+    },
+    "guide/color-hair-4": {
+      "text": "茶褐",
+      "input": "这个颜色叫，茶褐。",
+      "sha256": "8689f91283f80503cb72e16b51e47299dcc4a0354e4f13945fd1aac5f97993bf"
+    },
+    "guide/color-hair-5": {
+      "text": "银灰",
+      "input": "银灰。",
+      "sha256": "071ca9eb92c62f40dbe83f9c219121173003ff07bde01740a27cf98e09ff1c21"
+    },
+    "guide/color-hair-6": {
+      "text": "桑紫",
+      "input": "这个颜色叫，桑紫。",
+      "sha256": "00f7749398bc2adb165384160088965fc3748392872b826c9aea033b51a5f323"
+    },
+    "guide/color-hair-7": {
+      "text": "雾蓝",
+      "input": "这个颜色叫，雾蓝。",
+      "sha256": "1b747f573e3be50cc988c02c05597229f23dd65fa64f2d00fe50dfe0e41326ec"
+    },
+    "guide/color-makeup-2": {
+      "text": "杏橘",
+      "input": "杏橘。",
+      "sha256": "d3da30d700155b49b2a10e79a8e7ea087762998a1f3e1c32d21cf9655b84f3b4"
+    },
+    "guide/color-makeup-3": {
+      "text": "朱红",
+      "input": "朱红。",
+      "sha256": "e40f56edb3b74ffdd4fa10b9d2d5decfc6811d6f475211517a0a5c044fdc632b"
+    },
+    "guide/color-makeup-4": {
+      "text": "蔷薇",
+      "input": "蔷薇。",
+      "sha256": "906679fae701a1a8be525301d7c1e930eba76086a4b8be372933f2ef6c56acd4"
+    },
+    "guide/color-makeup-5": {
+      "text": "紫荷",
+      "input": "紫荷。",
+      "sha256": "6d5f95520c75226bd155b93ed18896c0ea317a7baab18623b99bab059326211f"
+    },
+    "guide/invitation-0": {
+      "text": "穿上云气长衣，去荷塘找一朵小荷花。",
+      "input": "穿上云气长衣，去荷塘找一朵小荷花。",
+      "sha256": "d30b7ed20e27624d961da833db2e51a2a07e0132ade1bbc3088f464bee20bf8c"
+    },
+    "guide/invitation-1": {
+      "text": "带上小书卷，听竹叶沙沙唱歌。",
+      "input": "带上小书卷，听竹叶沙沙唱歌。",
+      "sha256": "72720c6b6f59b89c523b959400ccb4f0ec5aa7c19ea7c97004ba63092c028fbe"
+    },
+    "guide/invitation-2": {
+      "text": "穿上间色裙，去小桥边看看春天。",
+      "input": "听一听，穿上渐色裙，去小桥边看看春天。",
+      "sha256": "94baacfc7b8c598aec2cdf673c1a7882dd665b2346c7b75f823075b22e28f5f3"
+    },
+    "guide/invitation-3": {
+      "text": "带一把小团扇，去牡丹花园做客。",
+      "input": "带一把小团扇，去牡丹花园做客。",
+      "sha256": "9031d908fe391b0af8dc3cf4dfe886aec30aa63a02b72d77ff9756c5e2e97112"
+    },
+    "guide/invitation-4": {
+      "text": "给小花闻闻香，在院子里讲个故事。",
+      "input": "给小花闻闻香，在院子里讲个故事。",
+      "sha256": "0fbcc96987f067b935aeb470c0d2bbe9f0f04f904c677476db7cfc70402e830b"
+    },
+    "guide/invitation-5": {
+      "text": "穿好小靴子，去草原追一阵轻轻的风。",
+      "input": "穿好小靴子，去草原追一阵轻轻的风。",
+      "sha256": "bd784518dcd82d8e3924e486eaad30485bc2ed9c274ba5673bb9d9123a1e480f"
+    },
+    "guide/invitation-6": {
+      "text": "穿上桃夭马面裙，去桥边看看小燕子。",
+      "input": "穿上桃夭马面裙，去桥边看看小燕子。",
+      "sha256": "59356d22736175c9c925e56996598883787b1b6a605c8155fe4045ab4eb2d3d0"
+    },
+    "guide/invitation-7": {
+      "text": "提上一盏小花灯，去找最喜欢的月亮。",
+      "input": "提上一盏小花灯，去找最喜欢的月亮。",
+      "sha256": "90bcb731d5b35eb292b7bbbc4cc326f713f69decb60de868a4045af66756fa38"
+    },
+    "guide/invitation-8": {
+      "text": "带上布偶小兔，去桂花树下听童话。",
+      "input": "带上布偶小兔，去桂花树下听童话。",
+      "sha256": "67cb640f4c597037c779f87e7a174be7f05dcfce58193b718c3e0c116a177d63"
+    },
+    "guide/invitation-9": {
+      "text": "带上小花束，和蝴蝶喝一杯花茶。",
+      "input": "带上小花束，和蝴蝶喝一杯花茶。",
+      "sha256": "c58352d3abf6efe771efc9a5091a80398eeba053734813bc9e298f2b52514925"
+    },
+    "guide/invitation-10": {
+      "text": "戴上舞会面罩，和月亮跳一支舞。",
+      "input": "戴上舞会面罩，和月亮跳一支舞。",
+      "sha256": "5e5c4b03d7451521fcc2dc7d8c0c05c8469803d03c8196f5044d0f9412b2f417"
+    },
+    "guide/invitation-11": {
+      "text": "穿好小鞋子，去云上的城堡探险。",
+      "input": "穿好小鞋子，去云上的城堡探险。",
+      "sha256": "9e8c1600776f65a7f7b0c745733903f4b7c92662ab28136fbef706b031993fb8"
+    },
+    "guide/invitation-12": {
+      "text": "拿上花鸟团扇，去海棠花窗找一只绣在扇上的小鸟。",
+      "input": "拿上花鸟团扇，去海棠花窗找一只绣在扇上的小鸟。",
+      "sha256": "147cf36ff3015ef599528edd2a13778854e82cffb5edeccca485569f0c6c3062"
+    },
+    "guide/invitation-13": {
+      "text": "带着彩丝小梭，去看看织机上的菱形花纹。",
+      "input": "带上彩丝做的小梭子，去看看织机上的菱形花纹。",
+      "sha256": "c6e2b3fb52c891c442066c7ff7b323771d5036d04320244aec7db86722e9246a"
+    },
+    "guide/arrive-0": {
+      "text": "来到了玫瑰花园。",
+      "input": "来到了玫瑰花园。",
+      "sha256": "b2233c2b65ee6665bd970ebcba7c5aa278206e68209ed6ef9b1ccfca61064ee8"
+    },
+    "guide/arrive-1": {
+      "text": "来到了云上城堡。",
+      "input": "来到了云上城堡。",
+      "sha256": "8fea4daa46f473335f59d130f48a2851f60e2aacfa4955407ce30cd17c5fad0c"
+    },
+    "guide/arrive-2": {
+      "text": "来到了月光仙境。",
+      "input": "来到了月光仙境。",
+      "sha256": "f367ad6b459fa86426b9aea9cc976f9d8f391936244260d433f567d012ee41b1"
+    },
+    "guide/arrive-3": {
+      "text": "来到了竹林小径。",
+      "input": "来到了竹林小径。",
+      "sha256": "92032384fd47a8a138e18d18b74b304fbb58e7420c3133f17d345a0a1b7bf304"
+    },
+    "guide/arrive-4": {
+      "text": "来到了荷塘水榭。",
+      "input": "来到了荷塘水榭。",
+      "sha256": "7f2601c03e923bc369601db80f31a74f76a10307c861210df7ccab89dfe3b833"
+    },
+    "guide/arrive-5": {
+      "text": "来到了宫苑牡丹。",
+      "input": "来到了宫苑牡丹。",
+      "sha256": "e3e6adf644014c200a785bad22283d8398334966b3f27fde4e62c3a44a52f9f6"
+    },
+    "guide/arrive-6": {
+      "text": "来到了宋院茶亭。",
+      "input": "来到了宋院茶亭。",
+      "sha256": "60e373b805fd91276edeb2b377228b6c124c2c89ecbb4a0477b06ecf7d301c11"
+    },
+    "guide/arrive-7": {
+      "text": "来到了江南小桥。",
+      "input": "来到了江南小桥。",
+      "sha256": "edcba22c97551b4f5c87f1e35569181da34690b8ad8376eb11141cdd567d0b56"
+    },
+    "guide/arrive-8": {
+      "text": "来到了塞北草原。",
+      "input": "来到了塞北草原。",
+      "sha256": "8252bfc055a493481cce5c65d07e4d56fef5282d5a1a80e3ec0e69c054717035"
+    },
+    "guide/arrive-9": {
+      "text": "来到了元宵灯街。",
+      "input": "来到了元宵灯街。",
+      "sha256": "f05b1eb26ebdc01520eab4d488562b68c608e8a62e76cf64e7b4195d763458dd"
+    },
+    "guide/arrive-10": {
+      "text": "来到了梅雪庭院。",
+      "input": "来到了梅雪庭院。",
+      "sha256": "9066a485d98dde9643a603a3baf6fd7a44af71f26ad300e9b927bef663ad2101"
+    },
+    "guide/arrive-11": {
+      "text": "来到了月宫桂树。",
+      "input": "来到了月宫桂树。",
+      "sha256": "273f57baaf9c73f54f0b6d08ee2a34f12b610d93a1fa3c1fcf470792e7a407da"
+    },
+    "guide/arrive-12": {
+      "text": "来到了海棠花窗。",
+      "input": "来到了海棠花窗。",
+      "sha256": "8406ff9b46912b4487c3f975e573a6ba6cf3ba48e4ac0d60602366a5fcbc1cfb"
+    },
+    "guide/arrive-13": {
+      "text": "来到了秋日织锦坊。",
+      "input": "听一听，来到了秋日织锦坊。",
+      "sha256": "fa962ff3adb83fa1f495d270a7f418f12b0f71a4ee418417e4c559c16e93cd20"
+    },
+    "guide/arrive-14": {
+      "text": "来到了桃溪花渡。",
+      "input": "来到了桃溪花渡。",
+      "sha256": "007b383a1997022da7bf01548a2975e6d926cc1a4acc335f300d72fac0d58c02"
+    },
+    "guide/arrive-15": {
+      "text": "来到了燕子纸鸢坊。",
+      "input": "听一听，来到了燕子纸鸢坊。",
+      "sha256": "ebddfe65f839da52ddc5ecc360358449673de78c1b067fa1eaa683f53811873f"
+    },
+    "guide/arrive-16": {
+      "text": "来到了青瓷小窑。",
+      "input": "来到了青瓷小窑。",
+      "sha256": "8bc4b448677515fb929036adb6ba6fad69f0819e3ec140b926d77f4cfc45e9d0"
+    },
+    "guide/arrive-17": {
+      "text": "来到了敦煌月牙泉。",
+      "input": "来到了敦煌月牙泉。",
+      "sha256": "54781f18c5668ca9aedb3ed6f6daa4d47c69cdd2e2a2bccd0f534888635b9f69"
+    },
+    "guide/arrive-18": {
+      "text": "来到了云海松台。",
+      "input": "来到了云海松台。",
+      "sha256": "8cb14b146d437774e49e0d27abeb94eb153d29eba2e738f1aa01b1d16faef3a0"
+    },
+    "guide/arrive-19": {
+      "text": "来到了桂香书院。",
+      "input": "来到了桂香书院。",
+      "sha256": "f08420cabf86e56c8042ff8d916b94cd89a9765fdff3d3c97f55a22cf2459823"
+    },
+    "guide/arrive-20": {
+      "text": "来到了海港归帆。",
+      "input": "来到了海港归帆。",
+      "sha256": "cbe928c5bc2e4225cf3ae068955f39386b446f822fa1e5ac1136a6d2c7bb1e14"
+    },
+    "guide/arrive-21": {
+      "text": "来到了雪窗暖阁。",
+      "input": "来到了雪窗暖阁。",
+      "sha256": "4549daf49e003e7b5a1ed7056fa019e1bd4772e7b4956c000807a17bc3ab8086"
+    },
+    "guide/arrive-22": {
+      "text": "来到了山村梯田。",
+      "input": "来到了山村梯田。",
+      "sha256": "b79789be0a625989078f99db89c0cecf5e719ca95178955ef412da585de878b5"
+    },
+    "guide/arrive-23": {
+      "text": "来到了流萤溪谷。",
+      "input": "来到了流萤溪谷。",
+      "sha256": "d5665d4a813ff8d057a5319fde6edc110bf6d1911e36ee1ecac1e5dd4feab4cd"
+    },
+    "guide/basic": {
+      "text": "基础衣裤",
+      "input": "基础衣裤。",
+      "sha256": "541bc09547bdd1c0f947c99d85fa0e8e2b259f3ce8d82294056fa853314ee36a"
+    },
+    "guide/barefoot": {
+      "text": "赤足",
+      "input": "赤足。",
+      "sha256": "0c562ac336655a4832ef3bc9f4a5e50c999d68874dddc5ffc7f6ccc4e4bb64cb"
+    },
+    "guide/rest": {
+      "text": "让小眼睛休息一下吧",
+      "input": "让小眼睛休息一下吧。",
+      "sha256": "fe1fc8bf10f4f0ff7af0caf03d4b6f4e692d2cddc8f340d8c8292303f7bf51ba"
+    },
+    "guide/dressed": {
+      "text": "小公主，换好衣裳啦",
+      "input": "听一听，小公主，换好衣裳啦。",
+      "sha256": "4148dac63788b491941a5d2b8bc6fe984ff09228f71fd962652d12d99a25e2be"
+    },
+    "guide/welcome": {
+      "text": "点一点，给小公主换上喜欢的衣裳吧",
+      "input": "点一点，给小公主换上喜欢的衣裳吧。",
+      "sha256": "dffe2c1f4ba0bdb6b6c91d650d8427be2a549f674136a4e059ae7dcfbe40d727"
+    },
+    "guide/invited": {
+      "text": "小公主收到邀请啦，想去哪里玩？",
+      "input": "小公主收到邀请啦，想去哪里玩。",
+      "sha256": "43a1e25a115b7600a30803c533e9740bc3c4afc72b02084be6f6e2e6de06596e"
+    },
+    "guide/outing": {
+      "text": "想玩什么小游戏？",
+      "input": "想玩什么小游戏。",
+      "sha256": "745c0511a5355ab5b7b8615df413207dc20c1c176888a541fee646b233c153c0"
+    },
+    "guide/menu": {
+      "text": "选个喜欢的游戏。",
+      "input": "选个喜欢的游戏。",
+      "sha256": "769176e0623a525ee8d65cd1d72a36e99ea4ec71204c08540261e9f33fe5748d"
+    },
+    "guide/flowers": {
+      "text": "点花朵，装进篮子",
+      "input": "点花朵，装进篮子。",
+      "sha256": "cc5237b27da63d80c2e2b4736928c55bd35631af8713b5e9e9257941d24b135c"
+    },
+    "guide/lantern": {
+      "text": "选一盏喜欢的灯",
+      "input": "选一盏喜欢的灯。",
+      "sha256": "379862e78cb007aea32b7c00707ee5b9204514437fca2b264caad82b29bf2872"
+    },
+    "guide/brocade": {
+      "text": "接下来织哪朵花纹？",
+      "input": "接下来织哪朵花纹。",
+      "sha256": "037161f2cc2d199cc0cc5e24d5b9a4881de359746094ca6ecca0fcfa48c9a210"
+    },
+    "guide/finish-flowers": {
+      "text": "花篮装满啦",
+      "input": "花篮装满啦。",
+      "sha256": "6a3ef676cc2f7f447921d0143fe3a8e021eb4ac41a4e843a47615c7b9e265bdb"
+    },
+    "guide/finish-kites": {
+      "text": "三只风筝飞起来啦",
+      "input": "三只风筝飞起来啦。",
+      "sha256": "10883c931143c304dadcf9a2bdfa1f55b62fa5fc5cfc04b7aa991c6ce62cd5a6"
+    },
+    "guide/finish-lantern": {
+      "text": "你的花灯亮啦",
+      "input": "你的花灯亮啦。",
+      "sha256": "2a9e3bef39f5a3218cb480012a1a65b2a9c6b59396fa195d42070aa5634be417"
+    },
+    "guide/finish-snacks": {
+      "text": "三笼点心做好啦",
+      "input": "三笼点心做好啦。",
+      "sha256": "7403259e2750c234bcff460ee9137d18495429fbd8047c6351ef488d676cdbf4"
+    },
+    "guide/finish-brocade": {
+      "text": "花锦织好啦",
+      "input": "看，你把漂亮的花纹织好啦。",
+      "sha256": "922b82cd1444b9431920ccc4d741a5eac5e8c85422a0c2b1aeab2ed7c9e14f9e"
+    },
+    "guide/finish-leaves": {
+      "text": "五片荷叶数好啦",
+      "input": "五片荷叶数好啦。",
+      "sha256": "57b02cc286b819eeae736fa5aa8273925d06af7e028b2321af5a3e29fe022d49"
+    },
+    "guide/finish-rabbits": {
+      "text": "每只小兔都有桃啦",
+      "input": "每只小兔都有桃啦。",
+      "sha256": "4ae3f0dffec21d7f0d37230bc104605c847a5f8ba4045a0e0251bf9e55ae67c9"
+    },
+    "guide/finish-windows": {
+      "text": "几何花窗拼好啦",
+      "input": "听一听，几何花窗拼好啦。",
+      "sha256": "d7a8e8cc7285fcec81620f46f1a8cce4ed2c7f1e32cf7047c1ff735c292670f7"
+    },
+    "guide/finish-sizes": {
+      "text": "大大小小都找到啦",
+      "input": "大大小小都找到啦。",
+      "sha256": "4a626c9d5a247ebfc72a82972b97d37c23acef0d41f9b2679b3ce2c7de73a56e"
+    },
+    "guide/finish-listen": {
+      "text": "四张图画找齐啦",
+      "input": "四张图画找齐啦。",
+      "sha256": "013a82949ab0930f6bbd9409de9e19597e178169ccd785438cac2f08c6ec7db3"
+    },
+    "guide/finish-seals": {
+      "text": "四枚字印盖好啦",
+      "input": "四枚字印盖好啦。",
+      "sha256": "87d968ebf738bbf49b9823d64487cc5af0ad40743110e151cf6755599b23844a"
+    },
+    "guide/finish-story": {
+      "text": "我的图画书做好啦",
+      "input": "我的图画书做好啦。",
+      "sha256": "4c5f343d2041a680cc73cd945fae01a33ddf9d0b306c82e08feda78f776dbfd1"
+    },
+    "guide/finish-compare": {
+      "text": "两盘都比好啦",
+      "input": "两盘都比好啦。",
+      "sha256": "cf2adaa1ff0bb017c03cd0c8b74b69c257460e06c224307860b5af8b2970442c"
+    },
+    "guide/finish-parade": {
+      "text": "花灯都找到位置啦",
+      "input": "听一听，花灯都找到位置啦。",
+      "sha256": "064a21976a0da52eec62b59d056b4fbe369c5776f89e56172ea33b14951cda92"
+    },
+    "guide/finish-joinfish": {
+      "text": "小鱼们会合啦",
+      "input": "小鱼们会合啦。",
+      "sha256": "92c0052a8a63c409a7e702aee0298f1ea83db4caf8cc1a8599403dc8d6d6ea82"
+    },
+    "guide/finish-wordparts": {
+      "text": "新字都拼出来啦",
+      "input": "新字都拼出来啦。",
+      "sha256": "2fd574dfb94ecdba90a4165177f139d8802f9ca1d7a5267816867a98078e6aea"
+    },
+    "guide/finish-clues": {
+      "text": "句子里的字找到了",
+      "input": "句子里的字找到了。",
+      "sha256": "80bc6c9128046d4dce51c4fc9987a65e65b8cd42e6a006d4cc07c002a5ce76cd"
+    },
+    "guide/flower-0": {
+      "text": "牡丹放进篮子啦。",
+      "input": "听一听，牡丹放进篮子啦。",
+      "sha256": "08c4c48ffb5cd7410d7566bf48ae03be2a9a6351b859e7cdb49f13635400f0d7"
+    },
+    "guide/flower-1": {
+      "text": "菊花放进篮子啦。",
+      "input": "菊花放进篮子啦。",
+      "sha256": "f6ec6e7c2b81ad9ff5befd717525d03b7a36e9a971f2d9762d8d8b2fb9d96834"
+    },
+    "guide/flower-2": {
+      "text": "牵牛花放进篮子啦。",
+      "input": "牵牛花放进篮子啦。",
+      "sha256": "d76c5eaf6189285da32656831c6a7e91cbd6eb6d95f30e294f744ca47379a0b5"
+    },
+    "guide/kite-find-4": {
+      "text": "找一只相同的沙燕风筝",
+      "input": "找一只相同的沙燕风筝。",
+      "sha256": "cbbde408dadc7372d2f8a2fd4345557d7084a8196a9744a8324d22a94d1110d0"
+    },
+    "guide/kite-hint-4": {
+      "text": "看看小样，找找沙燕的样子。",
+      "input": "看看小样，找找沙燕的样子。",
+      "sha256": "06fe43f3f31f9e007c3a3d6711de76397e3627c40ec1c41e3468f534818d8870"
+    },
+    "guide/kite-fly-4-5": {
+      "text": "沙燕风筝飞起来了。 找找蝴蝶风筝。",
+      "input": "沙燕风筝飞起来了。找找蝴蝶风筝。",
+      "sha256": "33debdaad9dab09c5fa80ca203496f8b3b313d8f29d2daa0fa492e2ad4874c03"
+    },
+    "guide/kite-fly-4-6": {
+      "text": "沙燕风筝飞起来了。 找找金鱼风筝。",
+      "input": "沙燕风筝飞起来了。找找金鱼风筝。",
+      "sha256": "3ed9a1f45bf9c74faec0ea169caf43d894e763726a4d686c638316c8fc48b276"
+    },
+    "guide/kite-find-5": {
+      "text": "找一只相同的蝴蝶风筝",
+      "input": "找一只相同的蝴蝶风筝。",
+      "sha256": "aabe150b437551b1956f86f9463b47e87d79cfaecbf701d79547d01cb9146404"
+    },
+    "guide/kite-hint-5": {
+      "text": "看看小样，找找蝴蝶的样子。",
+      "input": "看看小样，找找蝴蝶的样子。",
+      "sha256": "63713b63dd74af9acbb8d5c5f11e1845546044c565f7515bd8a06c32cea37678"
+    },
+    "guide/kite-fly-5-4": {
+      "text": "蝴蝶风筝飞起来了。 找找沙燕风筝。",
+      "input": "蝴蝶风筝飞起来了。找找沙燕风筝。",
+      "sha256": "57d01e976e3993ee8f1b366be26d4c0d58922bcd3854a08dc30bf660289aca8d"
+    },
+    "guide/kite-fly-5-6": {
+      "text": "蝴蝶风筝飞起来了。 找找金鱼风筝。",
+      "input": "蝴蝶风筝飞起来了。找找金鱼风筝。",
+      "sha256": "bab073324cf288f55ea6412d7866839062cf96a4cf365dc464d489d9bc84dc41"
+    },
+    "guide/kite-find-6": {
+      "text": "找一只相同的金鱼风筝",
+      "input": "找一只相同的金鱼风筝。",
+      "sha256": "311c758baab5447c13b177b01ae3eefe03260b39f0c72b63924c348c38af79e3"
+    },
+    "guide/kite-hint-6": {
+      "text": "看看小样，找找金鱼的样子。",
+      "input": "看看小样，找找金鱼的样子。",
+      "sha256": "496bda1aa463a81a18b73e7a35b455c5aae0438a5cb2fe9cba7394c988e352dc"
+    },
+    "guide/kite-fly-6-4": {
+      "text": "金鱼风筝飞起来了。 找找沙燕风筝。",
+      "input": "金鱼风筝飞起来了。找找沙燕风筝。",
+      "sha256": "448725b9309e073daff452fb3180b05129a56b85b7e87b6a6bd10efc350ca412"
+    },
+    "guide/kite-fly-6-5": {
+      "text": "金鱼风筝飞起来了。 找找蝴蝶风筝。",
+      "input": "金鱼风筝飞起来了。找找蝴蝶风筝。",
+      "sha256": "7031d35c0cd338c5f64a946827e11c30ffdb8c0fbf66a6d338a3436ce775a11f"
+    },
+    "guide/lantern-8": {
+      "text": "选好了圆圆灯。 给花灯贴个花纹。",
+      "input": "选好了圆圆灯。给花灯贴个花纹。",
+      "sha256": "82655c1c32fdc9c6b09c3ff1a88eef7edab660dbcb12ed6a164bad5be6a20ed4"
+    },
+    "guide/lantern-9": {
+      "text": "选好了莲花灯。 给花灯贴个花纹。",
+      "input": "选好了莲花灯。给花灯贴个花纹。",
+      "sha256": "c5a839e002de9ef45015148de5d6c9b7139e6ca42e683cb82e1a44ad389ac769"
+    },
+    "guide/lantern-10": {
+      "text": "选好了宫灯。 给花灯贴个花纹。",
+      "input": "选好了宫灯。给花灯贴个花纹。",
+      "sha256": "a88fd2f4d2034e45fbb76adc1fcfe6317f9bae0f238e80317a2f76a787749bf1"
+    },
+    "guide/ornament-0": {
+      "text": "贴上了牡丹。 点亮你的花灯。",
+      "input": "贴上了牡丹。点亮你的花灯。",
+      "sha256": "a2f503e64a123d8e5d0237b0ef5fa31dc2602ed9de951e403675c8c0c7305eef"
+    },
+    "guide/ornament-5": {
+      "text": "贴上了蝴蝶。 点亮你的花灯。",
+      "input": "贴上了蝴蝶。点亮你的花灯。",
+      "sha256": "927dd75709ee6a13d9d2e03233cf524b9afec4c15240d89c9bf44da5478686d4"
+    },
+    "guide/ornament-6": {
+      "text": "贴上了金鱼。 点亮你的花灯。",
+      "input": "贴上了金鱼。点亮你的花灯。",
+      "sha256": "45b8883d56c0ee7894bd5bccf5f068941a0b93a63e7fd18e2d7e775efd35f8db"
+    },
+    "guide/snack-28": {
+      "text": "装 1 个小笼包",
+      "input": "装一个小笼包。",
+      "sha256": "9af1fe4e77dcf12b74e33553554608914f86e0bc00a641b6b00957a82a2675fa"
+    },
+    "guide/snack-29": {
+      "text": "装 1 个寿桃包",
+      "input": "装一个寿桃包。",
+      "sha256": "b9f5dbf50f03ba82939d0e167e99462302b945d5eeed4f4929f8c065ba6ebabe"
+    },
+    "guide/snack-30": {
+      "text": "装 1 个花卷",
+      "input": "装一个花卷。",
+      "sha256": "7bab98178ec89239fcb971e6efc04c0ba919d497c0e0bed4147f6b1d5b77cfc3"
+    },
+    "guide/amount-0": {
+      "text": "现在有零个。",
+      "input": "现在有零个。",
+      "sha256": "c564f98a7d269b38728404e77823ee85282e51ad4793927f48f9805ee50ad35a"
+    },
+    "guide/amount-1": {
+      "text": "现在有一个。",
+      "input": "现在有一个。",
+      "sha256": "b1cebd247f151b87f5984d44e4fd8884706b6a5e569639f76451b10bb0a36fd5"
+    },
+    "guide/less-1": {
+      "text": "还差一个，再放一点。",
+      "input": "还差一个，再放一点。",
+      "sha256": "0a0da5d6d2e9c7b6eb75987a30edc5ef037ecc990677ed0c11f1d650dc4b5add"
+    },
+    "guide/more-1": {
+      "text": "多了一个，可以拿回来。",
+      "input": "多了一个，可以拿回来。",
+      "sha256": "5473b335f6a2da344875399147988fcc42ae3e48e39f3aff76e1e0dfa7ab0095"
+    },
+    "guide/amount-2": {
+      "text": "现在有两个。",
+      "input": "现在有两个。",
+      "sha256": "819f1912f10a9126dbc05870f7bb7022051c77e80f504a31cf65f34269c38b4c"
+    },
+    "guide/less-2": {
+      "text": "还差两个，再放一点。",
+      "input": "还差两个，再放一点。",
+      "sha256": "62d00ba0a92f310e04eca2051a765c83470b97489301d1ddd0b76ee8abb3f873"
+    },
+    "guide/more-2": {
+      "text": "多了两个，可以拿回来。",
+      "input": "多了两个，可以拿回来。",
+      "sha256": "520629b982edecd5c81020e6d8e4d72538fd3e51f744979aafe649ed09c8e1ff"
+    },
+    "guide/amount-3": {
+      "text": "现在有三个。",
+      "input": "现在有三个。",
+      "sha256": "432573385a63e278450f0503937f33850a42f5b8a296af17c439dbd2d713bfce"
+    },
+    "guide/less-3": {
+      "text": "还差三个，再放一点。",
+      "input": "还差三个，再放一点。",
+      "sha256": "05e94ff417767768090423a570b7b7a763da734f3939bc42aa88fd12a5415fac"
+    },
+    "guide/weave-0": {
+      "text": "从头看一遍，找找牡丹。",
+      "input": "从头看一遍，找找牡丹。",
+      "sha256": "5e7cdb082b670f235d54fe91eb99a0167e2a99510279cbf2cc1f134e0edabdd1"
+    },
+    "guide/weave-24": {
+      "text": "从头看一遍，找找游鱼。",
+      "input": "从头看一遍，找找游鱼。",
+      "sha256": "bebffddd8d4e2243950d8a131323d45b849be76d652a134a7a635166862eaa15"
+    },
+    "guide/weave-27": {
+      "text": "从头看一遍，找找荷花。",
+      "input": "从头看一遍，找找荷花。",
+      "sha256": "06d6bc765ce5706b60f0e418c09b2942ba5f01e6d74991aee8d12387e268d805"
+    },
+    "guide/poem-hint-dawn-0": {
+      "text": "天亮了，找找太阳。再试一下。",
+      "input": "天亮了，找找太阳。再试一下。",
+      "sha256": "a2e36093b432b0460a010b590a11631de6090fa7181a3d2f49a7282338d25dd1"
+    },
+    "guide/poem-hint-dawn-1": {
+      "text": "谁在枝头唱歌？。再试一下。",
+      "input": "谁在枝头唱歌？再试一下。",
+      "sha256": "0e8191bb9de59a60d866ec365a17325724159c88eae483f3478f75cff70779a0"
+    },
+    "guide/poem-hint-dawn-2": {
+      "text": "昨夜下雨了，找找雨云。再试一下。",
+      "input": "昨夜下雨了，找找雨云。再试一下。",
+      "sha256": "02d7f561b317a8eb64c9f7ebcb2960343388b008717832436184389e1e7fca94"
+    },
+    "guide/poem-hint-dawn-3": {
+      "text": "花落了，找找花瓣。再试一下。",
+      "input": "听一听，花落了，找找花瓣。再试一下。",
+      "sha256": "be9d3b85649cfefaf6dc152643e214a7a37138b7e43b6b8a3ec0327670ced745"
+    },
+    "guide/sticker-pond-0": {
+      "text": "放到池边",
+      "input": "放到池边。",
+      "sha256": "f029db8012cb17c3c4d4030499cd7549845f835e95c0aa30d2b8e3309e268485"
+    },
+    "guide/sticker-pond-1": {
+      "text": "贴上柳荫",
+      "input": "贴上柳荫。",
+      "sha256": "0bc9f164132710c14025043db55c94a3c7dcacafb579944e2ee5d10e840e9904"
+    },
+    "guide/sticker-pond-2": {
+      "text": "种下小荷",
+      "input": "种下小荷。",
+      "sha256": "9453851d401bb72290d5fd1825abd33a8ba2885e41d2eeb9551a3f0c97b034e5"
+    },
+    "guide/sticker-pond-3": {
+      "text": "停在荷尖",
+      "input": "停在荷尖。",
+      "sha256": "9e4a3b28283a212849d824c952abd20d0966374bb3f50ab2cbde9385cd1ca948"
+    },
+    "guide/poem-hint-river-3": {
+      "text": "向东游，点右边的莲叶。",
+      "input": "向东游，点右边的莲叶。",
+      "sha256": "10718648c65d0bfd8379ba648f636a52c1ec1cf8a8fa30ce973073e4670ef9e5"
+    },
+    "guide/poem-hint-river-4": {
+      "text": "向西游，点左边的莲叶。",
+      "input": "向西游，点左边的莲叶。",
+      "sha256": "c5e5aafa4bc0993ca1661b4d39dd088e873838a62b6668c25a0bbfab74e877e3"
+    },
+    "guide/poem-hint-river-5": {
+      "text": "向南游，点下边的莲叶。",
+      "input": "向南游，点下边的莲叶。",
+      "sha256": "b3dd64d5e55f6de263c5b9877814688f2dae7261323d38c7e455bc944c178674"
+    },
+    "guide/poem-hint-river-6": {
+      "text": "向北游，点上边的莲叶。",
+      "input": "向北游，点上边的莲叶。",
+      "sha256": "5973d7605281268d3fded07f1e12baf7929c97ab4788ac16f272dbf60597f0e1"
+    },
+    "guide/poem-hint-moonlight-0": {
+      "text": "床前的光从哪里来？。再试一下。",
+      "input": "床前的光从哪里来？再试一下。",
+      "sha256": "fd16657bc8514b4868b3f25c35662b5b05a0a7b1577938b523464d872c44c5d0"
+    },
+    "guide/poem-hint-moonlight-1": {
+      "text": "诗人觉得月光像什么？找找白霜。再试一下。",
+      "input": "诗人觉得月光像什么？找找白霜。再试一下。",
+      "sha256": "1a1306d567cc32106fb936883fb5a55d338c89ef697e2b360dad091fbfcbafb5"
+    },
+    "guide/poem-hint-moonlight-2": {
+      "text": "抬起头，找一找明月。再试一下。",
+      "input": "抬起头，找一找明月。再试一下。",
+      "sha256": "e0e6acf13fd46a519a8e44f0ec3b732ebb378fe983ea0fc3c64b58c532fa0a0d"
+    },
+    "guide/poem-hint-moonlight-3": {
+      "text": "诗人想家了，找找故乡的小屋。再试一下。",
+      "input": "诗人想家了，找找故乡的小屋。再试一下。",
+      "sha256": "8082882d9c83c0ec82fd55b43e28daaf8fb2048401fcfce41f797402c32d2675"
+    },
+    "guide/sticker-harvest-0": {
+      "text": "挂上太阳",
+      "input": "挂上太阳。",
+      "sha256": "480ff05cd528b95c35a52a93ae14be32648c36089f873993c5850ed02888fc18"
+    },
+    "guide/sticker-harvest-1": {
+      "text": "贴到禾苗下",
+      "input": "贴到禾苗下。",
+      "sha256": "0daf3fdf61c520a18fb85ec5b432ee08967c5cc79bc799225323f5468710e83a"
+    },
+    "guide/sticker-harvest-2": {
+      "text": "摆好餐盘",
+      "input": "摆好餐盘。",
+      "sha256": "b40305722c69d6fdd6023477f342d16849b6e7e0a9135d4a8534bb722b34ddc3"
+    },
+    "guide/sticker-harvest-3": {
+      "text": "端上米饭",
+      "input": "端上米饭。",
+      "sha256": "505014711a7c1f0350a83d598352b45ec7b270f081585829dcd0267d18dd216c"
+    },
+    "guide/poem-hint-lookout-0": {
+      "text": "太阳慢慢落山，找找这幅画。再试一下。",
+      "input": "太阳慢慢落山，找找这幅画。再试一下。",
+      "sha256": "9602e503e9d9f45269eb6400ce00ad031c8e0bf657f38426e4843b473b163f49"
+    },
+    "guide/poem-hint-lookout-1": {
+      "text": "黄河流进了大海，找找这幅画。再试一下。",
+      "input": "黄河流进了大海，找找这幅画。再试一下。",
+      "sha256": "ab3c0f01efff004f10df8ee10af5db227ece44a0675be316baf8876ad7678f19"
+    },
+    "guide/poem-hint-lookout-2": {
+      "text": "想看得更远，要用什么看？。再试一下。",
+      "input": "想看得更远，要用什么看？再试一下。",
+      "sha256": "845a8b77de304989be5d0c4cc24bf5cba9598792d63e58ecb739524f20460199"
+    },
+    "guide/poem-hint-lookout-3": {
+      "text": "再登高一点，去哪里？。再试一下。",
+      "input": "再登高一点，去哪里？再试一下。",
+      "sha256": "ec9a996a60679e2f24b660c15b2a3ac719b12bb6381608b996a43688f394b51a"
+    },
+    "guide/sticker-skiff-0": {
+      "text": "放下小船",
+      "input": "放下小船。",
+      "sha256": "3cdbd3b59f8e76826aa6687108db1d4ebd438856d965234031e3938b9739fa16"
+    },
+    "guide/sticker-skiff-1": {
+      "text": "装上白莲",
+      "input": "装上白莲。",
+      "sha256": "8de672d11b2d41904309d0faf59f0a540e990ae436be6a53bfb5e4328d6078fa"
+    },
+    "guide/sticker-skiff-2": {
+      "text": "留下水波",
+      "input": "留下水波。",
+      "sha256": "57d0016e49a226d33a9d0833182b80f027d73f5a656db1fd64699e51d7504754"
+    },
+    "guide/sticker-skiff-3": {
+      "text": "划开水路",
+      "input": "划开水路。",
+      "sha256": "f798161ac72b77eaf2c1c9f1faa4262d3555c341d5963bb3731655aa9fca6cc6"
+    }
+  }
+}

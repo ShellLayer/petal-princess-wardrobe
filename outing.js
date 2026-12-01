@@ -176,14 +176,15 @@
     return row;
   }
 
-  function init({getLook, selectScene, takePhoto, describe, speak, chime, readAlong, readPrompts,readTales}) {
+  function init({getLook, selectScene, takePhoto, describe, speak, chime, toast, readAlong, readPrompts,readTales}) {
     const dialog=byId('outing-dialog'), field=byId('outing-field'), targets=byId('outing-targets'),
       controls=byId('outing-controls'), feedback=byId('outing-feedback'), prompt=byId('outing-prompt');
     const destinations=D.outingDestinations;
     let view='menu', round=null, placePage=0, artRequest=0, avatarKey='', avatarUrl='';
     let opener=null, group='garden',shelfPage=0;
     const ui={controls,targets,prompt,feedback,el,button,toy,textButton,names,position,
-      speak,chime,readAlong,readPrompts,readTales,getRound:()=>round,refresh:()=>render(false),resume:()=>{view='play';render(true);},advance:done=>{
+      speak,chime,readAlong,readPrompts,readTales,voiceFailed:message=>{if(dialog.open)feedback.textContent=message;else toast(message);},
+      getRound:()=>round,refresh:()=>render(false),resume:()=>{view='play';render(true);},advance:done=>{
         view=done?'done':'play';render(true);
         if(!tales[round.kind]&&!book.poems[round.kind]&&round.kind!=='music'){
           chime(done);if(done&&round.kind!=='origins')speak(games[round.kind].finish);
@@ -317,7 +318,7 @@
       studio.stop();round=newRound(kind); view='play'; render(true);
       if(tales[kind]){field.dataset.ready='false';refreshArt();theatre.readingStep(round);}
       else if(primer.games[kind]||book.poems[kind])controller(kind).readingStep(round);
-      else if(kind==='music'){window.speechSynthesis?.cancel();studio.sound.prepareMusic();}
+      else if(kind==='music')studio.sound.prepareMusic();
       else speak(kind==='kites'?'找一只相同的'+names[round.order[0]]+'风筝':prompt.textContent);
     }
     function advance(message) {
@@ -394,11 +395,12 @@
       targets.replaceChildren();byId('outing-props').replaceChildren();controls.replaceChildren();
       if(!document.querySelector('dialog[open]'))opener?.focus({preventScroll:true});
     });
-    return function open(trigger) {
+    function open(trigger) {
       if(dialog.open)return;
       opener=trigger;view='menu';group='garden';shelfPage=0;round=null;field.dataset.ready='false';render();
       dialog.showModal();byId('outing-title').focus({preventScroll:true});refreshArt();speak('想玩什么小游戏？');
-    };
+    }
+    return {open,sound:studio.sound};
   }
   window.PrincessOuting=Object.freeze({init, drawKeepsake, title:round=>games[round.kind].name});
 })();

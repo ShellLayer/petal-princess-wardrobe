@@ -3,7 +3,7 @@
   'use strict';
   const {poems} = window.PrincessPlaybook;
   function create({changed, failed}) {
-    let reading=null, audio=null, audioContext=null, decodedSource=null, decodedGain=null, spoken=null, ticket=0;
+    let reading=null, audio=null, audioContext=null, decodedSource=null, decodedGain=null, ticket=0;
     const timers=new Set(), fading=new Map();
     const contextClass=window.AudioContext||window.webkitAudioContext;
     function context(){
@@ -39,15 +39,13 @@
         if(soft)gain.gain.setTargetAtTime(0,time,.012);
         try{node.stop(time+(soft ? .065 : 0));}catch{node.disconnect();gain.disconnect();}
       }
-      if(spoken){spoken.onend=null;spoken.onerror=null;window.speechSynthesis.cancel();spoken=null;}
       if(!soft)for(const [track,timer] of fading){clearInterval(timer);release(track);fading.delete(track);}
       percussion.stop();
       changed(null);
     }
-    function playRecording(kind,index,source,lines,cues,onEnd) {
-      stop(!!reading&&!['primer','tale'].includes(reading.kind)&&!['primer','tale'].includes(kind));
+    function playRecording(kind,index,source,cues=[],onEnd) {
+      stop(!!poems[reading?.kind]&&!!poems[kind]);
       if (document.hidden) return;
-      if ('speechSynthesis' in window) speechSynthesis.cancel();
       // A local viewer may reject data URLs later, after the original tap has ended.
       if(source.startsWith('data:')&&contextClass&&!audioContext)context()?.resume().catch(()=>{});
       const track=kind==='tale'?(storyTrack ||= new Audio()):new Audio(), request=ticket;
@@ -81,22 +79,7 @@
             return;
           }catch{if(request!==ticket)return;}
         }
-        const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^zh(?:-|_)(?:CN|Hans)/i.test(v.lang));
-        if(voice&&kind!=='tale'){
-          spoken=new SpeechSynthesisUtterance(index===-1?lines.join(''):lines[index]);
-          spoken.voice=voice;spoken.lang=voice.lang;
-          spoken.rate=kind==='primer' ? .78 : .62;
-          if(index===-1)spoken.onboundary=e=>{
-            if(request!==ticket)return;
-            let offset=0,line=0;
-            while(line+1<lines.length&&offset+lines[line].length<=e.charIndex)offset+=lines[line++].length;
-            if(reading.line!==line){reading.line=line;changed(reading);}
-          };
-          spoken.onend=finish;
-          spoken.onerror=()=>{if(request===ticket){stop();failed('可以继续看图，或用浏览器打开在线版听朗读。');}};
-          synth.speak(spoken);return;
-        }
-        stop();failed('这个浏览器没能播放录音。可以继续看图，或用浏览器打开在线版听朗读。');
+        stop();failed('这段录音暂时没播出来。可以再点一次，或用浏览器打开在线版听。');
       };
       track.onended=()=>{if(audio===track)finish();};track.onerror=problem;
       if(source.startsWith('data:'))track.onstalled=()=>{if(track.readyState<2&&track.currentTime===0)problem();};
@@ -110,18 +93,22 @@
     }
     function read(kind,index){
       const poem=poems[kind];
-      playRecording(kind,index,window.PrincessRenderer.files.poemAudio[poem.firstClip+index+1],poem.lines,window.PrincessPoemCues[kind]);
+      playRecording(kind,index,window.PrincessRenderer.files.poemAudio[poem.firstClip+index+1],window.PrincessPoemCues[kind]);
+    }
+    function guide(text){
+      const index=window.PrincessVoiceCatalog.indexOf(text);
+      if(index!==undefined)playRecording('guide',index,window.PrincessRenderer.files.guideAudio[index]);
     }
     function sayWord(key){
       const primer=window.PrincessPrimer, i=primer.voiceKeys.indexOf(key);
-      if(i>=0)playRecording('primer',0,window.PrincessRenderer.files.primerAudio[i],[primer.voice[key]]);
+      if(i>=0)playRecording('primer',0,window.PrincessRenderer.files.primerAudio[i]);
     }
     function narrate(id,page,onEnd){
       const catalog=window.PrincessTales, key=id.toLowerCase()+'-'+(page+1);
       const source=window.PrincessRenderer.files.storyAudio[catalog.voiceKeys.indexOf(key)];
-      playRecording('tale',0,source,[catalog.tales[id].pages[page].text],[],onEnd);
+      playRecording('tale',0,source,[],onEnd);
     }
-    return {stop,read,sayWord,narrate,instrument:percussion.hit,demo:percussion.demo,prepareMusic:percussion.prepare,get reading(){return reading;}};
+    return {stop,read,guide,sayWord,narrate,instrument:percussion.hit,demo:percussion.demo,prepareMusic:percussion.prepare,get reading(){return reading;}};
   }
   window.PrincessPlaySound = Object.freeze({create});
 })();

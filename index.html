@@ -25,6 +25,7 @@
   <script src="character-renderer.js" defer></script>
   <script src="playbook-data.js" defer></script>
   <script src="primer-data.js" defer></script>
+  <script src="voice-catalog.js" defer></script>
   <script src="tales-data.js" defer></script>
   <script src="poem-cues.js" defer></script>
   <script src="percussion.js" defer></script>
@@ -133,14 +134,14 @@
 
   <dialog class="parent-dialog" id="parent-dialog" aria-labelledby="parent-title"><button class="dialog-close" data-close="parent-dialog" aria-label="关闭家长设置"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">给陪伴孩子的大人</p><h2 id="parent-title">家长小角落</h2><p class="dialog-description">陪孩子聊聊颜色，编一个小公主的故事。</p>
     <div class="setting-row"><label for="sound-setting"><strong>轻柔音效</strong><span>点选时响起一小段铃音</span></label><input class="switch" type="checkbox" id="sound-setting"></div>
-    <div class="setting-row"><label for="voice-setting"><strong>语音小提示</strong><span id="voice-note">朗读服装名称，帮助不识字的小朋友</span></label><input class="switch" type="checkbox" id="voice-setting"></div>
+    <div class="setting-row"><label for="voice-setting"><strong>语音小提示</strong><span id="voice-note">听 Vivian 读衣裳、配饰和颜色的名字，带孩子游园</span></label><input class="switch" type="checkbox" id="voice-setting"></div>
     <div class="setting-row"><label for="poetry-setting"><strong>古诗自动朗读</strong><span>进场时慢慢读完整首。点诗句旁带小喇叭的图，可以重听这句</span></label><input class="switch" type="checkbox" id="poetry-setting"></div>
     <div class="setting-row"><label for="primer-setting"><strong>数学和认字语音</strong><span>在数学园和认字馆自动读出玩法、字音和故事，也可以自己点听</span></label><input class="switch" type="checkbox" id="primer-setting"></div>
     <div class="setting-row"><label for="tale-setting"><strong>成语故事旁白</strong><span>Vivian 自动讲每一幕。孩子也可以点小喇叭重听</span></label><input class="switch" type="checkbox" id="tale-setting"></div>
     <div class="setting-row"><label for="motion-setting"><strong>安静画面</strong><span>关闭换装星星与过渡动画</span></label><input class="switch" type="checkbox" id="motion-setting"></div>
     <div class="setting-row"><label for="size-setting"><strong>再大一点</strong><span>进一步放大人物、图片与按钮；默认已经使用大画面</span></label><input class="switch" type="checkbox" id="size-setting"></div>
     <div class="setting-row reminder-row"><label for="break-setting"><strong>休息小提醒</strong><span>按本次实际游玩时间提醒，切到后台时暂停</span></label><select id="break-setting"><option value="0">不提醒</option><option value="5">5 分钟</option><option value="10">10 分钟</option><option value="15">15 分钟</option></select></div>
-    <div class="parent-note"><span data-icon="leaf" aria-hidden="true"></span><p>自由换装，不设评分、输赢或付费。游戏不含广告、聊天和追踪。古装参考博物馆资料，作儿童绘本化演绎；神话主题另行标注。搭配只保存在本机，可选语音取决于设备。</p></div>
+    <div class="parent-note"><span data-icon="leaf" aria-hidden="true"></span><p>自由换装，不设评分、输赢或付费。游戏不含广告、聊天和追踪。古装参考博物馆资料，作儿童绘本化演绎，神话主题另行标注。搭配只保存在本机。全游戏的中文配音由千问 Vivian 预先录好，离线也能听。</p></div>
     <button class="secondary-button parent-done" data-close="parent-dialog">设置好啦</button>
   </dialog>
 

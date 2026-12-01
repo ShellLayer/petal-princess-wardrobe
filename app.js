@@ -50,13 +50,9 @@
       });
     }catch{/* The game can always be played silently. */}
   }
-  const chineseVoice=()=> 'speechSynthesis'in window?speechSynthesis.getVoices().find((voice)=>/^zh([_-]|$)/i.test(voice.lang)):null;
   function speak(message){
-    if(!settings.voice||document.hidden||!('speechSynthesis'in window))return;
-    const voice=chineseVoice();if(!voice)return;
-    speechSynthesis.cancel();const text=new SpeechSynthesisUtterance(message);text.voice=voice;text.lang=voice.lang;text.rate=.85;text.volume=.65;speechSynthesis.speak(text);
+    if(settings.voice&&!document.hidden)voicePlayer.guide(message);
   }
-  function voiceAvailability(){const available=!!chineseVoice();$('voice-setting').disabled=!available;$('voice-note').textContent=available?'朗读衣裳和配件名字，帮助不识字的小朋友':'这台设备暂未提供中文声音，其他玩法照常可用';}
   function particles(){
     if(settings.quiet||matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden)return;
     const holder=$('sparkles');holder.replaceChildren();clearTimeout(particleTimer);
@@ -225,8 +221,7 @@
     const now=performance.now(),duration=now-lastTick;lastTick=now;if(!settings.breakMinutes||document.hidden||document.querySelector('dialog[open]:not(#outing-dialog)'))return;
     elapsedPlay+=Math.min(duration,2500);if(elapsedPlay>=settings.breakMinutes*60000){elapsedPlay=0;$('break-dialog').dispatchEvent(new Event('garden-rest'));$('break-dialog').showModal();speak('让小眼睛休息一下吧');}
   }
-  icons();renderTabs();renderItems();updateSettings();renderLook();voiceAvailability();$('album-count').textContent=album.length;
-  if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',voiceAvailability);
+  icons();renderTabs();renderItems();updateSettings();renderLook();$('album-count').textContent=album.length;
   $('category-tabs').addEventListener('click',(event)=>{const tab=event.target.closest('[data-category]');if(tab)setCategory(tab.dataset.category);});
   $('category-tabs').addEventListener('keydown',(event)=>{
     const i=D.categories.findIndex(({id})=>id===category),count=D.categories.length,columns=getComputedStyle($('category-tabs')).gridTemplateColumns.split(' ').length;let next;
@@ -261,9 +256,13 @@
     }));next.colors={...D.defaultColors};if(D.categories.every(({id})=>next[id]===look[id]))next.shoes=(next.shoes+1)%D.shoes.length;applyLook(next,'变出了一套新的古风搭配');speak('小公主，换好衣裳啦');
   });
   $('sound-button').addEventListener('click',()=>{settings.sound=!settings.sound;updateSettings();chime();toast(settings.sound?'轻柔音效打开啦':'现在是安静的小衣橱');});
-  $('parent-button').addEventListener('click',()=>{voiceAvailability();$('parent-dialog').showModal();});
+  $('parent-button').addEventListener('click',()=>$('parent-dialog').showModal());
   $('sound-setting').addEventListener('change',(event)=>{settings.sound=event.target.checked;updateSettings();chime();});
-  $('voice-setting').addEventListener('change',(event)=>{settings.voice=event.target.checked;updateSettings();if(settings.voice)speak('点一点，给小公主换上喜欢的衣裳吧');else if('speechSynthesis'in window)speechSynthesis.cancel();});
+  $('voice-setting').addEventListener('change',(event)=>{
+    settings.voice=event.target.checked;updateSettings();
+    if(settings.voice)speak('点一点，给小公主换上喜欢的衣裳吧');
+    else if(voicePlayer.reading?.kind==='guide')voicePlayer.stop();
+  });
   $('poetry-setting').addEventListener('change',event=>{settings.poetryVoice=event.target.checked;updateSettings();});
   $('primer-setting').addEventListener('change',event=>{settings.primerVoice=event.target.checked;updateSettings();});
   $('tale-setting').addEventListener('change',event=>{settings.taleVoice=event.target.checked;updateSettings();});
@@ -276,7 +275,7 @@
   $('invitation-grid').innerHTML=D.invitations.map((entry,index)=>`<button class="invitation-card" data-invitation="${index}" aria-label="去${entry.name}"><span class="invitation-scene" style="background-image:url('${(R.files.sceneThumbnails||R.files.scenes)[entry.scene]}');background-position:50% ${D.scene[entry.scene].focusY*100}%"></span><strong>${entry.name}</strong><span>${entry.detail}</span><b>出发吧 →</b></button>`).join('');
   $('invitation-button').addEventListener('click',()=>{$('invitation-dialog').showModal();speak('小公主收到邀请啦，想去哪里玩？');});
   $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook(entry.look,`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
-  const openOuting=window.PrincessOuting.init({getLook:()=>clone(look),selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
+  const {open:openOuting,sound:voicePlayer}=window.PrincessOuting.init({getLook:()=>clone(look),selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,toast,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
   $('outing-button').addEventListener('click',()=>openOuting($('outing-button')));
   $('photo-outing').addEventListener('click',()=>{$('photo-dialog').close();openOuting($('outing-button'));});
   $('photo-button').addEventListener('click',()=>takePhoto());$('photo-shortcut').addEventListener('click',()=>takePhoto());$('save-album-button').addEventListener('click',saveAlbum);$('download-button').addEventListener('click',downloadPhoto);$('album-button').addEventListener('click',openAlbum);$('reload-assets').addEventListener('click',renderLook);
@@ -285,7 +284,7 @@
   $('fullscreen-button').hidden=!document.documentElement.requestFullscreen;
   $('fullscreen-button').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('这个浏览器暂时无法全屏，仍然可以正常玩');}});
   document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;$('fullscreen-button').innerHTML=D.icon(active?'collapse':'expand');$('fullscreen-button').setAttribute('aria-label',active?'退出全屏':'进入全屏');});
-  document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden){if('speechSynthesis'in window)speechSynthesis.cancel();if(audioContext?.state==='running')audioContext.suspend().catch(()=>{});}});
+  document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden&&audioContext?.state==='running')audioContext.suspend().catch(()=>{});});
   document.querySelector('.brand').addEventListener('click',(event)=>{event.preventDefault();window.scrollTo({top:0,behavior:settings.quiet?'instant':'smooth'});});
   setInterval(tick,1000);
 })();

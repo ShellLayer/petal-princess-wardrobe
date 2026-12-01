@@ -70,7 +70,7 @@
 
   function mount(ui) {
     const {controls,targets,prompt,feedback,el,button,toy,textButton,names,position} = ui;
-    const sound=window.PrincessPlaySound.create({changed:markReading,failed:msg=>{feedback.textContent=msg;}});
+    const sound=window.PrincessPlaySound.create({changed:markReading,failed:ui.voiceFailed});
     function stop() {sound.stop();markBeat(-1);}
     function markReading(reading) {
       ui.readingChanged?.(reading);
@@ -212,7 +212,7 @@
       const choice=controls.querySelector('[data-value="'+id+'"]');
       if(choice)choice.dataset.hint='true';
       feedback.textContent=message;
-      if(!sound.reading&&ui.getRound().kind!=='music')ui.speak(message);
+      if((!sound.reading||sound.reading.kind==='guide')&&ui.getRound().kind!=='music')ui.speak(message);
     }
     function act(round,action,value,done){
       const {kind,step}=round,poem=poems[kind],id=Number(value);
@@ -229,7 +229,7 @@
       }else if((kind==='dawn'||poem?.mode==='picture')&&action==='poem-picture'){
         if(id===s.picture)next(round);else help(s.hint+'。再试一下。',s.picture);
       }else if((kind==='pond'||poem?.mode==='place')&&(action==='take-sticker'||action==='add-sticker')){
-        if(action==='take-sticker'&&!round.picked){round.picked=true;ui.refresh();if(!sound.reading)ui.speak(s.place);}
+        if(action==='take-sticker'&&!round.picked){round.picked=true;ui.refresh();if(!sound.reading||sound.reading.kind==='guide')ui.speak(s.place);}
         else if(action==='add-sticker'&&round.picked)next(round);
       }else if(kind==='river'&&action==='swim'&&s.direction){
         if(value===s.direction)next(round);else help(s.hint+'。',s.direction);

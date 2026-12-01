@@ -38,6 +38,8 @@ v4.7.2 的四首古诗使用通义千问 Qwen3-TTS-12Hz-1.7B-CustomVoice 的内�
 
 v4.8 新增四首诗和十六幕成语旁白，也由 Vivian 在制作电脑上配音。新增数学与识字提示采用项目已有的 Kokoro 普通话声音。故事道具与诗景两张图集用内置 ImageGen 绘制，游戏按需载入裁切后的透明 WebP。[新插画、典故与录音记录](docs/v4.8/成语与学习.md)
 
+v4.9 将全部数学、识字、衣橱和游园提示录成同一位 Vivian 的普通话。制作时在本地运行千问，网页按需播放 MP3，离线单文件内嵌全部录音。古诗整首、逐句跟读和成语旁白沿用之前的 Vivian 录音。小工坊的三件乐器使用上文列出的实录敲击声。[千问模型](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) · [提示语录音制作脚本](scripts/record-voices.py)
+
 ## 开发依赖
 
 游戏运行时不下载第三方程序。开发时使用的 Playwright（Apache-2.0）和 sharp（Apache-2.0）及其传递依赖保留各自许可证；本仓库的 MIT 许可不会替代它们的条款。具体安装版本见 `package-lock.json`，许可随各依赖包提供。

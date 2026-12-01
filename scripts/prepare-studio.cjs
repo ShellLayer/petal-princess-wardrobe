@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');
 const cut=require('./prepare-play-pieces.cjs'), root=path.resolve(__dirname,'..'),folder='assets/v4.7';
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 global.window={};
-require('../playbook-data.js');require('../primer-data.js');require('../tales-data.js');
+for(const file of ['game-data','ancient-data','beauty-data','collection-data','fitting-data','garden-data','playbook-data','primer-data','voice-catalog','tales-data'])require('../'+file+'.js');
 const {originIds,voiceKeys}=window.PrincessPrimer;
 
 async function ink(file){
@@ -20,7 +20,7 @@ async function ink(file){
 }
 async function main(){
   const oldBook=read('assets/v4.5/media.json'),oldPrimer=read('assets/v4.6/media.json');
-  const previous=read(folder+'/media.json'),extension='assets/v4.8';
+  const extension='assets/v4.8';
   const objects=await cut(root,folder,'objects-original.png','object');
   const studio=await cut(root,folder,'studio-original.png','studio',3,2,true);
   const learningPieces=[...oldBook.learningPieces];learningPieces.splice(20,3,studio[3],studio[4],studio[2]);
@@ -32,10 +32,8 @@ async function main(){
     poemAudio:poems.flatMap(([id,p])=>['all',...p.lines.map((_,i)=>i+1)].map(n=>(p.mode?extension+'/audio':'assets/v4.7.2/audio/vivian')+'/'+id+'-'+n+'.mp3')),
     storyAudio:window.PrincessTales.voiceKeys.map(key=>extension+'/audio/'+key+'.mp3'),
     instrumentAudio:['drum','bell','sticks'].map(name=>folder+'/audio/'+name+'.mp3'),
-    primerAudio:voiceKeys.map(key=>{
-      const old='assets/v4.6/audio/'+key+'.mp3',studio=folder+'/audio/'+key+'.mp3';
-      return oldPrimer.primerAudio.includes(old)?old:previous.primerAudio.includes(studio)?studio:extension+'/audio/'+key+'.mp3';
-    })};
+    primerAudio:voiceKeys.map(key=>'assets/v4.9/audio/primer/'+key+'.mp3'),
+    guideAudio:window.PrincessVoiceCatalog.entries.map(({key})=>'assets/v4.9/audio/guide/'+key+'.mp3')};
   for(const stage of ['oracle','seal']){
     media[stage+'Forms']=await Promise.all(originIds.map(id=>{
       const entry=newForms[id]||sources[id];return ink(path.join(root,newForms[id]?extension:folder,'forms',entry[stage].file));

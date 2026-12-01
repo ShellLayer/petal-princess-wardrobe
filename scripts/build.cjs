@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {createHash} = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const embed = (file) => 'data:'+(file.endsWith('.mp3')?'audio/mpeg':'image/webp')+';base64,' + fs.readFileSync(path.join(root,file)).toString('base64');
@@ -14,6 +15,7 @@ vm.runInContext(read('fitting-data.js'),context);
 vm.runInContext(read('garden-data.js'),context);
 vm.runInContext(read('playbook-data.js'),context);
 vm.runInContext(read('primer-data.js'),context);
+vm.runInContext(read('voice-catalog.js'),context);
 vm.runInContext(read('tales-data.js'),context);
 vm.runInContext(read('poem-cues.js'),context);
 const data=context.window.PrincessData;
@@ -24,7 +26,16 @@ const book=context.window.PrincessPlaybook,poems=Object.entries(book.poems);
 if(manifest.learningPieces.length!==book.names.length)throw new Error('New play pieces do not match the games.');
 const primer=context.window.PrincessPrimer;
 if(manifest.primerPieces?.length!==primer.names.length||manifest.primerAudio?.length!==primer.voiceKeys.length||
-    primer.voiceKeys.some((key,i)=>path.posix.basename(manifest.primerAudio[i])!==key+'.mp3'))throw new Error('Math and literacy illustrations or recordings do not match their catalog.');
+    primer.voiceKeys.some((key,i)=>manifest.primerAudio[i]!=='assets/v4.9/audio/primer/'+key+'.mp3'))throw new Error('Math and literacy illustrations or Vivian recordings do not match their catalog.');
+const guides=context.window.PrincessVoiceCatalog.entries;
+if(manifest.guideAudio?.length!==guides.length||guides.some(({key},i)=>manifest.guideAudio[i]!=='assets/v4.9/audio/guide/'+key+'.mp3'))throw new Error('Wardrobe and garden Vivian recordings do not match their prompts.');
+const voiceIndex=JSON.parse(read('assets/v4.9/voices.json'));
+const voiceLines=[...primer.voiceKeys.map(key=>['primer/'+key,primer.voice[key]]),...guides.map(({key,text})=>['guide/'+key,text])];
+if(voiceIndex.speaker!=='Vivian'||voiceIndex.model!=='Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'||Object.keys(voiceIndex.clips).length!==voiceLines.length)throw new Error('The Qwen recording index is incomplete.');
+for(const [key,text] of voiceLines){
+  const entry=voiceIndex.clips[key],file=path.join(root,'assets/v4.9/audio',key+'.mp3');
+  if(entry?.text!==text||!entry.input||createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==entry.sha256)throw new Error('Recheck the text and recording for '+key);
+}
 for(const stage of ['oracle','seal']){
   const files=manifest[stage+'Forms'];
   if(files?.length!==primer.originIds.length||primer.originIds.some((key,i)=>path.posix.basename(files[i])!==key+'-'+stage+'.webp'))throw new Error('Historical forms do not match the illustrated words.');

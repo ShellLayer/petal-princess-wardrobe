@@ -148,10 +148,10 @@ test('spoken prompts load on demand, work offline, respect their own switch and 
     HTMLMediaElement.prototype.play=function(){window.seenClips.push(this);return play.call(this);};
   });
   const urls=[];p.on('request',r=>urls.push(r.url()));
-  await p.goto('/');await ready(p);expect(urls.some(u=>u.includes('/v4.6/audio/'))).toBe(false);
+  await p.goto('/');await ready(p);expect(urls.some(u=>u.includes('/v4.9/audio/primer/'))).toBe(false);
   await enter(p,'认字馆');await name(p,'我的图画书').click();
   await expect.poll(()=>p.evaluate(()=>window.seenClips.some(a=>a.currentTime>.05&&!a.paused))).toBe(true);
-  expect(urls.filter(u=>u.includes('/v4.6/audio/')).every(u=>u.endsWith('/story-0.mp3'))).toBe(true);
+  expect([...new Set(urls.filter(u=>u.includes('/v4.9/audio/primer/')).map(u=>new URL(u).pathname))]).toEqual(['/assets/v4.9/audio/primer/story-0.mp3']);
   await name(p,'回衣橱').click();expect(await p.evaluate(()=>window.seenClips.every(a=>a.paused))).toBe(true);
   urls.length=0;await context.setOffline(true);
   await p.goto(pathToFileURL(path.join(__dirname,'..','花间小公主.html')).href);await ready(p);
