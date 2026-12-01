@@ -32,6 +32,7 @@ def catalog(edition="v4.9"):
         "ancient-data",
         "beauty-data",
         "collection-data",
+        "heritage-data",
         "fitting-data",
         "garden-data",
         "playbook-data",
@@ -168,7 +169,7 @@ def save(row, file, log, work, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
-    parser.add_argument("--edition",choices=["v4.9","v4.10"],default="v4.9")
+    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11"],default="v4.9")
     parser.add_argument("recognizer", type=Path)
     parser.add_argument(
         "--work",

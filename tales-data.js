@@ -75,6 +75,33 @@
         {text:'小水滴总是落在同一个地方。过了很久很久，坚硬的石头也被滴出了一个孔。',next:'看清小圆孔',pose:'look',props:[prop(p.piercedStone,73,69,47),prop(p.drop,73,38,15,'drip')]},
         {text:'小公主说，我也要每天练一会儿画画。水滴石穿，一点一点做下去，就能有变化。',next:'收好故事',pose:'reach',props:[prop(p.piercedStone,76,64,37),prop(p.brush,60,42,24,'tilt')]}
       ]
+    },
+    rabbitStump:{
+      name:'守株待兔',cover:p.treeStump,scene:22,edition:'v4.11',hint:'陪公主走到田边，看看农人一直在等什么。',source:'《韩非子·五蠹》',
+      pages:[
+        {text:'小公主路过田边，农人正在等兔子。昨天，一只兔子碰巧撞上了树桩。',next:'看看田里',pose:'walk',props:[prop(p.treeStump,78,68,36),prop(37,63,56,23,'hop')]},
+        {text:'兔子没有再来，田里的草却长高了。小公主想帮农人除草，该拿哪样工具？',ask:'用什么给田里除草？',choices:[p.gardenHoe,p.brush],right:p.gardenHoe,pose:'look',props:[prop(p.treeStump,81,72,30),prop(p.field,70,43,36),prop(p.gardenHoe,75,35,25,'ready-hoe')]},
+        {text:'农人拿起锄头，回到田里。他把杂草锄掉，一棵棵小苗露了出来。',next:'找找小苗',pose:'near',props:[prop(p.gardenHoe,63,52,30,'tilt'),prop(p.seedlings,81,68,35,'bloom')]},
+        {text:'农人说，我还是好好种田吧。光守着树桩，哪能天天等来兔子呢？这就叫守株待兔。',next:'收好故事',pose:'look',props:[prop(p.treeStump,81,68,28),prop(p.grain,64,57,31,'sway')]}
+      ]
+    },
+    oxMusic:{
+      name:'对牛弹琴',cover:p.guqin,scene:24,edition:'v4.11',hint:'陪黄牛听琴，猜猜它认得谁的声音。',source:'《弘明集》所收《牟子理惑论》',
+      pages:[
+        {text:'小公主在草地边弹琴。琴声传到黄牛耳边，黄牛还是低着头，一口一口吃青草。',next:'看看黄牛',pose:'reach',props:[prop(56,81,43,31,'sway'),prop(p.guqin,65,73,39)]},
+        {text:'小公主想换个曲子，学学牛宝宝的叫声。哪张图画的是牛宝宝呢？',ask:'哪一个是牛宝宝？',choices:[p.calf,p.frog],right:p.calf,pose:'look',props:[prop(56,82,48,34),prop(p.guqin,62,73,33)]},
+        {text:'她学着小牛的声音，轻轻弹了几下。黄牛抬起了头，竖起了耳朵。',next:'看看是谁在听',pose:'reach',props:[prop(p.guqin,65,73,36,'tilt'),prop(56,81,48,36,'appear')]},
+        {text:'好听的曲子，黄牛却听不懂。这就叫对牛弹琴。小公主说，我知道黄牛喜欢听什么了。',next:'收好故事',pose:'near',props:[prop(56,80,40,32),prop(p.calf,65,58,22,'walk'),prop(p.guqin,76,78,30)]}
+      ]
+    },
+    dawnPractice:{
+      name:'闻鸡起舞',cover:p.rooster,scene:19,edition:'v4.11',hint:'听到院子里的叫声，和小公主一起练步子。',source:'《晋书·祖逖传》',
+      pages:[
+        {text:'小公主听了一个老故事。古时候，有两个好朋友，听到鸡叫就起来练本领。',next:'听听院子里',pose:'look',props:[prop(43,74,51,38,'unroll')]},
+        {text:'清晨，小公主也听见了叫声。是谁伸长了脖子，在院子里叫大家起床呢？',ask:'谁在院里报晓？',choices:[p.rooster,37],right:p.rooster,pose:'near',props:[prop(a.sunrise,82,25,25,'appear'),prop(p.rooster,72,67,34)]},
+        {text:'公鸡叫了。小公主和朋友来到院子里，抬起脚，轻轻落地，一起练步子。',next:'一起抬抬脚',pose:'walk',props:[prop(p.rooster,83,56,28,'sway'),prop(p.foot,65,76,18),prop(p.foot,75,69,15)]},
+        {text:'一天天练下来，小公主的脚步越来越稳。她又想起那个勤练本领的故事，闻鸡起舞。',next:'收好故事',pose:'walk',props:[prop(a.sunrise,76,28,32,'appear'),prop(p.rooster,77,68,32)]}
+      ]
     }
   };
   const ids=Object.keys(tales);

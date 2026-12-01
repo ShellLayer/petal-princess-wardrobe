@@ -7,7 +7,7 @@ async function choose(p,category,name){
  while(true){const b=p.getByRole('button',{name,exact:true});if(await b.count()){await b.click();return;}if(!await p.locator('#next-page').isEnabled())break;await p.locator('#next-page').click();}
  throw new Error(`Missing style: ${name}`);
 }
-test('all 36 head portraits share rendered eye positions and compact skull proportions',async({page})=>{
+test('all 42 head portraits share rendered eye positions and compact skull proportions',async({page})=>{
  await page.goto('/');await ready(page);
  const records=await page.evaluate(async()=>{
   const R=window.PrincessRenderer,canvas=document.createElement('canvas');canvas.width=362;canvas.height=724;const c=canvas.getContext('2d',{willReadFrequently:true}),result=[];
@@ -18,7 +18,7 @@ test('all 36 head portraits share rendered eye positions and compact skull propo
    result.push({index:i,left:eye(135),right:eye(192),scalpWidth:Math.max(...opaque)-Math.min(...opaque),cornerAlpha:p[3]});
   }return result;
  });
- expect(records).toHaveLength(36);
+ expect(records).toHaveLength(42);
  for(const r of records){for(const [v,x]of [[r.left,151],[r.right,208]]){expect(v[2]).toBeGreaterThan(20);expect(Math.abs(v[0]-x),JSON.stringify(r)).toBeLessThan(2);expect(Math.abs(v[1]-156),JSON.stringify(r)).toBeLessThan(2);}expect(r.scalpWidth).toBeGreaterThan(135);expect(r.scalpWidth).toBeLessThan(196);expect(r.cornerAlpha).toBe(0);}
  fs.writeFileSync(test.info().outputPath('头部像素检查.json'),JSON.stringify(records,null,2));
 });

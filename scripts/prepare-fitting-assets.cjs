@@ -46,15 +46,11 @@ function fillFeatureHoles(mask,minY){
   if(part.reduce((s,p)=>s+(p/W|0),0)/part.length>=minY)for(const p of part)mask[p]=255;
  }
 }
-async function main(){
- await require('./prepare-collection.cjs')(files);
- files.headMasks=[];files.garmentMasks=[];files.handMasks=[];
- const report={head:[],garment:[]};
- for(let i=0;i<files.hair.length;i++){
-  const d=await sharp(path.join(root,files.hair[i])).ensureAlpha().raw().toBuffer(),skin=new Uint8Array(W*H);
+async function writeHeadMask(source,file){
+  const d=await sharp(path.join(root,source)).ensureAlpha().raw().toBuffer(),skin=new Uint8Array(W*H);
   const parts=regions(p=>{const x=p%W,y=p/W|0;return x>96&&x<264&&y>80&&y<232&&skinHue(d,p,true);}).sort((a,b)=>b.length-a.length);
   const face=parts.find(part=>part.some(p=>Math.abs(p%W-180)<8&&Math.abs((p/W|0)-171)<8));
-  if(!face)throw new Error(`Face material missing: ${i}`);for(const p of face)skin[p]=255;
+  if(!face)throw new Error(`Face material missing: ${source}`);for(const p of face)skin[p]=255;
   for(const part of parts){if(part.length<18)continue;const x=part.reduce((s,p)=>s+p%W,0)/part.length,y=part.reduce((s,p)=>s+(p/W|0),0)/part.length;if(y>149&&y<193&&(Math.abs(x-111)<13||Math.abs(x-248)<13))for(const p of part)skin[p]=255;}
   // Feature interiors belong to the face, even though irises and brows are dark.
   for(let y=125;y<221;y++)for(let x=105;x<255;x++){
@@ -63,8 +59,17 @@ async function main(){
    if((brow||eyes)&&d[(y*W+x)*4+3]>128)skin[y*W+x]=255;
   }
   fillFeatureHoles(skin,133);
-  const file=`${i < 30 ? dir : 'assets/v4.3'}/hair-weight-${i}.webp`;await writeWeight(skin,file,d,true);files.headMasks.push(file);
-  report.head.push({index:i,skinPixels:skin.reduce((s,v)=>s+(v>0),0)});
+  await writeWeight(skin,file,d,true);
+  return skin.reduce((s,v)=>s+(v>0),0);
+}
+async function main(){
+ await require('./prepare-collection.cjs')(files);
+ files.headMasks=[];files.garmentMasks=[];files.handMasks=[];
+ const report={head:[],garment:[]};
+ for(let i=0;i<files.hair.length;i++){
+  const file=`${i < 30 ? dir : 'assets/v4.3'}/hair-weight-${i}.webp`;
+  report.head.push({index:i,skinPixels:await writeHeadMask(files.hair[i],file)});
+  files.headMasks.push(file);
  }
  const garments = [...files.garments, files.baseGarment];
  for(let i=0;i<garments.length;i++){
@@ -121,4 +126,5 @@ async function main(){
  fs.writeFileSync(path.join(root,'docs/v4.3/材质检查.json'),JSON.stringify(report,null,2)+'\n');
  console.log(`Prepared ${files.hair.length} hairstyles, ${files.garments.length} outfits, base clothes and bare feet.`);
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={writeHeadMask,regions,skinHue,expand};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

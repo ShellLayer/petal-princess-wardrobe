@@ -1,0 +1,296 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/dress-53": {
+      "text": "东周·凤鸟绣衣",
+      "input": "东周，凤鸟绣衣。",
+      "sha256": "53da34b6b4d69df56b262fa036a9f0eb57e7c684183bc95cf9a3312ad9f946b5"
+    },
+    "guide/dress-54": {
+      "text": "东晋·水纹宽袖衫",
+      "input": "东晋，水纹宽袖衫。",
+      "sha256": "0a6839d4b22b3f6136db7a024455754ea4cdc68fbc4e2b80fc5e42485db20062"
+    },
+    "guide/dress-55": {
+      "text": "五代·折枝花间裙",
+      "input": "五代，折枝花渐裙。",
+      "sha256": "3f063f359bac1a5ad9bf8c83a5c5ddf562630fb26b3e829d170ef2c949de4f8d"
+    },
+    "guide/dress-56": {
+      "text": "金·团花雁纹袍",
+      "input": "金，团花雁纹袍。",
+      "sha256": "97da3adce04abf529fe1d6bf15881b5a210e6fb9bf6987c53b44499cfa137fc8"
+    },
+    "guide/shoes-42": {
+      "text": "凤羽绣履",
+      "input": "凤羽绣履。",
+      "sha256": "a00e046a20760f19f19aeb643566d0f71cab8727d5bb1055320ecac6f2589b0d"
+    },
+    "guide/shoes-43": {
+      "text": "水纹交带鞋",
+      "input": "水纹交带鞋。",
+      "sha256": "b025f8b376cc5f53bded7eefc187e92330e1bc1e81401be9c9a43ccb3b50ef34"
+    },
+    "guide/shoes-44": {
+      "text": "折枝花布履",
+      "input": "折枝花布履。",
+      "sha256": "09114b1bfa9d9f7214351eed5f0166d1f624411426fa40c17ef2eafec8f09552"
+    },
+    "guide/shoes-45": {
+      "text": "雁纹软口靴",
+      "input": "雁纹软口靴。",
+      "sha256": "9712a61d8efd32d561142ab641e656ee6cf7876020eb8962e9bb262f2c02172f"
+    },
+    "guide/hair-36": {
+      "text": "侧绾花卷髻",
+      "input": "侧绾花卷髻。",
+      "sha256": "6fa58efccb82bf31c67935cebe129a05ebdd79c15f0e7a61dcb4ea8546039acb"
+    },
+    "guide/hair-37": {
+      "text": "双穗垂辫",
+      "input": "双穗垂辫。",
+      "sha256": "3250e770749e26f3d4d89fb40eee77aca42d9c068dcbe4baf73332c591488b42"
+    },
+    "guide/hair-38": {
+      "text": "半月环髻",
+      "input": "半月环髻。",
+      "sha256": "3bc166a0b043b18bb7a0a055f1111ad5da89bfcf7da3d05c21483250d0e99e84"
+    },
+    "guide/hair-39": {
+      "text": "盘辫双丫髻",
+      "input": "盘辫双丫髻。",
+      "sha256": "b04f517875b96ae7b37a1a020f1076f913ba1ef9da22cb7d1e459be95e7df1bc"
+    },
+    "guide/hair-40": {
+      "text": "垂柳长辫",
+      "input": "垂柳长辫。",
+      "sha256": "de4e18151f14d5ee99f8a706bf527dbfbdf29d2dc7e9defd91cdd7606e2e5c23"
+    },
+    "guide/hair-41": {
+      "text": "叠螺小髻",
+      "input": "叠螺小髻。",
+      "sha256": "de601046822e80d857c47e2caeee51a81842da16eef30b3756343e0a77559729"
+    },
+    "guide/makeup-22": {
+      "text": "竹叶点额",
+      "input": "竹叶点额。",
+      "sha256": "a65aab40f9e61aeb38b410f51c2e1087e56dcda55f5f6cac9be8ab132af0d34d"
+    },
+    "guide/makeup-23": {
+      "text": "山茶双颊",
+      "input": "山茶双颊。",
+      "sha256": "dfdb5f51b95b2db02d4bf3c893174ea5fa3972aadc8a8239bc33ae9758dc801a"
+    },
+    "guide/makeup-24": {
+      "text": "流云眉心",
+      "input": "流云眉心。",
+      "sha256": "774d6bcbbc1cd240e2e650f1790cc5b1ec519830d086ef67b5bd7d920271809f"
+    },
+    "guide/makeup-25": {
+      "text": "小鱼颊印",
+      "input": "小鱼颊印。",
+      "sha256": "a1a22e908ed5357be02b99050224a0c7bdaf2ebfc626cd8116717417f2b195c3"
+    },
+    "guide/headwear-48": {
+      "text": "玉兰花簪",
+      "input": "玉兰花簪。",
+      "sha256": "8bdca78a0438332adf104187745d5511bd58a499c76a849ac5f98de3682a4c47"
+    },
+    "guide/headwear-49": {
+      "text": "柳枝银梳",
+      "input": "柳枝银梳。",
+      "sha256": "14256b9f8221a44c3a8af635a3e03d9c53a5316d135062f4d4f6ebc7397cc5d1"
+    },
+    "guide/headwear-50": {
+      "text": "山茶绢花冠",
+      "input": "山茶绢花冠。",
+      "sha256": "ece405ebd78ce928f17d991c02e2fb7d82b961b8d7c041256469669270c7a973"
+    },
+    "guide/headwear-51": {
+      "text": "燕尾垂珠钗",
+      "input": "燕尾垂珠钗。",
+      "sha256": "aeb19e107d5667a65e517204f103c7b35f8a15fde4c7de4192c65fd8d6279ce4"
+    },
+    "guide/mask-30": {
+      "text": "青竹叶面罩",
+      "input": "青竹叶面罩。",
+      "sha256": "d96ba982637869ef19e2631c4678b392f1a5920f6324576c192366532617fe7e"
+    },
+    "guide/mask-31": {
+      "text": "芙蓉花瓣面罩",
+      "input": "芙蓉花瓣面罩。",
+      "sha256": "908585ae6f3d8866fc1a028769986c931a9afbc30d42058bc5119de788cf7f6c"
+    },
+    "guide/mask-32": {
+      "text": "小狸花面罩",
+      "input": "小狸花面罩。",
+      "sha256": "7b58922e3129aad8963165fc6e34547f82b91ed3dc985fe74c0e348116adef4c"
+    },
+    "guide/mask-33": {
+      "text": "云雷纹面罩",
+      "input": "云雷纹面罩。",
+      "sha256": "d52b765af40cbf57713a52f6db5934aa89ffd1b6f7c3c62098b9f0e599ddaabb"
+    },
+    "guide/wings-36": {
+      "text": "水波双尾帛",
+      "input": "水波双尾帛。",
+      "sha256": "b6d5e42b4e52917b5406538bc43585ccf1ed228a87ab1aac4d1ccf9e573a29c0"
+    },
+    "guide/wings-37": {
+      "text": "山茶瓣云肩",
+      "input": "山茶瓣云肩。",
+      "sha256": "1a0748452994f1e2af1e1d9e14d6c61bca89a40c6db0f77395c45b2048aa2f65"
+    },
+    "guide/wings-38": {
+      "text": "松针小披风",
+      "input": "松针小披风。",
+      "sha256": "e4cb994f4085d39953e6e7ff98859040caceb8e4ec900b0493a784945e0e6c3e"
+    },
+    "guide/wings-39": {
+      "text": "垂柳织带",
+      "input": "垂柳织带。",
+      "sha256": "d024646bab8eef53db763be313a4c73d83ebe6c75e1ac26173417bba3a2bf087"
+    },
+    "guide/accessory-48": {
+      "text": "双鹤菱花扇",
+      "input": "双鹤菱花扇。",
+      "sha256": "e0cd811469d78fa46798b59e56cace03296cbcab5bc3bf60862ef2f5e1cea666"
+    },
+    "guide/accessory-49": {
+      "text": "青釉小提壶",
+      "input": "青釉小提壶。",
+      "sha256": "a99b36316140f7b3fcf25f6c867b0f28fc7e54717b24a9a6f238737eb613556c"
+    },
+    "guide/accessory-50": {
+      "text": "莲蓬采菱篮",
+      "input": "莲蓬采菱篮。",
+      "sha256": "22b97d1353bef5eaf069dab408daac41fca118dddd16283d8bad79bd925a06c3"
+    },
+    "guide/accessory-51": {
+      "text": "月牙纸灯",
+      "input": "月牙纸灯。",
+      "sha256": "a76fec153dc739f614b6c3971c9c94bcfe0de779519adf3deca62c51d4f04da8"
+    },
+    "guide/scene-24": {
+      "text": "竹影棋亭",
+      "input": "竹影棋亭。",
+      "sha256": "80353ac17f15da4388e1d7f1c9d089b4710e0185d4d13de64a6f53256d37eed3"
+    },
+    "guide/scene-25": {
+      "text": "杏花水巷",
+      "input": "杏花水巷。",
+      "sha256": "391e4d52b24db17849e319b4a40436430c447a4bd63429385712a40f031925a7"
+    },
+    "guide/arrive-24": {
+      "text": "来到了竹影棋亭。",
+      "input": "来到了竹影棋亭。",
+      "sha256": "fb1ab40f3728f63556261f33b865a96a35cef46c6467dda3d84385b48718b9b6"
+    },
+    "guide/arrive-25": {
+      "text": "来到了杏花水巷。",
+      "input": "来到了杏花水巷。",
+      "sha256": "fbbf4f41a7351ee2fbb33c17e49dcbc3e621a58914387f7124bdb6939bd66ed0"
+    },
+    "guide/play-forestSong-0": {
+      "text": "找找骑在黄牛背上的孩子。",
+      "input": "找找骑在黄牛背上的孩子。",
+      "sha256": "952303bd12bd906225c9802ea5d302c52e958a0bd2522f47818fb621f6f9998d"
+    },
+    "guide/poem-hint-forestSong-0": {
+      "text": "找找骑在黄牛背上的孩子。再试一下。",
+      "input": "找找骑在黄牛背上的孩子。再试一下。",
+      "sha256": "6730dd0f2913cf01e4d71af94d32728e2b855999884693c6b55d47d6d706a402"
+    },
+    "guide/play-forestSong-1": {
+      "text": "歌声传进了哪里？找一找树林。",
+      "input": "歌声传进了哪里？找一找树林。",
+      "sha256": "358b81d0a01315b4df4fbf655a79657d9f560a38fb6827b5f7220ef6a5de1c2b"
+    },
+    "guide/poem-hint-forestSong-1": {
+      "text": "歌声传进了哪里？找一找树林。再试一下。",
+      "input": "歌声传进了哪里？找一找树林。再试一下。",
+      "sha256": "8b2451bef14315d1e4419cdb1cd1f548326b86da956ea1b9231d8330d7f6eb85"
+    },
+    "guide/play-forestSong-2": {
+      "text": "谁在树枝上唱歌？找一找蝉。",
+      "input": "谁在树枝上唱歌？找一找蝉。",
+      "sha256": "c1cde92a1ed922c3a78b5da9285a606abd0c3eefd747e06abf4f60ffa5e63e65"
+    },
+    "guide/poem-hint-forestSong-2": {
+      "text": "谁在树枝上唱歌？找一找蝉。再试一下。",
+      "input": "谁在树枝上唱歌？找一找蝉。再试一下。",
+      "sha256": "5faeb25e43af28a85516e7d900aa96f50ac47a6336b3323203e356d4def41429"
+    },
+    "guide/play-forestSong-3": {
+      "text": "牧童停下歌声，闭上了什么？",
+      "input": "牧童停下歌声，闭上了什么。",
+      "sha256": "f3bba0d82f358c115c5f8039bf7cb5d9a6a71419b9116a3b614d4829343a53ba"
+    },
+    "guide/poem-hint-forestSong-3": {
+      "text": "牧童停下歌声，闭上了什么？再试一下。",
+      "input": "牧童停下歌声，闭上了什么？再试一下。",
+      "sha256": "7ae3e4a94b989e8f3b06f7b1bb7e67e5e5779270ae3a37a2ad1f7b20b8cc7162"
+    },
+    "guide/play-mountainVisit-0": {
+      "text": "诗人在松树下问路。把青松贴在山脚。",
+      "input": "诗人在松树下问路。把青松贴在山脚。",
+      "sha256": "799b0be344e3908d101bc3a6df74449c4b90c59992f43d0f39541ada1d3ccd55"
+    },
+    "guide/sticker-mountainVisit-0": {
+      "text": "贴上青松",
+      "input": "贴上青松。",
+      "sha256": "b36d9f5cdfef02087bce1285591261b58ebc28d8ca3285a466fd9a30b5e35a72"
+    },
+    "guide/play-mountainVisit-1": {
+      "text": "老师进山采药去了。给他放一个草药篮。",
+      "input": "老师进山采药去了。给他放一个草药篮。",
+      "sha256": "58727e3befaafc22ea3480b7610c7184ae132b9aa6eec932a9da86d27af72777"
+    },
+    "guide/sticker-mountainVisit-1": {
+      "text": "放好草药篮",
+      "input": "放好草药篮。",
+      "sha256": "1e6519900297e3a0cf9f8fe63dadb663efd354c172f52d874a8460114b764314"
+    },
+    "guide/play-mountainVisit-2": {
+      "text": "老师就在山里。把青山贴到远处。",
+      "input": "老师就在山里。把青山贴到远处。",
+      "sha256": "d2b40b3f9a6bf906d7b5d3a063816d139f9037abcfd21595c37ddd7ab308a3fa"
+    },
+    "guide/sticker-mountainVisit-2": {
+      "text": "贴好远山",
+      "input": "贴好远山。",
+      "sha256": "369d0fced18cb119f9612e87a42dc1a4db577b152088cda438988167d4945487"
+    },
+    "guide/play-mountainVisit-3": {
+      "text": "山顶藏在云里。把云雾里的山贴上去。",
+      "input": "山顶藏在云里。把云雾里的山贴上去。",
+      "sha256": "78d00c888493031ced0356f947daa4921cfeba9f121c837cae186b93bb8fa42f"
+    },
+    "guide/sticker-mountainVisit-3": {
+      "text": "贴上云中山峰",
+      "input": "贴上云中山峰。",
+      "sha256": "4d54df002a48ee9c9a48069ca02bbea4fc16be04f7dae0944506fdaae2ba42e9"
+    },
+    "guide/play-villageKites-0": {
+      "text": "点一下黄莺，看它飞过草地。",
+      "input": "点一下黄莺，看它飞过草地。",
+      "sha256": "4967ea5e190d860e1252bb0d9134aed97cddf58106268e03a02ff6b7a02dac85"
+    },
+    "guide/play-villageKites-1": {
+      "text": "春风来了。点一下柳条，让它轻轻摇。",
+      "input": "春风来了。点一下柳条，让它轻轻摇。",
+      "sha256": "6ce083b2ac73981972368dbfccb0e2632673b76ea742f602b5c5708d2ebf00bc"
+    },
+    "guide/play-villageKites-2": {
+      "text": "放学了。点点书袋，把它放好。",
+      "input": "放学了。点点书袋，把它放好。",
+      "sha256": "4c7732dead85388c80afaec01d7d8cbe8ffc620c4a8794019d2aaa0f924fd74f"
+    },
+    "guide/play-villageKites-3": {
+      "text": "点一下风筝，把它送上天。",
+      "input": "点一下风筝，把它送上天。",
+      "sha256": "d3f5add2c480fd31a2d71bc9484ec9b399822dae0b5cdcdb2cc940c91170e19b"
+    }
+  }
+}

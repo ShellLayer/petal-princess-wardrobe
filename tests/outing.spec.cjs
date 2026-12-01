@@ -8,7 +8,7 @@ const fieldReady = page => expect(page.locator('#outing-field')).toHaveAttribute
 const show = async page => { await page.locator('#outing-button').click(); await fieldReady(page); };
 const game = (page, name) => page.locator('#outing-controls').getByRole('button',{name,exact:true}).click();
 
-test('all 24 destinations preserve the outfit and load only the chosen full landscape', async ({page}) => {
+test('all 26 destinations preserve the outfit and load only the chosen full landscape', async ({page}) => {
   const scenes = [];
   page.on('request', req => { if (/\/scene-\d+\.webp(?:\?|$)/.test(req.url())) scenes.push(req.url()); });
   await page.goto('/'); await ready(page);
@@ -22,14 +22,14 @@ test('all 24 destinations preserve the outfit and load only the chosen full land
   const doll = await page.locator('#outing-princess').getAttribute('src');
   await page.locator('#outing-destination').click();
   const seen = [];
-  for(let n=0;n<4;n++){
+  for(let n=0;n<5;n++){
     seen.push(...await page.locator('.outing-place').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.value))));
-    if(n<3)await page.locator('[data-action="next"]').click();
+    if(n<4)await page.locator('[data-action="next"]').click();
   }
-  expect(new Set(seen).size).toBe(24); expect(seen.length).toBe(24);
+  expect(new Set(seen).size).toBe(26); expect(seen.length).toBe(26);
   expect(scenes).toHaveLength(1); await expect(page.locator('[data-action="next"]')).toBeDisabled();
   await page.locator('#outing-menu').click();
-  for(let id=14;id<24;id++){
+  for(let id=14;id<26;id++){
     await page.locator('#outing-destination').click();
     if(id>=20)await page.locator('[data-action="next"]').click();
     await page.locator('[data-action="place"][data-value="'+id+'"]').click();
@@ -39,8 +39,8 @@ test('all 24 destinations preserve the outfit and load only the chosen full land
     expect(await page.locator('#outing-princess').getAttribute('src')).toBe(doll);
   }
   await page.locator('#outing-exit').click(); await page.reload(); await ready(page);
-  expect(await look(page)).toEqual({...original,scene:23});
-  await expect(page.locator('#scene-name')).toHaveText('流萤溪谷');
+  expect(await look(page)).toEqual({...original,scene:25});
+  await expect(page.locator('#scene-name')).toHaveText('杏花水巷');
 });
 
 test('small touch targets remain reachable and a wrong kite can be tried again', async ({browser, baseURL}) => {

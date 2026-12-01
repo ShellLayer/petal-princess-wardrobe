@@ -57,7 +57,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model', type=Path)
     parser.add_argument('recognizer', type=Path)
-    parser.add_argument('--edition', choices=['v4.8','v4.10'], default='v4.8')
+    parser.add_argument('--edition', choices=['v4.8','v4.10','v4.11'], default='v4.8')
     parser.add_argument('--group', choices=['stories','poems'])
     parser.add_argument('--threads',type=int,default=8)
     parser.add_argument('--seeds',type=int,nargs='+',default=[314,481,173,702])
@@ -115,7 +115,7 @@ def main():
             torch.manual_seed(seed)
             spoken='\n'.join(lines).replace('揠苗助长','亚苗助长')
             instruction=studio.GUIDE if is_poem else DIRECTION
-            if is_poem and args.edition=='v4.10':
+            if is_poem and args.edition in ('v4.10','v4.11'):
                 instruction+='像在和三岁孩子面对面跟读，语句舒展。每一行念完，等一口气，再念下一行。'
             waves, rate = voice.generate_custom_voice(text=spoken, language='Chinese',
                 speaker='Vivian', instruct=instruction,
@@ -125,7 +125,7 @@ def main():
             print(slug, seed, round(len(wave)/rate,2), result.text, 'OK' if ok else 'retry', flush=True)
             if not ok or (is_poem and len(result.timestamps) != len(studio.characters(''.join(lines)))):
                 continue
-            if is_poem and args.edition=='v4.10':
+            if is_poem and args.edition in ('v4.10','v4.11'):
                 tempo=recitation_tempo(wave,rate,result.timestamps,lines)
                 if tempo<.76:
                     print(slug,'try a more leisurely reading',round(tempo,2),flush=True)

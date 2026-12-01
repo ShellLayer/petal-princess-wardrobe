@@ -11,6 +11,7 @@ vm.runInContext(read('game-data.js'),context);
 vm.runInContext(read('ancient-data.js'),context);
 vm.runInContext(read('beauty-data.js'),context);
 vm.runInContext(read('collection-data.js'),context);
+vm.runInContext(read('heritage-data.js'),context);
 vm.runInContext(read('fitting-data.js'),context);
 vm.runInContext(read('garden-data.js'),context);
 vm.runInContext(read('playbook-data.js'),context);

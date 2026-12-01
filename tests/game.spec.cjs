@@ -21,7 +21,7 @@ async function select(page,category,name){
 test('Chinese default and every expanded choice are reachable through six-card pages',async({page})=>{
   const found=errors(page);await page.goto('/');await ready(page);
   await expect(page.locator('#character')).toHaveAttribute('aria-label',/西汉·云气曲裾.*墨色双丫髻/);
-  const expected={'衣裳':53,'鞋子':42,'发型':36,'妆容':22,'头饰':48,'面罩':30,'披帛':36,'小物':48,'场景':24};
+  const expected={'衣裳':57,'鞋子':46,'发型':42,'妆容':26,'头饰':52,'面罩':34,'披帛':40,'小物':52,'场景':26};
   for(const [name,count] of Object.entries(expected)){
     await tab(page,name);while(await page.locator('#previous-page').isEnabled())await page.locator('#previous-page').click();
     const seen=[];
@@ -43,8 +43,9 @@ test('dynasty wardrobe exposes all historical groups and correctly filters late 
   for(const label of ['北宋·茶青褙子','南宋·桂香罗衫','辽·雁锦长袍','西夏·沙柳衣裙','金·紫金袍裙','元·云锦腰线袍'])await expect(page.getByRole('button',{name:label,exact:true})).toBeVisible();
   await page.getByRole('button',{name:'西夏·沙柳衣裙',exact:true}).click();await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress','27');
   await page.locator('#era-library-button').click();await page.locator('[data-group="preqin"]').click();
-  await expect(page.locator('#item-grid .item-card')).toHaveCount(4);
-  await page.locator('#filter-chip').click();await expect(page.locator('#page-status')).toHaveText('1 / 9');
+  await expect(page.locator('#item-grid .item-card')).toHaveCount(5);
+  await expect(page.getByRole('button',{name:'东周·凤鸟绣衣',exact:true})).toBeVisible();
+  await page.locator('#filter-chip').click();await expect(page.locator('#page-status')).toHaveText('1 / 10');
 });
 
 test('all categories remain independent, removable, reversible and persistent',async({page})=>{
@@ -75,7 +76,7 @@ test('shoe alignment is verified from rendered pixels for every pair',async({pag
     }
     return result;
   });
-  expect(results).toHaveLength(42);
+  expect(results).toHaveLength(46);
   for(const {left,right} of results){expect(Math.abs(left-right)).toBeLessThanOrEqual(1);expect(left).toBeGreaterThanOrEqual(679);expect(left).toBeLessThanOrEqual(683);}
   expect(new Set(results.map(({left})=>left)).size).toBe(1);
   fs.writeFileSync(test.info().outputPath('鞋履像素对齐.json'),JSON.stringify(results,null,2));
@@ -90,7 +91,7 @@ test('every garment has no baked-in feet and the shared Chinese face stays fixed
       const pixels=c.getImageData(0,641,362,83).data;for(let k=3;k<pixels.length;k+=4)if(pixels[k]){bad.push(i);break;}
     }return{bad,avatar:R.files.avatar,count:R.files.garments.length};
   });
-  expect(result.bad).toEqual([]);expect(result.count).toBe(53);
+  expect(result.bad).toEqual([]);expect(result.count).toBe(57);
   const face=await page.locator('#avatar-layer image').getAttribute('href');
   await select(page,'衣裳','清·玉兰旗装');await expect(page.locator('#princess-sprite')).toHaveAttribute('data-dress','33');
   await expect(page.locator('#avatar-layer image')).toHaveAttribute('href',face);

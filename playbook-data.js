@@ -22,7 +22,10 @@
     ['snowCottage','雪里的小屋'],['drop','小水滴'],['piercedStone','有小孔的石头'],
     ['willowTree','柳树'],['willowRibbons','垂下的柳条'],['willowLeaves','细柳叶'],['scissors','剪刀'],
     ['autumnLeaves','飘落的秋叶'],['blossoms','春天的花草'],['riverWave','江上的浪花'],['bentBamboo','弯下的竹子'],
-    ['plumBranch','白梅花'],['swallows','飞燕'],['duckPair','歇在沙上的鸳鸯'],['springHills','春日江山']
+    ['plumBranch','白梅花'],['swallows','飞燕'],['duckPair','歇在沙上的鸳鸯'],['springHills','春日江山'],
+    ['treeStump','树桩'],['gardenHoe','锄头'],['guqin','古琴'],['rooster','报晓的公鸡'],
+    ['calf','小黄牛'],['cicada','枝头的蝉'],['pineTree','青松'],['herbBasket','草药篮'],
+    ['cloudHill','云雾里的山'],['herdChild','骑牛的牧童'],['schoolSatchel','布书袋'],['leafyWoods','成荫的树林']
   ];
   const pictures = Object.fromEntries(pictureList.map(([id],i)=>[id,65+i]));
   const p = pictures;
@@ -149,6 +152,36 @@
         {hint:'谁张开翅膀，在春泥上飞来飞去？',picture:p.swallows,other:p.frog},
         {hint:'哪一对水鸟在暖暖的沙地上睡觉？',picture:p.duckPair,other:p.swallows}
       ]
+    },
+    forestSong:{
+      title:'所见',author:'清 · 袁枚',mode:'picture',edition:'v4.11',
+      lines:['牧童骑黄牛，','歌声振林樾。','意欲捕鸣蝉，','忽然闭口立。'],
+      steps:[
+        {hint:'找找骑在黄牛背上的孩子。',picture:p.herdChild,other:p.rooster},
+        {hint:'歌声传进了哪里？找一找树林。',picture:p.leafyWoods,other:p.sea},
+        {hint:'谁在树枝上唱歌？找一找蝉。',picture:p.cicada,other:p.frog},
+        {hint:'牧童停下歌声，闭上了什么？',picture:53,other:55}
+      ]
+    },
+    mountainVisit:{
+      title:'寻隐者不遇',author:'唐 · 贾岛',mode:'place',edition:'v4.11',
+      lines:['松下问童子，','言师采药去。','只在此山中，','云深不知处。'],
+      steps:[
+        {hint:'诗人在松树下问路。把青松贴在山脚。',picture:p.pineTree,place:'贴上青松',point:[62,60]},
+        {hint:'老师进山采药去了。给他放一个草药篮。',picture:p.herbBasket,place:'放好草药篮',point:[76,79]},
+        {hint:'老师就在山里。把青山贴到远处。',picture:39,place:'贴好远山',point:[66,29]},
+        {hint:'山顶藏在云里。把云雾里的山贴上去。',picture:p.cloudHill,place:'贴上云中山峰',point:[84,41]}
+      ]
+    },
+    villageKites:{
+      title:'村居',author:'清 · 高鼎',mode:'breeze',edition:'v4.11',
+      lines:['草长莺飞二月天，','拂堤杨柳醉春烟。','儿童散学归来早，','忙趁东风放纸鸢。'],
+      steps:[
+        {hint:'点一下黄莺，看它飞过草地。',action:'请黄莺起飞',picture:a.bird,point:[62,28],motion:'drift'},
+        {hint:'春风来了。点一下柳条，让它轻轻摇。',action:'摇摇柳条',picture:p.willowRibbons,point:[83,49],motion:'bend'},
+        {hint:'放学了。点点书袋，把它放好。',action:'放下书袋',picture:p.schoolSatchel,point:[72,79],motion:'set-down'},
+        {hint:'点一下风筝，把它送上天。',action:'放飞风筝',picture:4,point:[81,24],motion:'drift'}
+      ]
     }
   };
   const games = {
@@ -169,7 +202,10 @@
     ['breeze',p.autumnLeaves,'点一点，试试风能吹动什么。','一阵风走过四幅画'],
     ['willowVerse',p.willowTree,'用柳条和细叶拼一幅春柳图。','春柳图贴好啦'],
     ['plum',p.plumBranch,'在冬日的小院里找一枝白梅。','找到雪里的梅花啦'],
-    ['springVerse',p.duckPair,'找飞燕，再找沙地上睡觉的鸳鸯。','春天的朋友找齐啦']
+    ['springVerse',p.duckPair,'找飞燕，再找沙地上睡觉的鸳鸯。','春天的朋友找齐啦'],
+    ['forestSong',p.herdChild,'跟着骑牛的牧童，听听枝头的蝉。','牧童找到树上的蝉啦'],
+    ['mountainVisit',p.cloudHill,'贴出山中问路的诗画。','云里的青山贴好啦'],
+    ['villageKites',4,'摇摇柳条，趁着东风放风筝。','纸鸢乘风飞起来啦']
   ]) games[id]={group:'poetry',name:poems[id].title,cover,hint,finish};
   let firstClip = 0;
   for (const poem of Object.values(poems)) {

@@ -4,7 +4,7 @@ const preparePieces = require('./prepare-play-pieces.cjs');
 const root=path.resolve(__dirname,'..');
 async function main(){
  const files=JSON.parse(fs.readFileSync(path.join(root,'asset-manifest.json'),'utf8')),scenes=[],sceneThumbnails=[],report=[];
- const folders = ['assets/v4.2', 'assets/v4.3', 'assets/v4.4'];
+ const folders = ['assets/v4.2', 'assets/v4.3', 'assets/v4.4', 'assets/v4.11'];
  const originals = folders.flatMap(folder => fs.readdirSync(path.join(root,folder))
    .filter(file => /^scene-\d+-original\.png$/.test(file))
    .map(file => ({index:Number(file.split('-')[1]),folder}))).sort((a,b)=>a.index-b.index);

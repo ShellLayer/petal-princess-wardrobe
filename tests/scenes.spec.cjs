@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 test('only the selected high-resolution background loads while the wardrobe uses small thumbnails',async({page})=>{
- const full=[],all=[];page.on('request',r=>{all.push(r.url());if(/\/v4\.[234]\/scene-\d+\.webp(?:\?|$)/.test(r.url()))full.push(r.url());});
+ const full=[],all=[];page.on('request',r=>{all.push(r.url());if(/\/scene-\d+\.webp(?:\?|$)/.test(r.url()))full.push(r.url());});
  await page.goto('/');await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
  const image=page.locator('#scene-background img');await expect(image).toHaveAttribute('src',/scene-4\.webp$/);
  expect(await image.evaluate(i=>i.naturalWidth)).toBeGreaterThanOrEqual(1000);

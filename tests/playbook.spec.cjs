@@ -21,13 +21,14 @@ async function observeAudio(page){
   });
 }
 
-test('all twelve poems turn every line into a touch, picture, sticker, wind or direction game',async({page})=>{
+test('all fifteen poems turn every line into a touch, picture, sticker, wind or direction game',async({page})=>{
   test.setTimeout(100000);
   await page.goto('/');await ready(page);await page.locator('#tab-makeup').click();
   await page.locator('#item-grid [data-item="16"]').click();
   await enter(page,'玩古诗');
   const avatar=await page.locator('#outing-princess').getAttribute('src');
   const poemList=await page.evaluate(()=>window.PrincessPlaybook.poems);
+  expect(Object.keys(poemList)).toHaveLength(15);
   for(const [slug,poem] of Object.entries(poemList)){
     if(!await page.getByRole('button',{name:poem.title,exact:true}).count())await press(page,'下一组');
     await press(page,poem.title);

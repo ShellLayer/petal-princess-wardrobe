@@ -33,10 +33,47 @@ test('fan handles sit behind the original hand and hats contain tall hairstyles'
  await page.goto('/');await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
  const result=await page.evaluate(async()=>{
   const D=window.PrincessData,R=window.PrincessRenderer,result={fans:[],hats:[]};
-  for(const prop of [6,7,8,9,10,30,31,42]){const look={...D.defaultLook,accessory:prop},sources=await R.prepare(look),svg=R.render(look,sources);result.fans.push({prop,original:sources.garment===R.files.garments[look.dress],front:svg.indexOf('id="holding-hand-layer"')>svg.indexOf('id="accessory-layer"'),tilted:svg.includes('rotate(-13')});}
+  for(const prop of [6,7,8,9,10,30,31,42,48]){const look={...D.defaultLook,accessory:prop},sources=await R.prepare(look),svg=R.render(look,sources);result.fans.push({prop,original:sources.garment===R.files.garments[look.dress],front:svg.indexOf('id="holding-hand-layer"')>svg.indexOf('id="accessory-layer"'),tilted:svg.includes('rotate(-13')});}
   const c=document.createElement('canvas');c.width=362;c.height=724;const g=c.getContext('2d',{willReadFrequently:true});
   for(const hair of [3,7,11,14,16,21,25,27,29])for(const headwear of [17,25]){const sources=await R.prepare({...D.defaultLook,hair,headwear});g.clearRect(0,0,362,724);g.drawImage(await R.loadImage(sources.avatar),0,0);const p=g.getImageData(0,0,362,35).data;let visible=0;for(let k=3;k<p.length;k+=4)if(p[k]>32)visible++;result.hats.push({hair,headwear,visible});}
   return result;
  });
  for(const f of result.fans){expect(f.original).toBe(true);expect(f.front).toBe(true);expect(f.tilted).toBe(true);}for(const h of result.hats)expect(h.visible,JSON.stringify(h)).toBe(0);
+});
+
+test('the four illustrated outfits retain the original hands and have a continuous wrist at each cuff',async({page})=>{
+ await page.goto('/');await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
+ const rows=await page.evaluate(async()=>{
+  const R=window.PrincessRenderer,width=362,height=724,canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  async function pixels(src){
+   const image=await R.loadImage(src);
+   ctx.clearRect(0,0,width,height);ctx.drawImage(image,0,0);
+   return ctx.getImageData(0,0,width,height).data;
+  }
+  const result=[];
+  for(const [i,donor] of [8,38,22,28].entries()){
+   const current=await pixels(R.files.garments[53+i]),original=await pixels(R.files.garments[donor]);
+   const weight=await pixels(R.files.garmentMasks[donor]);
+   let restored=0,missingWrist=0,difference=0;
+   for(let y=356;y<435;y++)for(let x=18;x<345;x++){
+    const pixel=4*(y*width+x),sx=Math.min(x,width-x);
+    if(sx>94||original[pixel+3]<249)continue;
+    if(weight[pixel+3]<20){
+     restored++;
+     for(let c=0;c<4;c++)difference=Math.max(difference,Math.abs(original[pixel+c]-current[pixel+c]));
+    }
+    const along=-.58*(sx-60)+.815*(y-386),across=.815*(sx-60)+.58*(y-386);
+    if(along>-3&&along<9&&Math.abs(across)<6&&current[pixel+3]<200)missingWrist++;
+   }
+   result.push({dress:53+i,restored,difference,missingWrist});
+  }
+  return result;
+ });
+ for(const row of rows){
+  expect(row.restored).toBeGreaterThan(1900);
+  expect(row.difference,JSON.stringify(row)).toBeLessThanOrEqual(3);
+  expect(row.missingWrist,JSON.stringify(row)).toBe(0);
+ }
 });

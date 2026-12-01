@@ -39,13 +39,15 @@
 [data-motion=walk] { animation-name: animal-walk; }
 [data-motion=drip] { animation-name: water-drop; }
 [data-motion=deliver] { animation-name: carry-basket; }
+[data-motion=set-down] { animation-name: set-down-satchel; }
 [data-motion=bloom] { animation-name: petals-open; }
-.outing-dialog[data-view=play] .outing-prop:is([data-motion=drift],[data-motion=surge],[data-motion=bend],[data-motion=bloom]) { animation-duration:.8s; animation-iteration-count:1; }
+.outing-dialog[data-view=play] .outing-prop:is([data-motion=drift],[data-motion=surge],[data-motion=bend],[data-motion=bloom],[data-motion=set-down]) { animation-duration:.8s; animation-iteration-count:1; }
 [data-motion=drift] { animation-name: autumn-gust; }
 [data-motion=surge] { animation-name: river-swell; }
 [data-motion=bend] { animation-name: bamboo-bows; transform-origin:50% 90%; }
 @keyframes water-drop { from { opacity:.2; transform:translate(-50%,-90%) scale(.66); } 30% { opacity:1; } 78%,to { opacity:0; transform:translate(-50%,70%) scale(.87); } }
 @keyframes carry-basket { from { transform:translate(-97%,-39%) rotate(-8deg); } to { transform:translate(-50%,-50%); } }
+@keyframes set-down-satchel { from { transform:translate(-60%,-78%) rotate(-7deg); } 75% { transform:translate(-50%,-48%) rotate(2deg); } to { transform:translate(-50%,-50%); } }
 @keyframes petals-open { from { transform:translate(-50%,-45%) scale(.65); } 68% { transform:translate(-50%,-52%) scale(1.12); } }
 @keyframes autumn-gust { 34% { transform:translate(-64%,-66%) rotate(-14deg); } 72% { transform:translate(-31%,-43%) rotate(14deg); } }
 @keyframes river-swell { 48% { transform:translate(-45%,-64%) scale(1.12,1.2); } }
@@ -62,6 +64,21 @@
 .outing-field[data-action-scene=seedlings] #outing-props img:last-child { animation: petals-open .69s ease-out both; }
 .outing-field[data-action-scene=winterGift] #outing-props img:last-child { animation: deliver-to-door .69s ease-out both; }
 .outing-field[data-action-scene=waterStone] #outing-props img:last-child { animation: drip-to-stone .69s ease-in both; }
+[data-motion=ready-hoe] { opacity:0; }
+.outing-field[data-action-scene=rabbitStump] [data-motion=ready-hoe] { transform-origin:80% 24%; animation: hoe-the-row .69s ease-in-out both; }
+.outing-field[data-action-scene=oxMusic] #outing-props img:first-child { animation: ox-listens .69s ease-out both; }
+.outing-field[data-action-scene=oxMusic] #outing-props img:last-child { animation: pluck-strings .69s ease-in-out both; }
+.outing-field[data-action-scene=dawnPractice] #outing-props img:last-child { transform-origin:50% 85%; animation: rooster-crows .69s ease-out both; }
+@keyframes hoe-the-row {
+  from { opacity:0; transform:translate(-50%,-65%) rotate(16deg); }
+  22% { opacity:1; }
+  48% { transform:translate(-50%,-44%) rotate(-9deg); }
+  72% { transform:translate(-49%,-58%) rotate(8deg); }
+  to { opacity:1; transform:translate(-50%,-46%) rotate(-6deg); }
+}
+@keyframes ox-listens { 25% { transform:translate(-50%,-50%); } to { transform:translate(-50%,-57%) scale(1.04); } }
+@keyframes pluck-strings { 20%,52% { transform:translate(-50%,-52%) rotate(-1.4deg); } 37%,69% { transform:translate(-50%,-48%) rotate(.8deg); } }
+@keyframes rooster-crows { 20% { transform:translate(-50%,-49%) scaleY(.97); } 62%,78% { transform:translate(-50%,-52%) rotate(3deg) scaleY(1.08); } }
 @keyframes deliver-to-door { to { left:75%; top:54%; } }
 @keyframes drip-to-stone { 85%,to { top:67%; } to { opacity:0; } }
 .tale-compare { min-height:56px; margin:0 auto 8px; gap:8px; }

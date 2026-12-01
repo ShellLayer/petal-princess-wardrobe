@@ -1,0 +1,50 @@
+{
+  "hair": [
+    "assets/v4.11/wardrobe/head-0.webp",
+    "assets/v4.11/wardrobe/head-1.webp",
+    "assets/v4.11/wardrobe/head-2.webp",
+    "assets/v4.11/wardrobe/head-3.webp",
+    "assets/v4.11/wardrobe/head-4.webp",
+    "assets/v4.11/wardrobe/head-5.webp"
+  ],
+  "hairstyles": [
+    "assets/v4.11/wardrobe/hair-thumb-0.webp",
+    "assets/v4.11/wardrobe/hair-thumb-1.webp",
+    "assets/v4.11/wardrobe/hair-thumb-2.webp",
+    "assets/v4.11/wardrobe/hair-thumb-3.webp",
+    "assets/v4.11/wardrobe/hair-thumb-4.webp",
+    "assets/v4.11/wardrobe/hair-thumb-5.webp"
+  ],
+  "headMasks": [
+    "assets/v4.11/wardrobe/hair-weight-0.webp",
+    "assets/v4.11/wardrobe/hair-weight-1.webp",
+    "assets/v4.11/wardrobe/hair-weight-2.webp",
+    "assets/v4.11/wardrobe/hair-weight-3.webp",
+    "assets/v4.11/wardrobe/hair-weight-4.webp",
+    "assets/v4.11/wardrobe/hair-weight-5.webp"
+  ],
+  "garments": [
+    "assets/v4.11/wardrobe/garment-0.webp",
+    "assets/v4.11/wardrobe/garment-1.webp",
+    "assets/v4.11/wardrobe/garment-2.webp",
+    "assets/v4.11/wardrobe/garment-3.webp"
+  ],
+  "dresses": [
+    "assets/v4.11/wardrobe/dress-0.webp",
+    "assets/v4.11/wardrobe/dress-1.webp",
+    "assets/v4.11/wardrobe/dress-2.webp",
+    "assets/v4.11/wardrobe/dress-3.webp"
+  ],
+  "garmentMasks": [
+    "assets/v4.11/wardrobe/fabric-weight-0.webp",
+    "assets/v4.11/wardrobe/fabric-weight-1.webp",
+    "assets/v4.11/wardrobe/fabric-weight-2.webp",
+    "assets/v4.11/wardrobe/fabric-weight-3.webp"
+  ],
+  "handMasks": [
+    "assets/v4.11/wardrobe/right-hand-0.webp",
+    "assets/v4.11/wardrobe/right-hand-1.webp",
+    "assets/v4.11/wardrobe/right-hand-2.webp",
+    "assets/v4.11/wardrobe/right-hand-3.webp"
+  ]
+}

@@ -5,6 +5,7 @@
   const svg=(body,thumb,box)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${thumb?box:'0 0 362 724'}" fill="none" stroke="none" aria-hidden="true">${body}</svg>`;
   const inside=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   const fans=new Set([6,7,8,9,10,30,31,42]);
+  D.accessory.forEach((item,index)=>{if(item.grip==='fan')fans.add(index);});
   const supported=new Set([22,28,37]);
   const gripFor=(index)=>index&&!supported.has(index)?{type:fans.has(index)?'fan':'handle',x:314,y:400,sourceX:index<6?319:310,sourceY:index<6?401:400,angle:fans.has(index)?-13:0}:null;
   const hatFor=index=>index===17?{cutY:123}:index===25?{cutY:121}:null;

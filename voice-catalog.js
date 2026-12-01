@@ -12,13 +12,13 @@
   }
   for(const c of d.categories){
     add('tab-'+c.id,c.hint);
-    d[c.id].forEach((item,i)=>add(c.id+'-'+i,item.name));
+    d[c.id].forEach((item,i)=>add(c.id+'-'+i,item.name,item.edition));
   }
   for(const [name,colors] of Object.entries(d.colorPalettes)){
     colors.forEach((color,i)=>add('color-'+name+'-'+i,color.name));
   }
   d.invitations.forEach((v,i)=>add('invitation-'+i,v.detail));
-  d.scene.forEach((v,i)=>add('arrive-'+i,'来到了'+v.name+'。'));
+  d.scene.forEach((v,i)=>add('arrive-'+i,'来到了'+v.name+'。',v.edition));
   for(const [key,text] of Object.entries({
     basic:'基础衣裤',barefoot:'赤足',rest:'让小眼睛休息一下吧',dressed:'小公主，换好衣裳啦',
     welcome:'点一点，给小公主换上喜欢的衣裳吧',invited:'小公主收到邀请啦，想去哪里玩？',

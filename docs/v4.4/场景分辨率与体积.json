@@ -238,5 +238,25 @@
     "height": 1402,
     "bytes": 515964,
     "thumbnailBytes": 11986
+  },
+  {
+    "index": 24,
+    "original": "assets/v4.11/scene-24-original.png",
+    "sourceWidth": 1024,
+    "sourceHeight": 1536,
+    "width": 1024,
+    "height": 1536,
+    "bytes": 535878,
+    "thumbnailBytes": 11698
+  },
+  {
+    "index": 25,
+    "original": "assets/v4.11/scene-25-original.png",
+    "sourceWidth": 1024,
+    "sourceHeight": 1536,
+    "width": 1024,
+    "height": 1536,
+    "bytes": 442650,
+    "thumbnailBytes": 9806
   }
 ]

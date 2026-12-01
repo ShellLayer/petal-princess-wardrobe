@@ -30,7 +30,7 @@ test('clear resets all clothing and colours in one undoable step and persists th
   await press(page,'清空装扮');await page.reload();await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
   expect(await stored(page)).toEqual(cleared);
 });
-test('all eight illustrated tales use the dressed child, check a prop and make a photograph of the story scene',async({page})=>{
+test('every illustrated tale uses the dressed child, checks a prop and can make a photograph',async({page})=>{
   test.setTimeout(100000);
   await page.setViewportSize({width:360,height:740});await observe(page);await page.goto('/');
   await page.locator('#tab-makeup').click();await page.locator('#item-grid [data-item="16"]').click();
@@ -38,7 +38,7 @@ test('all eight illustrated tales use the dressed child, check a prop and make a
   await expect(page.locator('#outing-field')).toHaveAttribute('data-ready','true');
   const outfit=await page.locator('#outing-princess').getAttribute('src'),look=await stored(page);
   const tales=await page.evaluate(()=>window.PrincessTales.tales);
-  expect(Object.keys(tales)).toHaveLength(8);
+  expect(Object.keys(tales)).toHaveLength(11);
   for(const [key,tale] of Object.entries(tales)){
     if(!await page.getByRole('button',{name:tale.name,exact:true}).count())await press(page,'下一组');
     await press(page,tale.name);
@@ -68,7 +68,7 @@ test('all eight illustrated tales use the dressed child, check a prop and make a
       }else await press(page,part.next);
     }
     await expect(page.locator('.tale-ending')).toContainText(tale.source);
-    if(key==='waterStone'){
+    if(key===Object.keys(tales).at(-1)){
       await press(page,'拍张游园照');await expect(page.locator('#download-button')).toBeEnabled();
     }else{
       await press(page,'选个游戏');

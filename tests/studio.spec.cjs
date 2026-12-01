@@ -31,7 +31,7 @@ test('rapid correct and incorrect picture taps allow a single whole poem to fini
   expect(await p.evaluate(()=>window.tracks.at(-1).url)).toMatch(/dawn-4\.mp3$/);
 });
 
-test('all twelve readings and their line replays allow time for the spoken syllables',async({page:p})=>{
+test('every reading and its line replays allow time for the spoken syllables',async({page:p})=>{
   await p.goto('/');
   const recordings = await p.evaluate(async () => {
     const context = new OfflineAudioContext(1, 1, 24000);
@@ -60,10 +60,12 @@ test('all twelve readings and their line replays allow time for the spoken sylla
     willowVerse:Array(4).fill(2.35),
     ...Object.fromEntries(['moonlight','harvest','lookout','skiff','breeze','plum','springVerse'].map(id=>[id,Array(4).fill(1.67)]))};
   for (const [key, clips] of Object.entries(recordings)) {
-    expect(clips[0].duration, key+' as a whole').toBeGreaterThan(wholeMinimum[key]);
+    const lines=await p.evaluate(k=>window.PrincessPlaybook.poems[k].lines,key);
+    const characters=lines.map(line=>line.replace(/[^\u3400-\u9fff]/g,'').length);
+    expect(clips[0].duration, key+' as a whole').toBeGreaterThan(wholeMinimum[key]??characters.reduce((a,b)=>a+b,0)*.53);
     // Exclude head and tail silence so that padding a fast line does not pass this check.
     for (const [index, clip] of clips.slice(1).entries()) {
-      expect(clip.spoken, key+' line '+(index+1)).toBeGreaterThan(lineMinimum[key][index]);
+      expect(clip.spoken, key+' line '+(index+1)).toBeGreaterThan(lineMinimum[key]?.[index]??characters[index]*.334);
     }
   }
 });

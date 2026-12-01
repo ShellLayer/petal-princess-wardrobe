@@ -51,7 +51,11 @@ test('wardrobe and garden play the selected Vivian clips, including rapid change
   await expect.poll(()=>page.evaluate(()=>window.voicesPlayed.at(-1).src.endsWith('/dawn-all.mp3')&&window.voicesPlayed.at(-1).track.currentTime>0)).toBe(true);
   await press(page,'回衣橱');
   expect(await page.evaluate(()=>window.voicesPlayed.every(({track})=>track.paused))).toBe(true);
-  expect(requests.every(url=>/\/v4\.9\/audio\/guide\/|\/v4\.7\.2\/audio\/vivian\//.test(url))).toBe(true);
+  const permitted=await page.evaluate(()=>{
+    const files=PrincessRenderer.files,poem=PrincessPlaybook.poems.dawn;
+    return [...files.guideAudio,files.poemAudio[poem.firstClip]].map(file=>new URL(file,document.baseURI).href);
+  });
+  expect(requests.filter(url=>!permitted.includes(url))).toEqual([]);
   expect(errors).toEqual([]);
 });
 
