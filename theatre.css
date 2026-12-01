@@ -37,6 +37,19 @@
 [data-motion=float] { animation-name: float-on-water; }
 [data-motion=appear], [data-motion=unroll] { animation-name: unroll-paper; }
 [data-motion=walk] { animation-name: animal-walk; }
+[data-motion=drip] { animation-name: water-drop; }
+[data-motion=deliver] { animation-name: carry-basket; }
+[data-motion=bloom] { animation-name: petals-open; }
+.outing-dialog[data-view=play] .outing-prop:is([data-motion=drift],[data-motion=surge],[data-motion=bend],[data-motion=bloom]) { animation-duration:.8s; animation-iteration-count:1; }
+[data-motion=drift] { animation-name: autumn-gust; }
+[data-motion=surge] { animation-name: river-swell; }
+[data-motion=bend] { animation-name: bamboo-bows; transform-origin:50% 90%; }
+@keyframes water-drop { from { opacity:.2; transform:translate(-50%,-90%) scale(.66); } 30% { opacity:1; } 78%,to { opacity:0; transform:translate(-50%,70%) scale(.87); } }
+@keyframes carry-basket { from { transform:translate(-97%,-39%) rotate(-8deg); } to { transform:translate(-50%,-50%); } }
+@keyframes petals-open { from { transform:translate(-50%,-45%) scale(.65); } 68% { transform:translate(-50%,-52%) scale(1.12); } }
+@keyframes autumn-gust { 34% { transform:translate(-64%,-66%) rotate(-14deg); } 72% { transform:translate(-31%,-43%) rotate(14deg); } }
+@keyframes river-swell { 48% { transform:translate(-45%,-64%) scale(1.12,1.2); } }
+@keyframes bamboo-bows { 42% { transform:translate(-47%,-50%) rotate(17deg); } 85% { transform:translate(-50%,-50%) rotate(-3deg); } }
 #outing-princess { transform-origin: 50% 96%; }
 [data-pose=walk] #outing-princess { animation: princess-walk 1.8s ease-out both; }
 [data-pose=near] #outing-princess { animation: princess-near 2.1s ease-in-out; }
@@ -45,6 +58,14 @@
 .outing-field[data-action-scene=dragon] #outing-props img:last-child { animation: dot-dragon .69s ease-in-out both; }
 .outing-field[data-action-scene=frog] #outing-props img:last-child { animation: leap-out .69s ease-out both; }
 .outing-field[data-action-scene=bambooPainting] #outing-props img { animation: observe-leaves .69s ease-in-out both; }
+.outing-field[data-action-scene=snakeDrawing] #outing-props img:last-child,
+.outing-field[data-action-scene=seedlings] #outing-props img:last-child { animation: petals-open .69s ease-out both; }
+.outing-field[data-action-scene=winterGift] #outing-props img:last-child { animation: deliver-to-door .69s ease-out both; }
+.outing-field[data-action-scene=waterStone] #outing-props img:last-child { animation: drip-to-stone .69s ease-in both; }
+@keyframes deliver-to-door { to { left:75%; top:54%; } }
+@keyframes drip-to-stone { 85%,to { top:67%; } to { opacity:0; } }
+.tale-compare { min-height:56px; margin:0 auto 8px; gap:8px; }
+.tale-compare img { width:52px; height:48px; object-fit:contain; }
 .repair-plank { position:absolute; width:47%; left:75%; top:68%; transform:translate(-50%,-50%); animation:mend-fence .69s ease-out both; }
 @keyframes dot-dragon { to { left:73%; top:41%; transform:translate(-25%,-60%) rotate(-12deg); } }
 @keyframes leap-out { 50% { transform: translate(-90%,-145%) rotate(6deg); } to { transform:translate(-130%,-35%); } }

@@ -31,7 +31,7 @@ test('rapid correct and incorrect picture taps allow a single whole poem to fini
   expect(await p.evaluate(()=>window.tracks.at(-1).url)).toMatch(/dawn-4\.mp3$/);
 });
 
-test('all eight readings and their line replays allow time for the spoken syllables',async({page:p})=>{
+test('all twelve readings and their line replays allow time for the spoken syllables',async({page:p})=>{
   await p.goto('/');
   const recordings = await p.evaluate(async () => {
     const context = new OfflineAudioContext(1, 1, 24000);
@@ -54,10 +54,11 @@ test('all eight readings and their line replays allow time for the spoken syllab
     }
     return result;
   });
-  const wholeMinimum = {goose: 9.7, dawn: 11, pond: 13.8, river: 18.7,moonlight:11,harvest:11,lookout:11,skiff:10};
+  const wholeMinimum = {goose: 9.7, dawn: 11, pond: 13.8, river: 18.7,moonlight:11,harvest:11,lookout:11,skiff:10,breeze:11,willowVerse:14.8,plum:11,springVerse:11};
   const lineMinimum = {goose: [1.05, 1.67, 1.67, 1.67], dawn: Array(4).fill(1.67),
     pond: Array(4).fill(2.35), river: Array(7).fill(1.67),
-    ...Object.fromEntries(['moonlight','harvest','lookout','skiff'].map(id=>[id,Array(4).fill(1.67)]))};
+    willowVerse:Array(4).fill(2.35),
+    ...Object.fromEntries(['moonlight','harvest','lookout','skiff','breeze','plum','springVerse'].map(id=>[id,Array(4).fill(1.67)]))};
   for (const [key, clips] of Object.entries(recordings)) {
     expect(clips[0].duration, key+' as a whole').toBeGreaterThan(wholeMinimum[key]);
     // Exclude head and tail silence so that padding a fast line does not pass this check.

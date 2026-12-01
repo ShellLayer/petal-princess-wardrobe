@@ -22,12 +22,11 @@ theatre = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(theatre)
 studio = theatre.studio
 ROOT = studio.ROOT
-OUT = ROOT / "assets/v4.9/audio"
 STYLE = "你是亲切的幼儿园老师，用明亮、自然的标准普通话给一个孩子读词卡。只读给出的内容，字音清楚，词组连贯，速度稍慢，句尾轻轻收住。"
 DIGITS = str.maketrans("0123456789", "零一二三四五六七八九")
 
 
-def catalog():
+def catalog(edition="v4.9"):
     modules = [
         "game-data",
         "ancient-data",
@@ -46,8 +45,8 @@ def catalog():
     )
     primer, guides = json.loads(subprocess.check_output(["node", "-e", program], cwd=ROOT))
     return {
-        **{"primer/" + key: line for key, line in primer.items()},
-        **{"guide/" + row["key"]: row["text"] for row in guides},
+        **({"primer/" + key: line for key, line in primer.items()} if edition == "v4.9" else {}),
+        **{"guide/" + row["key"]: row["text"] for row in guides if row["edition"] == edition},
     }
 
 
@@ -157,11 +156,11 @@ def hear(rec, second, wave, text):
     return first, other.text, ok or combined
 
 
-def save(row, file, log, work):
+def save(row, file, log, work, output):
     data = file.read_bytes()
     row.update(sha256=hashlib.sha256(data).hexdigest(), candidate=file.relative_to(work).as_posix())
     if row["accepted"]:
-        (OUT / (row["key"] + ".mp3")).write_bytes(data)
+        (output / (row["key"] + ".mp3")).write_bytes(data)
     with log.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -169,6 +168,7 @@ def save(row, file, log, work):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
+    parser.add_argument("--edition",choices=["v4.9","v4.10"],default="v4.9")
     parser.add_argument("recognizer", type=Path)
     parser.add_argument(
         "--work",
@@ -224,12 +224,13 @@ def main():
     )
     parser.add_argument("--order", choices=["short", "long"], default="short")
     args = parser.parse_args()
+    output = ROOT / "assets" / args.edition / "audio"
     args.work.mkdir(parents=True, exist_ok=True)
     for group in ("guide", "primer"):
-        (OUT / group).mkdir(parents=True, exist_ok=True)
+        (output / group).mkdir(parents=True, exist_ok=True)
         (args.work / "review" / group).mkdir(parents=True, exist_ok=True)
     rows = {
-        key: line for key, line in catalog().items() if not args.group or key.startswith(args.group + "/")
+        key: line for key, line in catalog(args.edition).items() if not args.group or key.startswith(args.group + "/")
     }
     if args.keys_file:
         selected = set(args.keys_file.read_text("utf-8-sig").splitlines())
@@ -246,7 +247,7 @@ def main():
                 candidates.setdefault(row["key"], {})[row["sha256"]] = row
 
     def selected(key, line):
-        file = OUT / (key + ".mp3")
+        file = output / (key + ".mp3")
         if key not in known or not file.is_file():
             return None
         row = known[key].get(hashlib.sha256(file.read_bytes()).hexdigest())
@@ -266,7 +267,7 @@ def main():
             for k, r in chosen.items()
         }
         index = {"model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "speaker": "Vivian", "clips": clips}
-        (OUT.parent / "voices.json").write_text(
+        (output.parent / "voices.json").write_text(
             json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         print("Indexed", len(clips), "checked recordings", flush=True)
@@ -306,7 +307,7 @@ def main():
                 if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != row["sha256"]:
                     continue
                 first, other, ok = hear(rec, second, theatre.decode(file), row["spoken"])
-                save({**row, "heard": first, "second": other, "accepted": ok}, file, log, args.work)
+                save({**row, "heard": first, "second": other, "accepted": ok}, file, log, args.work, output)
                 if ok:
                     passed += 1
                     break
@@ -393,6 +394,7 @@ def main():
                 file,
                 log,
                 args.work,
+                output,
             )
         print(
             f"Take {attempt + 1} | {len(completed)}/{len(remaining)} accepted | {time.monotonic() - t:.1f}s | {keys[-1]}",

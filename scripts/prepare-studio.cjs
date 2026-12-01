@@ -27,13 +27,15 @@ async function main(){
   const sources=read(folder+'/forms/sources.json'),newForms=read(extension+'/forms/sources.json');
   const illustrations=await cut(root,extension,'theatre-original.png','theatre',4,4);
   const verses=await cut(root,extension,'verse-original.png','verse',4,2);
+  const newStories=await cut(root,'assets/v4.10','story-original.png','story',3,3);
+  const newPoems=await cut(root,'assets/v4.10','verse-original.png','verse',4,3);
   const poems=Object.entries(window.PrincessPlaybook.poems);
-  const media={learningPieces,primerPieces:[...oldPrimer.primerPieces,...objects,studio[0],studio[1],studio[5],...illustrations,...verses],
-    poemAudio:poems.flatMap(([id,p])=>['all',...p.lines.map((_,i)=>i+1)].map(n=>(p.mode?extension+'/audio':'assets/v4.7.2/audio/vivian')+'/'+id+'-'+n+'.mp3')),
-    storyAudio:window.PrincessTales.voiceKeys.map(key=>extension+'/audio/'+key+'.mp3'),
+  const media={learningPieces,primerPieces:[...oldPrimer.primerPieces,...objects,studio[0],studio[1],studio[5],...illustrations,...verses,...newStories,...newPoems],
+    poemAudio:poems.flatMap(([id,p])=>['all',...p.lines.map((_,i)=>i+1)].map(n=>p.audioFolder+'/'+id+'-'+n+'.mp3')),
+    storyAudio:window.PrincessTales.voiceFiles,
     instrumentAudio:['drum','bell','sticks'].map(name=>folder+'/audio/'+name+'.mp3'),
     primerAudio:voiceKeys.map(key=>'assets/v4.9/audio/primer/'+key+'.mp3'),
-    guideAudio:window.PrincessVoiceCatalog.entries.map(({key})=>'assets/v4.9/audio/guide/'+key+'.mp3')};
+    guideAudio:window.PrincessVoiceCatalog.entries.map(({key,edition})=>'assets/'+edition+'/audio/guide/'+key+'.mp3')};
   for(const stage of ['oracle','seal']){
     media[stage+'Forms']=await Promise.all(originIds.map(id=>{
       const entry=newForms[id]||sources[id];return ink(path.join(root,newForms[id]?extension:folder,'forms',entry[stage].file));

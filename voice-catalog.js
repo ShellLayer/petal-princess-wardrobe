@@ -6,9 +6,9 @@
   const digits='零一二三四五六七八九';
   const canonical=text=>text.replace(/\s+/g,'').replace(/\d/g,n=>digits[Number(n)]).replace(/二个/g,'两个').replace(/[。，、！？,.!?·“”]/g,'');
   const entries=[],lookup=new Map();
-  function add(key,text){
+  function add(key,text,edition='v4.9'){
     const phrase=canonical(text);
-    if(!lookup.has(phrase)){lookup.set(phrase,entries.length);entries.push({key,text});}
+    if(!lookup.has(phrase)){lookup.set(phrase,entries.length);entries.push({key,text,edition});}
   }
   for(const c of d.categories){
     add('tab-'+c.id,c.hint);
@@ -49,9 +49,10 @@
     add('weave-'+id,'从头看一遍，找找'+names[id]+'。');
   for(const [id,poem] of Object.entries(book.poems)){
     poem.steps.forEach((step,i)=>{
-      if(step.other!==undefined)add('poem-hint-'+id+'-'+i,step.hint+'。再试一下。');
+      if(poem.edition)add('play-'+id+'-'+i,step.hint,poem.edition);
+      if(step.other!==undefined)add('poem-hint-'+id+'-'+i,poem.edition?book.retryHint(step.hint):step.hint+'。再试一下。',poem.edition);
       if(step.direction)add('poem-hint-'+id+'-'+i,step.hint+'。');
-      if(step.place)add('sticker-'+id+'-'+i,step.place);
+      if(step.place)add('sticker-'+id+'-'+i,step.place,poem.edition);
     });
   }
   window.PrincessVoiceCatalog=Object.freeze({entries,indexOf:text=>lookup.get(canonical(text))});

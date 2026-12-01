@@ -16,7 +16,13 @@
     ['hand','手掌'],['foot','脚掌'],['grain','禾苗'],['field','稻田'],
     ['rice','米饭'],['tower','高楼'],['stone','石头'],['home','故乡的小屋'],
     ['frost','白霜'],['fullMoon','明月'],['duckweed','浮萍水路'],['whiteLotus','白莲'],
-    ['sea','大海'],['sweat','禾下的汗滴'],['sunset','山边落日'],['yellowRiver','黄河入海']
+    ['sea','大海'],['sweat','禾下的汗滴'],['sunset','山边落日'],['yellowRiver','黄河入海'],
+    ['snakeScroll','没有脚的蛇画'],['leggedSnake','添了脚的蛇画'],['seedlings','青绿的禾苗'],
+    ['wilted','拔出来的禾苗'],['waterJug','浇水壶'],['charcoal','一篮木炭'],
+    ['snowCottage','雪里的小屋'],['drop','小水滴'],['piercedStone','有小孔的石头'],
+    ['willowTree','柳树'],['willowRibbons','垂下的柳条'],['willowLeaves','细柳叶'],['scissors','剪刀'],
+    ['autumnLeaves','飘落的秋叶'],['blossoms','春天的花草'],['riverWave','江上的浪花'],['bentBamboo','弯下的竹子'],
+    ['plumBranch','白梅花'],['swallows','飞燕'],['duckPair','歇在沙上的鸳鸯'],['springHills','春日江山']
   ];
   const pictures = Object.fromEntries(pictureList.map(([id],i)=>[id,65+i]));
   const p = pictures;
@@ -103,6 +109,46 @@
         {hint:'小船划过，身后留下什么？',picture:a.ripple,place:'留下水波',point:[81,69]},
         {hint:'给小船划开一条浮萍水路',picture:p.duckweed,place:'划开水路',point:[82,76]}
       ]
+    },
+    breeze:{
+      title:'风',author:'唐 · 李峤',mode:'breeze',edition:'v4.10',
+      lines:['解落三秋叶，','能开二月花。','过江千尺浪，','入竹万竿斜。'],
+      steps:[
+        {hint:'点一下秋叶，让风把叶子吹起来。',action:'吹起秋叶',picture:p.autumnLeaves,point:[63,34],motion:'drift'},
+        {hint:'点一下花丛，让春风把花吹开。',action:'吹开春花',picture:p.blossoms,point:[75,77],motion:'bloom'},
+        {hint:'点一下江面，让江水翻起浪花。',action:'吹起浪花',picture:p.riverWave,point:[60,65],motion:'surge'},
+        {hint:'点一下竹林，看竹子在风里弯腰。',action:'吹弯竹子',picture:p.bentBamboo,point:[84,39],motion:'bend'}
+      ]
+    },
+    willowVerse:{
+      title:'咏柳',author:'唐 · 贺知章',mode:'place',edition:'v4.10',
+      lines:['碧玉妆成一树高，','万条垂下绿丝绦。','不知细叶谁裁出，','二月春风似剪刀。'],
+      steps:[
+        {hint:'拿起柳树，把它种在岸边。',picture:p.willowTree,place:'种好柳树',point:[65,46]},
+        {hint:'拿起长长的柳条，挂在树梢。',picture:p.willowRibbons,place:'挂上柳条',point:[77,42]},
+        {hint:'找几片细细的柳叶，贴在枝头。',picture:p.willowLeaves,place:'贴好细叶',point:[84,57]},
+        {hint:'诗人把春风比作剪刀。把这把剪刀贴进画里。',picture:p.scissors,place:'贴上诗里的剪刀',point:[62,77]}
+      ]
+    },
+    plum:{
+      title:'梅花',author:'宋 · 王安石',mode:'picture',edition:'v4.10',
+      lines:['墙角数枝梅，','凌寒独自开。','遥知不是雪，','为有暗香来。'],
+      steps:[
+        {hint:'找一找，哪根枝头开着梅花？',picture:p.plumBranch,other:p.bentBamboo},
+        {hint:'梅花在寒冷的日子开放。哪幅画里下了雪？',picture:p.snowCottage,other:p.springHills},
+        {hint:'从远处看白梅，要用什么看？',picture:54,other:55},
+        {hint:'淡淡的香味从哪里来？找一找梅花。',picture:p.plumBranch,other:p.stone}
+      ]
+    },
+    springVerse:{
+      title:'绝句（迟日江山丽）',author:'唐 · 杜甫',mode:'picture',edition:'v4.10',
+      lines:['迟日江山丽，','春风花草香。','泥融飞燕子，','沙暖睡鸳鸯。'],
+      steps:[
+        {hint:'找一找，哪幅画里有春天的山和河？',picture:p.springHills,other:p.snowCottage},
+        {hint:'春风送来香味。找找盛开的花草。',picture:p.blossoms,other:p.riverWave},
+        {hint:'谁张开翅膀，在春泥上飞来飞去？',picture:p.swallows,other:p.frog},
+        {hint:'哪一对水鸟在暖暖的沙地上睡觉？',picture:p.duckPair,other:p.swallows}
+      ]
     }
   };
   const games = {
@@ -119,12 +165,18 @@
     ['moonlight',40,'在月光里，帮诗人找回故乡的画面。','月下的小屋找到了'],
     ['harvest',p.grain,'种下禾苗，把米饭端上桌。','一碗米饭端好啦'],
     ['lookout',p.tower,'跟着诗人登楼，找山、流水和远景。','我们登上高楼啦'],
-    ['skiff',60,'把小船和莲蓬贴进池塘。','小船采莲回来啦']
+    ['skiff',60,'把小船和莲蓬贴进池塘。','小船采莲回来啦'],
+    ['breeze',p.autumnLeaves,'点一点，试试风能吹动什么。','一阵风走过四幅画'],
+    ['willowVerse',p.willowTree,'用柳条和细叶拼一幅春柳图。','春柳图贴好啦'],
+    ['plum',p.plumBranch,'在冬日的小院里找一枝白梅。','找到雪里的梅花啦'],
+    ['springVerse',p.duckPair,'找飞燕，再找沙地上睡觉的鸳鸯。','春天的朋友找齐啦']
   ]) games[id]={group:'poetry',name:poems[id].title,cover,hint,finish};
   let firstClip = 0;
   for (const poem of Object.values(poems)) {
+    poem.audioFolder='assets/'+(poem.edition||(poem.mode?'v4.8':'v4.7.2'))+'/audio'+(poem.mode?'':'/vivian');
     poem.firstClip = firstClip;
     firstClip += 1 + poem.lines.length;
   }
-  window.PrincessPlaybook = Object.freeze({art,names,pictureList,pictures,games,groups,poems});
+  const retryHint=hint=>(/[。！？]$/.test(hint)?hint:hint+'。')+'再试一下。';
+  window.PrincessPlaybook = Object.freeze({art,names,pictureList,pictures,games,groups,poems,retryHint});
 })();

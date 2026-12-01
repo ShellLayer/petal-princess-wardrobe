@@ -28,13 +28,16 @@ const primer=context.window.PrincessPrimer;
 if(manifest.primerPieces?.length!==primer.names.length||manifest.primerAudio?.length!==primer.voiceKeys.length||
     primer.voiceKeys.some((key,i)=>manifest.primerAudio[i]!=='assets/v4.9/audio/primer/'+key+'.mp3'))throw new Error('Math and literacy illustrations or Vivian recordings do not match their catalog.');
 const guides=context.window.PrincessVoiceCatalog.entries;
-if(manifest.guideAudio?.length!==guides.length||guides.some(({key},i)=>manifest.guideAudio[i]!=='assets/v4.9/audio/guide/'+key+'.mp3'))throw new Error('Wardrobe and garden Vivian recordings do not match their prompts.');
-const voiceIndex=JSON.parse(read('assets/v4.9/voices.json'));
-const voiceLines=[...primer.voiceKeys.map(key=>['primer/'+key,primer.voice[key]]),...guides.map(({key,text})=>['guide/'+key,text])];
-if(voiceIndex.speaker!=='Vivian'||voiceIndex.model!=='Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'||Object.keys(voiceIndex.clips).length!==voiceLines.length)throw new Error('The Qwen recording index is incomplete.');
-for(const [key,text] of voiceLines){
-  const entry=voiceIndex.clips[key],file=path.join(root,'assets/v4.9/audio',key+'.mp3');
-  if(entry?.text!==text||!entry.input||createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==entry.sha256)throw new Error('Recheck the text and recording for '+key);
+if(manifest.guideAudio?.length!==guides.length||guides.some(({key,edition},i)=>manifest.guideAudio[i]!=='assets/'+edition+'/audio/guide/'+key+'.mp3'))throw new Error('Wardrobe and garden Vivian recordings do not match their prompts.');
+for(const edition of new Set(guides.map(line=>line.edition))){
+  const dir='assets/'+edition,voiceIndex=JSON.parse(read(dir+'/voices.json'));
+  const voiceLines=guides.filter(line=>line.edition===edition).map(({key,text})=>['guide/'+key,text]);
+  if(edition==='v4.9')voiceLines.push(...primer.voiceKeys.map(key=>['primer/'+key,primer.voice[key]]));
+  if(voiceIndex.speaker!=='Vivian'||voiceIndex.model!=='Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'||Object.keys(voiceIndex.clips).length!==voiceLines.length)throw new Error('The Qwen recording index is incomplete for '+edition);
+  for(const [key,text] of voiceLines){
+    const entry=voiceIndex.clips[key],file=path.join(root,dir,'audio',key+'.mp3');
+    if(entry?.text!==text||!entry.input||createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==entry.sha256)throw new Error('Recheck the text and recording for '+key);
+  }
 }
 for(const stage of ['oracle','seal']){
   const files=manifest[stage+'Forms'];
@@ -42,13 +45,13 @@ for(const stage of ['oracle','seal']){
 }
 if(manifest.instrumentAudio?.length!==3)throw new Error('The illustrated instruments need three matching sound samples.');
 for(const [slug,poem] of poems){
-  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>(poem.mode?'assets/v4.8/audio/':'assets/v4.7.2/audio/vivian/')+slug+'-'+take+'.mp3');
+  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>poem.audioFolder+'/'+slug+'-'+take+'.mp3');
   const cues=context.window.PrincessPoemCues[slug];
   if(expected.some((file,i)=>manifest.poemAudio[poem.firstClip+i]!==file)||cues?.length!==poem.lines.length||
       cues[0]!==0||cues.some((time,i)=>!Number.isFinite(time)||(i>0&&time<=cues[i-1])))throw new Error('Poem recordings or verse timings do not match '+slug);
 }
 const tales=context.window.PrincessTales;
-if(manifest.storyAudio?.length!==tales.voiceKeys.length || tales.voiceKeys.some((id,i)=>manifest.storyAudio[i]!=='assets/v4.8/audio/'+id+'.mp3'))throw Error('Story pages and Vivian recordings do not match.');
+if(manifest.storyAudio?.length!==tales.voiceFiles.length || tales.voiceFiles.some((file,i)=>manifest.storyAudio[i]!==file))throw Error('Story pages and Vivian recordings do not match.');
 for(const [id,tale] of Object.entries(tales.tales)){
   if(!data.scene[tale.scene]||tale.pages.some(p=>!p.text||!p.props.length||p.choices&&!p.choices.includes(p.right)))throw Error('Incomplete story scene or prop for '+id);
 }

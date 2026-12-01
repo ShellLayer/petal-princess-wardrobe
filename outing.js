@@ -52,7 +52,11 @@
       : round.collected.length;
   }
   function arrangement(round) {
-    if(tales[round?.kind])return {sprites:tales[round.kind].pages[round.step].props,threads:[],light:false};
+    if(tales[round?.kind]){
+      const page=tales[round.kind].pages[round.step];
+      const sprites=page.compare&&round.comparing?[{...page.props[0],id:page.compare.picture}]:page.props;
+      return {sprites,threads:[],light:false};
+    }
     if(round&&primer.games[round.kind])return {sprites:lessons.pieces(round),threads:[],light:false};
     if(round&&book.games[round.kind])return {sprites:activities.pieces(round),threads:[],light:false};
     const sprites = [], threads = [];

@@ -21,8 +21,8 @@ async function observeAudio(page){
   });
 }
 
-test('all eight poems turn their lines into touch, picture, sticker and direction games',async({page})=>{
-  test.setTimeout(60000);
+test('all twelve poems turn every line into a touch, picture, sticker, wind or direction game',async({page})=>{
+  test.setTimeout(100000);
   await page.goto('/');await ready(page);await page.locator('#tab-makeup').click();
   await page.locator('#item-grid [data-item="16"]').click();
   await enter(page,'玩古诗');
@@ -33,7 +33,7 @@ test('all eight poems turn their lines into touch, picture, sticker and directio
     await press(page,poem.title);
     for(const [index,step] of poem.steps.entries()){
       await expect(page.locator('.poem-current')).toHaveText(poem.lines[index]);
-      if(slug==='goose'){
+      if(slug==='goose'||poem.mode==='breeze'){
         await page.locator('.poem-spot').click();
       }else if(slug==='dawn'||poem.mode==='picture'){
         await page.locator('[data-action=poem-picture][data-value="'+step.other+'"]').click();
@@ -56,6 +56,26 @@ test('all eight poems turn their lines into touch, picture, sticker and directio
     await press(page,'再玩一次');await expect(page.locator('.poem-current')).toHaveText(poem.lines[0]);
     await press(page,'选个游戏');
   }
+});
+
+test('the wind poem animates once per touch and its picture instructions play offline',async({page,context})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const external=[];
+  page.on('request',request=>{if(/^https?:/.test(request.url()))external.push(request.url());});
+  await context.setOffline(true);await observeAudio(page);await page.goto(offline);await ready(page);
+  await enter(page,'玩古诗');await press(page,'下一组');await press(page,'下一组');await press(page,'风');
+  await press(page,'听玩法');
+  await expect.poll(()=>page.evaluate(()=>window.playedTracks.at(-1)?.currentTime||0)).toBeGreaterThan(.03);
+  expect(await page.evaluate(()=>window.playedTracks.at(-1).currentSrc)).toMatch(/^data:audio\//);
+  await page.locator('.poem-spot').click();
+  const leaves=page.locator('#outing-props [data-motion="drift"]');
+  expect(await leaves.evaluate(node=>node.getAnimations().map(a=>a.animationName))).toContain('autumn-gust');
+  await page.locator('#outing-controls [data-action="blow-wind"]').evaluate(node=>node.click());
+  await expect(page.locator('.poem-current')).toHaveText('能开二月花。');
+  await page.locator('.poem-spot').click();await press(page,'选个游戏');await press(page,'风');
+  await page.waitForTimeout(950);
+  await expect(page.locator('.poem-current')).toHaveText('解落三秋叶，');
+  expect(external).toEqual([]);
 });
 
 test('touch-sized workshop games count real portions, replay scores and complete patterns',async({browser,baseURL})=>{

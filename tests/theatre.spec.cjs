@@ -30,15 +30,17 @@ test('clear resets all clothing and colours in one undoable step and persists th
   await press(page,'清空装扮');await page.reload();await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
   expect(await stored(page)).toEqual(cleared);
 });
-test('all four illustrated tales use the dressed child, check a prop and make a photograph of the story scene',async({page})=>{
-  test.setTimeout(65000);
+test('all eight illustrated tales use the dressed child, check a prop and make a photograph of the story scene',async({page})=>{
+  test.setTimeout(100000);
   await page.setViewportSize({width:360,height:740});await observe(page);await page.goto('/');
   await page.locator('#tab-makeup').click();await page.locator('#item-grid [data-item="16"]').click();
   await enter(page,'成语故事馆');
   await expect(page.locator('#outing-field')).toHaveAttribute('data-ready','true');
   const outfit=await page.locator('#outing-princess').getAttribute('src'),look=await stored(page);
   const tales=await page.evaluate(()=>window.PrincessTales.tales);
+  expect(Object.keys(tales)).toHaveLength(8);
   for(const [key,tale] of Object.entries(tales)){
+    if(!await page.getByRole('button',{name:tale.name,exact:true}).count())await press(page,'下一组');
     await press(page,tale.name);
     await expect(page.locator('#outing-background')).toHaveAttribute('data-scene',String(tale.scene));
     expect(await page.locator('#outing-princess').getAttribute('src')).toBe(outfit);
@@ -48,7 +50,17 @@ test('all four illustrated tales use the dressed child, check a prop and make a 
       await expect(page.locator('.tale-text')).toHaveText(part.text);
       await expect.poll(()=>page.evaluate(()=>window.recordings.at(-1)?.element.currentTime||0)).toBeGreaterThan(.03);
       const url=await page.evaluate(()=>window.recordings.at(-1).element.currentSrc);
-      expect(url).toContain('/assets/v4.8/audio/'+key.toLowerCase()+'-'+(i+1)+'.mp3');
+      expect(url).toContain('/assets/'+(tale.edition||'v4.8')+'/audio/'+key.toLowerCase()+'-'+(i+1)+'.mp3');
+      if(part.compare){
+        const drawing=page.locator('#outing-props img').first();
+        const first=await drawing.getAttribute('src');
+        await press(page,part.compare.label);
+        await expect(drawing).not.toHaveAttribute('src',first);
+        await expect(byName(page,'连着听')).toHaveAttribute('aria-pressed','false');
+        await press(page,part.compare.back);
+        await expect(drawing).toHaveAttribute('src',first);
+        await expect(page.locator('.tale-text')).toHaveText(part.text);
+      }
       if(part.ask){
         await page.locator('[data-action="tale-pick"]:not([data-value="'+part.right+'"])').click();
         const correct=page.locator('[data-action="tale-pick"][data-value="'+part.right+'"]');
@@ -56,7 +68,7 @@ test('all four illustrated tales use the dressed child, check a prop and make a 
       }else await press(page,part.next);
     }
     await expect(page.locator('.tale-ending')).toContainText(tale.source);
-    if(key==='bambooPainting'){
+    if(key==='waterStone'){
       await press(page,'拍张游园照');await expect(page.locator('#download-button')).toBeEnabled();
     }else{
       await press(page,'选个游戏');

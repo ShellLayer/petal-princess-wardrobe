@@ -27,6 +27,12 @@
   function pieces(round) {
     const {kind,step}=round;
     const poem=poems[kind];
+    if(poem?.mode==='breeze'){
+      return poem.steps.slice(0,Math.min(step+1,poem.steps.length)).map((s,i)=>({
+        ...sprite(s.picture,...s.point,i===step?32:26),
+        motion:i===step&&round.blowing?s.motion:null
+      }));
+    }
     if(poem?.mode){
       const places=[[65,27],[82,47],[61,66],[83,78]];
       return poem.steps.slice(0,step).map((s,i)=>sprite(s.picture,...(s.point||places[i]),i===0?28:23));
@@ -71,7 +77,15 @@
   function mount(ui) {
     const {controls,targets,prompt,feedback,el,button,toy,textButton,names,position} = ui;
     const sound=window.PrincessPlaySound.create({changed:markReading,failed:ui.voiceFailed});
-    function stop() {sound.stop();markBeat(-1);}
+    let breezeTimer=null;
+    function stop() {
+      if(breezeTimer!==null){
+        clearTimeout(breezeTimer);breezeTimer=null;
+        const round=ui.getRound();
+        if(round?.blowing){round.blowing=false;ui.refresh();}
+      }
+      sound.stop();markBeat(-1);
+    }
     function markReading(reading) {
       ui.readingChanged?.(reading);
       const round=ui.getRound(),poem=poems[round?.kind];
@@ -115,6 +129,11 @@
       }
       const buttons=el('div','poem-listen');
       const whole=textButton('hear-all','听全诗');whole.textContent='▷ 听全诗';buttons.append(whole);
+      if(!done&&poem.edition){
+        const hint=textButton('hear-game','听玩法');
+        const speaker=el('span','poem-hint-speaker');speaker.innerHTML=window.PrincessData.icon('sound-on');
+        hint.prepend(speaker);buttons.append(hint);
+      }
       box.append(el('p','poem-now'),buttons);controls.append(box);markReading(sound.reading);
     }
     function tile(action,value,picture,label,primary=false){
@@ -148,6 +167,10 @@
       if(kind==='goose'){
         spot('poem-touch',s.action,73,52,43,gooseSpots[step]);
         controls.append(tile('poem-touch',null,s.picture,s.action,true));
+      }else if(poem.mode==='breeze'){
+        if(!round.blowing)spot('blow-wind',s.action,...s.point,31);
+        const blow=tile('blow-wind',null,s.picture,s.action,true);
+        blow.disabled=!!round.blowing;controls.append(blow);
       }else if(kind==='dawn'||poem.mode==='picture'){
         choices('poem-picture',round.choices[step]);
       }else if(kind==='pond'||poem.mode==='place'){
@@ -224,10 +247,22 @@
       }
       if(done)return false;
       const s=poem?.steps[step];
-      if((kind==='goose'&&action==='poem-touch')||(kind==='river'&&action==='river-touch'&&!s.direction)){
+      if(action==='hear-game'&&s&&poem.edition){
+        sound.guide(s.hint);
+      }else if(action==='blow-wind'&&poem?.mode==='breeze'){
+        if(round.blowing)return true;
+        if(document.body.classList.contains('quiet')||matchMedia('(prefers-reduced-motion: reduce)').matches)next(round);
+        else{
+          round.blowing=true;ui.refresh();
+          breezeTimer=setTimeout(()=>{
+            breezeTimer=null;round.blowing=false;
+            if(ui.getRound()===round&&!document.hidden)next(round);
+          },850);
+        }
+      }else if((kind==='goose'&&action==='poem-touch')||(kind==='river'&&action==='river-touch'&&!s.direction)){
         next(round);
       }else if((kind==='dawn'||poem?.mode==='picture')&&action==='poem-picture'){
-        if(id===s.picture)next(round);else help(s.hint+'。再试一下。',s.picture);
+        if(id===s.picture)next(round);else help(window.PrincessPlaybook.retryHint(s.hint),s.picture);
       }else if((kind==='pond'||poem?.mode==='place')&&(action==='take-sticker'||action==='add-sticker')){
         if(action==='take-sticker'&&!round.picked){round.picked=true;ui.refresh();if(!sound.reading||sound.reading.kind==='guide')ui.speak(s.place);}
         else if(action==='add-sticker'&&round.picked)next(round);

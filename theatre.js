@@ -24,7 +24,7 @@
       r.auto=ui.readTales();if(r.auto)tell(r);
     }
     function turn(r,delta){
-      sound.stop();r.step+=delta;
+      sound.stop();r.step+=delta;r.comparing=false;
       ui.advance(false);
       if(ui.readTales()||r.auto)tell(r);
     }
@@ -67,7 +67,15 @@
           pick.append(toy(id),el('span','',ui.names[id]));row.append(pick);
         }
         controls.append(row);
-      }else controls.append(textButton('tale-next',page.next,true));
+      }else{
+        if(page.compare){
+          const label=r.comparing?page.compare.back:page.compare.label;
+          const swap=button('tale-compare',null,'outing-exit tale-compare',label);
+          swap.append(toy(r.comparing?page.props[0].id:page.compare.picture),el('span','',label));
+          controls.append(swap);
+        }
+        controls.append(textButton('tale-next',page.next,true));
+      }
       const nav=el('div','tale-nav');
       const previous=textButton('tale-back','上一幕');previous.disabled=r.step===0;
       const voice=button('tale-voice',null,'outing-exit','重听这幕');
@@ -80,6 +88,9 @@
       if(r.acting)return true;
       const tale=tales[r.kind],page=tale.pages[r.step];
       if(action==='tale-back'&&r.step>0)turn(r,-1);
+      if(action==='tale-compare'&&page.compare){
+        r.comparing=!r.comparing;r.auto=false;ui.refresh();
+      }
       if(action==='tale-pick'&&page.choices?.includes(Number(value))){
         if(Number(value)===page.right)useProp(r);
         else{

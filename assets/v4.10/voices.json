@@ -1,0 +1,146 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/play-breeze-0": {
+      "text": "点一下秋叶，让风把叶子吹起来。",
+      "input": "点一下秋叶，让风把叶子吹起来。",
+      "sha256": "948299682415f5d64d980cfaca4ac685beea91814879a6e758b41e2726edfe89"
+    },
+    "guide/play-breeze-1": {
+      "text": "点一下花丛，让春风把花吹开。",
+      "input": "点一下花丛，让春风把花吹开。",
+      "sha256": "6079e212ae6b8a33e6448e4c1a6c4b2b0ed0a71b010a06d92321b076fe2b08d9"
+    },
+    "guide/play-breeze-2": {
+      "text": "点一下江面，让江水翻起浪花。",
+      "input": "点一下江面，让江水翻起浪花。",
+      "sha256": "9b08b704ea36ec8449c0f83df7acfc672be69dbeeed40e7e37f2b45ec75e6994"
+    },
+    "guide/play-breeze-3": {
+      "text": "点一下竹林，看竹子在风里弯腰。",
+      "input": "点一下竹林，看竹子在风里弯腰。",
+      "sha256": "aa7e78d8dc655b260421da432620c3974429f64db619c696d7541d1a7f9a391f"
+    },
+    "guide/play-willowVerse-0": {
+      "text": "拿起柳树，把它种在岸边。",
+      "input": "拿起柳树，把它种在岸边。",
+      "sha256": "2f3b19bc15611086eb6e3b1a5415ced9a2915da8957a1d224ef82d1ef67a9681"
+    },
+    "guide/sticker-willowVerse-0": {
+      "text": "种好柳树",
+      "input": "种好柳树。",
+      "sha256": "90880d5047f4a226271027750e577552b1f44a583b8696560731493741bb7587"
+    },
+    "guide/play-willowVerse-1": {
+      "text": "拿起长长的柳条，挂在树梢。",
+      "input": "拿起长长的柳条，挂在树梢。",
+      "sha256": "6199205f16e537b1e957f48a36271138988b66630400818c1ddf6b3776ace11c"
+    },
+    "guide/sticker-willowVerse-1": {
+      "text": "挂上柳条",
+      "input": "挂上柳条。",
+      "sha256": "e5717723d7d2e4dd0c7ec8de0c719afcc9a8d53f87c92ed4a9fc3f4cc568a6f6"
+    },
+    "guide/play-willowVerse-2": {
+      "text": "找几片细细的柳叶，贴在枝头。",
+      "input": "找几片细细的柳叶，贴在枝头。",
+      "sha256": "71cfc73cb6dca7af72941a834b840ee389151a6e15446dc669e5c27512bceb06"
+    },
+    "guide/sticker-willowVerse-2": {
+      "text": "贴好细叶",
+      "input": "贴好细叶。",
+      "sha256": "bdbbdce8eb4a9b3a553a8613f94c96b2a810eff9aebd3964a2351692bbb8a359"
+    },
+    "guide/play-willowVerse-3": {
+      "text": "诗人把春风比作剪刀。把这把剪刀贴进画里。",
+      "input": "诗人把春风比作剪刀。把这把剪刀贴进画里。",
+      "sha256": "8d4fa5ddd65b1a2efd63d3a097d2d84947a2b2a9d3af938f520393a96d2449aa"
+    },
+    "guide/sticker-willowVerse-3": {
+      "text": "贴上诗里的剪刀",
+      "input": "贴上诗里的剪刀。",
+      "sha256": "dab924a5b11cbd49907d154bf66df14bf1d932ccd9470ff1e7db1d823ed3d51f"
+    },
+    "guide/play-plum-0": {
+      "text": "找一找，哪根枝头开着梅花？",
+      "input": "找一找，哪根枝头开着梅花。",
+      "sha256": "e26cafbf2b88bd85eb636089fdde9dda11588ae767d5e545173621e91c0d71fc"
+    },
+    "guide/poem-hint-plum-0": {
+      "text": "找一找，哪根枝头开着梅花？再试一下。",
+      "input": "找一找，哪根枝头开着梅花？再试一下。",
+      "sha256": "b2d6d142239a1b3f29a9a6585b74fd21edd302926df61bf6f65cfaf59a5fb88f"
+    },
+    "guide/play-plum-1": {
+      "text": "梅花在寒冷的日子开放。哪幅画里下了雪？",
+      "input": "梅花在寒冷的日子开放。哪幅画里下了雪。",
+      "sha256": "97a66c6c37cb0c2496f5e4a21616cd57ea5faeea88974a041fe1333d55f3252f"
+    },
+    "guide/poem-hint-plum-1": {
+      "text": "梅花在寒冷的日子开放。哪幅画里下了雪？再试一下。",
+      "input": "梅花在寒冷的日子开放。哪幅画里下了雪？再试一下。",
+      "sha256": "cc666e9ffaba0683e2c97574b1e4e0937f05238e1678e2af8475bfdf4d391a4d"
+    },
+    "guide/play-plum-2": {
+      "text": "从远处看白梅，要用什么看？",
+      "input": "从远处看白梅，要用什么看。",
+      "sha256": "6d71abc7445ce6d116ae9fc4660a3c293f546d115ebcd18244b86a8572b7a521"
+    },
+    "guide/poem-hint-plum-2": {
+      "text": "从远处看白梅，要用什么看？再试一下。",
+      "input": "从远处看白梅，要用什么看？再试一下。",
+      "sha256": "7009a4bd7037a20d34271d1c092898eec0bf8138c3452f9d49da2be7e1cc5d76"
+    },
+    "guide/play-plum-3": {
+      "text": "淡淡的香味从哪里来？找一找梅花。",
+      "input": "淡淡的香味从哪里来？找一找梅花。",
+      "sha256": "21d21b4fc44dd7c0f974a5c1deb51104f7236e323209e1413636b0227b89c8fa"
+    },
+    "guide/poem-hint-plum-3": {
+      "text": "淡淡的香味从哪里来？找一找梅花。再试一下。",
+      "input": "淡淡的香味从哪里来？找一找梅花。再试一下。",
+      "sha256": "8d0a339de6fa41489ff75955afaadf050309084db7687b4e85272cd87309894c"
+    },
+    "guide/play-springVerse-0": {
+      "text": "找一找，哪幅画里有春天的山和河？",
+      "input": "找一找，哪幅画里有春天的山和河。",
+      "sha256": "4b4ccf80ca766dfd8cc24cf0c6b48e248fda51c3851a4192d35be0e76df82988"
+    },
+    "guide/poem-hint-springVerse-0": {
+      "text": "找一找，哪幅画里有春天的山和河？再试一下。",
+      "input": "找一找，哪幅画里有春天的山和河？再试一下。",
+      "sha256": "3a3ecff2eeab70015ba20b90a8fb5462d6c145e1658f49df48f1d82189dc313c"
+    },
+    "guide/play-springVerse-1": {
+      "text": "春风送来香味。找找盛开的花草。",
+      "input": "春风送来香味。找找盛开的花草。",
+      "sha256": "d2e932c76b00e4686d16f2339da1bb3661c0b07a5a0d485dc6941d7d6e0cfac1"
+    },
+    "guide/poem-hint-springVerse-1": {
+      "text": "春风送来香味。找找盛开的花草。再试一下。",
+      "input": "春风送来香味。找找盛开的花草。再试一下。",
+      "sha256": "b103ee58411c9953773c7c42bb39e6ca432432d7335d6498ad502351219dd9d8"
+    },
+    "guide/play-springVerse-2": {
+      "text": "谁张开翅膀，在春泥上飞来飞去？",
+      "input": "谁张开翅膀，在春泥上飞来飞去。",
+      "sha256": "2bdc12ecbeb7205abc51f5341a8550a2e252ae7a8c00d17200825e59cdf58edd"
+    },
+    "guide/poem-hint-springVerse-2": {
+      "text": "谁张开翅膀，在春泥上飞来飞去？再试一下。",
+      "input": "谁张开翅膀，在春泥上飞来飞去？再试一下。",
+      "sha256": "04920be45e45fb238c3ce9206391f542a56f63e52304e9fd2899ae4852fbdc73"
+    },
+    "guide/play-springVerse-3": {
+      "text": "哪一对水鸟在暖暖的沙地上睡觉？",
+      "input": "哪一对水鸟在暖暖的沙地上睡觉。",
+      "sha256": "f27e91610bdafb9a7aa2503a1d1e157349af44b680c5a39d4cc0d124fcae7a69"
+    },
+    "guide/poem-hint-springVerse-3": {
+      "text": "哪一对水鸟在暖暖的沙地上睡觉？再试一下。",
+      "input": "哪一对水鸟在暖暖的沙地上睡觉？再试一下。",
+      "sha256": "c8bd37b7764f944a0b1902941e29b3e355da43dffb4088855bb566ea5a81d804"
+    }
+  }
+}

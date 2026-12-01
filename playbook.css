@@ -23,6 +23,8 @@
 .poem-lines .reading { color:#963f29; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#ca8f68; }
 .poem-listen .outing-exit { border-color:#cbb68e; border-radius:14px; color:#365e52; }
 .poem-listen .outing-exit[aria-pressed=true] { background:#f0ead9; }
+.poem-hint-speaker { display:inline-flex; margin-right:5px; vertical-align:middle; }
+.poem-hint-speaker svg { width:19px; height:19px; }
 .playbook-main { display:flex; align-items:center; gap:12px; width:100%; min-height:var(--tap-size,56px); padding:4px 14px; border-radius:16px; border:1px solid #b6c6af; background:#edf3e6; color:#344f42; font-size:19px; font-weight:650; }
 .playbook-main img { width:58px; height:58px; object-fit:contain; }
 .playbook-options { grid-template-columns:repeat(var(--choices),minmax(0,1fr)); }

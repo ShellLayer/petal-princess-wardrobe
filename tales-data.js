@@ -1,4 +1,4 @@
-/* Four short, playable retellings. The actual dressed character plays the leading part. */
+/* Playable retellings. The actual dressed character plays the leading part. */
 (() => {
   'use strict';
   const {art:a,pictures:p}=window.PrincessPlaybook;
@@ -39,9 +39,46 @@
         {text:'小公主闭上眼睛，心里已经有了一整株竹子。她拿起笔，一片一片画竹叶。',next:'展开画卷',pose:'reach',props:[prop(p.scroll,76,48,39,'unroll'),prop(p.brush,57,62,20,'tilt')]},
         {text:'看，画里的竹叶也像在摇呢。先想清楚，再动手，这就叫胸有成竹。',next:'收好故事',pose:'look',props:[prop(p.scroll,75,49,44,'unroll')]}
       ]
+    },
+    snakeDrawing:{
+      name:'画蛇添足',cover:p.snakeScroll,scene:19,edition:'v4.10',hint:'分清两幅蛇画，找出多画的脚。',source:'《战国策·齐策二》',
+      pages:[
+        {text:'小公主和朋友一起画蛇。她画了一条弯弯的小蛇，朋友又给蛇添上了脚。',next:'展开两幅画',pose:'reach',props:[prop(p.snakeScroll,73,46,39,'unroll'),prop(p.brush,58,72,18,'tilt')]},
+        {text:'两幅画摆在一起。小公主问，真的蛇有脚吗？帮她选出没有脚的那条蛇吧。',ask:'哪幅画里的蛇没有脚？',choices:[p.leggedSnake,p.snakeScroll],right:p.snakeScroll,pose:'look',props:[prop(p.leggedSnake,82,42,28),prop(p.snakeScroll,61,64,29)]},
+        {text:'对啦，蛇没有脚。朋友看看自己的画，笑了起来。原来多画了四只脚！',next:'听听后来怎样',pose:'near',props:[prop(p.leggedSnake,77,45,40)],compare:{picture:p.snakeScroll,label:'看看没有脚的蛇',back:'看看添了脚的蛇'}},
+        {text:'给蛇添上脚，反而画错了。这就叫画蛇添足。小公主把那幅弯弯的蛇画收好了。',next:'收好故事',pose:'reach',props:[prop(p.snakeScroll,74,49,42,'unroll')]}
+      ]
+    },
+    seedlings:{
+      name:'揠苗助长',cover:p.seedlings,scene:22,edition:'v4.10',hint:'看看小苗的根，陪公主给禾苗浇水。',source:'《孟子·公孙丑上》',
+      pages:[
+        {text:'小公主来到田边。种田的人嫌禾苗长得慢，把几棵苗往上拔了拔。',next:'看看苗根',pose:'walk',props:[prop(p.seedlings,70,60,40,'sway'),prop(p.wilted,82,78,24)]},
+        {text:'根离开了泥土，禾苗低下了头。旁边的土也干了。小公主想浇水，拿哪一样好呢？',ask:'帮公主选一个浇水壶',choices:[p.brush,p.waterJug],right:p.waterJug,pose:'look',props:[prop(p.wilted,76,65,38),prop(p.seedlings,61,48,27)]},
+        {text:'小公主给还扎着根的苗浇了水。过了些日子，田里冒出了新的绿叶。',next:'看看新叶',pose:'reach',props:[prop(p.waterJug,62,43,23,'tilt'),prop(p.drop,68,56,11,'drip'),prop(p.seedlings,78,71,38,'bloom')]},
+        {text:'苗要自己慢慢长。硬把它拔高，反而伤了它。这就是揠苗助长。',next:'收好故事',pose:'near',props:[prop(p.seedlings,74,61,44,'sway')]}
+      ]
+    },
+    winterGift:{
+      name:'雪中送炭',cover:p.charcoal,scene:10,edition:'v4.10',hint:'雪天去看邻居，送一篮正需要的木炭。',source:'宋 · 范成大《大雪送炭与芥隐》中的诗意',
+      pages:[
+        {text:'下雪了。小公主跟着家人走到邻居门前。邻居说，屋里真冷，木炭用完啦。',next:'去挑礼物',pose:'walk',props:[prop(p.snowCottage,75,48,46,'appear')]},
+        {text:'小公主看看花，又看看一篮木炭。邻居正等着取暖，送哪一样最合适呢？',ask:'邻居现在最需要什么？',choices:[p.blossoms,p.charcoal],right:p.charcoal,pose:'reach',props:[prop(p.snowCottage,79,40,36),prop(p.charcoal,61,73,25)]},
+        {text:'她把木炭交给了邻居。邻居接过篮子，笑着说，谢谢，你们来得正好！',next:'听听邻居的话',pose:'near',props:[prop(p.snowCottage,77,46,42),prop(p.charcoal,65,73,27,'deliver')]},
+        {text:'在别人最需要的时候帮一把，就像下雪天送来木炭。这就叫雪中送炭。',next:'收好故事',pose:'look',props:[prop(p.snowCottage,75,45,44,'appear'),prop(p.charcoal,65,74,25)]}
+      ]
+    },
+    waterStone:{
+      name:'水滴石穿',cover:p.piercedStone,scene:6,edition:'v4.10',hint:'跟着屋檐下的水滴，找石头上的小孔。',source:'宋 · 罗大经《鹤林玉露》中的成语',
+      pages:[
+        {text:'滴答，滴答。小公主听见屋檐下有声音。她低头一看，石头上有个小小的圆孔。',next:'循着声音找',pose:'near',props:[prop(p.piercedStone,75,70,39),prop(p.drop,75,35,14,'drip')]},
+        {text:'抬头看看，是什么从屋檐上一滴一滴落下来？小公主等你指给她看。',ask:'什么一直滴在石头上？',choices:[p.drop,a.feather],right:p.drop,pose:'look',props:[prop(p.piercedStone,75,72,40),prop(p.drop,75,31,17,'drip')]},
+        {text:'小水滴总是落在同一个地方。过了很久很久，坚硬的石头也被滴出了一个孔。',next:'看清小圆孔',pose:'look',props:[prop(p.piercedStone,73,69,47),prop(p.drop,73,38,15,'drip')]},
+        {text:'小公主说，我也要每天练一会儿画画。水滴石穿，一点一点做下去，就能有变化。',next:'收好故事',pose:'reach',props:[prop(p.piercedStone,76,64,37),prop(p.brush,60,42,24,'tilt')]}
+      ]
     }
   };
   const ids=Object.keys(tales);
   const voiceKeys=ids.flatMap(id=>tales[id].pages.map((_,i)=>id.toLowerCase()+'-'+(i+1)));
-  window.PrincessTales=Object.freeze({tales,ids,voiceKeys});
+  const voiceFiles=ids.flatMap(id=>tales[id].pages.map((_,i)=>'assets/'+(tales[id].edition||'v4.8')+'/audio/'+id.toLowerCase()+'-'+(i+1)+'.mp3'));
+  window.PrincessTales=Object.freeze({tales,ids,voiceKeys,voiceFiles});
 })();
