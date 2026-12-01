@@ -14,6 +14,7 @@ vm.runInContext(read('fitting-data.js'),context);
 vm.runInContext(read('garden-data.js'),context);
 vm.runInContext(read('playbook-data.js'),context);
 vm.runInContext(read('primer-data.js'),context);
+vm.runInContext(read('tales-data.js'),context);
 vm.runInContext(read('poem-cues.js'),context);
 const data=context.window.PrincessData;
 for(const [kind,asset] of [['dress','garments'],['hair','hair'],['scene','scenes']])if(data[kind].length!==manifest[asset].length)throw new Error(`${kind} catalog does not match its images.`);
@@ -30,10 +31,15 @@ for(const stage of ['oracle','seal']){
 }
 if(manifest.instrumentAudio?.length!==3)throw new Error('The illustrated instruments need three matching sound samples.');
 for(const [slug,poem] of poems){
-  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.7.2/audio/vivian/'+slug+'-'+take+'.mp3');
+  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>(poem.mode?'assets/v4.8/audio/':'assets/v4.7.2/audio/vivian/')+slug+'-'+take+'.mp3');
   const cues=context.window.PrincessPoemCues[slug];
   if(expected.some((file,i)=>manifest.poemAudio[poem.firstClip+i]!==file)||cues?.length!==poem.lines.length||
       cues[0]!==0||cues.some((time,i)=>!Number.isFinite(time)||(i>0&&time<=cues[i-1])))throw new Error('Poem recordings or verse timings do not match '+slug);
+}
+const tales=context.window.PrincessTales;
+if(manifest.storyAudio?.length!==tales.voiceKeys.length || tales.voiceKeys.some((id,i)=>manifest.storyAudio[i]!=='assets/v4.8/audio/'+id+'.mp3'))throw Error('Story pages and Vivian recordings do not match.');
+for(const [id,tale] of Object.entries(tales.tales)){
+  if(!data.scene[tale.scene]||tale.pages.some(p=>!p.text||!p.props.length||p.choices&&!p.choices.includes(p.right)))throw Error('Incomplete story scene or prop for '+id);
 }
 const assets = Object.fromEntries(Object.entries(manifest).map(([key, value]) => [key, Array.isArray(value) ? value.map(embed) : embed(value)]));
 const source = read('index.html');

@@ -9,6 +9,17 @@
     bun:28, peach:29, roll:30, steamer:31, drum:32, bell:33, sticks:34, shuttle:35, frame:36
   });
   const a = art;
+  // These pictures follow the 12 garden, 25 workshop and 28 primer illustrations.
+  const pictureList = [
+    ['dragonSketch','画中的龙'],['dragon','青龙'],['frog','青蛙'],['well','石井'],
+    ['brokenFence','有缺口的围栏'],['fence','修好的围栏'],['brush','毛笔'],['scroll','墨竹画'],
+    ['hand','手掌'],['foot','脚掌'],['grain','禾苗'],['field','稻田'],
+    ['rice','米饭'],['tower','高楼'],['stone','石头'],['home','故乡的小屋'],
+    ['frost','白霜'],['fullMoon','明月'],['duckweed','浮萍水路'],['whiteLotus','白莲'],
+    ['sea','大海'],['sweat','禾下的汗滴'],['sunset','山边落日'],['yellowRiver','黄河入海']
+  ];
+  const pictures = Object.fromEntries(pictureList.map(([id],i)=>[id,65+i]));
+  const p = pictures;
   const poems = {
     goose: {
       title:'咏鹅', author:'唐 · 骆宾王',
@@ -52,6 +63,46 @@
         {hint:'向南游，点下边的莲叶',direction:'south'},
         {hint:'向北游，点上边的莲叶',direction:'north'}
       ]
+    },
+    moonlight:{
+      title:'静夜思',author:'唐 · 李白',mode:'picture',
+      lines:['床前明月光，','疑是地上霜。','举头望明月，','低头思故乡。'],
+      steps:[
+        {hint:'床前的光从哪里来？',picture:p.fullMoon,other:42},
+        {hint:'诗人觉得月光像什么？找找白霜',picture:p.frost,other:a.rain},
+        {hint:'抬起头，找一找明月',picture:p.fullMoon,other:p.stone},
+        {hint:'诗人想家了，找找故乡的小屋',picture:p.home,other:p.tower}
+      ]
+    },
+    harvest:{
+      title:'悯农（其二）',author:'唐 · 李绅',mode:'place',
+      lines:['锄禾日当午，','汗滴禾下土。','谁知盘中餐，','粒粒皆辛苦。'],
+      steps:[
+        {hint:'让太阳照在田上',picture:42,place:'挂上太阳',point:[73,21]},
+        {hint:'看看农人流下的汗滴',picture:p.sweat,place:'贴到禾苗下',point:[67,62]},
+        {hint:'给稻米找个盘子',picture:44,place:'摆好餐盘',point:[81,81]},
+        {hint:'把香香的米饭端上桌',picture:p.rice,place:'端上米饭',point:[81,74]}
+      ]
+    },
+    lookout:{
+      title:'登鹳雀楼',author:'唐 · 王之涣',mode:'picture',
+      lines:['白日依山尽，','黄河入海流。','欲穷千里目，','更上一层楼。'],
+      steps:[
+        {hint:'太阳慢慢落山，找找这幅画',picture:p.sunset,other:p.home},
+        {hint:'黄河流进了大海，找找这幅画',picture:p.yellowRiver,other:p.stone},
+        {hint:'想看得更远，要用什么看？',picture:54,other:55},
+        {hint:'再登高一点，去哪里？',picture:p.tower,other:p.well}
+      ]
+    },
+    skiff:{
+      title:'池上',author:'唐 · 白居易',mode:'place',
+      lines:['小娃撑小艇，','偷采白莲回。','不解藏踪迹，','浮萍一道开。'],
+      steps:[
+        {hint:'送小船下水',picture:60,place:'放下小船',point:[63,60]},
+        {hint:'把采来的白莲装进船',picture:p.whiteLotus,place:'装上白莲',point:[63,53]},
+        {hint:'小船划过，身后留下什么？',picture:a.ripple,place:'留下水波',point:[81,69]},
+        {hint:'给小船划开一条浮萍水路',picture:p.duckweed,place:'划开水路',point:[82,76]}
+      ]
     }
   };
   const games = {
@@ -64,10 +115,16 @@
     brocade:{group:'workshop',name:'织锦排花',hint:'看看花纹怎样排，接着织一朵。',cover:a.shuttle,finish:'花锦织好啦'}
   };
   const groups = [{id:'garden',name:'逛游园',cover:3},{id:'poetry',name:'玩古诗',cover:a.goose},{id:'workshop',name:'小工坊',cover:a.drum}];
+  for(const [id,cover,hint,finish] of [
+    ['moonlight',40,'在月光里，帮诗人找回故乡的画面。','月下的小屋找到了'],
+    ['harvest',p.grain,'种下禾苗，把米饭端上桌。','一碗米饭端好啦'],
+    ['lookout',p.tower,'跟着诗人登楼，找山、流水和远景。','我们登上高楼啦'],
+    ['skiff',60,'把小船和莲蓬贴进池塘。','小船采莲回来啦']
+  ]) games[id]={group:'poetry',name:poems[id].title,cover,hint,finish};
   let firstClip = 0;
   for (const poem of Object.values(poems)) {
     poem.firstClip = firstClip;
     firstClip += 1 + poem.lines.length;
   }
-  window.PrincessPlaybook = Object.freeze({art,names,games,groups,poems});
+  window.PrincessPlaybook = Object.freeze({art,names,pictureList,pictures,games,groups,poems});
 })();

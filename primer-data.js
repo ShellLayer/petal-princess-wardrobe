@@ -19,6 +19,8 @@
   const newIds=['tree','fire','person','mouth','eye','ear','ox','sheep','horse','turtle','boat','gate','bamboo','cart','bone'];
   newIds.forEach((id,i)=>{art[id]=50+i;});
   names.push(...newPictures);
+  Object.assign(art,window.PrincessPlaybook.pictures);
+  names.push(...window.PrincessPlaybook.pictureList.map(([,name])=>name));
   for(const [id,glyph,term,line,picture] of [
     ['tree','木','树木','树木长出新叶。'],['fire','火','火焰','火苗轻轻跳。'],
     ['person','人','人','一个人走来了。'],['mouth','口','嘴巴','张开小口喝水。'],
@@ -27,15 +29,19 @@
     ['horse','马','马','小马慢慢走。'],['turtle','龟','乌龟','乌龟伸出头。'],
     ['boat','舟','小舟','小舟漂在水上。'],['gate','门','木门','木门轻轻开。'],
     ['rain','雨','雨滴','细雨落下来。',a.rain],['rabbit','兔','小兔','小兔竖起耳朵。',art.rabbit],
-    ['bamboo','竹','竹子','竹叶沙沙响。'],['cart','车','木车','木车的轮子转呀转。']
+    ['bamboo','竹','竹子','竹叶沙沙响。'],['cart','车','木车','木车的轮子转呀转。'],
+    ['hand','手','小手','小手轻轻拍一拍。'],['foot','足','小脚','赤足踩在软软的沙上。'],
+    ['grain','禾','禾苗','田里的禾苗长高了。'],['field','田','稻田','田里种着绿油油的秧苗。'],
+    ['rice','米','米饭','碗里盛着白米饭。'],['stone','石','石头','石头躺在小河边。']
   ]){
-    words[id]={glyph,term,picture:picture??art[id],reading:glyph+'，'+({person:'一个人',mouth:'张开口',eye:'目光',boat:'一叶小舟',ox:'小牛',sheep:'小羊',horse:'小马'}[id]??term)+'的'+glyph+'。',line};
+    words[id]={glyph,term,picture:picture??art[id],reading:glyph+'，'+({person:'一个人',mouth:'张开口',eye:'目光',boat:'一叶小舟',ox:'小牛',sheep:'小羊',horse:'小马',foot:'赤足'}[id]??term)+'的'+glyph+'。',line};
   }
   const originGroups=[
     {name:'草木和器物',ids:['tree','bamboo','boat','gate','cart']},
     {name:'天空和山水',ids:['sun','moon','mountain','water','fire','rain']},
     {name:'我和身体',ids:['person','mouth','eye','ear']},
-    {name:'动物朋友',ids:['bird','fish','ox','sheep','horse','turtle','rabbit']}
+    {name:'动物朋友',ids:['bird','fish','ox','sheep','horse','turtle','rabbit']},
+    {name:'田野与足迹',ids:['foot','grain','field','rice','stone']}
   ];
   const originIds=originGroups.flatMap(group=>group.ids);
   // Each description points to a feature visible in the selected oracle form.
@@ -53,10 +59,29 @@
     bird:'从鸟头往下看，翅膀和尾巴变成了弯弯的线。',fish:'鱼身竖着写，下面分开的线就像鱼尾。',ox:'上头两道弯弯的笔画，还能看出牛角。',sheep:'上面是羊的两只角，往下看，多了几道横线。',horse:'看看马头旁边，一排短线还能让人想到马鬃。',turtle:'看中间的龟壳，里面有交叉的线。',rabbit:'侧着身子的小兔子，耳朵和脚都变成了笔画。'
   };
   const shapes = {circle:'圆形',square:'正方形',triangle:'三角形'};
+  Object.assign(origins,{
+    foot:'顺着长长的小腿往下看，下面伸出了脚趾。',grain:'看弯下来的谷穗，再顺着秆往下找根。',
+    field:'外面围了一圈，里面的线分出一块块田。',rice:'中间一条斜线，两边的小点像一粒粒米。',
+    stone:'看看左边的折线，再找找右边那块石头的轮廓。'
+  });
+  Object.assign(sealNotes,{
+    foot:'上面的轮廓方起来了，下面还伸出一笔，像脚底。',grain:'上面的穗子垂向一边，下面的线条弯下来。',
+    field:'外面的田埂变圆了，中间的两条路还是交叉的。',rice:'中间是一横，旁边的小线一条条拉长了。',
+    stone:'左边像一个拐角，右边的轮廓围成了小方块。'
+  });
+  // Games about the shapes of today's characters, separate from the historical forms.
+  const parts={
+    grove:{glyph:'林',fixed:'木',missing:'木',word:'树林',sound:'两个木字肩并肩，拼成树林的林。',picture:art.tree},
+    forest:{glyph:'森',fixed:'木',missing:'林',vertical:true,word:'森林',sound:'上面一个木，下面一个林，拼成森林的森。',picture:art.tree},
+    bright:{glyph:'明',fixed:'日',missing:'月',word:'明亮',sound:'左边日，右边月，拼成明亮的明。',picture:art.fullMoon},
+    follow:{glyph:'从',fixed:'人',missing:'人',word:'跟从',sound:'两个人字一前一后，拼成跟从的从。',picture:art.person},
+    crowd:{glyph:'众',fixed:'人',missing:'从',vertical:true,word:'众人',sound:'上面一个人，下面一个从，拼成众人的众。',picture:art.person},
+    rest:{glyph:'休',fixed:'亻',missing:'木',word:'休息',sound:'单人旁，加一个木，拼成休息的休。',picture:art.tree}
+  };
   const pages = [
     {prompt:'抬头看看，天上有什么？', choices:['sun','moon','bird'],more:[['rain','bird','moon']]},
-    {prompt:'向前走走，你看见什么？', choices:['mountain','flower','leaf'],more:[['ox','sheep','horse'],['cart','gate','person'],['eye','ear','mouth'],['fire','bamboo','tree']]},
-    {prompt:'来到池边，你想画什么？', choices:['water','fish'],more:[['turtle','boat','rabbit'],['bamboo','bird','tree']]}
+    {prompt:'向前走走，你看见什么？', choices:['mountain','flower','leaf'],more:[['ox','sheep','horse'],['cart','gate','person'],['eye','ear','mouth'],['fire','bamboo','tree'],['grain','field','rice']]},
+    {prompt:'来到池边，你想画什么？', choices:['water','fish'],more:[['turtle','boat','rabbit'],['bamboo','bird','tree'],['stone','foot','hand']]}
   ];
   const games = {
     leaves:{group:'math',name:'荷叶点点数',hint:'点一片，数一片，找出一样多的点点。',cover:a.leaf,finish:'五片荷叶数好啦'},
@@ -69,6 +94,13 @@
     story:{group:'words',name:'我的图画书',hint:'选三幅喜欢的图，让小公主读你的书。',cover:art.book,finish:'我的图画书做好啦'}
   };
   const groups = [{id:'math',name:'数学园',cover:art.rabbit},{id:'words',name:'认字馆',cover:art.book}];
+  Object.assign(games,{
+    compare:{group:'math',name:'哪盘多一点',hint:'一一对应，找出东西更多或更少的一盘。',cover:art.plate,finish:'两盘都比好啦'},
+    parade:{group:'math',name:'花灯排排队',hint:'从小旗出发，找到排第一、第二和第三的灯。',cover:8,finish:'花灯都找到位置啦'},
+    joinfish:{group:'math',name:'小鱼合合群',hint:'两群鱼游到一起，一共有几条？',cover:a.fish,finish:'小鱼们会合啦'},
+    wordparts:{group:'words',name:'拼一拼汉字',hint:'找一块字拼图，拼出林、森、明等汉字。',cover:art.tree,finish:'新字都拼出来啦'},
+    clues:{group:'words',name:'听句寻字',hint:'听一句话，看一幅画，选出画里的字。',cover:art.hand,finish:'句子里的字找到了'}
+  });
   const voice = {
     'count-start':'每片荷叶点一下，一起慢慢数吧。',
     'count-help':'看看圆点，哪一组和荷叶一样多？',
@@ -99,6 +131,18 @@
   voice['origin-quiz']='看看图画，哪一个是它的甲骨文？';
   voice['origin-again']='看看形状，再试试看。';
   voice['origin-seal']='这是后来的小篆。看看哪里变了。';
+  Object.assign(voice,{
+    'compare-more':'从左往右，一对一地数一数。哪盘更多？','compare-less':'一对一地比一比。哪盘更少？',
+    'compare-help':'上下对齐看一看。哪一盘多出来了？','school-retry':'看看亮起来的那张，再试试。',
+    'join-start':'左边一群，右边一群。点一下，让两群小鱼游到一起。',
+    'join-count':'两群小鱼游到一起了。数一数，现在一共有几条鱼？',
+    'join-help':'先数左边的小鱼，再接着数右边的小鱼。'
+  });
+  for(let n=1;n<=3;n++)voice['parade-'+n]='从左边的小旗开始，点第'+numbers[n]+'盏花灯。';
+  for(const [key,v] of Object.entries(parts)){
+    voice['part-'+key]=v.sound+'找出空着的那一块。';
+    voice['built-'+key]=v.glyph+'，'+v.word+'的'+v.glyph+'。';
+  }
   const voiceKeys=Object.keys(voice);
-  window.PrincessPrimer=Object.freeze({art,names,words,origins,sealNotes,originIds,originGroups,numbers,shapes,pages,games,groups,voice,voiceKeys});
+  window.PrincessPrimer=Object.freeze({art,names,words,parts,origins,sealNotes,originIds,originGroups,numbers,shapes,pages,games,groups,voice,voiceKeys});
 })();

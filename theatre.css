@@ -1,0 +1,92 @@
+/* The story is acted out on the garden stage with the child's own paper doll. */
+.garden-shelves { grid-template-columns: repeat(6,minmax(0,1fr)); }
+@media(max-width:350px) {
+  .outing-dialog[data-view=menu] .outing-layout { padding-inline: 5px; }
+  .garden-shelves { gap: 0; padding-inline: 0; }
+  .garden-shelf { font-size: 14px; }
+}
+.tale-page, .tale-ending, .character-puzzle, .clue-picture, .fish-school {
+  border: 1px solid #d9c6a7; border-radius: 18px; background: #fffaf0;
+}
+.tale-page { padding: 13px 17px; margin-bottom: 12px; box-shadow: inset 4px 0 #b86d55; }
+.tale-progress, .tale-nav, .tale-dots, .tale-picks, .character-puzzle, .clue-picture, .fish-school {
+  display: flex; align-items: center; gap: 10px;
+}
+.tale-progress { justify-content: space-between; color: #795744; font-weight: 650; font-size: 14px; }
+.tale-dots { gap: 6px; }
+.tale-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #967859; }
+.tale-dots i.current { background: #97523f; border-color: #97523f; }
+.tale-text { font: 600 clamp(19px,2.1vw,24px)/1.65 "STKaiti","KaiTi","Songti SC",serif; color: #4c3a2e; margin: 8px 0 0; }
+.tale-nav { margin-top: 10px; flex-wrap: wrap; gap: 6px; }
+.tale-nav button { flex: 1; white-space: nowrap; padding: 7px; font-size: 15px; }
+.tale-nav svg { width: 19px; height: 19px; }
+.tale-nav [data-action=tale-auto][aria-pressed=true] { color: #fffdf1; background: #476d5c; }
+.tale-picks > button { flex: 1; min-width: 0; }
+.tale-picks img { width: 66px; height: 66px; object-fit: contain; }
+.tale-picks [data-hint=true] { outline: 3px solid #61846a; }
+.tale-ending { display: grid; justify-items: center; gap: 6px; margin-bottom: 12px; padding: 12px; }
+.tale-ending img { width: 90px; height: 90px; }
+.tale-ending strong { font: bold 32px "STKaiti","KaiTi",serif; color: #794435; }
+.tale-ending small { color:#6c5945; text-align: center; }
+[data-theatre] .outing-field { border-color: #ae8b66; box-shadow: 0 2px 10px #73583724; }
+[data-theatre] .outing-field::after { content: ""; position: absolute; inset: 6px; border: 1px solid #fff4ce9c; border-radius: inherit; pointer-events: none; }
+.outing-dialog[data-view=play] .outing-prop[data-motion] { animation-duration: 2.3s; animation-timing-function: ease-in-out; animation-iteration-count: 2; }
+[data-motion=fly] { animation-name: dragon-flight; }
+[data-motion=hop] { animation-name: frog-hop; }
+[data-motion=sway], [data-motion=tilt] { animation-name: brush-sway; }
+[data-motion=float] { animation-name: float-on-water; }
+[data-motion=appear], [data-motion=unroll] { animation-name: unroll-paper; }
+[data-motion=walk] { animation-name: animal-walk; }
+#outing-princess { transform-origin: 50% 96%; }
+[data-pose=walk] #outing-princess { animation: princess-walk 1.8s ease-out both; }
+[data-pose=near] #outing-princess { animation: princess-near 2.1s ease-in-out; }
+[data-pose=reach] #outing-princess { animation: princess-reach 2s ease-in-out 2; }
+[data-pose=look] #outing-princess { animation: princess-look 2.5s ease-in-out; }
+.outing-field[data-action-scene=dragon] #outing-props img:last-child { animation: dot-dragon .69s ease-in-out both; }
+.outing-field[data-action-scene=frog] #outing-props img:last-child { animation: leap-out .69s ease-out both; }
+.outing-field[data-action-scene=bambooPainting] #outing-props img { animation: observe-leaves .69s ease-in-out both; }
+.repair-plank { position:absolute; width:47%; left:75%; top:68%; transform:translate(-50%,-50%); animation:mend-fence .69s ease-out both; }
+@keyframes dot-dragon { to { left:73%; top:41%; transform:translate(-25%,-60%) rotate(-12deg); } }
+@keyframes leap-out { 50% { transform: translate(-90%,-145%) rotate(6deg); } to { transform:translate(-130%,-35%); } }
+@keyframes observe-leaves { 55% { transform:translate(-55%,-48%) rotate(7deg) scale(1.1); } }
+@keyframes mend-fence { from { opacity:0; clip-path: inset(0 49%); } to { opacity:1; clip-path: inset(0); } }
+@keyframes dragon-flight { 0% { transform: translate(-68%,12%) scale(.82); } 55% { transform: translate(-44%,-64%) rotate(-6deg); } 100% { transform: translate(-50%,-50%); } }
+@keyframes frog-hop { 28%,72% { transform: translate(-44%,-88%) rotate(4deg); } }
+@keyframes brush-sway { 45% { transform: translate(-49%,-53%) rotate(-9deg); } }
+@keyframes float-on-water { 50% { transform: translate(-45%,-55%); } }
+@keyframes unroll-paper { from { opacity: .25; clip-path: inset(0 0 65%); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes animal-walk { from { transform: translate(-75%,-48%); } 50% { transform: translate(-60%,-54%) rotate(-3deg); } }
+@keyframes princess-walk { from { transform: translateX(-65%); } 35%,70% { transform: translate(-55%,-1.5%) rotate(-1deg); } to { transform: translateX(-50%); } }
+@keyframes princess-near { 48% { transform: translateX(-44%) rotate(3deg); } }
+@keyframes princess-reach { 48% { transform: translateX(-38%) rotate(5deg); } }
+@keyframes princess-look { 50% { transform: translate(-50%,-1%) rotate(-3deg); } }
+.quiet :is(.outing-prop,#outing-princess,.fish-school .quantity-pictures) { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion:reduce) {
+  .outing-prop, #outing-princess, .fish-school .quantity-pictures { animation: none !important; transition: none !important; }
+}
+.primer-options.compare-plates { display: grid; grid-template-columns: 1fr; }
+.compare-plates .primer-choice { align-items: flex-start; justify-content: center; min-height: 64px; border-radius: 32px; padding: 7px 14px; background: #eef5ed; }
+.quantity-pictures { display: inline-flex; align-items: center; justify-content: flex-start; gap: 3px; }
+.quantity-pictures img, .compare-plates .quantity-pictures img { width: clamp(30px,6.7vw,44px); height: 40px; object-fit: contain; }
+.parade-start { font-size: 15px; font-weight: 650; color: #865636; margin: 0 0 6px 3px; }
+.fish-school { min-height: 78px; justify-content: space-evenly; margin-bottom: 10px; padding: 8px 3px; background: #e5f2ed; }
+.fish-school.together { justify-content: center; gap: 2px; }
+.fish-school.together .quantity-pictures:first-child { animation: school-left .7s ease-out; }
+.fish-school.together .quantity-pictures:last-child { animation: school-right .7s ease-out; }
+@keyframes school-left { from { transform: translateX(-18px); } }
+@keyframes school-right { from { transform: translateX(18px); } }
+.character-puzzle, .clue-picture { justify-content: center; gap: 16px; padding: 10px; margin-bottom: 9px; font-size: 19px; }
+.character-puzzle img, .clue-picture img { width: 72px; height: 72px; object-fit: contain; }
+.clue-picture p { margin: 0; }
+.puzzle-model { font: 650 64px/1.1 "KaiTi","Songti SC",serif; color: #733e36; }
+.puzzle-parts { width: 75px; height: 75px; display: flex; align-items: center; justify-content: center; background: #f3e8d4; border-radius: 13px; }
+.puzzle-parts b { font: bold 34px/1.02 "KaiTi","Songti SC",serif; color: #425e50; }
+.puzzle-parts.vertical { flex-direction: column; }
+.puzzle-parts .missing-part { color: #97602f; border: 1px dashed #a27b53; }
+@media(max-width:680px) {
+  .wardrobe .wardrobe-bottom { display: grid; grid-template-columns: 1fr 1fr; }
+  .wardrobe .wardrobe-bottom > button { flex-direction: row; min-height: var(--tap-size,56px); }
+  .tale-page { padding: 9px 12px; margin-bottom: 8px; }
+  .tale-nav { gap: 4px; }
+  .tale-nav button { font-size: 14px; padding: 5px 3px; }
+}

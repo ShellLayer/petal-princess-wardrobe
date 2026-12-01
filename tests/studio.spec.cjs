@@ -31,7 +31,7 @@ test('rapid correct and incorrect picture taps allow a single whole poem to fini
   expect(await p.evaluate(()=>window.tracks.at(-1).url)).toMatch(/dawn-4\.mp3$/);
 });
 
-test('the four slow readings and their line replays allow time for the spoken syllables',async({page:p})=>{
+test('all eight readings and their line replays allow time for the spoken syllables',async({page:p})=>{
   await p.goto('/');
   const recordings = await p.evaluate(async () => {
     const context = new OfflineAudioContext(1, 1, 24000);
@@ -54,9 +54,10 @@ test('the four slow readings and their line replays allow time for the spoken sy
     }
     return result;
   });
-  const wholeMinimum = {goose: 9.7, dawn: 11, pond: 13.8, river: 18.7};
+  const wholeMinimum = {goose: 9.7, dawn: 11, pond: 13.8, river: 18.7,moonlight:11,harvest:11,lookout:11,skiff:10};
   const lineMinimum = {goose: [1.05, 1.67, 1.67, 1.67], dawn: Array(4).fill(1.67),
-    pond: Array(4).fill(2.35), river: Array(7).fill(1.67)};
+    pond: Array(4).fill(2.35), river: Array(7).fill(1.67),
+    ...Object.fromEntries(['moonlight','harvest','lookout','skiff'].map(id=>[id,Array(4).fill(1.67)]))};
   for (const [key, clips] of Object.entries(recordings)) {
     expect(clips[0].duration, key+' as a whole').toBeGreaterThan(wholeMinimum[key]);
     // Exclude head and tail silence so that padding a fast line does not pass this check.
@@ -135,11 +136,11 @@ test('an offline viewer with blocked media elements can still decode and follow 
   await press(p,'停一下');await expect(p.locator('.poem-now')).toBeHidden();
 });
 
-test('all 22 pictured entries have distinct documented forms, specific explanations and a reachable gallery',async({page:p})=>{
+test('all 27 pictured entries have distinct documented forms, specific explanations and a reachable gallery',async({page:p})=>{
   test.setTimeout(50000);
   await p.setViewportSize({width:360,height:740});await p.goto('/');await enter(p,'认字馆','汉字变变变');
   const catalog=await p.evaluate(()=>window.PrincessPrimer.originIds.map(id=>[id,window.PrincessPrimer.words[id].glyph]));
-  expect(catalog).toHaveLength(22);
+  expect(catalog).toHaveLength(27);
   for(const [id,glyph] of catalog){
     await expect(p.locator('.origin-glyph')).toHaveText(glyph);
     await expect(p.locator('.origin-triptych .origin-ink')).toHaveAttribute('src',new RegExp('/'+id+'-oracle.webp$'));

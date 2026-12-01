@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');
 const cut=require('./prepare-play-pieces.cjs'), root=path.resolve(__dirname,'..'),folder='assets/v4.7';
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 global.window={};
-require('../playbook-data.js');require('../primer-data.js');
+require('../playbook-data.js');require('../primer-data.js');require('../tales-data.js');
 const {originIds,voiceKeys}=window.PrincessPrimer;
 
 async function ink(file){
@@ -20,21 +20,28 @@ async function ink(file){
 }
 async function main(){
   const oldBook=read('assets/v4.5/media.json'),oldPrimer=read('assets/v4.6/media.json');
+  const previous=read(folder+'/media.json'),extension='assets/v4.8';
   const objects=await cut(root,folder,'objects-original.png','object');
   const studio=await cut(root,folder,'studio-original.png','studio',3,2,true);
   const learningPieces=[...oldBook.learningPieces];learningPieces.splice(20,3,studio[3],studio[4],studio[2]);
-  const sources=read(folder+'/forms/sources.json');
-  const media={learningPieces,primerPieces:[...oldPrimer.primerPieces,...objects,studio[0],studio[1],studio[5]],
-    poemAudio:oldBook.poemAudio.map(f=>f.replace('v4.5/audio','v4.7.2/audio/vivian')),
+  const sources=read(folder+'/forms/sources.json'),newForms=read(extension+'/forms/sources.json');
+  const illustrations=await cut(root,extension,'theatre-original.png','theatre',4,4);
+  const verses=await cut(root,extension,'verse-original.png','verse',4,2);
+  const poems=Object.entries(window.PrincessPlaybook.poems);
+  const media={learningPieces,primerPieces:[...oldPrimer.primerPieces,...objects,studio[0],studio[1],studio[5],...illustrations,...verses],
+    poemAudio:poems.flatMap(([id,p])=>['all',...p.lines.map((_,i)=>i+1)].map(n=>(p.mode?extension+'/audio':'assets/v4.7.2/audio/vivian')+'/'+id+'-'+n+'.mp3')),
+    storyAudio:window.PrincessTales.voiceKeys.map(key=>extension+'/audio/'+key+'.mp3'),
     instrumentAudio:['drum','bell','sticks'].map(name=>folder+'/audio/'+name+'.mp3'),
     primerAudio:voiceKeys.map(key=>{
-      const old='assets/v4.6/audio/'+key+'.mp3';return oldPrimer.primerAudio.includes(old)?old:folder+'/audio/'+key+'.mp3';
+      const old='assets/v4.6/audio/'+key+'.mp3',studio=folder+'/audio/'+key+'.mp3';
+      return oldPrimer.primerAudio.includes(old)?old:previous.primerAudio.includes(studio)?studio:extension+'/audio/'+key+'.mp3';
     })};
   for(const stage of ['oracle','seal']){
-    media[stage+'Forms']=await Promise.all(originIds.map(id=>ink(path.join(root,folder,'forms',sources[id][stage].file))));
+    media[stage+'Forms']=await Promise.all(originIds.map(id=>{
+      const entry=newForms[id]||sources[id];return ink(path.join(root,newForms[id]?extension:folder,'forms',entry[stage].file));
+    }));
   }
   for(const file of Object.values(media).flat())fs.accessSync(path.join(root,file));
-  fs.writeFileSync(path.join(root,folder,'media.json'),JSON.stringify(media,null,2)+'\n');
   const manifest={...read('asset-manifest.json'),...media};
   fs.writeFileSync(path.join(root,'asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   fs.writeFileSync(path.join(root,'assets.js'),'window.PrincessAssetFiles = '+JSON.stringify(manifest)+';\n');

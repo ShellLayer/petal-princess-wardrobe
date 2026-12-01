@@ -1,7 +1,7 @@
 /* Tangible quantities, illustrated characters and a three-page read-aloud book. */
 (() => {
   'use strict';
-  const {art,words,numbers,shapes,pages}=window.PrincessPrimer;
+  const {art,words,parts,numbers,shapes,pages}=window.PrincessPrimer;
   const garden=window.PrincessPlaybook.art;
   const wordIds=Object.keys(words), wordDecks=new Map();
   const pondY=74;
@@ -20,7 +20,7 @@
     let deck=wordDecks.get(kind);
     if(!deck){deck=shuffle(wordIds);wordDecks.set(kind,deck);}
     const batch=deck.splice(0,4);deck.push(...batch);
-    return shuffle(batch).map((word,i)=>{
+    return batch.map((word,i)=>{
       const others=shuffle(wordIds.filter(key=>key!==word));
       return {word,choices:shuffle([word,...others.slice(0,i<2?1:2)])};
     });
@@ -41,6 +41,25 @@
       turns=shuffle([art.rabbit,art.peach,8,garden.fish]).slice(0,3).map((picture,i)=>({
         picture,wanted:i===1?'small':'big',choices:shuffle(i===2?['small','middle','big']:['small','big'])
       }));
+    }else if(kind==='compare'){
+      turns=[[1,2],[2,4],[3,4],[2,5]].map((pair,i)=>{
+        const counts=shuffle(pair),more=i%2===0;
+        return {counts,more,picture:shuffle([art.peach,garden.pod,art.rabbit])[0],choices:['top','bottom'],
+          wanted:(counts[0]>counts[1])===more?'top':'bottom'};
+      });
+    }else if(kind==='parade'){
+      turns=shuffle([1,2,3]).map(wanted=>({wanted,choices:[1,2,3],lamps:shuffle([8,9,10])}));
+    }else if(kind==='joinfish'){
+      turns=[[1,1],[1,2],[2,2],[2,3]].map(pair=>{
+        const groups=shuffle(pair),wanted=pair[0]+pair[1];
+        return {groups,wanted,choices:shuffle([wanted,...shuffle([1,2,3,4,5].filter(v=>v!==wanted)).slice(0,2)])};
+      });
+    }else if(kind==='wordparts'){
+      // Work through all six complete characters in a different order on each visit.
+      turns=shuffle(Object.keys(parts)).map(part=>{
+        const wanted=parts[part].missing;
+        return {part,wanted,choices:shuffle([wanted,...shuffle(['木','月','人','日','林','从'].filter(v=>v!==wanted)).slice(0,2)])};
+      });
     }else if(kind==='story')turns=pages;
     else turns=wordTurns(kind,shuffle);
     return {kind,step:0,turns,touched:[],collected:[],revealed:false,model:false};
@@ -74,6 +93,10 @@
       const positions=turn.choices.length===2?[61,82]:[54,70,87];
       return [piece(art.mat,72,matY,55),...turn.choices.map((id,i)=>piece(turn.picture,positions[i],matY,{small:10,middle:16,big:23}[id],.50))];
     }
+    if(kind==='compare')return turn.counts.flatMap((n,j)=>Array.from({length:n},(_,i)=>piece(turn.picture,54+i*8,46+j*24,9)));
+    if(kind==='parade')return turn.lamps.map((id,i)=>piece(id,56+i*16,53,16));
+    if(kind==='joinfish')return turn.groups.flatMap((n,j)=>Array.from({length:n},(_,i)=>piece(garden.fish,56+12*i+(round.joined||done?4*j:8*j),46+j*(round.joined||done?11:27),12)));
+    if(kind==='wordparts')return [{...piece(parts[turn.part].picture,73,52,35),glyph:parts[turn.part].glyph}];
     const story=kind==='story', positions=story?[[73,27],[61,52],[83,72]]:cardPlaces;
     const cards=collected.map((id,i)=>{
       const w=words[id];return {...piece(w.picture,...positions[i],story?21:19),glyph:w.glyph};
@@ -115,6 +138,11 @@
     if(kind==='rabbits')return touched.length===t.n?'share-done':'share-start';
     if(kind==='windows')return 'shape-'+t.shape;
     if(kind==='sizes')return 'size-'+t.wanted;
+    if(kind==='compare')return t.more?'compare-more':'compare-less';
+    if(kind==='parade')return 'parade-'+t.wanted;
+    if(kind==='joinfish')return round.joined?'join-count':'join-start';
+    if(kind==='wordparts')return (revealed?'built-':'part-')+t.part;
+    if(kind==='clues')return (revealed?'word-':'page-')+t.word;
     if(kind==='story')return revealed?'page-'+round.collected[step]:'story-'+step;
     return (revealed?'word-':kind==='listen'?'find-':'stamp-')+t.word;
   }
@@ -135,7 +163,7 @@
       node?.focus({preventScroll:true});
     }
     function next(round){
-      sound.stop();round.step++;round.touched=[];round.revealed=false;round.model=false;round.pageGroup=0;
+      sound.stop();round.step++;round.touched=[];round.revealed=false;round.model=false;round.joined=false;round.pageGroup=0;
       const done=round.step===round.turns.length;ui.advance(done);
       if(!done)readingStep(round);
     }
@@ -208,6 +236,48 @@
         return {label:'第'+(i+1)+'个，'+sizeNames[v],children:[pic]};
       },'size-line');
     }
+    function groupOf(id,count){
+      const row=el('span','quantity-pictures');
+      for(let i=0;i<count;i++)row.append(toy(id));
+      return row;
+    }
+    function showCompare(t){
+      prompt.textContent=t.more?'哪一盘更多？':'哪一盘更少？';
+      grid('answer',t.choices,(name,i)=>({label:(i?'下盘':'上盘')+'，'+t.counts[i]+'个',
+        children:[groupOf(t.picture,t.counts[i])]}),'compare-plates');
+    }
+    function showParade(t){
+      prompt.textContent='从小旗开始，找第'+numbers[t.wanted]+'盏灯';
+      const flag=el('div','parade-start','⚑　从这边开始 →');controls.append(flag);
+      grid('answer',t.choices,(n,i)=>({label:'第'+numbers[n]+'盏灯',children:[toy(t.lamps[i])]}),'lantern-parade');
+    }
+    function showFish(round,t){
+      prompt.textContent=round.joined?'合在一起有几条鱼？':'让两群小鱼会合';
+      const pond=el('div','fish-school');pond.classList.toggle('together',!!round.joined);
+      pond.append(groupOf(garden.fish,t.groups[0]),groupOf(garden.fish,t.groups[1]));controls.append(pond);
+      if(!round.joined){controls.append(textButton('join-fish','让小鱼游到一起',true));return;}
+      grid('answer',t.choices,n=>({label:n+'条鱼',children:[el('strong','digit',String(n)),dots(n)]}));
+    }
+    function showParts(round,t){
+      const entry=parts[t.part];
+      prompt.textContent=round.revealed?'拼成了“'+entry.glyph+'”':'给“'+entry.glyph+'”找一块拼图';
+      const card=el('div','character-puzzle');
+      if(round.revealed){
+        card.append(toy(entry.picture),el('strong','big-glyph',entry.glyph),el('span','',entry.word));controls.append(card);
+        controls.append(textButton('turn-page',round.step+1===round.turns.length?'收好字卡':'拼下一个字',true));return;
+      }
+      card.append(el('strong','puzzle-model',entry.glyph));
+      const pieces=el('span','puzzle-parts'+(entry.vertical?' vertical':''));
+      pieces.append(el('b','',entry.fixed),el('b','missing-part','？'));card.append(pieces);controls.append(card);
+      grid('answer',t.choices,glyph=>({label:glyph,children:[el('strong','stamp-glyph',glyph)]}));
+    }
+    function showClue(round,t){
+      if(round.revealed){showWords(round,t);return;}
+      prompt.textContent='听一句，找出图里的字';
+      const w=words[t.word],panel=el('div','clue-picture');
+      panel.append(toy(w.picture),el('p','',w.line));controls.append(panel);
+      grid('answer',t.choices,id=>({label:words[id].glyph,children:[el('strong','stamp-glyph',words[id].glyph)]}));
+    }
     function pictureChoice(id){
       const w=words[id];return {label:w.term,children:[toy(w.picture),el('span','',w.term)]};
     }
@@ -251,7 +321,7 @@
       const story=round.kind==='story';
       const list=el('div',story?'primer-pages':'primer-review');
       round.collected.forEach((id,i)=>{
-        const w=words[id],label=story?'读第'+numbers[i+1]+'页，'+w.line:'听'+w.glyph+'字';
+        const w=round.kind==='wordparts'?parts[id]:words[id],label=story?'读第'+numbers[i+1]+'页，'+w.line:'听'+w.glyph+'字';
         const b=button('reread',id,'primer-review-card',label);
         b.append(toy(w.picture),el('strong','',w.glyph));
         if(story)b.append(el('span','',w.line));
@@ -268,6 +338,11 @@
         case 'rabbits':showRabbits(round,t);break;
         case 'windows':showWindow(t);break;
         case 'sizes':showSize(t);break;
+        case 'compare':showCompare(t);break;
+        case 'parade':showParade(t);break;
+        case 'joinfish':showFish(round,t);break;
+        case 'wordparts':showParts(round,t);break;
+        case 'clues':showClue(round,t);break;
         case 'story':showStory(round,t);break;
         default:showWords(round,t);
       }
@@ -276,25 +351,32 @@
       if(round.revealed||!t.choices.some(v=>String(v)===value))return;
       const kind=round.kind;
       if(kind==='leaves'&&round.touched.length!==t.n)return;
+      if(kind==='joinfish'&&!round.joined)return;
       const wanted=t.n??t.word??t.shape??t.wanted;
       if(String(wanted)!==value){
         const hints={leaves:['看看卡片上的圆点，再和荷叶比一比。','count-help'],
           windows:['顺着轮廓看一圈，再找一块。','shape-help'],sizes:['从底边往上看，再比一比。','size-help'],
           listen:['看看亮起来的图画，再试一次。','picture-help'],seals:['看看字样，找出一样的字。','seal-help']};
         if(kind==='seals'&&!round.model){round.model=true;ui.refresh();}
-        help(...hints[kind],wanted);return;
+        const hint=hints[kind]||{compare:['上下对着数，看看哪一盘多出来。','compare-help'],
+          joinfish:['两群小鱼连起来，再数一遍。','join-help'],parade:['从小旗这一头开始数。','parade-'+t.wanted],
+          clues:['看看画，再听一听。','page-'+t.word],wordparts:['看看完整的字，找亮起来的那一块。','school-retry']}[kind];
+        help(...hint,wanted);return;
       }
-      if(!t.word){next(round);return;}
-      round.collected.push(t.word);round.revealed=true;ui.chime();refreshAndFocus('turn-page');readingStep(round);
+      if(!t.word&&!t.part){next(round);return;}
+      round.collected.push(t.word||t.part);round.revealed=true;ui.chime();refreshAndFocus('turn-page');readingStep(round);
     }
     function act(round,action,value,done){
       if(round.kind==='origins')return museum.act(round,action,value,done);
       if(done){
         if(action!=='reread'||!round.collected.includes(value))return false;
-        sound.sayWord((round.kind==='story'?'page-':'word-')+value);return true;
+        sound.sayWord((round.kind==='story'?'page-':round.kind==='wordparts'?'built-':'word-')+value);return true;
       }
       const {kind,step,touched}=round,t=round.turns[step];
       if(action==='primer-hear'){sound.sayWord(cue(round));return true;}
+      if(kind==='joinfish'&&action==='join-fish'&&!round.joined){
+        round.joined=true;refreshAndFocus('answer');readingStep(round);return true;
+      }
       if(action==='answer'&&t.choices&&kind!=='story'){answer(round,t,value);return true;}
       if((kind==='leaves'&&action==='count-leaf')||(kind==='rabbits'&&action==='feed')){
         const id=Number(value);

@@ -10,7 +10,7 @@
   const sprite=(id,x,y,size,lift=0)=>({id,x,y,size,lift});
   function createRound(kind,shuffle) {
     const round={kind,step:0};
-    if(kind==='dawn')round.choices=poems.dawn.steps.map(s=>shuffle([s.picture,s.other]));
+    if(kind==='dawn'||poems[kind]?.mode==='picture')round.choices=poems[kind].steps.map(s=>shuffle([s.picture,s.other]));
     if(kind==='snacks'){round.orders=shuffle([a.bun,a.peach,a.roll]);round.count=0;}
     if(kind==='music'){
       const [x,y,z]=shuffle(instruments);
@@ -26,6 +26,11 @@
   function length(round) {return poems[round.kind]?.steps.length||3;}
   function pieces(round) {
     const {kind,step}=round;
+    const poem=poems[kind];
+    if(poem?.mode){
+      const places=[[65,27],[82,47],[61,66],[83,78]];
+      return poem.steps.slice(0,step).map((s,i)=>sprite(s.picture,...(s.point||places[i]),i===0?28:23));
+    }
     if(kind==='goose'){
       const items=[sprite(a.ripple,74,69,43),sprite(a.goose,73,52,43)];
       if(step>=3)items.push(sprite(a.feather,59,78,12));
@@ -68,6 +73,7 @@
     const sound=window.PrincessPlaySound.create({changed:markReading,failed:msg=>{feedback.textContent=msg;}});
     function stop() {sound.stop();markBeat(-1);}
     function markReading(reading) {
+      ui.readingChanged?.(reading);
       const round=ui.getRound(),poem=poems[round?.kind];
       if(!poem)return;
       const active=reading?.kind===round.kind?reading:null;
@@ -142,9 +148,9 @@
       if(kind==='goose'){
         spot('poem-touch',s.action,73,52,43,gooseSpots[step]);
         controls.append(tile('poem-touch',null,s.picture,s.action,true));
-      }else if(kind==='dawn'){
+      }else if(kind==='dawn'||poem.mode==='picture'){
         choices('poem-picture',round.choices[step]);
-      }else if(kind==='pond'){
+      }else if(kind==='pond'||poem.mode==='place'){
         if(!round.picked)controls.append(tile('take-sticker',null,s.picture,'拿起'+names[s.picture],true));
         else{
           prompt.textContent=s.place;spot('add-sticker',s.place,...s.point,18,[.5,.5],'+');
@@ -197,7 +203,7 @@
     function next(round) {
       if(!poems[round.kind])stop();
       round.step++;
-      if(round.kind==='pond')round.picked=false;
+      if(round.kind==='pond'||poems[round.kind]?.mode==='place')round.picked=false;
       if(round.kind==='snacks')round.count=0;
       const done=round.step===length(round);
       ui.advance(done);
@@ -220,9 +226,9 @@
       const s=poem?.steps[step];
       if((kind==='goose'&&action==='poem-touch')||(kind==='river'&&action==='river-touch'&&!s.direction)){
         next(round);
-      }else if(kind==='dawn'&&action==='poem-picture'){
+      }else if((kind==='dawn'||poem?.mode==='picture')&&action==='poem-picture'){
         if(id===s.picture)next(round);else help(s.hint+'。再试一下。',s.picture);
-      }else if(kind==='pond'&&(action==='take-sticker'||action==='add-sticker')){
+      }else if((kind==='pond'||poem?.mode==='place')&&(action==='take-sticker'||action==='add-sticker')){
         if(action==='take-sticker'&&!round.picked){round.picked=true;ui.refresh();if(!sound.reading)ui.speak(s.place);}
         else if(action==='add-sticker'&&round.picked)next(round);
       }else if(kind==='river'&&action==='swim'&&s.direction){

@@ -30,11 +30,13 @@
 
 ## 古文字与录音授权
 
-22 组甲骨文和小篆采用 Wikimedia Commons 已标记为公有领域的字形摹本。逐图保留文件页、原始来源、许可标记与校验值。字形解说参考香港中文大学《汉语多功能字库》。[逐字记录](assets/v4.7/forms/sources.json)
+27 组甲骨文和小篆采用 Wikimedia Commons 标记为公有领域的字形摹本。逐图保留文件页、原始来源、许可标记与校验值。字形解说参考香港中文大学《汉语多功能字库》。[原有 22 组](assets/v4.7/forms/sources.json) · [新增 5 组](assets/v4.8/forms/sources.json)
 
 小手鼓、手铃、木响棒来自 Versilian Community Sample Library，依原作者的 CC0 许可发布，涵盖仓库内三段原始 WAV 和游戏里的剪辑。[VCSL 项目与许可](https://versilian-studios.com/vcsl/) · [采样文件记录](assets/v4.7/instruments/sources.json)
 
 v4.7.2 的四首古诗使用通义千问 Qwen3-TTS-12Hz-1.7B-CustomVoice 的内置普通话声线 Vivian。模型按 Apache-2.0 许可发布，在制作时本地运行。游戏收录整首朗读及由同一次朗读截取的单句 MP3。数学和识字提示使用此前制作的普通话录音。[模型与许可](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) · [朗读制作说明](docs/v4.7/字形与声音.md)
+
+v4.8 新增四首诗和十六幕成语旁白，也由 Vivian 在制作电脑上配音。新增数学与识字提示采用项目已有的 Kokoro 普通话声音。故事道具与诗景两张图集用内置 ImageGen 绘制，游戏按需载入裁切后的透明 WebP。[新插画、典故与录音记录](docs/v4.8/成语与学习.md)
 
 ## 开发依赖
 

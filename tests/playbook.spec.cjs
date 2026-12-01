@@ -21,23 +21,25 @@ async function observeAudio(page){
   });
 }
 
-test('four poems turn the original lines into touch, picture, sticker and direction games',async({page})=>{
+test('all eight poems turn their lines into touch, picture, sticker and direction games',async({page})=>{
+  test.setTimeout(60000);
   await page.goto('/');await ready(page);await page.locator('#tab-makeup').click();
   await page.locator('#item-grid [data-item="16"]').click();
   await enter(page,'玩古诗');
   const avatar=await page.locator('#outing-princess').getAttribute('src');
   const poemList=await page.evaluate(()=>window.PrincessPlaybook.poems);
   for(const [slug,poem] of Object.entries(poemList)){
+    if(!await page.getByRole('button',{name:poem.title,exact:true}).count())await press(page,'下一组');
     await press(page,poem.title);
     for(const [index,step] of poem.steps.entries()){
       await expect(page.locator('.poem-current')).toHaveText(poem.lines[index]);
       if(slug==='goose'){
         await page.locator('.poem-spot').click();
-      }else if(slug==='dawn'){
+      }else if(slug==='dawn'||poem.mode==='picture'){
         await page.locator('[data-action=poem-picture][data-value="'+step.other+'"]').click();
         await expect(page.locator('#outing-feedback')).toContainText('再试');
         await page.locator('[data-action=poem-picture][data-value="'+step.picture+'"]').click();
-      }else if(slug==='pond'){
+      }else if(slug==='pond'||poem.mode==='place'){
         await page.locator('[data-action=take-sticker]').click();
         await expect(page.locator('.poem-current')).toHaveText(poem.lines[index]);
         await page.locator('.poem-spot').click();

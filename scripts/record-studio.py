@@ -179,21 +179,25 @@ def poems(book, model, asr_dir, tmp, takes=None):
     POEM_OUT.mkdir(parents=True, exist_ok=True)
     for file in tmp.glob('*.mp3'):
         (POEM_OUT / file.name).write_bytes(file.read_bytes())
-    cues = json.dumps(catalog, separators=(',', ':'))
-    (ROOT / 'poem-cues.js').write_text(f'window.PrincessPoemCues = {cues};\n', encoding='utf8')
+    timing_file = ROOT / 'poem-cues.js'
+    existing = json.loads(timing_file.read_text('utf-8').split('=',1)[1].strip().rstrip(';')) if timing_file.exists() else {}
+    timing_file.write_text('window.PrincessPoemCues = '+json.dumps({**existing,**catalog},separators=(',',':'))+';\n',encoding='utf8')
 
 
 def prompts(voice, model, missing):
     baseline={Path(f).stem for f in json.loads((ROOT/'assets/v4.6/media.json').read_text('utf8'))['primerAudio']}
+    studio_keys={Path(f).stem for f in json.loads((ROOT/'assets/v4.7/media.json').read_text('utf8'))['primerAudio']}
     tts = make_tts(model,model/'lexicon-zh.txt')
     for key,line in voice.items():
-        if key in baseline or (missing and (OUT/(key+'.mp3')).exists()):
+        folder=OUT if key in studio_keys else ROOT/'assets/v4.8/audio'
+        if key in baseline or (missing and (folder/(key+'.mp3')).exists()):
             continue
+        folder.mkdir(parents=True,exist_ok=True)
         result = tts.generate(line.replace('“','').replace('”',''),sid=3,speed=.89)
         s,rate = np.asarray(result.samples), result.sample_rate
         s *= min(.79/np.max(np.abs(s)),.14/max(.001,np.sqrt(np.mean(s**2))))
         s,_ = edges(s,rate,.12,.22)
-        encode(s,rate,key)
+        encode(s,rate,key,folder=folder)
     print("Word recordings ready",flush=True)
 
 
@@ -253,6 +257,7 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True,exist_ok=True)
     source="global.window={};require('./playbook-data');require('./primer-data');console.log(JSON.stringify([window.PrincessPlaybook.poems,window.PrincessPrimer.voice]));"
     book,voice=json.loads(subprocess.check_output(['node','-e',source],cwd=ROOT))
+    book={key:value for key,value in book.items() if key in POEM_TAKES}
     if args.only in (None,'instruments'):
         percussion()
     if args.only in (None,'poems'):

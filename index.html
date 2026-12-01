@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="outing.css">
   <link rel="stylesheet" href="playbook.css">
   <link rel="stylesheet" href="primer.css">
+  <link rel="stylesheet" href="theatre.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -24,12 +25,14 @@
   <script src="character-renderer.js" defer></script>
   <script src="playbook-data.js" defer></script>
   <script src="primer-data.js" defer></script>
+  <script src="tales-data.js" defer></script>
   <script src="poem-cues.js" defer></script>
   <script src="percussion.js" defer></script>
   <script src="playbook-sound.js" defer></script>
   <script src="playbook-games.js" defer></script>
   <script src="origin-game.js" defer></script>
   <script src="primer-games.js" defer></script>
+  <script src="theatre.js" defer></script>
   <script src="outing.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -78,7 +81,7 @@
           <div class="color-picker" id="color-picker" role="group" aria-label="选择衣裳颜色"><div class="color-heading"><span id="color-title">给衣裳挑个颜色</span><span id="color-name">原色</span></div><div class="color-swatches" id="color-swatches"></div></div>
           <div class="item-grid" id="item-grid" role="tabpanel" aria-labelledby="tab-dress" tabindex="0"></div>
           <div class="item-pager" id="item-pager"><button id="previous-page" aria-label="上一页配件"><span aria-hidden="true">←</span> 上一页</button><span id="page-status" role="status" aria-live="polite">1 / 6</span><button id="next-page" aria-label="下一页配件">下一页 <span aria-hidden="true">→</span></button></div>
-          <div class="wardrobe-bottom"><button class="random-button" id="invitation-button"><span data-icon="story" aria-hidden="true"></span><span>游园请帖</span></button><button class="random-button" id="random-button"><span data-icon="wand" aria-hidden="true"></span><span>惊喜搭配</span></button><button class="primary-button photo-button" id="photo-button"><span data-icon="camera" aria-hidden="true"></span><span>拍张照片</span></button></div>
+          <div class="wardrobe-bottom"><button class="random-button" id="invitation-button"><span data-icon="story" aria-hidden="true"></span><span>游园请帖</span></button><button class="random-button" id="random-button"><span data-icon="wand" aria-hidden="true"></span><span>惊喜搭配</span></button><button class="random-button" id="clear-look-button"><span data-icon="undershirt" aria-hidden="true"></span><span>清空装扮</span></button><button class="primary-button photo-button" id="photo-button"><span data-icon="camera" aria-hidden="true"></span><span>拍张照片</span></button></div>
           <p class="story-bubble" id="story-bubble" role="status" hidden></p>
           <p class="wardrobe-footnote"><span data-icon="sparkle" aria-hidden="true"></span> 没有对错，怎么搭都可爱</p>
         </section>
@@ -133,6 +136,7 @@
     <div class="setting-row"><label for="voice-setting"><strong>语音小提示</strong><span id="voice-note">朗读服装名称，帮助不识字的小朋友</span></label><input class="switch" type="checkbox" id="voice-setting"></div>
     <div class="setting-row"><label for="poetry-setting"><strong>古诗自动朗读</strong><span>进场时慢慢读完整首。点诗句旁带小喇叭的图，可以重听这句</span></label><input class="switch" type="checkbox" id="poetry-setting"></div>
     <div class="setting-row"><label for="primer-setting"><strong>数学和认字语音</strong><span>在数学园和认字馆自动读出玩法、字音和故事，也可以自己点听</span></label><input class="switch" type="checkbox" id="primer-setting"></div>
+    <div class="setting-row"><label for="tale-setting"><strong>成语故事旁白</strong><span>Vivian 自动讲每一幕。孩子也可以点小喇叭重听</span></label><input class="switch" type="checkbox" id="tale-setting"></div>
     <div class="setting-row"><label for="motion-setting"><strong>安静画面</strong><span>关闭换装星星与过渡动画</span></label><input class="switch" type="checkbox" id="motion-setting"></div>
     <div class="setting-row"><label for="size-setting"><strong>再大一点</strong><span>进一步放大人物、图片与按钮；默认已经使用大画面</span></label><input class="switch" type="checkbox" id="size-setting"></div>
     <div class="setting-row reminder-row"><label for="break-setting"><strong>休息小提醒</strong><span>按本次实际游玩时间提醒，切到后台时暂停</span></label><select id="break-setting"><option value="0">不提醒</option><option value="5">5 分钟</option><option value="10">10 分钟</option><option value="15">15 分钟</option></select></div>

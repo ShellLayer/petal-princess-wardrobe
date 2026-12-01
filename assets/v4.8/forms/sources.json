@@ -1,0 +1,92 @@
+{
+  "foot": {
+    "character": "足",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E8%B6%B3",
+    "seal": {
+      "file": "foot-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%B6%B3-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/%E8%B6%B3-seal.svg/250px-%E8%B6%B3-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "b5bbeb30a140d6a1a098854bcaf6c449f0416282856fcce393a182c9b30d43c1"
+    },
+    "oracle": {
+      "file": "foot-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%B6%B3-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%E8%B6%B3-oracle.svg/250px-%E8%B6%B3-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "68a1cea64e13d28b2d88ffc0ce33b0cb8ffc5e79976fb37ccf742ee890510310"
+    }
+  },
+  "grain": {
+    "character": "禾",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%A6%BE",
+    "oracle": {
+      "file": "grain-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%A6%BE-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%E7%A6%BE-oracle.svg/250px-%E7%A6%BE-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "842494713c3255e8d123e8cc21053167036a10c578fbf97c9d39e63f6370704f"
+    },
+    "seal": {
+      "file": "grain-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%A6%BE-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%E7%A6%BE-seal.svg/250px-%E7%A6%BE-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "62a4ade21732a0bfcb2c1d2cfb0834fb59f5dc224a455859d4c70f2ff99224eb"
+    }
+  },
+  "field": {
+    "character": "田",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%94%B0",
+    "oracle": {
+      "file": "field-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%94%B0-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%E7%94%B0-oracle.svg/250px-%E7%94%B0-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "7fc4a60f3144c5521654ef12e6bc760340a974b74c574bf1e74056083f520c3a"
+    },
+    "seal": {
+      "file": "field-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%94%B0-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%E7%94%B0-seal.svg/250px-%E7%94%B0-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "abb864aa938acca8a3709a7b3299b67fb7573f3afad3cf84d7ce4c16dc9c69e1"
+    }
+  },
+  "rice": {
+    "character": "米",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%B1%B3",
+    "oracle": {
+      "file": "rice-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%B1%B3-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%E7%B1%B3-oracle.svg/250px-%E7%B1%B3-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "17ec12dbe8d16fa0a19a73f2e22b7fdcedfd02641a606fcbcf47813d1da9c02a"
+    },
+    "seal": {
+      "file": "rice-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%B1%B3-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/%E7%B1%B3-seal.svg/250px-%E7%B1%B3-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "41d84fc8aed282360f647e89fe2aa6f7f6363b01bd15dc735b0cb7b7cd0fa386"
+    }
+  },
+  "stone": {
+    "character": "石",
+    "lexicon": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%9F%B3",
+    "oracle": {
+      "file": "stone-oracle.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3-oracle.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%E7%9F%B3-oracle.svg/250px-%E7%9F%B3-oracle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "baa4a33ac03906ce9f3c069a644afece586f9acaed8498334ac6445a40c1a14d"
+    },
+    "seal": {
+      "file": "stone-seal.png",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3-seal.svg",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%E7%9F%B3-seal.svg/250px-%E7%9F%B3-seal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "sha256": "544af489fa16d18f17b2add41e41db119c0cd97fd75c30a6c201e383800f7368"
+    }
+  }
+}

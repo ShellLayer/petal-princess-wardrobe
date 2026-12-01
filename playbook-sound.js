@@ -11,6 +11,7 @@
       try{return audioContext ||= new contextClass();}catch{return null;}
     }
     const percussion=window.PrincessPercussion.create(context,failed);
+    let storyTrack=null;
     function release(track){
       track.pause();track.removeAttribute('src');track.load();
     }
@@ -43,13 +44,14 @@
       percussion.stop();
       changed(null);
     }
-    function playRecording(kind,index,source,lines,cues) {
-      stop(!!reading&&reading.kind!=='primer'&&kind!=='primer');
+    function playRecording(kind,index,source,lines,cues,onEnd) {
+      stop(!!reading&&!['primer','tale'].includes(reading.kind)&&!['primer','tale'].includes(kind));
       if (document.hidden) return;
       if ('speechSynthesis' in window) speechSynthesis.cancel();
       // A local viewer may reject data URLs later, after the original tap has ended.
       if(source.startsWith('data:')&&contextClass&&!audioContext)context()?.resume().catch(()=>{});
-      const track=new Audio(), request=ticket;
+      const track=kind==='tale'?(storyTrack ||= new Audio()):new Audio(), request=ticket;
+      const finish=()=>{if(request===ticket){stop();onEnd?.();}};
       audio=track; reading={kind,index,line:Math.max(0,index)};track.volume=.82;
       let retrying=false;
       const problem=async()=>{
@@ -69,7 +71,7 @@
             node.buffer=buffer;volume.gain.value=.82;node.connect(volume);volume.connect(audioContext.destination);
             decodedSource=node;decodedGain=volume;node.onended=()=>{
               node.disconnect();volume.disconnect();
-              if(request===ticket){decodedSource=null;decodedGain=null;stop();}
+              if(request===ticket){decodedSource=null;decodedGain=null;finish();}
             };
             node.start();
             if(index===-1)cues.slice(1).forEach((seconds,i)=>{
@@ -80,7 +82,7 @@
           }catch{if(request!==ticket)return;}
         }
         const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^zh(?:-|_)(?:CN|Hans)/i.test(v.lang));
-        if(voice){
+        if(voice&&kind!=='tale'){
           spoken=new SpeechSynthesisUtterance(index===-1?lines.join(''):lines[index]);
           spoken.voice=voice;spoken.lang=voice.lang;
           spoken.rate=kind==='primer' ? .78 : .62;
@@ -90,13 +92,13 @@
             while(line+1<lines.length&&offset+lines[line].length<=e.charIndex)offset+=lines[line++].length;
             if(reading.line!==line){reading.line=line;changed(reading);}
           };
-          spoken.onend=()=>{if(request===ticket)stop();};
+          spoken.onend=finish;
           spoken.onerror=()=>{if(request===ticket){stop();failed('可以继续看图，或用浏览器打开在线版听朗读。');}};
           synth.speak(spoken);return;
         }
         stop();failed('这个浏览器没能播放录音。可以继续看图，或用浏览器打开在线版听朗读。');
       };
-      track.onended=()=>{if(audio===track)stop();};track.onerror=problem;
+      track.onended=()=>{if(audio===track)finish();};track.onerror=problem;
       if(source.startsWith('data:'))track.onstalled=()=>{if(track.readyState<2&&track.currentTime===0)problem();};
       if (index===-1) track.ontimeupdate=()=>{
         if(audio!==track)return;
@@ -114,7 +116,12 @@
       const primer=window.PrincessPrimer, i=primer.voiceKeys.indexOf(key);
       if(i>=0)playRecording('primer',0,window.PrincessRenderer.files.primerAudio[i],[primer.voice[key]]);
     }
-    return {stop,read,sayWord,instrument:percussion.hit,demo:percussion.demo,prepareMusic:percussion.prepare,get reading(){return reading;}};
+    function narrate(id,page,onEnd){
+      const catalog=window.PrincessTales, key=id.toLowerCase()+'-'+(page+1);
+      const source=window.PrincessRenderer.files.storyAudio[catalog.voiceKeys.indexOf(key)];
+      playRecording('tale',0,source,[catalog.tales[id].pages[page].text],[],onEnd);
+    }
+    return {stop,read,sayWord,narrate,instrument:percussion.hit,demo:percussion.demo,prepareMusic:percussion.prepare,get reading(){return reading;}};
   }
   window.PrincessPlaySound = Object.freeze({create});
 })();

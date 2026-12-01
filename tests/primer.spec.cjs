@@ -73,14 +73,15 @@ test('wood pieces match actual silhouettes, and the sizes differ on a common bas
   await end(p);
 });
 
-test('both directions of picture and print matching cover all 24 words across six rounds',async({page:p})=>{
+test('both directions of picture and print matching cover all 30 words before repeating',async({page:p})=>{
   test.setTimeout(90000);
   await p.goto('/');await ready(p);await enter(p,'认字馆');
   const words=Object.values(await p.evaluate(()=>window.PrincessPrimer.words));
   for(const title of ['听字找画','给图盖字']){
     const listening=title==='听字找画',all=[];
     await name(p,title).click();
-    for(let game=0;game<6;game++){
+    const rounds=Math.ceil(words.length/4);
+    for(let game=0;game<rounds;game++){
       const seen=[];
       for(let i=0;i<4;i++){
         let word;
@@ -100,8 +101,9 @@ test('both directions of picture and print matching cover all 24 words across si
       }
       await end(p);await expect(action(p,'reread')).toHaveCount(4);
       all.push(...seen);
-      expect(new Set(all).size).toBe(all.length);
-      if(game<5)await name(p,'再玩一次').click();
+      const firstCycle=all.slice(0,words.length);
+      expect(new Set(firstCycle).size).toBe(firstCycle.length);
+      if(game<rounds-1)await name(p,'再玩一次').click();
     }
     expect(new Set(all)).toEqual(new Set(words.map(w=>w.glyph)));
     await name(p,'选个游戏').click();

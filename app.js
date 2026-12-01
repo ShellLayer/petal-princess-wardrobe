@@ -26,7 +26,7 @@
   let history=firstChineseVisit&&previous?[previous]:[];
   write(KEYS.edition,3); write(KEYS.look,look);
   const savedSettings=read(KEYS.settings,{});
-  const settings={sound:savedSettings?.sound===true,voice:savedSettings?.voice===true,poetryVoice:savedSettings?.poetryVoice!==false,primerVoice:savedSettings?.primerVoice!==false,quiet:savedSettings?.quiet===true,extraLarge:savedSettings?.extraLarge===true,breakMinutes:[0,5,10,15].includes(savedSettings?.breakMinutes)?savedSettings.breakMinutes:0};
+  const settings={sound:savedSettings?.sound===true,voice:savedSettings?.voice===true,poetryVoice:savedSettings?.poetryVoice!==false,primerVoice:savedSettings?.primerVoice!==false,taleVoice:savedSettings?.taleVoice!==false,quiet:savedSettings?.quiet===true,extraLarge:savedSettings?.extraLarge===true,breakMinutes:[0,5,10,15].includes(savedSettings?.breakMinutes)?savedSettings.breakMinutes:0};
   let album=read(KEYS.album,[]);
   album=Array.isArray(album)?album.filter((entry)=>entry&&upgrade(entry.look)&&typeof entry.id==='string'&&typeof entry.thumb==='string'&&entry.thumb.startsWith('data:image/jpeg;base64,')&&entry.thumb.length<160000).slice(0,12).map((entry)=>({...entry,look:upgrade(entry.look)})):[];
   let category='dress', group=null, pageIndex=0, detailView=false;
@@ -157,6 +157,7 @@
     revealSelection();renderItems();renderLook();particles();chime();announce(message);
   }
   function updateSettings(){
+    $('tale-setting').checked=settings.taleVoice;
     document.body.classList.toggle('quiet',settings.quiet);document.body.classList.toggle('extra-large',settings.extraLarge);
     $('size-button').setAttribute('aria-pressed',String(settings.extraLarge));$('size-button').setAttribute('aria-label',settings.extraLarge?'恢复大画面':'再放大一点');$('size-button').innerHTML=`${D.icon('zoom')}<span>${settings.extraLarge?'大画面':'再大一点'}</span>`;
     $('sound-button').innerHTML=D.icon(settings.sound?'sound-on':'sound-off');$('sound-button').setAttribute('aria-pressed',String(settings.sound));$('sound-button').setAttribute('aria-label',settings.sound?'关闭声音':'开启声音');$('sound-button').title=settings.sound?'关闭声音':'开启声音';
@@ -185,6 +186,7 @@
   async function takePhoto(souvenir=null){
     if(photoPending&&$('photo-dialog').open)return;
     const request=++photoRequest, selected=clone(look);
+    if(souvenir && window.PrincessTales.tales[souvenir.kind])selected.scene=window.PrincessTales.tales[souvenir.kind].scene;
     photoPending=true;photoAvailable=false;photoSaved=false;photoLook=selected;
     $('photo-status').textContent='正在记录这一点点美好…';$('save-album-button').disabled=true;$('download-button').disabled=true;$('save-album-button').innerHTML=`${D.icon('heart')}放进相册`;
     $('photo-preview').hidden=true;$('photo-preview').removeAttribute('src');if(!$('photo-dialog').open)$('photo-dialog').showModal();chime(true);
@@ -246,6 +248,11 @@
   $('era-grid').innerHTML=D.groups.map((entry)=>`<button class="era-card" data-group="${entry.id}"><img src="${R.files.dresses[entry.dress]}" alt="" width="100" height="120" loading="lazy"><span><strong>${entry.name}</strong><small>${entry.detail}</small></span></button>`).join('');
   $('era-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-group]');if(!card)return;group=card.dataset.group;category='dress';pageIndex=0;detailView=false;renderTabs();renderItems();renderView();$('era-dialog').close();chime();});
   $('undo-button').addEventListener('click',()=>{if(!history.length)return;look=history.pop();write(KEYS.look,look);revealSelection();renderItems();renderLook();particles();chime();announce('回到上一套搭配');});
+  $('clear-look-button').addEventListener('click',()=>{
+    detailView=false;
+    applyLook({scene:look.scene,hair:D.defaultLook.hair,dress:-1,shoes:-1,makeup:0,headwear:0,mask:0,wings:0,accessory:0},'换上基础衣裤啦，可以重新搭配');
+    renderView();
+  });
   $('random-button').addEventListener('click',()=>{
     const next=Object.fromEntries(D.categories.map(({id})=>{
       const all=D[id].map((_,i)=>i).filter((i)=>id==='dress'&&group?D.dress[i].group===group:i>=(id==='scene'?3:id==='makeup'?0:6));
@@ -259,6 +266,7 @@
   $('voice-setting').addEventListener('change',(event)=>{settings.voice=event.target.checked;updateSettings();if(settings.voice)speak('点一点，给小公主换上喜欢的衣裳吧');else if('speechSynthesis'in window)speechSynthesis.cancel();});
   $('poetry-setting').addEventListener('change',event=>{settings.poetryVoice=event.target.checked;updateSettings();});
   $('primer-setting').addEventListener('change',event=>{settings.primerVoice=event.target.checked;updateSettings();});
+  $('tale-setting').addEventListener('change',event=>{settings.taleVoice=event.target.checked;updateSettings();});
   $('motion-setting').addEventListener('change',(event)=>{settings.quiet=event.target.checked;$('sparkles').replaceChildren();updateSettings();});
   $('size-button').addEventListener('click',()=>{settings.extraLarge=!settings.extraLarge;updateSettings();toast(settings.extraLarge?'图片和小公主又长大一点啦':'回到默认大画面');});
   $('size-setting').addEventListener('change',(event)=>{settings.extraLarge=event.target.checked;updateSettings();});
@@ -268,7 +276,7 @@
   $('invitation-grid').innerHTML=D.invitations.map((entry,index)=>`<button class="invitation-card" data-invitation="${index}" aria-label="去${entry.name}"><span class="invitation-scene" style="background-image:url('${(R.files.sceneThumbnails||R.files.scenes)[entry.scene]}');background-position:50% ${D.scene[entry.scene].focusY*100}%"></span><strong>${entry.name}</strong><span>${entry.detail}</span><b>出发吧 →</b></button>`).join('');
   $('invitation-button').addEventListener('click',()=>{$('invitation-dialog').showModal();speak('小公主收到邀请啦，想去哪里玩？');});
   $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook(entry.look,`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
-  const openOuting=window.PrincessOuting.init({getLook:()=>clone(look),selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice});
+  const openOuting=window.PrincessOuting.init({getLook:()=>clone(look),selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
   $('outing-button').addEventListener('click',()=>openOuting($('outing-button')));
   $('photo-outing').addEventListener('click',()=>{$('photo-dialog').close();openOuting($('outing-button'));});
   $('photo-button').addEventListener('click',()=>takePhoto());$('photo-shortcut').addEventListener('click',()=>takePhoto());$('save-album-button').addEventListener('click',saveAlbum);$('download-button').addEventListener('click',downloadPhoto);$('album-button').addEventListener('click',openAlbum);$('reload-assets').addEventListener('click',renderLook);
