@@ -16,15 +16,16 @@ import sherpa_onnx as so
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/v4.7/audio"
-POEM_OUT = ROOT / "assets/v4.7.2/audio"
+POEM_OUT = ROOT / "assets/v4.7.2/audio/vivian"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
-NARRATOR = 'Serena'
+NARRATOR = 'Vivian'
+GUIDE = '你在安静的午后带一个小朋友念古诗。温和亲切，从容慢读。每句念成一个完整的意思，字音清楚，读到逗号稍停，读到句号多停一会儿。'
 POEM_TAKES = {
-    'goose': (203, '用标准普通话，像和身旁的小朋友一起在河边发现了一只大白鹅，带着笑意念出这首诗。开头三声有呼应，读得清楚。接下来的每一句连贯轻快，句尾自然收住。'),
-    'dawn': (314, '用清亮温柔的普通话，像面对面给三四岁的小朋友念一首诗。语速舒缓，按照意思把词连起来，句与句之间停一口气。声音有轻重和起伏，句末自然收住。'),
-    'pond': (92, '用温暖、平常的普通话给一个孩子念诗，字音清楚，语速舒缓，词与词自然连起来。像在分享眼前的小发现，读出每句话的意思。'),
-    'river': (152, '用清亮自然的普通话给小朋友念这首采莲的小诗。语速舒缓，句子连贯，像眼睛跟着小鱼游动一样，读到不同方向时带一点发现的喜悦，每一句之间从容换气。'),
+    'goose': (314, '用清亮自然的普通话，给小朋友示范读一首诗。读到白鹅时语气里带着一点笑意。按句意连贯朗读，语速稍慢，逗号只作短短的停顿。'),
+    'dawn': (314, GUIDE),
+    'pond': (481, '用温暖、平常的普通话给一个孩子念诗，字音清楚，语速舒缓，词与词自然连起来。像在分享眼前的小发现，读出每句话的意思。'),
+    'river': (314, GUIDE),
 }
 
 
@@ -84,8 +85,13 @@ def generate_poetry(book, model):
     for slug, poem in book.items():
         seed, direction = POEM_TAKES[slug]
         torch.manual_seed(seed)
+        lines = poem['lines']
+        text = '\n'.join(lines)
+        if slug == 'goose':
+            # Read each pair in one breath, retaining the three commas of the opening line.
+            text = ''.join(lines[:2]) + '\n' + ''.join(lines[2:])
         recordings, rate = narrator.generate_custom_voice(
-            text='\n'.join(poem['lines']), language='Chinese', speaker=NARRATOR, instruct=direction,
+            text=text, language='Chinese', speaker=NARRATOR, instruct=direction,
             non_streaming_mode=True, temperature=.8, max_new_tokens=460)
         yield slug, recordings[0], rate
 

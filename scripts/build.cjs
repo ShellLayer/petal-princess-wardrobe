@@ -30,7 +30,7 @@ for(const stage of ['oracle','seal']){
 }
 if(manifest.instrumentAudio?.length!==3)throw new Error('The illustrated instruments need three matching sound samples.');
 for(const [slug,poem] of poems){
-  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.7.2/audio/'+slug+'-'+take+'.mp3');
+  const expected=['all',...poem.lines.map((_,i)=>i+1)].map(take=>'assets/v4.7.2/audio/vivian/'+slug+'-'+take+'.mp3');
   const cues=context.window.PrincessPoemCues[slug];
   if(expected.some((file,i)=>manifest.poemAudio[poem.firstClip+i]!==file)||cues?.length!==poem.lines.length||
       cues[0]!==0||cues.some((time,i)=>!Number.isFinite(time)||(i>0&&time<=cues[i-1])))throw new Error('Poem recordings or verse timings do not match '+slug);
