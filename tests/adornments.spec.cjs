@@ -48,7 +48,7 @@ test('wardrobe, photos and palette share all 174 registered adornments within th
     const D=window.PrincessData,R=window.PrincessRenderer;
     const missing=[],cropped=[],sources=new Set();
     const canvas=document.createElement('canvas');
-    canvas.width=362;canvas.height=724;
+    canvas.width=R.frame.width;canvas.height=R.frame.height;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     const kinds=['headwear','mask','wings','accessory'];
     for(const kind of kinds){
@@ -71,16 +71,16 @@ test('wardrobe, photos and palette share all 174 registered adornments within th
         if(kind==='wings'){
           const parts=['back','front'].map(phase=>D.renderLayer(kind,i,false,phase,photo,null,look)
             .replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''));
-          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724">'+parts.join('')+'</svg>';
+          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+R.frame.viewBox+'" width="'+R.frame.width+'" height="'+R.frame.height+'">'+parts.join('')+'</svg>';
         }
         if(kind==='accessory'){
-          const worn=new DOMParser().parseFromString(R.render(look,photo),'image/svg+xml');
+          const worn=new DOMParser().parseFromString(R.portraitSvg(look,photo),'image/svg+xml');
           const canopy=worn.getElementById('parasol-canopy')?.outerHTML||'';
-          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724">'+worn.querySelector('defs').outerHTML+canopy+worn.getElementById('accessory-layer').outerHTML+'</svg>';
+          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+R.frame.viewBox+'" width="'+R.frame.width+'" height="'+R.frame.height+'">'+worn.querySelector('defs').outerHTML+canopy+worn.getElementById('accessory-layer').outerHTML+'</svg>';
         }
         const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml));
-        ctx.clearRect(0,0,362,724);ctx.drawImage(image,0,0);
-        const left=ctx.getImageData(0,0,1,724).data,right=ctx.getImageData(361,0,1,724).data;
+        ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0);
+        const left=ctx.getImageData(0,0,1,724).data,right=ctx.getImageData(canvas.width-1,0,1,724).data;
         for(let p=3;p<left.length;p+=4){
           if(left[p]>32||right[p]>32){cropped.push([kind,i]);break;}
         }

@@ -34,3 +34,43 @@ test('a saved dyed outfit carries its shoes, headdress, mask, shawl and prop int
   expect(embedded).toBe(true);
   expect(remote).toEqual([]);
 });
+
+test('a full parasol fits a small screen, stays in the close-up and reaches beyond the gown in a saved photo',async({page})=>{
+  await page.setViewportSize({width:320,height:610});
+  await page.addInitScript(()=>{
+    localStorage.setItem('petal-princess-edition','3');
+    localStorage.setItem('petal-princess-look-v1',JSON.stringify({dress:14,hair:36,accessory:14,shoes:42,scene:24}));
+  });
+  await page.goto('/');await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
+  await page.locator('#tab-accessory').click();
+  async function checkFraming(zoom){
+    const measured=await page.evaluate(()=>{
+      const scene=document.getElementById('scene').getBoundingClientRect();
+      const matrix=document.querySelector('#character svg').getScreenCTM();
+      const mount=PrincessWearableFit.propMount(14,14);
+      const points=mount.bounds.map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));
+      const x=points.map(p=>p.x),y=points.map(p=>p.y);
+      return {gap:Math.min(Math.min(...x)-scene.left,scene.right-Math.max(...x),
+        Math.min(...y)-scene.top,scene.bottom-Math.max(...y)),
+        offset:(Math.min(...x)+Math.max(...x)-scene.left-scene.right)/2};
+    });
+    expect(measured.gap).toBeGreaterThan(1);
+    if(zoom)expect(Math.abs(measured.offset)).toBeLessThan(3);
+  }
+  await checkFraming(false);await page.locator('#detail-button').click();await checkFraming(true);
+  await page.locator('#detail-button').click();await page.locator('#photo-button').click();
+  await expect(page.locator('#download-button')).toBeEnabled();
+  await page.locator('#photo-canvas').evaluate(c=>{window.umbrellaSide=c.getContext('2d').getImageData(576,160,132,470).data;});
+  await page.getByRole('button',{name:'继续换装',exact:true}).click();
+  while(await page.locator('#previous-page').isEnabled())await page.locator('#previous-page').click();
+  await page.locator('#item-grid [data-item="0"]').click();await expect(page.locator('#character')).toHaveAttribute('aria-busy','false');
+  await page.locator('#photo-button').click();await expect(page.locator('#download-button')).toBeEnabled();
+  const changed=await page.locator('#photo-canvas').evaluate(c=>{
+    const without=c.getContext('2d').getImageData(576,160,132,470).data,withParasol=window.umbrellaSide;
+    let painted=0;
+    for(let j=0;j<without.length;j+=4)if(Math.abs(without[j]-withParasol[j])+Math.abs(without[j+1]-withParasol[j+1])+Math.abs(without[j+2]-withParasol[j+2])>54)painted++;
+    return painted;
+  });
+  expect(changed).toBeGreaterThan(1500);
+});
+

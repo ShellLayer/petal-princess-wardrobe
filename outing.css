@@ -24,10 +24,10 @@ dialog.outing-dialog { width: min(920px, calc(100% - 32px)); max-width: 100%; ma
 .outing-field { position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; border: 1px solid #cfb998; border-radius: 58px 58px 20px 20px; background: #e3e6d8; isolation: isolate; }
 #outing-background, #outing-props, #outing-targets { position: absolute; inset: 0; width: 100%; height: 100%; }
 #outing-background { max-width: none; object-fit: cover; }
-#outing-princess { position: absolute; left: 29%; bottom: 4%; width: 49%; height: 86%; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); }
+#outing-princess { position: absolute; left: 29%; bottom: 4%; width: calc(49% * var(--portrait-span)); height: 86%; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); }
 .outing-shadow { position: absolute; left: 29%; bottom: 4.8%; width: 22%; height: 3%; border-radius: 50%; background: #61534630; transform: translateX(-50%); }
 .outing-dialog[data-view=menu] :is(#outing-princess,.outing-shadow) { left: 50%; }
-.outing-dialog[data-view=menu] #outing-princess { width: 59%; height: 90%; }
+.outing-dialog[data-view=menu] #outing-princess { width: calc(59% * var(--portrait-span)); height: 90%; }
 #outing-props, #outing-targets { pointer-events: none; }
 .outing-prop, .outing-light, .outing-flower { position: absolute; transform: translate(-50%,-50%); }
 .outing-prop { height: auto; aspect-ratio: 1; object-fit: contain; }

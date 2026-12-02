@@ -19,13 +19,14 @@ async function check(section){
     stats[key]??={min:Infinity,max:-Infinity};
     stats[key].min=Math.min(stats[key].min,value);stats[key].max=Math.max(stats[key].max,value);
   }
-  const cv=document.createElement('canvas');cv.width=362;cv.height=724;
+  const width=section==='views'?R.frame.width:362;
+  const cv=document.createElement('canvas');cv.width=width;cv.height=724;
   const ctx=cv.getContext('2d',{willReadFrequently:true});
   const svg=text=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(text);
   async function imagePixels(layers,height=724){
-    ctx.resetTransform();ctx.clearRect(0,0,362,724);
+    ctx.resetTransform();ctx.clearRect(0,0,width,724);
     for(const [url,x=0,y=0] of layers)if(url)ctx.drawImage(await R.loadImage(url),x,y);
-    return ctx.getImageData(0,0,362,height).data;
+    return ctx.getImageData(0,0,width,height).data;
   }
   const alpha=(data,x,y)=>data[4*(Math.round(y)*362+Math.round(x))+3]||0;
   const inner=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
@@ -188,7 +189,11 @@ async function check(section){
       const garment=await imagePixels([[(await R.prepare({...base,dress})).garment]]);
       for(let i=1;i<D.accessory.length;i++){
         const look={...base,dress,accessory:i},mount=F.propMount(i,dress),g=D.gripFor(i);
-        if(mount.bounds.some(([x,y])=>!Number.isFinite(x+y)||x<.3||x>361.7||y<.3||y>723.7))issue('object framing',dress,i);
+        const artworkHeight=Math.hypot(mount.matrix[2],mount.matrix[3])*mount.box[3];
+        const sizeError=Math.abs(artworkHeight-A[i].height);
+        record('sizeDifferenceFromItemHeight',sizeError);
+        if(sizeError>.01)issue('outfit resized the prop',dress,i,artworkHeight);
+        if(mount.bounds.some(([x,y])=>!Number.isFinite(x+y)||x<.3-R.frame.margin||x>361.7+R.frame.margin||y<.3||y>723.7))issue('object framing',dress,i);
         const hand=mount.beltLoop||F.handPoint(look);
         let skinOrCloth=0;
         for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(alpha(garment,hand[0]+dx,hand[1]+dy)>150)skinOrCloth++;
@@ -211,21 +216,21 @@ async function check(section){
     for(let i=1;i<D.accessory.length;i++)for(const [k,pose] of oldPoses.entries()){
       const dress=(i*17+k*9)%58-1,hair=(i*7+k)%D.hair.length;
       const look={...base,pose,dress,hair,accessory:i,headwear:1+(i+k)%51,wings:1+(i+3*k)%39,mask:(i+k)%3?0:1+(i+k)%33};
-      const src=await R.forPhoto(look),xml=R.render(look,src);
-      if(xml!==R.render({...look,pose:'stand',_poseFrom:'turn',_poseT:.45},src))issue('legacy pose changed the artwork',i,dress,pose);
+      const src=await R.forPhoto(look),xml=R.portraitSvg(look,src);
+      if(xml!==R.portraitSvg({...look,pose:'stand',_poseFrom:'turn',_poseT:.45},src))issue('legacy pose changed the artwork',i,dress,pose);
       const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
       const item=doc.getElementById('accessory-layer');
       if(!item?.childElementCount){issue('missing worn object',i,dress,pose);continue;}
       item.remove();doc.getElementById('parasol-canopy')?.remove();
       const full=await imagePixels([[svg(xml)]]),without=await imagePixels([[svg(new XMLSerializer().serializeToString(doc))]]);
       let visible=0,border=0,eye=0;
-      for(let y=0;y<724;y++)for(let x=0;x<362;x++){
-        const j=4*(y*362+x);
-        if((x===0||x===361||y===0||y===723)&&full[j+3]>90)border++;
+      for(let y=0;y<724;y++)for(let x=0;x<width;x++){
+        const j=4*(y*width+x);
+        if((x===0||x===width-1||y===0||y===723)&&full[j+3]>90)border++;
         if(Math.abs(full[j+3]-without[j+3])>40||full[j+3]>100&&Math.abs(full[j]-without[j])+Math.abs(full[j+1]-without[j+1])+Math.abs(full[j+2]-without[j+2])>48)visible++;
       }
-      for(const cx of [151,208])for(let y=153;y<=159;y++)for(let x=cx-4;x<=cx+4;x++){
-        const j=4*(y*362+x);
+      for(const cx of [151+R.frame.margin,208+R.frame.margin])for(let y=153;y<=159;y++)for(let x=cx-4;x<=cx+4;x++){
+        const j=4*(y*width+x);
         if(Math.abs(full[j]-without[j])+Math.abs(full[j+1]-without[j+1])+Math.abs(full[j+2]-without[j+2])>50)eye++;
       }
       record('visibleObjectPixels',visible);record('itemChangedPupilPixels',eye);record('figureBorderPixels',border);

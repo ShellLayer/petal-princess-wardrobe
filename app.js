@@ -2,6 +2,7 @@
   'use strict';
   const D=window.PrincessData, R=window.PrincessRenderer, P=window.PrincessPoses;
   const $=(id)=>document.getElementById(id);
+  document.documentElement.style.setProperty('--portrait-span',R.frame.ratio);
   const KEYS={look:'petal-princess-look-v1',settings:'petal-princess-settings-v1',album:'petal-princess-album-v1',edition:'petal-princess-edition'};
   function clone(look){
     const parts=Object.fromEntries(D.categories.map(({id})=>[id,look[id]??D.defaultLook[id]]));
@@ -84,14 +85,27 @@
     const shoes = selected.shoes === -1 ? '，赤着脚' : '和' + clothingName('shoes', selected.shoes);
     return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${using?'，'+using+'（'+D.accessory[selected.accessory].name+'）':''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}`;
   }
+  function frameCharacter(){
+    const character=$('character'),scene=$('scene');
+    const unit=character.offsetHeight/724;
+    if(!unit)return;
+    // Reserve the same elbow room for every outfit on narrow screens.
+    const reach=(181+R.frame.margin)*unit;
+    const center=Math.min(scene.clientWidth*.5,scene.clientWidth-reach-3);
+    character.style.setProperty('--figure-center',center+'px');
+    if(!detailView||category!=='accessory')return;
+    const box=P.detailBounds(look);
+    const zoom=Math.min(2.8,.86*scene.clientWidth/(unit*Math.max(44,box.width)),
+      .72*scene.clientHeight/(unit*Math.max(48,box.height)));
+    character.style.setProperty('--held-x',-100*box.x/362+'%');
+    character.style.setProperty('--held-y',-100*box.y/724+'%');
+    character.style.setProperty('--held-zoom',zoom);
+  }
+  new ResizeObserver(frameCharacter).observe($('scene'));
   function renderView(){
     const focus={shoes:'shoes',hair:'face',headwear:'face',mask:'face',makeup:'face',accessory:'hand',wings:'shoulders'};
     $('scene').dataset.detail=detailView?(focus[category]||'outfit'):'full';
-    if(detailView&&category==='accessory'){
-      const palm=P.detailPoint(look);
-      $('character').style.setProperty('--held-x',Math.min(96,100*palm.x/362)+'%');
-      $('character').style.setProperty('--held-y',100*palm.y/724+'%');
-    }
+    frameCharacter();
     $('detail-button').setAttribute('aria-pressed',String(detailView));$('detail-button').innerHTML=`${D.icon(detailView?'collapse':'zoom')}<span>${detailView?'看全身':'放大看看'}</span>`;
   }
   function renderLook(){
@@ -103,7 +117,7 @@
       try{
         const sources=await R.prepare(selected);if(sequence!==renderSequence)return;
         const background=await R.loadScene(sources.scene);if(sequence!==renderSequence)return;
-        $('character').innerHTML=`<span class="ground-shadow"></span>${R.render(selected,sources)}`;
+        $('character').innerHTML=`<span class="ground-shadow"></span>${R.portraitSvg(selected,sources)}`;
         $('character').setAttribute('aria-label',description(selected));
         background.className='scene-artwork';background.style.objectPosition=`50% ${D.scene[selected.scene].focusY*100}%`;
         $('scene-background').replaceChildren(background);
@@ -188,7 +202,7 @@
   }
   async function drawPortrait(canvas,selected,souvenir=null){
     const sources=await R.forPhoto(selected);
-    const [background,doll]=await Promise.all([R.loadScene(sources.scene),R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(selected,sources)))]);
+    const [background,doll]=await Promise.all([R.loadScene(sources.scene),R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.portraitSvg(selected,sources)))]);
     const c=canvas.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.save();c.scale(canvas.width/720,canvas.width/720);
     try{
       c.fillStyle='#fffaf1';c.fillRect(0,0,720,1040);
@@ -199,10 +213,10 @@
       }else if(souvenir){
         const x=720*.29, bottom=930*.96, width=Math.min(720*.49,930*.86/2);
         c.fillStyle='rgba(97,83,70,.19)';c.beginPath();c.ellipse(x,bottom-10,width*.23,12,0,0,Math.PI*2);c.fill();
-        c.drawImage(doll,x-width/2,bottom-width*2,width,width*2);
+        R.drawFigure(c,doll,x-width/2,bottom-width*2,width,width*2);
         await window.PrincessOuting.drawKeepsake(c,souvenir,720,930);
       }else{
-        c.fillStyle='rgba(110,83,54,.15)';c.beginPath();c.ellipse(360,852,86,13,0,0,Math.PI*2);c.fill();c.drawImage(doll,145,42,430,860);
+        c.fillStyle='rgba(110,83,54,.15)';c.beginPath();c.ellipse(360,852,86,13,0,0,Math.PI*2);c.fill();R.drawFigure(c,doll,145,42,430,860);
       }
       c.fillStyle='#a56f71';c.textAlign='center';c.font='28px "Microsoft YaHei",sans-serif';c.fillText('花间小公主',360,979);
       c.font='16px "Microsoft YaHei",sans-serif';c.fillStyle='#9d866c';c.fillText(souvenir?D.scene[selected.scene].name+' · '+window.PrincessOuting.title(souvenir):'穿上喜欢的衣裳，走进自己的故事',360,1012);

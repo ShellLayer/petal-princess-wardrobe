@@ -29,7 +29,8 @@
     const width=Math.min(w*(dance?.68:.55),h*(dance?.44:.415));
     const foot=h*.960-(dance&&round.pose==='step'?h*.012:0);
     const shift=round.pose==='left'?-.105:round.pose==='right'?.105:0;
-    const cx=w*(dance?.50+shift:.68);
+    const requestedCenter=w*(dance?.50+shift:.68);
+    const cx=Math.min(requestedCenter,w*.985-width*R.frame.ratio/2);
     const angle=dance&&round.pose==='bow'?3:0;
     return {width,height:2*width,x:cx-width/2,y:foot-2*width,cx,foot,angle};
   }
@@ -85,7 +86,7 @@
         ctx.drawImage(kite,...fitImage(kite,box.cx-box.side/2,box.cy-box.side/2,box.side,box.side));
       }
       ctx.translate(actor.cx,actor.foot);ctx.rotate(actor.angle*Math.PI/180);
-      ctx.drawImage(doll,-actor.width/2,-actor.height,actor.width,actor.height);
+      R.drawFigure(ctx,doll,-actor.width/2,-actor.height,actor.width,actor.height);
     }finally{ctx.restore();}
   }
   const reduced=()=>document.body.classList.contains('quiet')||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,7 +182,8 @@
       visualKey=key;stageSvg.setAttribute('viewBox','0 0 '+w+' '+h);
       const actor=stage(r,w,h),s=shadowGeometry(actor);
       field.style.setProperty('--festival-angle',actor.angle+'deg');
-      for(const name of ['x','y','width','height'])field.style.setProperty('--festival-'+name,actor[name]+'px');
+      const box=R.portraitBox(actor.x,actor.y,actor.width,actor.height);
+      for(const name of ['x','y','width','height'])field.style.setProperty('--festival-'+name,box[name]+'px');
       for(const [name,val] of Object.entries({cx:s.x,cy:s.y,rx:s.rx,ry:s.ry}))shade.setAttribute(name,val);
       if(r.kind==='sleeveDance'){
         curtainBands(w,h).forEach((b,i)=>{

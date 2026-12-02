@@ -80,31 +80,11 @@
     return [fit(whole,w,[181,crown+28],[.5,.82],(ry-ly)*.035,false,'all',0,w*aspect*.80)];
   }
 
-  // Painted height in doll pixels and point of grasp or fastening (u,v).
-  const props=[null,
-    [98,.56,.86],[94,.51,.86],[81,.54,.85],
-    [121,.50,.96],[94,.50,.88],[111,.51,.84],
-    [107,.50,.85],[112,.51,.84],[61,.51,1.13],
-    [63,.50,1.12],[68,.46,.051],[75,.49,.045],
-    [68,.50,.047],[182,.51,.91],[105,.49,.88],
-    [74,.56,.83],[74,.49,.68],[101,.50,.85],
-    [85,.46,.84],[95,.50,.87],[53,.51,.049],
-    [63,.50,-.095],[68,.50,.86],[80,.52,.57],
-    [94,.86,.061],[48,.50,.048],[96,.52,1.16],
-    [49,.50,-.095],[43,.50,.054],[102,.50,.85],
-    [63,.51,1.12],[67,.56,.055],[48,.45,.048],
-    [181,.69,.89],[94,.48,.92],[40,.52,.052],
-    [64,.50,-.095],[86,.50,.87],[104,.19,.54],
-    [89,.50,.87],[54,.50,.04],[103,.50,.84],
-    [74,.51,.85],[38,.51,.054],[51,.51,.043],
-    [58,.49,.048],[63,.49,.64],[109,.50,.84],
-    [46,.54,.046],[52,.50,.04],[58,.49,.049]
-  ];
   const suspended=new Set([11,12,13,21,32,33,41,45,46,49,50,51]);
   const fanIds=new Set([6,7,8,9,10,30,31,42,48]);
 
   function grip(index){
-    const p=props[index];if(!p)return null;
+    if(!window.PrincessPropActions[index])return null;
     if(window.PrincessPropActions[index].belt)return {type:'belt'};
     if(suspended.has(index)||window.PrincessPropActions[index].loop)return {type:'suspended',x:318,y:415};
     if(fanIds.has(index))return {type:'fan',x:316,y:406};
@@ -128,24 +108,18 @@
     return [(g?.x??315)+dx,(g?.y??405)+dy];
   }
   function propMount(index,dress){
-    if(!props[index])return null;
     const action=window.PrincessPropActions[index],row=layout.accessory[index];
-    const [height,u,v]=props[index];
+    if(!action||!row)return null;
     let anchor=handPoint({accessory:index,dress}),beltLoop;
     if(action.belt){
       const [x,y]=beltPoint(index,dress);
       beltLoop=[x,y-7];anchor=beltLoop.map((value,i)=>value+action.cord[i]);
     }
-    const fit=scale=>{
-      const item=mount(row,whole,scale*height*row[3]/row[4],scale*height,anchor,[u,v],action.tilt);
-      if(canopyEdges[index])item.bounds=canopyEdges[index].map(uv=>onTexture(item,uv));
-      if(beltLoop)item.beltLoop=beltLoop;
-      return item;
-    };
-    const mounted=fit(1);
-    const right=Math.max(...mounted.bounds.map(p=>p[0]))-anchor[0];
-    const room=359-anchor[0];
-    return right>room?fit(room/right):mounted;
+    const height=action.height;
+    const item=mount(row,whole,height*row[3]/row[4],height,anchor,action.pivot,action.tilt);
+    if(canopyEdges[index])item.bounds=canopyEdges[index].map(uv=>onTexture(item,uv));
+    if(beltLoop)item.beltLoop=beltLoop;
+    return item;
   }
   window.PrincessWearableFit=Object.freeze({headMounts,propMount,onTexture,beltPoint,grip,handPoint});
 })();

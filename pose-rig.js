@@ -7,10 +7,12 @@
   function hand(look,id,side='right'){
     const [x,y]=F.handPoint(look,side);return {x,y};
   }
-  function detailPoint(look){
+  function detailBounds(look){
     const mount=F.propMount(look.accessory,look.dress);
-    if(!mount)return hand(look);
-    const [x,y]=F.onTexture(mount,[.5,.5]);return {x,y};
+    const anchor=mount?.beltLoop||F.handPoint(look);
+    const points=[anchor,...(mount?.bounds||[])],xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
   }
   function paintMesh(ctx,src,box,map,spacing){
     const outWidth=ctx.canvas.width;
@@ -46,5 +48,5 @@
     }
     ctx.putImageData(frame,0,0);
   }
-  window.PrincessPoses=Object.freeze({matrix,pad,hand,detailPoint,paintMesh});
+  window.PrincessPoses=Object.freeze({matrix,pad,hand,detailBounds,paintMesh});
 })();

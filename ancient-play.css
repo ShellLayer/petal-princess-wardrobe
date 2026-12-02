@@ -4,6 +4,7 @@
 .scene-background { background-image: none; background-size: cover; background-position: center; }
 .scene-artwork { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rig-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; stroke: none; fill: none; }
+.character > .rig-art { left:50%; right:auto; width:calc(100% * var(--portrait-span)); transform:translateX(-50%); }
 .ground-shadow { bottom: 4.8%; }
 .wardrobe { position: relative; }
 .wardrobe-heading { padding-right: 0; }

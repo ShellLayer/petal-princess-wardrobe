@@ -9,6 +9,18 @@
   const scenesLoaded = new Map();
   const poseImages = new Map();
   const P = window.PrincessPoses;
+  // Keep the original body at 362 × 724. The transparent paper on each side
+  // lets the basket and parasol extend past the edge of the garment illustration.
+  const margin=104,frameWidth=362+2*margin;
+  const frame=Object.freeze({margin,width:frameWidth,height:724,ratio:frameWidth/362,viewBox:[-margin,0,frameWidth,724].join(' ')});
+  function portraitBox(x,y,width,height){
+    const side=width*margin/362;
+    return {x:x-side,y,width:width+2*side,height};
+  }
+  function drawFigure(ctx,image,x,y,width,height){
+    const box=portraitBox(x,y,width,height);
+    ctx.drawImage(image,box.x,box.y,box.width,box.height);
+  }
   const keep=(cache,key,value,limit)=>{cache.set(key,value);while(cache.size>limit)cache.delete(cache.keys().next().value);return value;};
   const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const inner = (source) => source.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
@@ -127,7 +139,7 @@
     const rgb=color.match(/[0-9a-f]{2}/gi).map((n)=>parseInt(n,16)/255),hair=kind==='hair';
     return `<filter id="color-${kind}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${rgb.map((c,i)=>{const low=hair?c*.3:c*.3+.02,high=hair?Math.min(1,c+.37):c*.72+.28;return `<feFunc${['R','G','B'][i]} type="linear" slope="${high-low}" intercept="${low}"/>`;}).join('')}</feComponentTransfer></filter>`;
   }
-  function render(look, sources = selectedSources(look)) {
+  function render(look, sources = selectedSources(look), padded=false) {
     const colors=look.colors||D.defaultColors;
     const mount=window.PrincessWearableFit.propMount(look.accessory,look.dress);
     const action=window.PrincessPropActions[look.accessory];
@@ -175,12 +187,12 @@
     const shoes=bare?imageTag(sources.feet,0,0,362,724,'mask="url(#bare-join)"'):layer('shoes',look.shoes);
     const layers=`
       <g id="wings-layer">${layer('wings',look.wings,'back')}</g>
+      ${action?.canopy?`<g id="parasol-canopy">${mounted(layer('accessory',look.accessory,'canopy'))}</g>`:''}
       <g id="neck-layer">${neck}${ankles.join('')}</g>
       <g id="shoes-layer" data-baseline="${D.rig.soleY}">${shoes}</g>
       <g id="shoe-skin-layer">${bare?'':inner(D.renderLayer('shoes',look.shoes,false,'skin',sources))}</g>
       <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${imageTag(sources.garment,0,0,362,724,clipHem?'clip-path="url(#cloth-hem)"':'')}</g>
       <g id="shawl-front-layer">${layer('wings',look.wings,'front')}</g>
-      ${action?.canopy?`<g id="parasol-canopy">${mounted(layer('accessory',look.accessory,'canopy'))}</g>`:''}
       ${action?.belt?prop:''}
       <g id="headwear-back-layer">${layer('headwear',look.headwear,'back')}</g>
       <g id="hair-sprite" data-hair="${look.hair}" data-color="${colors.hair||0}"><g id="avatar-layer">${imageTag(sources.avatar, 0, 0, 362, 724)}</g></g>
@@ -189,8 +201,9 @@
       <g id="headwear-layer">${layer('headwear', look.headwear,'front')}</g>
       ${action?.belt?'':prop}
       <g id="holding-hand-layer" data-original-hand="true">${sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):''}</g>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art" data-pose="stand"><defs>${skinShade}${softAnkle}${hemDef}${beltMask}${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>${layers}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${padded?frame.viewBox:'0 0 362 724'}" ${padded?'width="'+frame.width+'" height="'+frame.height+'"':''} fill="none" stroke="none" aria-hidden="true" class="rig-art" data-pose="stand"><defs>${skinShade}${softAnkle}${hemDef}${beltMask}${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>${layers}</svg>`;
   }
+  function portraitSvg(look,sources){return render(look,sources,true);}
   async function prepare(look) {
     const sources=selectedSources(look);await Promise.all(Object.entries(sources).map(([key,source])=>key==='scene'?loadScene(source):loadImage(source)));
     const hat=D.hatFor?.(look.headwear)?{hat:look.headwear,hair:look.hair}:{};
@@ -211,13 +224,13 @@
     const key=JSON.stringify({...selected,scene:0});
     if(poseImages.has(key))return poseImages.get(key);
     const pending=forPhoto(selected).then(async sources=>{
-      const svg=render(selected,sources);
+      const svg=portraitSvg(selected,sources);
       const img=await loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
-      const canvas=document.createElement('canvas');canvas.width=362;canvas.height=724;
-      canvas.getContext('2d').drawImage(img,0,0,362,724);
+      const canvas=document.createElement('canvas');canvas.width=frame.width;canvas.height=frame.height;
+      canvas.getContext('2d').drawImage(img,0,0);
       return canvas.toDataURL('image/webp',.94);
     }).catch(error=>{poseImages.delete(key);throw error;});
     return keep(poseImages,key,pending,8);
   }
-  window.PrincessRenderer = Object.freeze({render,prepare,forPhoto,poseImage,poseHand:P.hand,loadImage,loadScene,files:assetFiles,sources:selectedSources});
+  window.PrincessRenderer = Object.freeze({render,portraitSvg,portraitBox,drawFigure,frame,prepare,forPhoto,poseImage,poseHand:P.hand,loadImage,loadScene,files:assetFiles,sources:selectedSources});
 })();

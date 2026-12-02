@@ -213,7 +213,7 @@
       try {
         const key=(performance?'stage:':'garden:')+JSON.stringify({...look,scene:0});
         const doll=key===avatarKey ? Promise.resolve(avatarUrl) : performance ? R.poseImage(look) : R.forPhoto(look).then(async sources=>{
-          const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(look,sources));
+          const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.portraitSvg(look,sources));
           await R.loadImage(url); return url;
         });
         const [url,background]=await Promise.all([doll,R.loadScene(R.files.scenes[look.scene])]);
@@ -222,7 +222,7 @@
         const bg=byId('outing-background'); bg.style.objectPosition='50% '+(D.scene[look.scene].focusY*100)+'%';
         bg.src=background.src;bg.dataset.scene=String(look.scene);
         const avatar=byId('outing-princess');
-if(avatar.getAttribute('src')!==url)avatar.src=url;
+        if(avatar.getAttribute('src')!==url)avatar.src=url;
         avatar.alt=describe(look);
         waiting.hidden=true; field.dataset.ready='true';
         if(performance)festival.afterPose(performance);

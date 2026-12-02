@@ -158,3 +158,40 @@ test('high crowns fit the portrait and a waist pendant remains visible over a st
   expect(Math.min(...result.crownTops)).toBeGreaterThan(1);
   expect(result.above).toBe(true);expect(result.mask).toBe('url(#belt-depth)');expect(result.changed).toBeGreaterThan(150);
 });
+
+test('prop sizes stay constant across costumes and preserve the visual scale of the actual objects',async({page})=>{
+  const result=await page.evaluate(async()=>{
+    const D=PrincessData,F=PrincessWearableFit,R=PrincessRenderer;
+    const differences=[],widths={};
+    const c=document.createElement('canvas');c.width=R.frame.width;c.height=R.frame.height;
+    const g=c.getContext('2d',{willReadFrequently:true});
+    for(let i=1;i<D.accessory.length;i++){
+      const look={...D.defaultLook,dress:-1,accessory:i},base=F.propMount(i,-1).matrix;
+      for(let dress=0;dress<D.dress.length;dress++){
+        const matrix=F.propMount(i,dress).matrix;
+        if(base.slice(0,4).some((v,j)=>Math.abs(v-matrix[j])>1e-8))differences.push([i,dress]);
+      }
+      const doc=new DOMParser().parseFromString(R.portraitSvg(look,await R.forPhoto(look)),'image/svg+xml');
+      for(const node of [...doc.documentElement.children]){
+        if(node.localName!=='defs'&&!['accessory-layer','parasol-canopy'].includes(node.id))node.remove();
+      }
+      const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(doc)));
+      g.clearRect(0,0,c.width,c.height);g.drawImage(image,0,0);
+      const pixels=g.getImageData(0,0,c.width,c.height).data;
+      let left=c.width,right=-1;
+      for(let j=3;j<pixels.length;j+=4)if(pixels[j]>72){
+        const x=(j>>2)%c.width;left=Math.min(left,x);right=Math.max(right,x);
+      }
+      widths[i]=right-left+1;
+    }
+    return {differences,widths};
+  });
+  expect(result.differences).toEqual([]);
+  const w=result.widths;
+  // Compare visible paint in the worn artwork, including tassels and folded fan guards.
+  expect(Math.min(w[14],w[34])).toBeGreaterThan(1.8*Math.max(w[6],w[9],w[31]));
+  expect(Math.min(w[27],w[35])).toBeGreaterThan(Math.max(w[6],w[9]));
+  expect(Math.min(w[21],w[41],w[45],w[50])).toBeGreaterThan(1.5*w[49]);
+  expect(Math.min(w[11],w[12])).toBeGreaterThan(1.4*w[49]);
+  expect(Math.max(w[26],w[29],w[36],w[44])).toBeLessThan(.55*w[49]);
+});

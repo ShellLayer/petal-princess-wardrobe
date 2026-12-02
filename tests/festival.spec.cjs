@@ -61,7 +61,7 @@ test('a child launches all three kites, flies higher and reels in with the line 
   const offsets=await field.evaluate(f=>{
     const p=window.PrincessRenderer.poseHand(JSON.parse(localStorage.getItem('petal-princess-look-v1')),'kite','left');
     const a=f.querySelector('#outing-princess'),style=getComputedStyle(a);
-    const x=parseFloat(style.left)+a.offsetWidth*p.x/362,y=parseFloat(style.top)+a.offsetHeight*p.y/724;
+    const x=parseFloat(style.left)+a.offsetWidth*(p.x+PrincessRenderer.frame.margin)/PrincessRenderer.frame.width,y=parseFloat(style.top)+a.offsetHeight*p.y/724;
     const start=f.querySelector('.festival-line').getAttribute('d').match(/M([\d.]+) ([\d.]+)/);
     return [Number(start[1])-x,Number(start[2])-y];
   });
