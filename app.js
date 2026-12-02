@@ -472,8 +472,15 @@
         event.data?.type === 'tutu:open-wardrobe' && /^https?:\/\//.test(event.origin)) {
       neighborhoodParent = event.origin;
       $('neighborhood-label').textContent='穿好了，出门';
-      if(fittingForTutu)$('neighborhood-stay').hidden=false;
+      if(fittingForTutu){
+        $('neighborhood-stay').hidden=event.data.controls==='parent';
+        window.parent.postMessage({type:'tutu:visit-ready'},neighborhoodParent);
+      }
     }
+  });
+  window.addEventListener('message',event=>{
+    if(fittingForTutu && neighborhoodParent && event.origin===neighborhoodParent && event.source===window.parent &&
+        event.data?.type==='tutu:wear-here' && !$('neighborhood-stay').disabled)$('neighborhood-stay').click();
   });
   async function streetIsReachable(street){
     if(!navigator.onLine)return false;
