@@ -13,7 +13,7 @@
     67,76,63,68,229,95,245,70,237,72,237,140,228,75,119,149,70,113,223,73,136,179];
   const widths={14:204,15:210,16:195,17:207,23:189,29:201,32:172,33:211,38:199,
     18:159,19:155,20:158,21:153,25:159,27:155,31:163,34:155,35:151,37:157};
-  function geometry(index,dress,rig){
+  function geometry(index,dress){
     const cape=capes.has(index),collar=collars.has(index),stole=index===39;
     const scarf=!cape&&!collar&&!stole;
     const [neck,...tails]=M.silks[index];
@@ -63,25 +63,6 @@
       const y=neckY+height*v+offset*fall*(stole?.28:collar?.68:.96);
       return [x,y];
     }
-    function posed(u,v){
-      const [x,y]=neutral(u,v);
-      if(!rig)return [x,y];
-      if(collar||stole)return rig.cloth(x,y);
-      if(cape){
-        const body=rig.body(x,y),arm=rig.cloth(x,y);
-        const move=ease(29,77,Math.abs(x-181))*(1-ease(324,405,y));
-        return [mix(body[0],arm[0],move),mix(body[1],arm[1],move)];
-      }
-      const sleeve=rig.cloth(x,y);
-      if(v<.55)return sleeve;
-      // Cloth below the bend hangs from the moving forearm, even when it rises.
-      const left=u<.5;
-      const wrap=.70+(left?.02:-.02),centre=tailCenter(left,wrap);
-      const [ax,ay]=neutral(centre,wrap);
-      const moving=rig.cloth(ax,ay);
-      const t=ease(.53,.79,v)*ease(.025,.18,Math.abs(u-.5));
-      return [mix(sleeve[0],moving[0]+x-ax,t),mix(sleeve[1],moving[1]+y-ay,t)];
-    }
     function inFront(u,v,x,y){
       const r=Math.abs(x-181);
       // Rear lip passes underneath the neck. The two forward tips remain on the collarbones.
@@ -105,7 +86,7 @@
       // the cuff. Its free end is still visible beside the silhouette.
       return fold<.78;
     }
-    return {neutral,posed,inFront};
+    return {neutral,inFront};
   }
   const cache=new Map();
   const S=312,X=24,Y=3,W=362,H=724;
@@ -121,8 +102,7 @@
     const colour=window.PrincessData.colorPalettes.wings[look.colors?.wings||0]?.color;
     const rgb=weight&&colour.match(/[0-9a-f]{2}/gi).map(c=>parseInt(c,16)/255);
     const P=window.PrincessPoses;
-    const rig=P.articulated(look)?P.skeleton(look):null;
-    const g=geometry(look.wings,look.dress,rig);
+    const g=geometry(look.wings,look.dress);
     for(let y=Y;y<Y+S;y++)for(let x=X;x<X+S;x++){
       const p=4*(y*W+x);
       if(!front[p+3])continue;
@@ -139,7 +119,7 @@
         front[p+3]=0;
       }
     }
-    const map=(x,y)=>g.posed((x-X)/S,(y-Y)/S);
+    const map=(x,y)=>g.neutral((x-X)/S,(y-Y)/S);
     function render(pixels){
       const canvas=document.createElement('canvas');canvas.width=W+2*P.pad;canvas.height=H;
       P.paintMesh(canvas.getContext('2d'),pixels,[X,Y,X+S,Y+S],map,8);
@@ -148,8 +128,7 @@
     return {wornSilkBack:render(rear),wornSilkFront:render(front)};
   }
   function prepare(look,source,dye,load){
-    const key=[look.wings,look.dress,look.colors?.wings||0,look.pose,look._poseFrom,look._poseT,
-      look.accessory].join('/');
+    const key=[look.wings,look.dress,look.colors?.wings||0].join('/');
     if(cache.has(key))return cache.get(key);
     const work=make(look,source,dye,load).catch(error=>{cache.delete(key);throw error;});
     cache.set(key,work);if(cache.size>7)cache.delete(cache.keys().next().value);

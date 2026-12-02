@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/dance-left": {
+      "text": "向左走一步",
+      "input": "向左走一步。",
+      "sha256": "2880a2b1251f643448f86d007e3e8cf50d716f8b1cfc4115822db6d9bd1112a5"
+    },
+    "guide/dance-right": {
+      "text": "向右走一步",
+      "input": "向右走一步。",
+      "sha256": "cfaa23df6c75b27abdd64847daf70798c05ac91668a5aac058f2390ec63aebb0"
+    }
+  }
+}

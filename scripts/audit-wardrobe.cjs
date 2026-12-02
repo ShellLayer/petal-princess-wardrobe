@@ -5,12 +5,11 @@ const fs=require('node:fs');
 const config=require('../playwright.config.cjs');
 
 async function check(section){
-  const D=window.PrincessData,P=window.PrincessPoses,F=window.PrincessWearableFit,R=window.PrincessRenderer;
+  const D=window.PrincessData,F=window.PrincessWearableFit,R=window.PrincessRenderer;
   const A=window.PrincessPropActions,base={...D.defaultLook,headwear:0,mask:0,makeup:0,wings:0,accessory:0,colors:D.defaultColors};
   const counts={},failures=[],stats={};
   const failuresByKind={};
-  const point=(m,x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];
-  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const oldPoses=['stand','bow','sleeves','step','kite','turn'];
   const tally=group=>counts[group]=(counts[group]||0)+1;
   function issue(name,...where){
     failuresByKind[name]=(failuresByKind[name]||0)+1;
@@ -79,8 +78,7 @@ async function check(section){
     }
   }
   if(section==='clothing'){
-    // The foot matrices depend on the pose alone. Rasterize each actual shoe
-    // once per pose and combine its pixels with every separately rendered hem.
+    // Every shoe is worn with each hem on the original artwork.
     const faces=[];
     for(let h=0;h<D.hair.length;h++){
       const src=await R.prepare({...base,hair:h});
@@ -100,135 +98,125 @@ async function check(section){
       wingSamples[i]=[];
       for(let y=180;y<580;y+=5)for(let x=0;x<362;x+=5)if(alpha(px,x,y)>95)wingSamples[i].push([x,y]);
     }
-    for(const {id:pose} of P.moves){
+    {
       const shoes=[];
       for(let id=-1;id<D.shoes.length;id++){
-        const look={...base,pose,shoes:id},src=await R.forPhoto(look);
+        const look={...base,shoes:id},src=await R.forPhoto(look);
         const doc=new DOMParser().parseFromString(R.render(look,src),'image/svg+xml');
         const shoe=doc.getElementById('shoes-layer').outerHTML,skin=doc.getElementById('neck-layer').outerHTML;
         const defs=['bare-shin','ankle-blend','bare-join'].map(id=>doc.getElementById(id)?.outerHTML||'').join('');
         shoes.push({shoe:await imagePixels([[svg(view('<defs>'+defs+'</defs>'+shoe))]]),leg:await imagePixels([[svg(view('<defs>'+defs+'</defs>'+skin+shoe))]])});
       }
       for(let dress=-1;dress<D.dress.length;dress++){
-        const look={...base,pose,dress},src=await R.prepare(look),r=P.skeleton(look);
-        let cloth;
-        if(src.posedBody)cloth=await imagePixels([[src.posedBody,-P.pad],[src.posedSleeves,-P.pad]]);
-        else{
-          const doc=new DOMParser().parseFromString(R.render(look,await R.forPhoto(look)),'image/svg+xml');
-          const hem=doc.getElementById('cloth-hem')?.outerHTML||'';
-          cloth=await imagePixels([[svg(view('<defs>'+hem+'</defs>'+doc.getElementById('princess-sprite').outerHTML))]]);
+        const look={...base,dress},src=await R.forPhoto(look);
+        const doc=new DOMParser().parseFromString(R.render(look,src),'image/svg+xml');
+        const hem=doc.getElementById('cloth-hem')?.outerHTML||'';
+        const cloth=await imagePixels([[svg(view('<defs>'+hem+'</defs>'+doc.getElementById('princess-sprite').outerHTML))]]);
+        const original=await imagePixels([[src.garment]]);
+        let changed=0;
+        for(let y=230;y<560;y++)for(let x=0;x<362;x++){
+          const off=4*(y*362+x);
+          if(original[off+3]!==cloth[off+3]||(original[off+3]&&[0,1,2].some(c=>original[off+c]!==cloth[off+c])))changed++;
         }
+        record('changedOriginalArmAndTorsoPixels',changed);
+        if(changed)issue('original arms or torso changed',dress,changed);
         let collar=0;
-        for(let y=215;y<=255;y++)for(let x=159;x<=201;x+=2)if(alpha(cloth,...point(r.trunk,x,y))>155)collar++;
-        record('collarOnNeckPixels',collar);if(collar<12)issue('neckline detached',dress,pose,collar);
-        tally('garmentPose');
+        for(let y=215;y<=255;y++)for(let x=159;x<=201;x+=2)if(alpha(cloth,x,y)>155)collar++;
+        record('collarOnNeckPixels',collar);if(collar<12)issue('neckline detached',dress,collar);
+        tally('originalGarment');
         for(const [hair,face] of faces.entries()){
-          const inverse=new DOMMatrix(r.head).inverse();let holes=0;
+          let holes=0;
           for(let y=196;y<250;y++){
-            const [wx,wy]=point(r.trunk,181,y);
-            const local=new DOMPoint(wx,wy).matrixTransform(inverse);
-            if(Math.max(alpha(face,local.x,local.y),alpha(shoes[0].leg,wx,wy),alpha(cloth,wx,wy))<100)holes++;
+            if(Math.max(alpha(face,181,y),alpha(shoes[0].leg,181,y),alpha(cloth,181,y))<100)holes++;
           }
-          if(holes)issue('chin/neck/collar gap',hair,dress,pose,holes);
-          tally('hairOutfitPose');
+          if(holes)issue('chin/neck/collar gap',hair,dress,holes);
+          tally('hairOutfit');
         }
         for(const [index,{shoe,leg}] of shoes.entries()){
           for(let side=0;side<2;side++){
-            const m=r.feet[side],cx=side?201:161;
+            const cx=side?201:161;
             let gap=0,maxGap=0,toe=0;
             for(let y=580;y<=662;y++){
               let covered=false;
               for(let dx=-4;dx<=4&&!covered;dx+=2){
-                const p=point(m,cx+dx,y);
+                const p=[cx+dx,y];
                 covered=Math.max(alpha(cloth,...p),alpha(leg,...p))>85;
               }
               gap=covered?0:gap+1;maxGap=Math.max(gap,maxGap);
             }
             for(let y=655;y<685;y+=2)for(let x=cx-18;x<=cx+18;x+=2){
-              const p=point(m,x,y);
+              const p=[x,y];
               if(alpha(shoe,...p)>100&&alpha(cloth,...p)<80)toe++;
             }
             record('ankleGapRows',maxGap);record('visibleToeSamples',toe);
-            if(maxGap>1||toe<8)issue('ankle/toe',dress,pose,index-1,side,maxGap,toe);
+            if(maxGap>1||toe<8)issue('ankle/toe',dress,index-1,side,maxGap,toe);
           }
-          tally('footwearOutfitPose');
+          tally('footwearOutfit');
         }
         for(let i=1;i<D.wings.length;i++){
           let left=0,right=0,front=0,back=0;
           if(i<=5){
             let visible=0;
             for(const [x,y] of wingSamples[i]){
-              const p=point(r.trunk,x,y),a=alpha(cloth,...p);
+              const a=alpha(cloth,x,y);
               if(a<64)visible++;else if(a>140){if(x<181)left++;else right++;}
             }
-            if(!left||!right||visible<3)issue('wings detached/hidden',dress,pose,i,left,right,visible);
-            tally('wingOutfitPose');continue;
+            if(!left||!right||visible<3)issue('wings detached/hidden',dress,i,left,right,visible);
+            tally('wingOutfit');continue;
           }
-          const g=window.PrincessShoulderwear.geometry(i,dress,pose==='stand'?null:r);
+          const g=window.PrincessShoulderwear.geometry(i,dress);
           for(const [u,v] of silks[i]){
-            const n=g.neutral(u,v),p=g.posed(u,v);
+            const n=g.neutral(u,v);
             if(g.inFront(u,v,...n))front++;else back++;
-            if(n[1]>283||alpha(cloth,...p)<95)continue;
+            if(n[1]>283||alpha(cloth,...n)<95)continue;
             if(n[0]<170)left++;if(n[0]>192)right++;
           }
           record('bilateralSilkContactSamples',Math.min(left,right));
-          if(!left||!right||!front||!back)issue('silk shoulder/depth',dress,pose,i,left,right,front,back);
-          tally('silkOutfitPose');
+          if(!left||!right||!front||!back)issue('silk shoulder/depth',dress,i,left,right,front,back);
+          tally('silkOutfit');
         }
       }
     }
   }
   if(section==='props'){
-    const snapshots=[];
+    const art=[];
     for(let i=1;i<D.accessory.length;i++){
-      const look={...base,accessory:i},r=P.skeleton(look),src=await R.forPhoto(look);
-      const art=await imagePixels([[svg(D.renderLayer('accessory',i,false,undefined,src,null,look,r))]]);
-      snapshots[i]=art;
+      const look={...base,accessory:i},src=await R.forPhoto(look);
+      art[i]=await imagePixels([[svg(D.renderLayer('accessory',i,false,undefined,src,null,look))]]);
     }
-    for(let dress=-1;dress<D.dress.length;dress++)for(const {id:pose} of P.moves)for(let i=1;i<D.accessory.length;i++){
-      const look={...base,dress,pose,accessory:i},r=P.skeleton(look),action=A[i],grip=D.gripFor(i);
-      const box=r.prop.bounds.map(p=>point(r.fit,...p)),corners=box.flat();
-      if(!corners.every(Number.isFinite)||box.some(([x,y])=>x<.3||x>361.7||y<.3||y>723.7))issue('framing',dress,pose,i);
-      const anchor=action.belt?F.onTexture(r.prop,[.50,.05]):(()=>{
-        const [dx,dy]=D.handOffsetFor(dress);return point(r.arms.right.wrist,grip.x+dx,grip.y+dy);
-      })();
-      const matrix=new DOMMatrix(r.prop.matrix).inverse(),origin=new DOMPoint(...anchor).matrixTransform(matrix);
-      function inkNear(x,y){
-        for(let yy=-4;yy<=4;yy++)for(let xx=-4;xx<=4;xx++)if(alpha(snapshots[i],x+xx,y+yy)>58)return true;
-        return false;
+    for(let dress=-1;dress<D.dress.length;dress++){
+      const garment=await imagePixels([[(await R.prepare({...base,dress})).garment]]);
+      for(let i=1;i<D.accessory.length;i++){
+        const look={...base,dress,accessory:i},mount=F.propMount(i,dress),g=D.gripFor(i);
+        if(mount.bounds.some(([x,y])=>!Number.isFinite(x+y)||x<.3||x>361.7||y<.3||y>723.7))issue('object framing',dress,i);
+        const hand=mount.beltLoop||F.handPoint(look);
+        let skinOrCloth=0;
+        for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(alpha(garment,hand[0]+dx,hand[1]+dy)>150)skinOrCloth++;
+        if(skinOrCloth<8)issue('anchor off painted figure',dress,i,skinOrCloth);
+        const contact=mount.beltLoop?hand.map((v,k)=>v+A[i].cord[k]):hand;
+        const origin=new DOMPoint(...contact).matrixTransform(new DOMMatrix(mount.matrix).inverse());
+        let ink=0;
+        for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(alpha(art[i],origin.x+x,origin.y+y)>58)ink++;
+        if(!ink)issue('no paint at gripping point',dress,i);
+        if(g.type==='suspended'||mount.beltLoop){
+          const tilt=Math.abs(Math.atan2(mount.matrix[1],mount.matrix[0])*180/Math.PI);
+          record('suspendedTiltDegrees',tilt);if(tilt>.1)issue('gravity',dress,i,tilt);
+        }
+        tally('itemOutfit');
       }
-      if(!inkNear(origin.x,origin.y))issue('no paint at fastening/grip',dress,pose,i);
-      if(grip.type==='suspended'||action.belt){
-        const tilt=Math.abs(Math.atan2(r.prop.matrix[1],r.prop.matrix[0])*180/Math.PI);
-        record('suspendedTiltDegrees',tilt);if(tilt>.1)issue('gravity',dress,pose,i,tilt);
-      }
-      if(action.support&&pose!=='kite'){
-        const at=F.onTexture(r.prop,action.support),actual=point(r.arms.left.wrist,...window.PrincessCostumeFit[dress+1].slice(3,5));
-        const error=dist(at,actual),[x,y,w,h]=r.prop.box;
-        record('supportHandErrorPx',error);
-        if(error>2||!inkNear(x+w*action.support[0],y+h*action.support[1]))issue('second hand',dress,pose,i,+error.toFixed(2));
-        tally('secondHand');
-      }
-      if(action.mouth&&pose!=='kite'){
-        const error=dist(F.onTexture(r.prop,action.mouth),point(r.head,181,190));
-        record('fluteLipErrorPx',error);if(error>1)issue('flute lip',dress,pose,i,error);
-        tally('fluteLip');
-      }
-      if(action.belt)tally('waist');
-      tally('itemOutfitPose');
     }
   }
   if(section==='views'){
-    // Render complete sport, photo and wardrobe looks, then remove just the
-    // object from the same posed image to measure what is actually visible.
-    for(let i=1;i<D.accessory.length;i++)for(const [k,{id:pose}] of P.moves.entries()){
+    // Compare complete looks under old save values and measure visible object pixels.
+    for(let i=1;i<D.accessory.length;i++)for(const [k,pose] of oldPoses.entries()){
       const dress=(i*17+k*9)%58-1,hair=(i*7+k)%D.hair.length;
       const look={...base,pose,dress,hair,accessory:i,headwear:1+(i+k)%51,wings:1+(i+3*k)%39,mask:(i+k)%3?0:1+(i+k)%33};
-      const r=P.skeleton(look),src=await R.forPhoto(look),xml=R.render(look,src);
+      const src=await R.forPhoto(look),xml=R.render(look,src);
+      if(xml!==R.render({...look,pose:'stand',_poseFrom:'turn',_poseT:.45},src))issue('legacy pose changed the artwork',i,dress,pose);
       const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
       const item=doc.getElementById('accessory-layer');
       if(!item?.childElementCount){issue('missing worn object',i,dress,pose);continue;}
-      item.remove();
+      item.remove();doc.getElementById('parasol-canopy')?.remove();
       const full=await imagePixels([[svg(xml)]]),without=await imagePixels([[svg(new XMLSerializer().serializeToString(doc))]]);
       let visible=0,border=0,eye=0;
       for(let y=0;y<724;y++)for(let x=0;x<362;x++){
@@ -237,7 +225,7 @@ async function check(section){
         if(Math.abs(full[j+3]-without[j+3])>40||full[j+3]>100&&Math.abs(full[j]-without[j])+Math.abs(full[j+1]-without[j+1])+Math.abs(full[j+2]-without[j+2])>48)visible++;
       }
       for(const cx of [151,208])for(let y=153;y<=159;y++)for(let x=cx-4;x<=cx+4;x++){
-        const [xx,yy]=point(r.fit,...point(r.head,x,y)),j=4*(Math.round(yy)*362+Math.round(xx));
+        const j=4*(y*362+x);
         if(Math.abs(full[j]-without[j])+Math.abs(full[j+1]-without[j+1])+Math.abs(full[j+2]-without[j+2])>50)eye++;
       }
       record('visibleObjectPixels',visible);record('itemChangedPupilPixels',eye);record('figureBorderPixels',border);
@@ -245,48 +233,30 @@ async function check(section){
       tally('fullPhoto');
     }
   }
-  const adjustments={};
-  if(section==='belts'||section==='measure-belts'){
-    if(section==='measure-belts')window.PrincessPendantClearance={};
-    const ornaments=[];
-    for(let i=1;i<A.length;i++)if(A[i].belt){
-      const art=await R.loadImage(D.layerAssets('accessory',i).paintedProp);
-      ctx.clearRect(0,0,362,724);ctx.drawImage(art,0,0,42,56);
-      const p=ctx.getImageData(0,0,42,56).data,points=[];
-      for(let y=5;y<56;y+=2)for(let x=0;x<42;x+=2)if(p[4*(y*42+x)+3]>95)points.push([(x+.5)/42,(y+.5)/56]);
-      ornaments.push([i,points]);
-    }
-    for(let dress=-1;dress<D.dress.length;dress++)for(const {id:pose} of P.moves)for(const [i,points] of ornaments){
-      const look={...base,accessory:i,dress,pose},r=P.skeleton(look);
-      const src=await R.prepare(look),sleeves=await imagePixels([[src.posedSleeves,-P.pad]]);
-      const body=await imagePixels([[src.posedBody,-P.pad]]);
-      const projected=points.map(uv=>F.onTexture(r.prop,uv));
-      const exposed=(dx,dy)=>projected.filter(([x,y])=>alpha(sleeves,x+dx,y+dy)<110).length;
-      const visible=exposed(0,0);
-      if(section==='measure-belts'&&visible<points.length*.50){
-        let best=null,bestCost=Infinity;
-        for(let dx=-30;dx<=30;dx+=3)for(let dy=0;dy<=54;dy+=3){
-          const count=exposed(dx,dy),cost=Math.hypot(1.8*dx,dy)+Math.max(0,.65-count/points.length)*360;
-          if(cost<bestCost){bestCost=cost;best=[dx,dy];}
-        }
-        if(best.some(Boolean))adjustments[[dress,pose,i].join('/')]=best;
-      }
-      const anchor=r.beltLoop;let fastening=0;
-      for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(alpha(body,anchor[0]+dx,anchor[1]+dy)>125)fastening++;
-      record('exposedPendantPercent',100*visible/points.length);record('fasteningOnClothPixels',fastening);
-      if(visible<points.length*.50||fastening<8)issue('pendant hidden/loose',dress,pose,i,visible,points.length,fastening);
-      tally('beltSleeveOutfitPose');
+  if(section==='belts'){
+    for(let dress=-1;dress<D.dress.length;dress++)for(let i=1;i<A.length;i++){
+      if(!A[i].belt)continue;
+      const look={...base,dress,accessory:i},src=await R.forPhoto(look);
+      const doc=new DOMParser().parseFromString(R.render(look,src),'image/svg+xml');
+      const item=doc.getElementById('accessory-layer'),defs=doc.querySelector('defs').outerHTML;
+      const pixels=()=>imagePixels([[svg(view(defs+item.outerHTML))]]);
+      const showing=await pixels();item.removeAttribute('mask');const all=await pixels();
+      let visible=0,total=0;
+      for(let off=3;off<all.length;off+=4){if(all[off]>95)total++;if(showing[off]>95)visible++;}
+      record('exposedPendantPercent',100*visible/total);
+      if(!total||visible<.50*total)issue('pendant hidden',dress,i,visible,total);
+      tally('beltOutfit');
     }
   }
   for(const range of Object.values(stats))for(const key in range)range[key]=+range[key].toFixed(3);
-  return {section,counts,stats,failuresByKind,failures,...(section==='measure-belts'?{adjustments}:{})};
+  return {section,counts,stats,failuresByKind,failures};
 }
 
 (async()=>{
   const browser=await chromium.launch(config.use.launchOptions);
   try{
     const sections=process.argv[2]?[process.argv[2]]:['face','clothing','props','views','belts'];
-    if(sections.some(s=>!['face','clothing','props','views','belts','measure-belts'].includes(s)))throw Error('Unknown audit section');
+    if(sections.some(s=>!['face','clothing','props','views','belts'].includes(s)))throw Error('Unknown audit section');
     for(const section of sections){
       const page=await browser.newPage();
       await page.goto(process.env.WARDROBE_URL||config.use.baseURL);

@@ -9,7 +9,7 @@
       const index=look.colors?.[id];
       return [id,Number.isInteger(index)&&index>=0&&index<options.length?index:0];
     }));
-    return {...parts,colors,pose:P.normalize(look.pose)};
+    return {...parts,colors};
   }
   const optionalClothing = {
     dress: {action: '取下外装', name: '基础衣裤', icon: 'undershirt'},
@@ -21,11 +21,7 @@
   const clothingName = (kind, index) => index === -1 ? optionalClothing[kind].name : D[kind][index].name;
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
-  function saveLook(){
-    // A v1 outfit with no pose has always shown the standing figure.
-    const {pose,...outfit}=look;
-    write(KEYS.look,pose==='stand'?outfit:look);
-  }
+  function saveLook(){write(KEYS.look,look);}
   function upgrade(value){
     if(!value||typeof value!=='object'||Array.isArray(value))return null;
     const next={...D.defaultLook,...value};
@@ -41,11 +37,18 @@
   const settings={sound:savedSettings?.sound===true,voice:savedSettings?.voice===true,poetryVoice:savedSettings?.poetryVoice!==false,primerVoice:savedSettings?.primerVoice!==false,taleVoice:savedSettings?.taleVoice!==false,quiet:savedSettings?.quiet===true,extraLarge:savedSettings?.extraLarge===true,breakMinutes:[0,5,10,15].includes(savedSettings?.breakMinutes)?savedSettings.breakMinutes:0};
   settings.music=savedSettings?.music===true;
   settings.musicTrack=[0,1,2].includes(savedSettings?.musicTrack)?savedSettings.musicTrack:0;
-  let album=read(KEYS.album,[]);
-  album=Array.isArray(album)?album.filter((entry)=>entry&&upgrade(entry.look)&&typeof entry.id==='string'&&typeof entry.thumb==='string'&&entry.thumb.startsWith('data:image/jpeg;base64,')&&entry.thumb.length<160000).slice(0,12).map((entry)=>({...entry,look:upgrade(entry.look)})):[];
+  const savedAlbum=read(KEYS.album,[]);
+  const albumEntries=Array.isArray(savedAlbum)?savedAlbum:[];
+  let album=albumEntries.flatMap(entry=>{
+    const outfit=upgrade(entry?.look);
+    if(!outfit||typeof entry.id!=='string'||typeof entry.thumb!=='string'||
+       !entry.thumb.startsWith('data:image/jpeg;base64,')||entry.thumb.length>=160000)return [];
+    // Older unposed photographs without props can keep their original scene.
+    const legacyStanding=!entry.look.accessory&&(!entry.look.pose||entry.look.pose==='stand');
+    return [{...entry,originalFigure:entry.originalFigure??legacyStanding,look:outfit}];
+  }).slice(0,12);
   let category='dress', group=null, pageIndex=0, detailView=false;
   let renderSequence=0, hasArtwork=false, readyPromise;
-  let posePreview=0,outingPose=null;
   let photoLook=null,photoAvailable=false,photoSaved=false,photoPending=false,photoRequest=0;
   let audioContext,toastTimer,particleTimer,bubbleTimer;
   let elapsedPlay=0,lastTick=performance.now();
@@ -77,10 +80,9 @@
     particleTimer=setTimeout(()=>holder.replaceChildren(),1100);
   }
   function description(selected){
+    const using=window.PrincessPropActions[selected.accessory]?.verb;
     const shoes = selected.shoes === -1 ? '，赤着脚' : '和' + clothingName('shoes', selected.shoes);
-    const poseName=P.moves.find(({id})=>id===selected.pose&&id!=='stand')?.name;
-    const using=window.PrincessPropActions.label(selected.accessory,selected.pose);
-    return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${using?'，'+using+'（'+D.accessory[selected.accessory].name+'）':''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}${poseName?'，动作是'+poseName:''}`;
+    return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${using?'，'+using+'（'+D.accessory[selected.accessory].name+'）':''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}`;
   }
   function renderView(){
     const focus={shoes:'shoes',hair:'face',headwear:'face',mask:'face',makeup:'face',accessory:'hand',wings:'shoulders'};
@@ -91,24 +93,14 @@
       $('character').style.setProperty('--held-y',100*palm.y/724+'%');
     }
     $('detail-button').setAttribute('aria-pressed',String(detailView));$('detail-button').innerHTML=`${D.icon(detailView?'collapse':'zoom')}<span>${detailView?'看全身':'放大看看'}</span>`;
-    $('pose-button').setAttribute('aria-description','当前动作是'+P.moves.find(({id})=>id===look.pose).name);
   }
-  function renderLook(previousPose){
+  function renderLook(){
     const selected=clone(look),sequence=++renderSequence;
     $('character').setAttribute('aria-busy','true');
     if(!hasArtwork){$('scene').dataset.ready='false';$('loading-note').hidden=false;}
     $('asset-error').hidden=true;$('undo-button').disabled=history.length===0;
     readyPromise=(async()=>{
       try{
-        const animate=typeof previousPose==='string'&&previousPose!==selected.pose&&hasArtwork&&!settings.quiet&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if(animate){
-          for(const fraction of [.34,.69]){
-            const frame={...selected,_poseFrom:previousPose,_poseT:fraction};
-            const mid=await R.prepare(frame);if(sequence!==renderSequence)return;
-            $('character').innerHTML='<span class="ground-shadow"></span>'+R.render(frame,mid);
-            await new Promise(done=>setTimeout(done,95));if(sequence!==renderSequence)return;
-          }
-        }
         const sources=await R.prepare(selected);if(sequence!==renderSequence)return;
         const background=await R.loadScene(sources.scene);if(sequence!==renderSequence)return;
         $('character').innerHTML=`<span class="ground-shadow"></span>${R.render(selected,sources)}`;
@@ -183,31 +175,9 @@
   function applyLook(next,message){
     if(!validLook(next))return;
     next=clone(next);
-    if(look.pose===next.pose&&D.categories.every(({id})=>look[id]===next[id])&&Object.keys(D.colorPalettes).every((id)=>look.colors[id]===next.colors[id])){chime();return;}
-    const oldPose=look.pose;
+    if(D.categories.every(({id})=>look[id]===next[id])&&Object.keys(D.colorPalettes).every((id)=>look.colors[id]===next.colors[id])){chime();return;}
     history.push(clone(look));if(history.length>30)history.shift();look=clone(next);saveLook();
-    revealSelection();renderItems();renderLook(oldPose);particles();chime();announce(message);
-  }
-  async function openPoses(){
-    const dialog=$('pose-dialog'),options=$('pose-options');
-    if(dialog.open)return;
-    const request=++posePreview,current=clone(look);
-    options.replaceChildren();
-    const cards=P.moves.map(({id,name})=>{
-      const b=document.createElement('button');b.type='button';b.className='pose-choice';b.dataset.pose=id;
-      b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(id===current.pose));
-      const image=new Image();image.alt='';image.draggable=false;
-      const title=document.createElement('span');title.textContent=name;b.append(image,title);options.append(b);
-      return {id,image};
-    });
-    dialog.showModal();$('pose-button').setAttribute('aria-expanded','true');
-    options.querySelector('[aria-pressed="true"]').focus({preventScroll:true});speak('选个喜欢的动作吧');
-    for(const {id,image} of cards){
-      if(!dialog.open||request!==posePreview)return;
-      try{const url=await R.poseImage(current,id);if(dialog.open&&request===posePreview)image.src=url;}
-      catch{/* Labels remain available if a preview needs a fresh connection. */}
-      await new Promise(done=>setTimeout(done,0));
-    }
+    revealSelection();renderItems();renderLook();particles();chime();announce(message);
   }
   function updateSettings(){
     $('tale-setting').checked=settings.taleVoice;
@@ -244,7 +214,6 @@
     if(window.PrincessFestival?.isGame(souvenir?.kind)){
       // Capture the current step and kite height before the next animation frame.
       souvenir={...souvenir};
-      selected.pose=window.PrincessFestival.photoPose(souvenir,selected.pose);
     }
     if(souvenir && window.PrincessTales.tales[souvenir.kind])selected.scene=window.PrincessTales.tales[souvenir.kind].scene;
     photoPending=true;photoAvailable=false;photoSaved=false;photoLook=selected;
@@ -262,7 +231,7 @@
     if(!photoLook||!photoAvailable||photoSaved)return;
     try{
       const small=document.createElement('canvas');small.width=180;small.height=260;small.getContext('2d').drawImage($('photo-canvas'),0,0,180,260);
-      album.unshift({id:`${Date.now()}-${Math.random().toString(36).slice(2,7)}`,look:clone(photoLook),thumb:small.toDataURL('image/jpeg',.75)});album=album.slice(0,12);
+      album.unshift({id:`${Date.now()}-${Math.random().toString(36).slice(2,7)}`,look:clone(photoLook),originalFigure:true,thumb:small.toDataURL('image/jpeg',.75)});album=album.slice(0,12);
       const persisted=write(KEYS.album,album);photoSaved=true;$('album-count').textContent=album.length;$('save-album-button').disabled=true;$('save-album-button').innerHTML=`${D.icon('check')}已经收藏`;$('photo-status').textContent=persisted?'已经放进相册，随时可以再穿上！':'已放进本次相册；当前浏览器无法持久保存。';chime(true);
     }catch{$('photo-status').textContent='相册暂时放不进去，还可以用“保存图片”留下照片。';}
   }
@@ -271,15 +240,32 @@
     try{const link=document.createElement('a');link.download=`花间小公主-${new Date().toLocaleDateString('sv-SE')}.png`;link.href=$('photo-canvas').toDataURL('image/png');document.body.append(link);link.click();link.remove();$('photo-status').textContent='图片已准备好；也可以长按照片保存。';}
     catch{$('photo-status').textContent='浏览器暂时不允许下载，请尝试单文件版或本地预览。';}
   }
+  const standingThumbnails=new WeakMap();
+  async function refreshAlbumPreviews(cards){
+    for(const [entry,image] of cards){
+      if(!image.isConnected||!$('album-dialog').open)return;
+      try{
+        let url=standingThumbnails.get(entry);
+        if(!url){
+          const canvas=document.createElement('canvas');canvas.width=180;canvas.height=260;
+          await drawPortrait(canvas,entry.look);
+          url=canvas.toDataURL('image/jpeg',.75);standingThumbnails.set(entry,url);
+        }
+        image.src=url;
+      }catch{/* The child can still choose the outfit by name. */}
+    }
+  }
   function openAlbum(){
-    const grid=$('album-grid');grid.replaceChildren();
+    const grid=$('album-grid'),legacyCards=[];grid.replaceChildren();
     if(!album.length)grid.innerHTML=`<div class="album-empty">${D.icon('album')}<p>相册在等你的第一张照片。<br>换好衣裳，点一下“拍张照片”吧。</p></div>`;
     album.forEach((entry,index)=>{
       const name = clothingName('dress', entry.look.dress);
       const card=document.createElement('button');card.className='album-card';card.setAttribute('aria-label',`穿回第 ${index+1} 套搭配，${name}`);
-      const image=new Image();image.src=entry.thumb;image.alt=name;const text=document.createElement('p');text.textContent=name;card.append(image,text);
+      const image=new Image();image.alt=name;
+      if(entry.originalFigure===true)image.src=entry.thumb;else legacyCards.push([entry,image]);
+      const text=document.createElement('p');text.textContent=name;card.append(image,text);
       card.addEventListener('click',()=>{applyLook(entry.look,'穿回了相册里的搭配');$('album-dialog').close();toast('相册里的小公主回来啦');});grid.append(card);
-    });$('album-dialog').showModal();
+    });$('album-dialog').showModal();refreshAlbumPreviews(legacyCards);
   }
   function tick(){
     const now=performance.now(),duration=now-lastTick;lastTick=now;if(!settings.breakMinutes||document.hidden||document.querySelector('dialog[open]:not(#outing-dialog)'))return;
@@ -287,20 +273,6 @@
   }
   const music=window.PrincessBackgroundMusic.create({sources:R.files.backgroundMusic,settings,save:()=>write(KEYS.settings,settings),notify:toast});
   icons();renderTabs();renderItems();updateSettings();renderLook();$('album-count').textContent=album.length;
-  $('pose-button').addEventListener('click',openPoses);
-  $('pose-button').setAttribute('aria-expanded','false');
-  $('pose-dialog').addEventListener('close',()=>{
-    if($('pose-dialog').open)return;
-    posePreview++;$('pose-button').setAttribute('aria-expanded','false');
-    const reading=voicePlayer.reading;
-    if(reading?.kind==='guide'&&reading.index===window.PrincessVoiceCatalog.indexOf('选个喜欢的动作吧'))voicePlayer.stop();
-  });
-  $('pose-options').addEventListener('click',event=>{
-    const button=event.target.closest('[data-pose]');if(!button)return;
-    const id=button.dataset.pose,name=P.moves.find(move=>move.id===id)?.name;
-    if(!name)return;
-    detailView=false;$('pose-dialog').close();applyLook({...look,pose:id},name);renderView();speak(name);
-  });
   $('category-tabs').addEventListener('click',(event)=>{const tab=event.target.closest('[data-category]');if(tab)setCategory(tab.dataset.category);});
   $('category-tabs').addEventListener('keydown',(event)=>{
     const i=D.categories.findIndex(({id})=>id===category),count=D.categories.length,columns=getComputedStyle($('category-tabs')).gridTemplateColumns.split(' ').length;let next;
@@ -332,7 +304,7 @@
       const all=D[id].map((_,i)=>i).filter((i)=>id==='dress'&&group?D.dress[i].group===group:i>=(id==='scene'?3:id==='makeup'?0:6));
       if(['mask','wings','headwear','accessory'].includes(id)&&Math.random()<(id==='mask'?.7:.2))return[id,0];
       return[id,all[Math.floor(Math.random()*all.length)]??0];
-    }));next.colors={...D.defaultColors};next.pose=look.pose;if(D.categories.every(({id})=>next[id]===look[id]))next.shoes=(next.shoes+1)%D.shoes.length;applyLook(next,'变出了一套新的古风搭配');speak('小公主，换好衣裳啦');
+    }));next.colors={...D.defaultColors};if(D.categories.every(({id})=>next[id]===look[id]))next.shoes=(next.shoes+1)%D.shoes.length;applyLook(next,'变出了一套新的古风搭配');speak('小公主，换好衣裳啦');
   });
   $('sound-button').addEventListener('click',()=>{settings.sound=!settings.sound;updateSettings();chime();toast(settings.sound?'点按音效打开啦':'点按音效已关闭');});
   $('parent-button').addEventListener('click',()=>$('parent-dialog').showModal());
@@ -353,13 +325,13 @@
   $('rest-button').addEventListener('click',()=>{$('break-dialog').close();elapsedPlay=0;lastTick=performance.now();});
   $('invitation-grid').innerHTML=D.invitations.map((entry,index)=>`<button class="invitation-card" data-invitation="${index}" aria-label="去${entry.name}"><span class="invitation-scene" style="background-image:url('${(R.files.sceneThumbnails||R.files.scenes)[entry.scene]}');background-position:50% ${D.scene[entry.scene].focusY*100}%"></span><strong>${entry.name}</strong><span>${entry.detail}</span><b>出发吧 →</b></button>`).join('');
   $('invitation-button').addEventListener('click',()=>{$('invitation-dialog').showModal();speak('小公主收到邀请啦，想去哪里玩？');});
-  $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook({...entry.look,pose:entry.look.pose??look.pose},`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
-  function currentOutingLook(){const selected=clone(look);selected.pose=outingPose??selected.pose;return selected;}
+  $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook(entry.look,`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
+  function currentOutingLook(){return clone(look);}
   const {open:openOuting,sound:voicePlayer}=window.PrincessOuting.init({getLook:currentOutingLook,selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,toast,music,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
-  function enterOuting(trigger,group,pose=null){outingPose=pose;openOuting(trigger,group);}
+  function enterOuting(trigger,group){openOuting(trigger,group);}
   $('outing-button').addEventListener('click',()=>enterOuting($('outing-button')));
   $('festival-button').addEventListener('click',()=>enterOuting($('festival-button'),'festival'));
-  $('photo-outing').addEventListener('click',()=>{$('photo-dialog').close();enterOuting($('outing-button'),'garden',photoLook?.pose);});
+  $('photo-outing').addEventListener('click',()=>{$('photo-dialog').close();enterOuting($('outing-button'),'garden');});
   $('photo-button').addEventListener('click',()=>takePhoto());$('photo-shortcut').addEventListener('click',()=>takePhoto());$('save-album-button').addEventListener('click',saveAlbum);$('download-button').addEventListener('click',downloadPhoto);$('album-button').addEventListener('click',openAlbum);$('reload-assets').addEventListener('click',renderLook);
   document.querySelectorAll('[data-close]').forEach((button)=>button.addEventListener('click',()=>$(button.dataset.close).close()));
   document.querySelectorAll('dialog').forEach((dialog)=>dialog.addEventListener('click',(event)=>{const rect=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))dialog.close();}));

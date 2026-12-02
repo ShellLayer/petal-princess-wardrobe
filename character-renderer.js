@@ -129,12 +129,12 @@
   }
   function render(look, sources = selectedSources(look)) {
     const colors=look.colors||D.defaultColors;
-    const rig=P.articulated(look)?P.skeleton(look):null;
-    const transform=(m,art)=>m&&art?`<g transform="${P.matrix(m)}">${art}</g>`:art;
+    const mount=window.PrincessWearableFit.propMount(look.accessory,look.dress);
+    const action=window.PrincessPropActions[look.accessory];
     function layer(kind,value,phase) {
       const color=D.colorPalettes[kind]?.[colors[kind]]?.color;
       const tint=colors[kind]&&color ? {color,filter:`url(#color-${kind})`} : null;
-      const art=inner(D.renderLayer(kind,value,false,phase,sources,tint,look,rig));
+      const art=inner(D.renderLayer(kind,value,false,phase,sources,tint,look,mount));
       return art&&tint&&!D.handlesLayerTint?.(kind,value) ? `<g filter="${tint.filter}">${art}</g>` : art;
     }
     let handMask='';
@@ -144,60 +144,52 @@
       const fingers=fingerPath?`<clipPath id="held-fingers"><path d="${fingerPath}"/></clipPath>`:'';
       handMask=fingers+`<mask id="hand-in-front" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="724">${imageTag(sources.handMask,0,0,362,724,clip)}</mask>`;
     }
-    const heldItem=layer('accessory',look.accessory);
-    const gripTransform=rig?.prop?P.matrix(rig.prop.matrix):D.handheldTransform?.(look.accessory,look.dress);
-    const action=window.PrincessPropActions[look.accessory],plane=action?.belt?'belt':action?.plane||'hand';
-    // A sash ornament hangs outside a cape. Only the knot passes under the
-    // silk, and an actual sleeve can still pass in front of the pendant.
-    const overSilk=plane==='belt'&&!!sources.wornSilkFront;
+    const mounted=art=>mount&&art?`<g transform="${P.matrix(mount.matrix)}">${art}</g>`:art;
+    const shadeId='belt-depth';
     let beltMask='';
-    if(overSilk){
-      const cut=rig.beltLoop[1]+5;
-      const under=imageTag(sources.wornSilkFront,-P.pad,0,362+2*P.pad,724,'clip-path="url(#belt-knot-depth)"');
-      const sleeve=imageTag(sources.posedSleeves,-P.pad,0,362+2*P.pad,724);
-      beltMask=`<clipPath id="belt-knot-depth"><rect x="-100" y="0" width="562" height="${cut}"/></clipPath><filter id="sleeve-shadow"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><mask id="belt-depth" maskUnits="userSpaceOnUse" x="-100" y="0" width="562" height="724" mask-type="luminance"><rect x="-100" width="562" height="724" fill="white"/><g filter="url(#sleeve-shadow)">${under}${sleeve}</g></mask>`;
+    if(action?.belt){
+      // Only the pendant is masked. Leave the entire painted sleeve and hand untouched.
+      const [, , , , , end,left,right]=window.PrincessCostumeFit[look.dress+1];
+      const edge=(line,side)=>line.map((v,i)=>[side?362-v:v,230+6*i]).filter(p=>p[1]<=end);
+      const leftSleeve=edge(left,false),rightSleeve=edge(right,true);
+      const outline=points=>points.map(p=>p.join(' ')).join('L');
+      const sleeves=`M0 230L${outline(leftSleeve)}H0ZM362 230L${outline(rightSleeve)}H362Z`;
+      let shawl='';
+      if(sources.wornSilkFront){
+        const top=mount.beltLoop[1]+5;
+        shawl=`<clipPath id="knot-under-shawl"><rect width="362" height="${top}"/></clipPath>`+
+          imageTag(sources.wornSilkFront,-P.pad,0,362+2*P.pad,724,'clip-path="url(#knot-under-shawl)"');
+      }
+      beltMask=`<clipPath id="original-sleeve-edges"><path d="${sleeves}"/></clipPath><filter id="opaque-black"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><mask id="${shadeId}" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="724" mask-type="luminance"><rect width="362" height="724" fill="white"/><g filter="url(#opaque-black)">${imageTag(sources.garment,0,0,362,724,'clip-path="url(#original-sleeve-edges)"')}${shawl}</g></mask>`;
     }
-    const label=window.PrincessPropActions.label(look.accessory,look.pose);
-    const prop=`<g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}" data-action="${label}" ${overSilk?'mask="url(#belt-depth)"':''}>${gripTransform?`<g transform="${gripTransform}">${heldItem}</g>`:heldItem}</g>`;
+    const prop=`<g id="accessory-layer" data-attachment="${D.gripFor?.(look.accessory)?.type||'rest'}" data-action="${action?.verb||''}" ${action?.belt?'mask="url(#belt-depth)"':''}>${mounted(layer('accessory',look.accessory,action?.canopy?'handle':undefined))}</g>`;
     const neck='<path d="M158 202h46v51q-23 11-46 0Z" fill="#e8b996"/>';
     const bare=look.shoes===-1;
     const shinPath=bare?'M-17 562Q-20 592 -17 617Q-17 631 -19 646L-17 655Q0 664 17 655L19 645Q17 630 17 615Q20 585 17 562Z':'M-14 562Q-15 588 -13 616T-11 648Q-11 657-10 661Q0 666 10 661Q12 652 11 645Q12 630 14 613Q17 580 14 562Z';
     const ankles=(bare?[157,198]:[161,201]).map(x=>`<path transform="translate(${x} 0)" d="${shinPath}" fill="url(#bare-shin)"/>`);
     const skinShade='<linearGradient id="bare-shin"><stop stop-color="#c8977e"/><stop offset=".15" stop-color="#dfad92"/><stop offset=".46" stop-color="#efc1a6"/><stop offset=".76" stop-color="#edbda1"/><stop offset="1" stop-color="#c99b80"/></linearGradient>';
     const softAnkle=bare?'<linearGradient id="ankle-blend" x1="0" x2="0" y1="630" y2="649" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0"/><stop offset=".26" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient><mask id="bare-join" maskUnits="userSpaceOnUse" x="0" y="624" width="362" height="84" mask-type="alpha"><rect y="624" width="362" height="84" fill="url(#ankle-blend)"/></mask>':'';
-    const hem=window.PrincessHemSkin[look.dress+1],clipHem=!sources.posedBody&&hem.length>0;
+    const hem=window.PrincessHemSkin[look.dress+1],clipHem=hem.length>0;
     const cuts=clipHem?hem.map(([x,edge])=>'M'+x+' 724L'+edge.map((y,j)=>(x+2*j)+' '+y).join('L')+'V724Z').join(''):'';
     const hemDef=clipHem?`<clipPath id="cloth-hem"><path clip-rule="evenodd" d="M0 0H362V724H0Z${cuts}"/></clipPath>`:'';
-    let shoes=bare ? imageTag(sources.feet,0,0,362,724,'mask="url(#bare-join)"') : layer('shoes',look.shoes);
-    if(rig){
-      if(look.shoes===-1){
-        // The inner edges of the painted toes meet at x=177. The right ankle
-        // reaches left of the drawing's midpoint when the feet are together.
-        const seam='M178 618L177 646V669L178 681L178 724';
-        const halves=rig.feet.map((m,i)=>transform(m,`<g clip-path="url(#posed-foot-${i})"><use href="#posed-feet-pair"/></g>`)).join('');
-        shoes=`<defs><clipPath id="posed-foot-0"><path d="${seam}H0V618Z"/></clipPath><clipPath id="posed-foot-1"><path d="${seam}H362V618Z"/></clipPath><g id="posed-feet-pair">${shoes}</g></defs>${halves}`;
-      }else shoes=rig.feet.map((m,i)=>transform(m,layer('shoes',look.shoes,i?'right':'left'))).join('');
-    }
+    const shoes=bare?imageTag(sources.feet,0,0,362,724,'mask="url(#bare-join)"'):layer('shoes',look.shoes);
     const layers=`
-      <g id="wings-layer">${transform(look.wings>5?null:rig?.trunk,layer('wings',look.wings,'back'))}</g>
-      <g id="neck-layer">${transform(rig?.trunk,neck)}${ankles.map((a,i)=>transform(rig?.feet[i],a)).join('')}</g>
+      <g id="wings-layer">${layer('wings',look.wings,'back')}</g>
+      <g id="neck-layer">${neck}${ankles.join('')}</g>
       <g id="shoes-layer" data-baseline="${D.rig.soleY}">${shoes}</g>
-      <g id="shoe-skin-layer">${look.shoes === -1 ? '' : inner(D.renderLayer('shoes',look.shoes,false,'skin',sources))}</g>
-      <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${sources.posedBody?imageTag(sources.posedBody,-P.pad,0,362+P.pad*2,724):imageTag(sources.garment,0,0,362,724,clipHem?'clip-path="url(#cloth-hem)"':'')}${plane==='belt'&&!overSilk?prop:''}${sources.posedSleeves?imageTag(sources.posedSleeves,-P.pad,0,362+P.pad*2,724):''}</g>
+      <g id="shoe-skin-layer">${bare?'':inner(D.renderLayer('shoes',look.shoes,false,'skin',sources))}</g>
+      <g id="princess-sprite" data-dress="${look.dress}" data-color="${colors.dress||0}">${imageTag(sources.garment,0,0,362,724,clipHem?'clip-path="url(#cloth-hem)"':'')}</g>
       <g id="shawl-front-layer">${layer('wings',look.wings,'front')}</g>
-      ${overSilk?prop:''}
-      ${plane==='canopy'?prop:''}
-      ${rig?`<g transform="${P.matrix(rig.head)}">`:''}
+      ${action?.canopy?`<g id="parasol-canopy">${mounted(layer('accessory',look.accessory,'canopy'))}</g>`:''}
+      ${action?.belt?prop:''}
       <g id="headwear-back-layer">${layer('headwear',look.headwear,'back')}</g>
       <g id="hair-sprite" data-hair="${look.hair}" data-color="${colors.hair||0}"><g id="avatar-layer">${imageTag(sources.avatar, 0, 0, 362, 724)}</g></g>
       <g id="makeup-layer" data-makeup="${look.makeup||0}">${layer('makeup',look.makeup||0)}</g>
       <g id="mask-layer">${layer('mask', look.mask)}</g>
       <g id="headwear-layer">${layer('headwear', look.headwear,'front')}</g>
-      ${rig?'</g>':''}
-      ${plane==='hand'?prop:''}
-      ${rig?.secondary&&sources.supportHand?`<g id="supporting-hand-layer">${transform(rig.arms.left.wrist,imageTag(sources.supportHand,0,0,362,724))}</g>`:''}
-      <g id="holding-hand-layer" data-original-hand="true">${transform(rig?.arms.right.wrist,sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):'')}</g>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art" data-pose="${rig?.id||'stand'}"><defs>${skinShade}${softAnkle}${hemDef}${beltMask}${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>${transform(rig?.fit,layers)}</svg>`;
+      ${action?.belt?'':prop}
+      <g id="holding-hand-layer" data-original-hand="true">${sources.handMask?imageTag(sources.garment,0,0,362,724,'mask="url(#hand-in-front)"'):''}</g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724" fill="none" stroke="none" aria-hidden="true" class="rig-art" data-pose="stand"><defs>${skinShade}${softAnkle}${hemDef}${beltMask}${Object.keys(D.colorPalettes).filter(k=>k!=='hair'&&k!=='dress').map((kind)=>colourFilter(kind,colors[kind])).join('')}${handMask}</defs>${layers}</svg>`;
   }
   async function prepare(look) {
     const sources=selectedSources(look);await Promise.all(Object.entries(sources).map(([key,source])=>key==='scene'?loadScene(source):loadImage(source)));
@@ -205,19 +197,17 @@
     let [garment,avatar]=await Promise.all([sources.garmentMask?recolour(sources.garment,sources.garmentMask,D.colorPalettes.dress[look.colors.dress].color,'dress'):sources.garment,sources.hairMask?recolour(sources.avatar,sources.hairMask,D.colorPalettes.hair[look.colors?.hair||0].color,'hair',hat):sources.avatar]);
     const {garmentMask,hairMask,...prepared}=sources;
     const result={...prepared,garment,avatar};
-    const [posedGarment,silks]=await Promise.all([
-      P.articulated(look)?P.garment(look,garment,loadImage):null,
-      look.wings>5?window.PrincessShoulderwear.prepare(look,sources.paintedShoulderwear,sources.paintedShoulderwearDye,loadImage):null
-    ]);
-    return Object.assign(result,posedGarment,silks);
+    if(look.wings>5)Object.assign(result,await window.PrincessShoulderwear.prepare(look,sources.paintedShoulderwear,sources.paintedShoulderwearDye,loadImage));
+    return result;
   }
   async function forPhoto(look) {
     const sources = await prepare(look);
     const entries = await Promise.all(Object.entries(sources).map(async ([key, source]) => [key, key==='scene'?source:await asData(source)]));
     return Object.fromEntries(entries);
   }
-  function poseImage(look,id=look.pose){
-    const selected={...look,pose:P.normalize(id)};
+  function poseImage(look){
+    // Old saves and in-flight performance frames may still carry pose fields.
+    const {pose,_poseFrom,_poseT,...selected}=look;
     const key=JSON.stringify({...selected,scene:0});
     if(poseImages.has(key))return poseImages.get(key);
     const pending=forPhoto(selected).then(async sources=>{

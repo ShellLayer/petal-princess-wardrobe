@@ -205,15 +205,14 @@
     async function refreshArt() {
       const request=++artRequest, look=getLook();
       const performance=festivalBook.isGame(round?.kind)?round:null;
-      if(performance)look.pose=festivalBook.photoPose(performance,look.pose);
       if(tales[round?.kind])look.scene=tales[round.kind].scene;
       const name=D.scene[look.scene].name;
       const waiting=byId('outing-loading'), retry=byId('outing-retry');
       waiting.hidden=field.dataset.ready==='true'; retry.hidden=true; byId('outing-load-note').textContent='小公主正在路上…';
       byId('outing-location-name').textContent=name;
       try {
-        const key=JSON.stringify({...look,scene:0});
-        const doll=key===avatarKey ? Promise.resolve(avatarUrl) : performance ? R.poseImage(look,look.pose) : R.forPhoto(look).then(async sources=>{
+        const key=(performance?'stage:':'garden:')+JSON.stringify({...look,scene:0});
+        const doll=key===avatarKey ? Promise.resolve(avatarUrl) : performance ? R.poseImage(look) : R.forPhoto(look).then(async sources=>{
           const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(R.render(look,sources));
           await R.loadImage(url); return url;
         });
@@ -223,13 +222,10 @@
         const bg=byId('outing-background'); bg.style.objectPosition='50% '+(D.scene[look.scene].focusY*100)+'%';
         bg.src=background.src;bg.dataset.scene=String(look.scene);
         const avatar=byId('outing-princess');
-        if(performance){
-          await festival.showActor(performance,look,url,()=>request===artRequest&&dialog.open);
-          if(request!==artRequest||!dialog.open)return;
-        }else if(avatar.getAttribute('src')!==url)avatar.src=url;
+if(avatar.getAttribute('src')!==url)avatar.src=url;
         avatar.alt=describe(look);
         waiting.hidden=true; field.dataset.ready='true';
-        if(performance)festival.afterPose(performance,look.pose);
+        if(performance)festival.afterPose(performance);
       } catch {
         if(request!==artRequest || !dialog.open)return;
         byId('outing-load-note').textContent='这处风景还没画好，点一下再试试。';

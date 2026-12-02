@@ -67,5 +67,7 @@
     'dance-ready':'舞步排好啦。点开始表演。','dance-play':'来跳我们编的舞。','dance-finish':'谢谢大家来看我跳舞。'
   };
   for(const [key,text] of Object.entries(performanceGuides))add(key,text,'v4.13');
+  add('dance-left','向左走一步','v4.15.1');
+  add('dance-right','向右走一步','v4.15.1');
   window.PrincessVoiceCatalog=Object.freeze({entries,indexOf:text=>lookup.get(canonical(text))});
 })();

@@ -71,7 +71,7 @@ test('a child launches all three kites, flies higher and reels in with the line 
   await page.locator('#save-album-button').click();await expect(page.locator('#album-count')).toHaveText('1');
   expect(await readLook(page)).toEqual(original);
   const captured=await page.evaluate(()=>JSON.parse(localStorage.getItem('petal-princess-album-v1'))[0].look);
-  expect(captured).toMatchObject({...original,pose:'kite'});
+  expect(captured).toEqual(original);expect(captured.pose).toBeUndefined();
 });
 
 test('three chosen dance steps can repeat, be replaced and paused, then play in order on the dressed figure',async({page})=>{
@@ -80,20 +80,20 @@ test('three chosen dance steps can repeat, be replaced and paused, then play in 
   await named(page,'踏歌起舞').click();
   expect((await page.locator('.festival-curtain').first().boundingBox()).width).toBeGreaterThan(200);
   await expect(named(page,'开始表演')).toBeDisabled();
-  for(const name of ['舒袖','踏歌','行礼'])await named(page,name).click();
-  await named(page,'第2步 踏歌').click();await named(page,'侧身回望').click();
-  await named(page,'撤回一步').click();await named(page,'舒袖').click();
-  await expect(page.locator('.festival-slot').nth(2)).toHaveAttribute('aria-label','第3步 舒袖');
+  for(const name of ['向左走一步','踏歌','行礼'])await named(page,name).click();
+  await named(page,'第2步 踏歌').click();await named(page,'向右走一步').click();
+  await named(page,'撤回一步').click();await named(page,'向左走一步').click();
+  await expect(page.locator('.festival-slot').nth(2)).toHaveAttribute('aria-label','第3步 向左走一步');
   await named(page,'开始表演').click();await expect(named(page,'暂停表演')).toBeEnabled();
   await page.locator('#break-dialog').dispatchEvent('garden-rest');
   await expect(named(page,'接着跳')).toBeVisible();
   await page.waitForTimeout(1550);
   await expect(page.locator('#outing-dialog')).toHaveAttribute('data-view','play');
   await named(page,'接着跳').click();
-  await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','turn',{timeout:10000});
+  await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','right',{timeout:10000});
   await expect(page.locator('#outing-dialog')).toHaveAttribute('data-view','done',{timeout:12000});
   await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','bow');
-  await named(page,'第2步 侧身回望').click();await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','turn');
+  await named(page,'第2步 向右走一步').click();await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','right');
   await named(page,'再玩一次').click();await expect(named(page,'开始表演')).toBeDisabled();
   await page.locator('#outing-menu').click();await page.locator('#outing-exit').click();
   await page.locator('#outing-button').click();await named(page,'古装表演').click();await expect(named(page,'放纸鸢')).toBeVisible();
@@ -119,24 +119,20 @@ test('the festival opens in the disconnected single-file game and the manual gui
   await expect(page.locator('#photo-preview')).toBeVisible();expect(requests).toEqual([]);
 });
 
-test('normal-motion dance renders in-between joints and leaving the stage cancels playback',async({page})=>{
+test('dance moves a single unchanged figure across the stage and stops when the child leaves',async({page})=>{
   test.setTimeout(60000);
   await page.emulateMedia({reducedMotion:'no-preference'});
   await seed(page);await page.goto('/');await open(page);
   await named(page,'踏歌起舞').click();
-  for(const name of ['行礼','侧身回望','舒袖'])await named(page,name).click();
-  await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','sleeves');
-  await page.evaluate(async()=>{
-    const outfit=JSON.parse(localStorage.getItem('petal-princess-look-v1'));
-    const poses=await Promise.all(['sleeves','turn','bow'].map(p=>PrincessRenderer.poseImage(outfit,p)));
-    window.betweenPoses=new Set();
-    const actor=document.getElementById('outing-princess');
-    new MutationObserver(()=>{
-      if(actor.src&&!poses.includes(actor.src))window.betweenPoses.add(actor.src);
-    }).observe(actor,{attributes:true,attributeFilter:['src']});
-  });
+  for(const name of ['行礼','向右走一步','向左走一步'])await named(page,name).click();
+  await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','left');
+  const actor=page.locator('#outing-princess'),original=await actor.getAttribute('src');
+  const left=await actor.evaluate(node=>node.offsetLeft);
   await named(page,'开始表演').click();
-  await expect.poll(()=>page.evaluate(()=>window.betweenPoses.size),{timeout:10000}).toBeGreaterThanOrEqual(2);
+  await expect.poll(()=>actor.evaluate(node=>node.getAnimations().length)).toBeGreaterThan(0);
+  await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','right');
+  expect(await actor.evaluate(node=>node.offsetLeft)).toBeGreaterThan(left+20);
+  expect(await actor.getAttribute('src')).toBe(original);
   await page.locator('#outing-menu').click();await named(page,'放纸鸢').click();
   await named(page,'燕子纸鸢').click();await expect(page.locator('#outing-field')).toHaveAttribute('data-festival-pose','kite');
   await page.waitForTimeout(1800);

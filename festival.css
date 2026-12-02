@@ -14,8 +14,8 @@
 .festival-scenery[hidden] { display:none; }
 .festival-scenery > svg { display:block; width:100%; height:100%; stroke:none; }
 .outing-dialog[data-festival] #outing-princess {
-  left:var(--festival-x); top:var(--festival-y); bottom:auto; width:var(--festival-width); height:var(--festival-height);
-  object-fit:contain; transform:none; transform-origin:50% 91%;
+  rotate:var(--festival-angle,0deg); left:var(--festival-x); top:var(--festival-y); bottom:auto; width:var(--festival-width); height:var(--festival-height);
+  object-fit:contain; transform:none; transform-origin:50% 100%;
 }
 .outing-dialog[data-festival] .outing-shadow { display:none; }
 .outing-dialog[data-festival] .outing-panel { align-self:center; }
@@ -31,10 +31,13 @@
 .festival-kite-card:nth-child(3) { background:#eef2e7; }
 .festival-kite-card img { width:95%; height:clamp(70px,10vw,101px); object-fit:contain; }
 .festival-dance-card { background:#fbf0e1; }
-.festival-dance-card img { width:100%; height:75px; object-fit:contain; }
+.festival-step-symbol { display:grid; place-items:center; width:100%; height:68px; color:#38675e; }
+.festival-step-symbol svg { width:38px; height:38px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.step-right { color:#935345; } .step-step { color:#5e638e; } .step-bow { color:#876329; }
 .festival-score { gap:7px; padding:7px; border:1px solid #c9bba6; background:#eee7d8; border-radius:17px; margin:0 0 11px; }
 .festival-slot { position:relative; padding:3px; min-height:65px; border-style:dashed; background:#fffcf3; }
-.festival-slot img { display:block; height:41px; width:100%; object-fit:contain; }
+.festival-slot .festival-step-symbol { height:39px; }
+.festival-slot .festival-step-symbol svg { width:26px; height:26px; }
 .festival-slot span:last-child { font-size:14px; }
 .festival-slot .festival-count { position:absolute; left:6px; top:5px; width:19px; height:19px; border-radius:50%; background:#f1e7d3; color:#6d5238; text-align:center; font:650 13px/19px sans-serif; }
 .festival-slot .festival-empty { font:400 22px/1 sans-serif; color:#927d62; }
@@ -59,12 +62,12 @@
   .festival-cards .outing-choice small { font-size:13px; }
   .festival-moves,.festival-kite-choices,.festival-score { gap:5px; }
   .festival-dance-card { padding:4px 0; font-size:15px; }
-  .festival-dance-card img { height:53px; }
+  .festival-dance-card .festival-step-symbol { height:49px; }
   .festival-dance-card span { min-height:1.3em; }
   .festival-kite-card img { height:70px; }
   .festival-score { padding:4px; margin-bottom:7px; }
   .festival-slot { min-height:54px; }
-  .festival-slot img { height:31px; }
+  .festival-slot .festival-step-symbol { height:31px; }
   .festival-actions { margin-top:7px; gap:6px; }
   .festival-action { min-height:52px; padding:7px 10px; }
   .festival-actions:not(.secondary) .festival-action { font-size:17px; }

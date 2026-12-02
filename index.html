@@ -16,7 +16,6 @@
   <link rel="stylesheet" href="primer.css">
   <link rel="stylesheet" href="theatre.css">
   <link rel="stylesheet" href="background-music.css">
-  <link rel="stylesheet" href="pose.css">
   <link rel="stylesheet" href="festival.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
@@ -89,7 +88,6 @@
             <div class="sparkles" id="sparkles" aria-hidden="true"></div>
             <div class="stage-bottomline">
               <button class="detail-button" id="detail-button" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>放大看看</span></button>
-              <button type="button" id="pose-button" class="detail-button pose-launch" aria-haspopup="dialog" aria-controls="pose-dialog"><span data-icon="flower" aria-hidden="true"></span><span>摆动作</span></button>
               <button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片"><span data-icon="camera" aria-hidden="true"></span></button>
             </div>
             <div class="loading-note" id="loading-note" role="status">小公主正在走进花园…</div>
@@ -120,11 +118,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <dialog id="pose-dialog" aria-labelledby="pose-heading">
-    <button type="button" class="dialog-close" data-close="pose-dialog" aria-label="关闭动作选择"><span data-icon="close" aria-hidden="true"></span></button>
-    <h2 id="pose-heading">摆个动作</h2>
-    <div id="pose-options" class="pose-options" role="group" aria-label="选择动作"></div>
-  </dialog>
+
   <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title">
     <button class="dialog-close" data-close="photo-dialog" aria-label="关闭照片"><span data-icon="close" aria-hidden="true"></span></button>
     <p class="dialog-eyebrow">留下一张自己的华服小像</p><h2 id="photo-title">把这一刻，装进童话里</h2><p class="dialog-description">这是你创造的小公主呀！</p>

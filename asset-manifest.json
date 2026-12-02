@@ -1583,7 +1583,9 @@
     "assets/v4.13/audio/guide/dance-next.mp3",
     "assets/v4.13/audio/guide/dance-ready.mp3",
     "assets/v4.13/audio/guide/dance-play.mp3",
-    "assets/v4.13/audio/guide/dance-finish.mp3"
+    "assets/v4.13/audio/guide/dance-finish.mp3",
+    "assets/v4.15.1/audio/guide/dance-left.mp3",
+    "assets/v4.15.1/audio/guide/dance-right.mp3"
   ],
   "backgroundMusic": [
     "assets/v4.12/music/flower-window.mp3",

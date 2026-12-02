@@ -8,15 +8,11 @@
   };
   const welcome='想放纸鸢，还是跳支舞？';
   const kites=['燕子纸鸢','蝴蝶纸鸢','金鱼纸鸢'];
-  const steps={sleeves:'舒袖',step:'踏歌',turn:'侧身回望',bow:'行礼'};
+  const steps={left:'向左走一步',right:'向右走一步',step:'踏歌',bow:'行礼'};
   const isGame=kind=>Object.hasOwn(games,kind);
   function createRound(kind){
     if(kind==='kiteFlight')return {kind,kite:null,level:0,flown:false};
     return {kind,steps:[],selected:null,pose:null,playing:false,paused:false,beat:0};
-  }
-  function photoPose(r,wardrobePose){
-    if(r?.kind==='kiteFlight')return r.kite===null?(wardrobePose||'stand'):'kite';
-    return r?.pose||wardrobePose||'stand';
   }
   function promptFor(r){
     if(r.kind==='kiteFlight'){
@@ -28,12 +24,14 @@
     if(r.steps.length===3&&r.selected===null)return '舞步排好啦。点开始表演。';
     return r.steps.length?'再选一个舞步。':'选三个舞步，排一支自己的舞。';
   }
-  function stage(kind,w,h){
-    const dance=kind==='sleeveDance';
+  function stage(round,w,h){
+    const dance=round.kind==='sleeveDance';
     const width=Math.min(w*(dance?.68:.55),h*(dance?.44:.415));
-    const foot=h*.960;
-    const cx=w*(dance?.50:.68);
-    return {width,height:2*width,x:cx-width/2,y:foot-2*width,cx,foot};
+    const foot=h*.960-(dance&&round.pose==='step'?h*.012:0);
+    const shift=round.pose==='left'?-.105:round.pose==='right'?.105:0;
+    const cx=w*(dance?.50+shift:.68);
+    const angle=dance&&round.pose==='bow'?3:0;
+    return {width,height:2*width,x:cx-width/2,y:foot-2*width,cx,foot,angle};
   }
   // Each height has enough clearance for the artwork and its long paper tail.
   function kiteBox(level,w,h){
@@ -71,7 +69,7 @@
     return {x:actor.cx,y:actor.foot-actor.height*.045,rx:actor.width*.28,ry:actor.width*.043};
   }
   async function drawPhoto(ctx,r,look,doll,w,h){
-    const actor=stage(r.kind,w,h);
+    const actor=stage(r,w,h);
     ctx.save();
     try{
       if(r.kind==='sleeveDance'){
@@ -86,7 +84,8 @@
         ctx.lineWidth=2.3;ctx.strokeStyle='#71543d';ctx.stroke();
         ctx.drawImage(kite,...fitImage(kite,box.cx-box.side/2,box.cy-box.side/2,box.side,box.side));
       }
-      ctx.drawImage(doll,actor.x,actor.y,actor.width,actor.height);
+      ctx.translate(actor.cx,actor.foot);ctx.rotate(actor.angle*Math.PI/180);
+      ctx.drawImage(doll,-actor.width/2,-actor.height,actor.width,actor.height);
     }finally{ctx.restore();}
   }
   const reduced=()=>document.body.classList.contains('quiet')||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -101,12 +100,16 @@
     if(source)img.src=source;
     return img;
   }
-  function posedThumbnail(look,pose){
+  function standingThumbnail(look){
     const img=image();
-    R.poseImage(look,pose).then(source=>{img.src=source;}).catch(()=>{});
+    R.poseImage(look).then(source=>{img.src=source;}).catch(()=>{});
     return img;
   }
   const symbols={
+    left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+    right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+    step:'<path d="M8 17V6l12-2v11M8 9l12-2"/><ellipse cx="5" cy="18" rx="3" ry="2" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2" fill="currentColor"/>',
+    bow:'<path d="M4 18c5 0 10-3 13-9m-5 1 6-4 2 7"/>',
     rise:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
     down:'<path d="M12 4v16m7-7-7 7-7-7"/>',
     play:'<path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
@@ -120,7 +123,7 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true">'+symbols[key]+'</svg>';
   }
   function cover(id,look){
-    return id==='sleeveDance'?posedThumbnail(look,'sleeves'):image(kiteUrl(0));
+    return id==='sleeveDance'?standingThumbnail(look):image(kiteUrl(0));
   }
   function mount(ui,sound){
     const {field,controls,feedback,prompt,button,el}=ui;
@@ -172,11 +175,12 @@
     function paint(r){
       if(sceneRound!==r)makeScene(r);
       const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;
-      const key=[w,h,r.kite,r.level].join('/');
+      const key=[w,h,r.kite,r.level,r.pose].join('/');
       if(key===visualKey)return;
       const resizing=stageSvg.getAttribute('viewBox')!=='0 0 '+w+' '+h;
       visualKey=key;stageSvg.setAttribute('viewBox','0 0 '+w+' '+h);
-      const actor=stage(r.kind,w,h),s=shadowGeometry(actor);
+      const actor=stage(r,w,h),s=shadowGeometry(actor);
+      field.style.setProperty('--festival-angle',actor.angle+'deg');
       for(const name of ['x','y','width','height'])field.style.setProperty('--festival-'+name,actor[name]+'px');
       for(const [name,val] of Object.entries({cx:s.x,cy:s.y,rx:s.rx,ry:s.ry}))shade.setAttribute(name,val);
       if(r.kind==='sleeveDance'){
@@ -211,16 +215,18 @@
       const b=button(name,null,'festival-action'+(primary?' primary':''),label);
       b.innerHTML=actionIcon(icon);b.append(el('span','',label));return b;
     }
+    function stepSymbol(id){
+      const icon=el('span','festival-step-symbol step-'+id);icon.innerHTML=actionIcon(id);return icon;
+    }
     function moves(r,done){
       const strip=el('div','festival-score');strip.setAttribute('role','group');strip.setAttribute('aria-label','我的三个舞步');
-      const look=ui.getLook();
       for(let i=0;i<3;i++){
         const id=r.steps[i],name=id?'第'+(i+1)+'步 '+steps[id]:'等待第'+(i+1)+'个舞步';
         const b=button('dance-slot',i,'festival-slot',name);
         const active=r.playing||r.paused?i===r.beat:r.selected===i;
         b.disabled=!id||r.playing;b.setAttribute('aria-pressed',String(active));
         const dot=el('span','festival-count',String(i+1));dot.setAttribute('aria-hidden','true');b.append(dot);
-        if(id)b.append(posedThumbnail(look,id),el('span','',steps[id]));
+        if(id)b.append(stepSymbol(id),el('span','',steps[id]));
         else{b.append(el('span','festival-empty','＋'));}
         strip.append(b);
       }
@@ -235,7 +241,7 @@
       for(const [id,name] of Object.entries(steps)){
         const b=button('dance-add',id,'festival-dance-card',name);
         b.disabled=r.steps.length===3&&r.selected===null;
-        b.append(posedThumbnail(look,id),el('span','',name));grid.append(b);
+        b.append(stepSymbol(id),el('span','',name));grid.append(b);
       }
       controls.append(grid);
       const row=el('div','festival-actions');
@@ -283,32 +289,14 @@
         r.playing=false;r.paused=true;r.message='表演暂停了';ui.refresh();
       }
     }
-    async function showActor(r,look,url,valid){
-      const from=field.dataset.festivalPose;
-      const canMove=()=>valid()&&!document.hidden&&!reduced()&&(r.playing||r.curtainCall);
-      if(r.kind==='sleeveDance'&&from&&from!==look.pose&&canMove()){
-        // Paint two actual joint positions between the poses, then hold the final
-        // frame. The child can pause or leave while either image is being made.
-        for(const fraction of [.34,.70]){
-          let source;
-          try{source=await R.poseImage({...look,_poseFrom:from,_poseT:fraction},look.pose);}
-          catch{break;}
-          if(!canMove())break;
-          actorNode.src=source;
-          await new Promise(resolve=>setTimeout(resolve,88));
-          if(!canMove())break;
-        }
-      }
-      if(valid()&&actorNode.getAttribute('src')!==url)actorNode.src=url;
-    }
-    function afterPose(r,pose){
+    function afterPose(r){
       if(ui.getRound()!==r||sceneRound!==r)return;
-      field.dataset.festivalPose=pose;
+      field.dataset.festivalPose=r.kind==='kiteFlight'&&r.kite!==null?'kite':r.pose||'stand';
       if(r.kind!=='sleeveDance'||!r.playing||timer||document.hidden)return;
       if(!reduced()&&animatedBeat!==r.beat){
-        const sign=r.beat%2?-1:1;
+        const accent={left:'translateX(-3%)',right:'translateX(3%)',step:'translateY(-2%)',bow:'rotate(1.5deg)'}[r.pose];
         stepMotion?.cancel();stepMotion=actorNode.animate(
-          [{transform:'translateY(0) rotate(0)'},{transform:'translateY(-2%) rotate('+sign*2+'deg)'},{transform:'translateY(0) rotate(0)'}],
+          [{transform:'none'},{transform:accent},{transform:'none'}],
           {duration:780,easing:'ease-in-out'}
         );
       }
@@ -368,7 +356,7 @@
       if(name==='dance-edit'&&r.paused){r.playing=false;r.paused=false;r.selected=null;change(r,'');return true;}
       return false;
     }
-    return {render,act,paint,showActor,afterPose,clearScene,suspend};
+    return {render,act,paint,afterPose,clearScene,suspend};
   }
-  window.PrincessFestival=Object.freeze({games,welcome,isGame,createRound,photoPose,drawPhoto,cover,mount});
+  window.PrincessFestival=Object.freeze({games,welcome,isGame,createRound,drawPhoto,cover,mount});
 })();

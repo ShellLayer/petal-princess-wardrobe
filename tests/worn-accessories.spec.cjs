@@ -46,7 +46,7 @@ test('pins enter real hair and each paired ornament lands on its own side',async
   expect(low.y-high.y).toBeGreaterThan(112);expect(high.x-low.x).toBeGreaterThan(70);
 });
 
-test('shawls have a moving tail behind the arm, a fitted shoulder and stable dye edges',async({page})=>{
+test('shawls have a hanging tail behind the arm, a fitted shoulder and stable dye edges',async({page})=>{
   const report=await page.evaluate(async()=>{
     const D=window.PrincessData,R=window.PrincessRenderer,P=window.PrincessPoses;
     const c=document.createElement('canvas');c.width=362+2*P.pad;c.height=724;
@@ -81,16 +81,16 @@ test('shawls have a moving tail behind the arm, a fitted shoulder and stable dye
   for(const r of report){
     expect(Math.min(r.left,r.right),JSON.stringify(r)).toBeGreaterThan(250);
     expect(r.tail,JSON.stringify(r)).toBeGreaterThan(220);
-    expect(r.moved,JSON.stringify(r)).toBeGreaterThan(400);
+    expect(r.moved,JSON.stringify(r)).toBe(0);
     expect(r.edge,JSON.stringify(r)).toBe(0);
     expect(r.colour,JSON.stringify(r)).toBeGreaterThan(600);
   }
 });
 
-test('every held item touches the painted grip, and hanging objects stay upright through a bow',async({page})=>{
+test('held objects meet the painted grip and hang vertically when an old pose is loaded',async({page})=>{
   test.setTimeout(60000);
   const report=await page.evaluate(async()=>{
-    const D=window.PrincessData,R=window.PrincessRenderer,P=window.PrincessPoses;
+    const D=window.PrincessData,R=window.PrincessRenderer;
     const c=document.createElement('canvas');c.width=362;c.height=724;
     const ctx=c.getContext('2d',{willReadFrequently:true}),errors=[];
     for(let i=1;i<D.accessory.length;i++){
@@ -100,14 +100,11 @@ test('every held item touches the painted grip, and hanging objects stay upright
         const doc=new DOMParser().parseFromString(R.render(look,await R.forPhoto(look)),'image/svg+xml');
         const item=doc.getElementById('accessory-layer');
         const local=item.firstElementChild.transform.baseVal.consolidate().matrix;
-        const rig=P.articulated(look)?P.skeleton(look):null;
-        const [dx,dy]=D.handOffsetFor(look.dress);
-        const framing=new DOMMatrix(rig.fit),belt=grip.type==='belt';
-        const anchor=belt?new DOMPoint(...rig.beltLoop):new DOMPoint(grip.x+dx,grip.y+dy).matrixTransform(new DOMMatrix(rig.arms.right.wrist));
-        const hand=anchor.matrixTransform(framing);
-        if(belt&&(!item.closest('#princess-sprite')||doc.getElementById('holding-hand-layer').childElementCount))errors.push([i,pose,'waist order']);
-        if(rig.secondary&&!doc.getElementById('supporting-hand-layer'))errors.push([i,pose,'second hand missing']);
-        const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724"><g transform="'+framing.toString()+'">'+item.outerHTML+'</g></svg>';
+        const fit=PrincessWearableFit.propMount(i,look.dress),belt=grip.type==='belt';
+        const hand=new DOMPoint(...(fit.beltLoop||PrincessWearableFit.handPoint(look)));
+        if(belt&&(item.getAttribute('mask')!=='url(#belt-depth)'||doc.getElementById('holding-hand-layer').childElementCount))errors.push([i,pose,'waist order']);
+        if(doc.getElementById('supporting-hand-layer'))errors.push([i,pose,'duplicate hand']);
+        const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724">'+doc.querySelector('defs').outerHTML+item.outerHTML+'</svg>';
         ctx.clearRect(0,0,362,724);
         ctx.drawImage(await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)),0,0);
         const patch=ctx.getImageData(Math.round(hand.x)-3,Math.round(hand.y)-3,7,7).data;
@@ -120,25 +117,24 @@ test('every held item touches the painted grip, and hanging objects stay upright
   expect(report).toEqual([]);
 });
 
-test('a flute meets the lips and both hands, then frees the kite hand',async({page})=>{
-  const rows=await page.evaluate(async()=>{
-    const D=PrincessData,P=PrincessPoses,R=PrincessRenderer,F=PrincessWearableFit;
-    const pt=(m,xy)=>new DOMPoint(...xy).matrixTransform(new DOMMatrix(m));
-    const rows=[];
-    for(const pose of ['stand','bow','kite','turn']){
-      const look={...D.defaultLook,dress:37,pose,accessory:39};
-      const rig=P.skeleton(look),doc=new DOMParser().parseFromString(R.render(look,await R.forPhoto(look)),'image/svg+xml');
-      const instrument=PrincessPropActions[39],lip=pt(rig.head,[181,190]),tip=F.onTexture(rig.prop,instrument.mouth);
-      const hand=pt(rig.arms.left.wrist,PrincessCostumeFit[look.dress+1].slice(3,5)),target=F.onTexture(rig.prop,instrument.support);
-      const free=pt(P.skeleton({...look,accessory:0}).arms.left.wrist,PrincessCostumeFit[look.dress+1].slice(3,5));
-      rows.push({pose,lipGap:Math.hypot(tip[0]-lip.x,tip[1]-lip.y),supportGap:Math.hypot(hand.x-target[0],hand.y-target[1]),
-        kiteHandGap:Math.hypot(hand.x-free.x,hand.y-free.y),hasFingers:!!doc.getElementById('supporting-hand-layer')});
-    }
-    return rows;
+test('flute, scroll and carried toys stay alongside the resting palm and leave the other hand free',async({page})=>{
+  const shapes=await page.evaluate(async()=>{
+    const D=PrincessData,F=PrincessWearableFit,R=PrincessRenderer;
+    return Promise.all([39,25,22,37].map(async accessory=>{
+      const look={...D.defaultLook,dress:37,accessory},src=await R.forPhoto(look);
+      const mount=F.propMount(accessory,look.dress),hand=F.handPoint(look);
+      const xml=R.render(look,src),doc=new DOMParser().parseFromString(xml,'image/svg+xml');
+      return {top:Math.min(...mount.bounds.map(p=>p[1])),handY:hand[1],toy:[22,37].includes(accessory),
+        unchanged:xml===R.render({...look,pose:'kite',_poseFrom:'bow',_poseT:.34},src),
+        free:F.handPoint(look,'left').join('/')===F.handPoint({...look,accessory:0},'left').join('/'),
+        original:doc.getElementById('holding-hand-layer').getAttribute('data-original-hand')==='true',
+        extra:!!doc.getElementById('supporting-hand-layer')};
+    }));
   });
-  for(const row of rows){
-    if(row.pose==='kite'){expect(row.lipGap).toBeGreaterThan(55);expect(row.hasFingers).toBe(false);expect(row.kiteHandGap).toBeLessThan(1);}
-    else{expect(row.lipGap).toBeLessThan(1);expect(row.supportGap).toBeLessThan(1);expect(row.hasFingers).toBe(true);}
+  for(const s of shapes){
+    expect(s.top).toBeGreaterThan(295);
+    if(s.toy)expect(s.top).toBeGreaterThan(s.handY);
+    expect([s.unchanged,s.free,s.original,s.extra]).toEqual([true,true,true,false]);
   }
 });
 

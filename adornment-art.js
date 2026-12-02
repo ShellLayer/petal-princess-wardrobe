@@ -33,16 +33,13 @@
   function gripFor(index){
     return fit.grip(index);
   }
-  function handheldTransform(index,dress,pose){
+  function handheldTransform(index,dress){
     if(!files||!rowFor('accessory',index))return previous.handheldTransform?.(index,dress);
-    return window.PrincessPoses.matrix(fit.propMount(index,dress,pose).matrix);
+    return window.PrincessPoses.matrix(fit.propMount(index,dress).matrix);
   }
   function handOverlapPath(index,dress){
     if(!files||!gripFor(index))return previous.handOverlapPath?.(index,dress);
     const [dx,dy]=offsetFor(dress);
-    if(fit.cradle(index)){
-      return `M${311+dx} ${409+dy}q5 3 9 2t10 5l12 8v15h-28Z`;
-    }
     // Keep the original thumb and curled fingertips above the fan. The shaft
     // passes in front of the cuff and the proximal palm before disappearing
     // along the existing crease. The player's original hand supplies the edge.
@@ -96,17 +93,18 @@
       }
     }
     if(!thumbnail&&kind==='accessory'){
-      if(index===39&&rig?.prop){
-        // The bamboo turns across the lips; its silk cord hangs from the
-        // outer end. Keep the original painted silk and its dye together.
-        const pivot=x+w*.33,attach=y+h*.066;
-        const cut=`M${x+w*.315} ${y}L${x+w*.348} ${y+h*.13} ${x+w*.327} ${y+h*.37} ${x+w*.319} ${y+h*.64} ${x+w*.337} ${y+h}`;
-        defs+=`<clipPath id="${id}-bamboo"><path d="${cut}H${x}V${y}Z"/></clipPath><clipPath id="${id}-cord"><path d="${cut}H${x+w}V${y}Z"/></clipPath>`;
-        const [a,b]=rig.prop.matrix,angle=Math.atan2(b,a)*180/Math.PI;
-        art=`<g clip-path="url(#${id}-bamboo)">${art}</g><g transform="rotate(${-angle} ${pivot} ${attach})"><g clip-path="url(#${id}-cord)">${art}</g></g>`;
+      if(window.PrincessPropActions[index]?.canopy&&(phase==='handle'||phase==='canopy')){
+        const split=y+h*(index===14?.66:.68);
+        const top=phase==='handle'?split:y,bottom=phase==='handle'?y+h:split;
+        defs+=`<clipPath id="${id}-part"><rect x="${x}" y="${top}" width="${w}" height="${bottom-top}"/></clipPath>`;
+        art=`<g clip-path="url(#${id}-part)">${art}</g>`;
+      }
+      if(window.PrincessPropActions[index]?.loop){
+        const cx=x+w*.50,top=y-h*.095;
+        art=`<path d="M${x+w*.30} ${y+h*.17}Q${cx-1} ${top-h*.265} ${x+w*.70} ${y+h*.17}" fill="none" stroke="#a4734d" stroke-width="2.8" stroke-linecap="round"/>${art}`;
       }
       if(rig?.beltLoop){
-        const source=new DOMPoint(...rig.beltLoop).matrixTransform(new DOMMatrix(rig.prop.matrix).inverse());
+        const source=new DOMPoint(...rig.beltLoop).matrixTransform(new DOMMatrix(rig.matrix).inverse());
         const cx=x+w*.50,top=y+h*.05;
         art=`<path d="M${source.x-1.5} ${source.y}Q${source.x-3} ${top-h*.12} ${cx} ${top+1}Q${source.x+2} ${top-h*.10} ${source.x+1.5} ${source.y}" stroke="#916545" stroke-width="1.9" fill="none"/>${art}`;
       }

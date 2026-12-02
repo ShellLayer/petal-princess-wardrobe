@@ -75,8 +75,8 @@ test('wardrobe, photos and palette share all 174 registered adornments within th
         }
         if(kind==='accessory'){
           const worn=new DOMParser().parseFromString(R.render(look,photo),'image/svg+xml');
-          const frame=window.PrincessPoses.matrix(window.PrincessPoses.skeleton(look).fit);
-          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724"><g transform="'+frame+'">'+worn.getElementById('accessory-layer').outerHTML+'</g></svg>';
+          const canopy=worn.getElementById('parasol-canopy')?.outerHTML||'';
+          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724">'+worn.querySelector('defs').outerHTML+canopy+worn.getElementById('accessory-layer').outerHTML+'</svg>';
         }
         const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml));
         ctx.clearRect(0,0,362,724);ctx.drawImage(image,0,0);
