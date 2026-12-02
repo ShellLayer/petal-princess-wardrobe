@@ -36,6 +36,15 @@
     if(!fittingForTutu||!location.hash.startsWith('#look='))return null;
     try{return upgrade(JSON.parse(decodeURIComponent(location.hash.slice(6))));}catch{return null;}
   }
+  function entryPortrait(){
+    if(!fittingForTutu||!location.hash.startsWith('#portrait='))return null;
+    try{
+      const image=decodeURIComponent(location.hash.slice(10));
+      if(image.length<=180000&&/^data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(image))return image;
+    }catch{/* The ordinary wardrobe remains available. */}
+    return null;
+  }
+  let legacyPortrait=entryPortrait();
   let look=entryOutfit()||(firstChineseVisit?clone(D.defaultLook):(previous||clone(D.defaultLook)));
   let history=firstChineseVisit&&previous?[previous]:[];
   write(KEYS.edition,3);saveLook();
@@ -158,7 +167,8 @@
       try{
         const sources=await R.prepare(selected);if(sequence!==renderSequence)return;
         const background=await R.loadScene(sources.scene);if(sequence!==renderSequence)return;
-        $('character').innerHTML=`<span class="ground-shadow"></span>${R.portraitSvg(selected,sources)}`;
+        const figure=legacyPortrait?`<svg class="rig-art" viewBox="0 0 ${R.frame.width} ${R.frame.height}" aria-hidden="true"><image href="${legacyPortrait}" width="${R.frame.width}" height="${R.frame.height}"/></svg>`:R.portraitSvg(selected,sources);
+        $('character').innerHTML=`<span class="ground-shadow"></span>${figure}`;
         $('character').setAttribute('aria-label',description(selected));
         background.className='scene-artwork';background.style.objectPosition=`50% ${D.scene[selected.scene].focusY*100}%`;
         $('scene-background').replaceChildren(background);
@@ -231,7 +241,8 @@
   function applyLook(next,message){
     if(!validLook(next))return;
     next=clone(next);
-    if(D.categories.every(({id})=>look[id]===next[id])&&Object.keys(D.colorPalettes).every((id)=>look.colors[id]===next.colors[id])){chime();return;}
+    if(!legacyPortrait&&D.categories.every(({id})=>look[id]===next[id])&&Object.keys(D.colorPalettes).every((id)=>look.colors[id]===next.colors[id])){chime();return;}
+    legacyPortrait=null;
     history.push(clone(look));if(history.length>30)history.shift();look=clone(next);saveLook();
     revealSelection();renderItems();renderLook();particles();chime();announce(message);
   }
@@ -406,9 +417,10 @@
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
-      const portrait = canvas.toDataURL('image/webp', .9);
+      const rendered = canvas.toDataURL('image/webp', .9);
+      const portrait = legacyPortrait || rendered;
       if (neighborhoodParent) {
-        window.parent.postMessage({type:'tutu:wear-outfit', portrait, look:selected, stay}, neighborhoodParent);
+        window.parent.postMessage({type:'tutu:wear-outfit', portrait, look:portrait===rendered?selected:null, stay}, neighborhoodParent);
       } else {
         const street = new URL('https://shelllayer.github.io/tutu-neighborhood/');
         let transferred = false;
