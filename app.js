@@ -85,6 +85,15 @@
     const shoes = selected.shoes === -1 ? '，赤着脚' : '和' + clothingName('shoes', selected.shoes);
     return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${using?'，'+using+'（'+D.accessory[selected.accessory].name+'）':''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}`;
   }
+  function headAndShouldersBox(focus,mounts,hairTop){
+    const head=focus==='face';
+    const points=head?[[94,hairTop],[268,225]]:[[131,mounts.length?hairTop:120],[231,227]];
+    for(const piece of mounts)points.push(...piece.bounds);
+    if(!head)points.push(...window.PrincessShoulderwear.framing(look.wings,look.dress));
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+    return {x:(l+r)/2,y:(t+b)/2,width:r-l+12,height:b-t+12};
+  }
   function frameCharacter(){
     const character=$('character'),scene=$('scene');
     const width=scene.clientWidth,gutter=4,leftMargin=12;
@@ -93,18 +102,40 @@
     // A portrait tablet can have a tall stage in a very narrow grid column.
     const maxUnit=(width-2*gutter)/(362+leftMargin+R.frame.margin);
     character.style.maxHeight=(724*maxUnit)+'px';
-    const unit=character.offsetHeight/724;
+    let unit=character.offsetHeight/724;
     if(!unit)return;
-    const left=gutter+(181+leftMargin)*unit,right=width-gutter-(181+R.frame.margin)*unit;
-    const center=Math.max(left,Math.min(width/2,right));
-    character.style.setProperty('--figure-center',center+'px');
-    if(!detailView||category!=='accessory')return;
-    const box=P.detailBounds(look);
-    const zoom=Math.min(2.8,.86*scene.clientWidth/(unit*Math.max(44,box.width)),
-      .72*scene.clientHeight/(unit*Math.max(48,box.height)));
-    character.style.setProperty('--held-x',-100*box.x/362+'%');
-    character.style.setProperty('--held-y',-100*box.y/724+'%');
-    character.style.setProperty('--held-zoom',zoom);
+    const centreAt=s=>Math.max(gutter+(181+leftMargin)*s,Math.min(width/2,width-gutter-(181+R.frame.margin)*s));
+    const topBar=scene.querySelector('.stage-topline'),bottomBar=scene.querySelector('.stage-bottomline');
+    const mounts=window.PrincessWearableFit.headMounts(look.headwear,look.hair);
+    const hairTop=window.PrincessWearableLandmarks.hair[look.hair].at(-1);
+    if(!detailView){
+      const bounds=scene.getBoundingClientRect(),center=centreAt(unit)+bounds.left+scene.clientLeft;
+      const widgets=[scene.querySelector('.scene-label'),$('outing-button'),$('undo-button')];
+      const floor=parseFloat(getComputedStyle(character).bottom)||0;
+      const topInk=Math.min(hairTop,...mounts.flatMap(piece=>piece.bounds.map(p=>p[1])));
+      // A tall crown that sits under a toolbar button needs headroom. Wider
+      // stages already put the buttons to either side of the child.
+      for(const widget of widgets){
+        const box=widget.getBoundingClientRect();
+        if(box.right<center-111*unit||box.left>center+111*unit)continue;
+        const clear=box.bottom-bounds.top-scene.clientTop+6;
+        const limit=(scene.clientHeight-floor-clear)/(724-topInk);
+        if(limit<unit){unit=Math.max(.01,limit);character.style.maxHeight=724*unit+'px';}
+      }
+      character.style.setProperty('--figure-center',centreAt(unit)+'px');
+      return;
+    }
+    const focus=scene.dataset.detail,hand=focus==='hand';
+    if(!hand&&focus!=='face'&&focus!=='shoulders')return;
+    const box=hand?P.detailBounds(look):headAndShouldersBox(focus,mounts,hairTop);
+    const top=hand?0:topBar.offsetTop+topBar.offsetHeight+6;
+    const bottom=hand?scene.clientHeight:bottomBar.offsetTop-6;
+    const height=hand?.72*scene.clientHeight:Math.max(1,bottom-top);
+    const zoom=Math.min(2.8,(hand?.86:.92)*width/(unit*Math.max(44,box.width)),height/(unit*Math.max(48,box.height)));
+    character.style.setProperty('--focus-center',(top+bottom)/2+'px');
+    character.style.setProperty('--focus-x',-100*box.x/362+'%');
+    character.style.setProperty('--focus-y',-100*box.y/724+'%');
+    character.style.setProperty('--focus-zoom',zoom);
   }
   new ResizeObserver(frameCharacter).observe($('scene'));
   function renderView(){
@@ -127,6 +158,7 @@
         background.className='scene-artwork';background.style.objectPosition=`50% ${D.scene[selected.scene].focusY*100}%`;
         $('scene-background').replaceChildren(background);
         $('scene-name').textContent=D.scene[selected.scene].name;
+        frameCharacter();
         $('scene').dataset.ready='true';$('loading-note').hidden=true;hasArtwork=true;
       }catch{if(sequence===renderSequence){$('loading-note').hidden=true;$('asset-error').hidden=false;}}
       finally{if(sequence===renderSequence)$('character').setAttribute('aria-busy','false');}

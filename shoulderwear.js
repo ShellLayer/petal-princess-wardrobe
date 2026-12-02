@@ -140,5 +140,16 @@
     cache.set(key,work);if(cache.size>7)cache.delete(cache.keys().next().value);
     return work;
   }
-  window.PrincessShoulderwear=Object.freeze({geometry,prepare});
+  function framing(index,dress){
+    if(index<=5){
+      const row=window.PrincessAdornmentLayout.wings[index];
+      return row?[[row[1],row[2]],[row[1]+row[3],row[2]+row[4]]]:[[97,206],[265,309]];
+    }
+    const g=geometry(index,dress),points=[];
+    // The tails can reach around either elbow. Follow the warped outer edges
+    // down to the hem, including asymmetric capes and the end of a stole.
+    for(let i=0;i<=24;i++)points.push(g.neutral(0,i/24),g.neutral(1,i/24));
+    return points;
+  }
+  window.PrincessShoulderwear=Object.freeze({geometry,prepare,framing});
 })();

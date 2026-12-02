@@ -73,8 +73,9 @@ for i,(path, mask_path, (lx, ly, rx, ry, x, y)) in enumerate(zip(media["hair"], 
     sides = np.flatnonzero(mask[110])
     width = int(np.clip(sides[-1]-sides[0], 139, 157))
     fringe = np.flatnonzero(mask[55:140, 181])
+    hair_top=int(np.flatnonzero(mask[:145,63:299].sum(axis=1)>2)[0])
     hair.append([*hair_socket(mask,(lx,ly)),*hair_socket(mask,(rx,ry)),*hair_socket(mask,(x,y)),
-                 crown, width, int(np.clip(55+fringe[-1],83,114)), *hair_socket(mask,comb_target,teeth=True),band_width])
+                 crown, width, int(np.clip(55+fringe[-1],83,114)), *hair_socket(mask,comb_target,teeth=True),band_width,hair_top])
 
 shoulders = []
 sleeve_edges = []

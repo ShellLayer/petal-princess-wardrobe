@@ -1,4 +1,51 @@
 const {test,expect}=require('@playwright/test');
+
+test('the stage controls leave both hair ornaments and the worn shoulder silk visible',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('petal-princess-edition','3');
+    localStorage.setItem('petal-princess-look-v1',JSON.stringify({dress:37,hair:32,
+      headwear:44,wings:7,accessory:0,mask:0,makeup:0,shoes:42,scene:24,colors:{}}));
+  });
+  await page.goto('/');
+  await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
+  const checks=async shoulders=>{
+    const measured=await page.evaluate(async includeSilk=>{
+      const look=JSON.parse(localStorage.getItem('petal-princess-look-v1'));
+      const m=document.querySelector('#character .rig-art').getScreenCTM();
+      const scene=document.querySelector('#scene').getBoundingClientRect();
+      const widgets=[...document.querySelectorAll('.stage-topline .scene-label,.stage-topline button,.stage-bottomline button')].map(e=>e.getBoundingClientRect());
+      const groups=PrincessWearableFit.headMounts(look.headwear,look.hair).map(p=>p.bounds);
+      if(includeSilk){
+        const R=PrincessRenderer,P=PrincessPoses,src=await R.prepare(look);
+        const canvas=document.createElement('canvas');canvas.width=362+2*P.pad;canvas.height=724;
+        const c=canvas.getContext('2d',{willReadFrequently:true});
+        for(const key of ['wornSilkFront','wornSilkBack'])c.drawImage(await R.loadImage(src[key]),0,0);
+        const rgba=c.getImageData(0,0,canvas.width,724).data;
+        let l=canvas.width,r=0,t=724,b=0;
+        for(let y=0;y<724;y+=2)for(let x=0;x<canvas.width;x+=2)if(rgba[4*(y*canvas.width+x)+3]>50){
+          l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+        }
+        groups.push([[l-P.pad,t],[r-P.pad,b]]);
+      }
+      return groups.map(points=>{
+        const p=points.map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
+        const l=Math.min(...p.map(q=>q.x)),r=Math.max(...p.map(q=>q.x)),t=Math.min(...p.map(q=>q.y)),b=Math.max(...p.map(q=>q.y));
+        return {inside:Math.min(l-scene.left,scene.right-r,t-scene.top,scene.bottom-b),
+          overlapped:widgets.some(q=>l<q.right&&r>q.left&&t<q.bottom&&b>q.top)};
+      });
+    },shoulders);
+    for(const piece of measured){expect(piece.inside).toBeGreaterThan(1);expect(piece.overlapped).toBe(false);}
+  };
+  for(const [width,height,large] of [[320,568,true],[375,812,false],[740,390,false],[775,1024,true],[1240,900,false]]){
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    await checks(false);
+    if(large){await page.locator('#size-button').click();await checks(false);}
+    await page.locator('#tab-headwear').click();await page.locator('#detail-button').click();await checks(false);
+    await page.locator('#tab-wings').click();await checks(true);await page.locator('#detail-button').click();
+    if(large)await page.locator('#size-button').click();
+  }
+});
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 

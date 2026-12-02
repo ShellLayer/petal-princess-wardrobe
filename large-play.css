@@ -74,15 +74,13 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
   box-shadow: 0 3px 12px #7963440d;
 }
 .detail-button svg { width: 21px; height: 21px; }
-.scene[data-detail=face] .character { transform: translateX(-50%) scale(1.7); transform-origin: 50% 17%; }
 .scene[data-detail=shoes] .character { transform: translateX(-50%) scale(2.4); transform-origin: 50% 98%; }
 .scene[data-detail=outfit] .character { transform: translateX(-50%) scale(1.2); transform-origin: 50% 60%; }
 .scene[data-detail=full] .character { left:var(--figure-center,50%); }
-.scene[data-detail=hand] .character {
-  left:50%; top:50%; bottom:auto; transform-origin:0 0;
-  transform:scale(var(--held-zoom,2)) translate(var(--held-x,-88%),var(--held-y,-56%));
+.scene:is([data-detail=hand],[data-detail=face],[data-detail=shoulders]) .character {
+  left:50%; top:var(--focus-center,50%); bottom:auto; transform-origin:0 0;
+  transform:scale(var(--focus-zoom,2)) translate(var(--focus-x,-50%),var(--focus-y,-25%));
 }
-.scene[data-detail=shoulders] .character { transform: translateX(-50%) scale(1.55); transform-origin: 50% 37%; }
 .scene:not([data-detail=full]) .character { animation: none; }
 .stage-festival-entry { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; color: #765b48; font-size: 15px; }
 #festival-button { min-height: 52px; min-width: 104px; padding-inline: 16px; background: #963f46; color: #fffbef; }
