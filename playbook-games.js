@@ -129,7 +129,7 @@
       }
       const buttons=el('div','poem-listen');
       const whole=textButton('hear-all','听全诗');whole.textContent='▷ 听全诗';buttons.append(whole);
-      if(!done&&poem.edition){
+      if(!done){
         const hint=textButton('hear-game','听玩法');
         const speaker=el('span','poem-hint-speaker');speaker.innerHTML=window.PrincessData.icon('sound-on');
         hint.prepend(speaker);buttons.append(hint);
@@ -247,8 +247,8 @@
       }
       if(done)return false;
       const s=poem?.steps[step];
-      if(action==='hear-game'&&s&&poem.edition){
-        sound.guide(s.hint);
+      if(action==='hear-game'&&s){
+        sound.guide(round.picked&&s.place?s.place:s.hint);
       }else if(action==='blow-wind'&&poem?.mode==='breeze'){
         if(round.blowing)return true;
         if(document.body.classList.contains('quiet')||matchMedia('(prefers-reduced-motion: reduce)').matches)next(round);

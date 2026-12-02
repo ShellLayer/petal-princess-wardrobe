@@ -161,6 +161,13 @@ dialog h2 { font-size: 30px; }
 .reminder-row select { min-height: 50px; width: 112px; font-size: 15px; }
 .small-note { font-size: 13px; }
 .album-card p { font-size: 13px; }
+.album-card[aria-pressed=true] { outline: 3px solid #466f60; outline-offset: -3px; background: #eaf2e8; }
+.album-card[aria-pressed=true] p::before { content: '✓ '; color: #355e4d; }
+.album-replace-actions {
+  position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px; margin-top: 12px; padding: 10px 0; background: #fffaf4;
+}
+.album-replace-actions button { flex: 1 1 92px; min-block-size: 56px; padding: 8px; font-size: 15px; }
 .album-empty { font-size: 16px; }
 .invitation-dialog { width: 800px; }
 .invitation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
@@ -190,12 +197,21 @@ dialog h2 { font-size: 30px; }
   .category-tab { height: 70px; }
   .wardrobe { padding: 18px; }
   .wardrobe-bottom > button { flex-direction: column; gap: 5px; min-height: 72px; font-size: 15px; }
+  .extra-large .play-layout { grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); }
+  .extra-large .scene { aspect-ratio: 3/5; }
   .item-grid { gap: 10px; }
   .item-card { font-size: 14px; }
   :root { --tile-height: 155px; --thumb-size: 111px; }
   .scene-label { font-size: 14px; }
   .welcome-note { display: none; }
   .stage-caption { font-size: 12px; gap: 7px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .wardrobe-bottom { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wardrobe-bottom > button { min-width: 0; white-space: normal; }
+}
+@media (max-width: 1000px) {
+  .stage-bottomline .detail-button { flex-direction: column; gap: 2px; padding: 5px 7px; font-size: 14px; line-height: 1.2; }
 }
 @media (max-width: 760px) {
   :root { --mobile-stage-height: clamp(350px, 47svh, 470px); --tile-height: 184px; --thumb-size: 137px; }

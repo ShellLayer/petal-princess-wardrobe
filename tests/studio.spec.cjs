@@ -162,6 +162,31 @@ test('all 27 pictured entries have distinct documented forms, specific explanati
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
+test('seal and oracle questions match the displayed script, spoken question, choices and second hint',async({page:p})=>{
+  await p.addInitScript(()=>{
+    const play=HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play=function(){window.lastReading=this;return play.call(this);};
+  });
+  await p.goto('/');await enter(p,'认字馆','汉字变变变');await press(p,'看看小篆');
+  for(const [era,name,question,clue] of [['seal','小篆','seal-quiz','seal-note-tree'],['oracle','甲骨文','origin-quiz','origin-tree']]){
+    await press(p,'配一配');
+    await expect(p.locator('#outing-prompt')).toContainText(name);
+    const options=p.locator('[data-action="origin-match"]');
+    for(const choice of await options.all()){
+      await expect(choice).toHaveAttribute('aria-label',new RegExp(name));
+      await expect(choice.locator('img')).toHaveAttribute('src',new RegExp('-'+era+'\\.webp$'));
+    }
+    await press(p,'听题目');
+    await expect.poll(()=>p.evaluate(()=>window.lastReading?.src.split('/').pop())).toBe(question+'.mp3');
+    const wrong=p.locator('[data-action="origin-match"]:not([data-value="tree"])');
+    await wrong.click();await wrong.click();
+    await expect.poll(()=>p.evaluate(()=>window.lastReading?.src.split('/').pop())).toBe(clue+'.mp3');
+    await p.locator('[data-action="origin-match"][data-value="tree"]').click();
+    await expect(p.locator('.origin-triptych .origin-ink')).toHaveAttribute('src',new RegExp('-'+era+'\\.webp$'));
+    if(era==='seal')await press(p,'看看甲骨文');
+  }
+});
+
 test('offline quiz leads to a printable historical card and remains explorable afterwards',async({page:p,context})=>{
   const net=[];p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url());});
   await context.setOffline(true);await p.goto(offline);await enter(p,'认字馆','汉字变变变');

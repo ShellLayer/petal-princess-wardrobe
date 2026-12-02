@@ -219,6 +219,7 @@
     return Object.fromEntries(entries);
   }
   function poseImage(look){
+    if(look.portrait)return Promise.resolve(look.portrait);
     // Old saves and in-flight performance frames may still carry pose fields.
     const {pose,_poseFrom,_poseT,...selected}=look;
     const key=JSON.stringify({...selected,scene:0});

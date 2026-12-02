@@ -1,0 +1,166 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/play-goose-0": {
+      "text": "和白鹅打个招呼",
+      "input": "和白鹅打个招呼。",
+      "sha256": "b54f3916bdec8db8e153d1231a1346f28e95038ef98931e1e21bc40ccb97d248"
+    },
+    "guide/play-goose-1": {
+      "text": "点点鹅头，听它唱歌",
+      "input": "点点鹅头，听它唱歌。",
+      "sha256": "a5d0c72a446ea4bbaf8c139547e68660cec5ac8385a2e0af4fa1f628a83f4b6f"
+    },
+    "guide/play-goose-2": {
+      "text": "摸摸白鹅的羽毛",
+      "input": "摸摸白鹅的羽毛。",
+      "sha256": "00294e9da03a1e7f8d1b2bbdb7f42af133e7782abed5b0e6e88aa8f2e0db8df5"
+    },
+    "guide/play-goose-3": {
+      "text": "帮红掌拨拨水",
+      "input": "帮红掌拨拨水。",
+      "sha256": "302b36a91cb023ad4c2d6f23be2d1febe3b93bf1094ebe2732cac3d162cde9b1"
+    },
+    "guide/play-dawn-0": {
+      "text": "天亮了，找找太阳",
+      "input": "天亮了，找找太阳。",
+      "sha256": "2e6c5092b841712e395a5d4a3d4b0868fa6e42574f8f1e34626aba03dc5b9006"
+    },
+    "guide/play-dawn-1": {
+      "text": "谁在枝头唱歌？",
+      "input": "谁在枝头唱歌。",
+      "sha256": "20bf5300e363b437a77223b6920b067629c1866fba63cf4ea6183c62e75e1d23"
+    },
+    "guide/play-dawn-2": {
+      "text": "昨夜下雨了，找找雨云",
+      "input": "昨夜下雨了，找找雨云。",
+      "sha256": "fc4b09a049933ae4cec369c643901586352c2ee765a9ad56480de2bf3232e7b6"
+    },
+    "guide/play-dawn-3": {
+      "text": "花落了，找找花瓣",
+      "input": "花落了，找找花瓣。",
+      "sha256": "aae472e164341f993205be2f60db12478edd1e06be46bca253fca83bf615246d"
+    },
+    "guide/play-pond-0": {
+      "text": "给小池贴上泉眼",
+      "input": "给小池贴上泉眼。",
+      "sha256": "443cac6e5371be6f7b387f7d1d3d735aa22d8f5e7e9959dab4343e8eedbd344d"
+    },
+    "guide/play-pond-1": {
+      "text": "把柳荫贴到水边",
+      "input": "把柳荫贴到水边。",
+      "sha256": "3b75e4ab792420caa6c99ace44343fc1c3b81a82a83f52bfc52687ff2e59d473"
+    },
+    "guide/play-pond-2": {
+      "text": "让小荷长出尖尖角",
+      "input": "让小荷长出尖尖角。",
+      "sha256": "126ce80065c8f04113d72e185bbb37a86bec69810f489a280ec429f7dd6f5bb4"
+    },
+    "guide/play-pond-3": {
+      "text": "让蜻蜓停到荷尖上",
+      "input": "让蜻蜓停到荷尖上。",
+      "sha256": "4f211d85b3e9f5eb8465d80256a2d1af8710304ae801d5629f1ff5a27e589da2"
+    },
+    "guide/play-river-0": {
+      "text": "莲蓬熟了，一起采莲",
+      "input": "莲蓬熟了，一起采莲。",
+      "sha256": "d921b44dbaf6e6db15cc2cc2f60f2438f9b3214934f28445a3c72eb41770ccca"
+    },
+    "guide/play-river-1": {
+      "text": "让莲叶铺开来",
+      "input": "让莲叶铺开来。",
+      "sha256": "4646925b3389f02a4e9b27090b62bd58e0651e5b231f86356e7e55e152ad7043"
+    },
+    "guide/play-river-2": {
+      "text": "请小鱼游进莲叶间",
+      "input": "请小鱼游进莲叶间。",
+      "sha256": "388aec081a4e5a59a50bcaa25f5ca1b2ceb172a1ce6390524b010de88bd832bd"
+    },
+    "guide/play-moonlight-0": {
+      "text": "床前的光从哪里来？",
+      "input": "床前的光从哪里来。",
+      "sha256": "faf283847ca66d62d2393433399a8174f0d069b321b4957a4eba02caff034c8d"
+    },
+    "guide/play-moonlight-1": {
+      "text": "诗人觉得月光像什么？找找白霜",
+      "input": "诗人觉得月光像什么？找找白霜。",
+      "sha256": "1d22efb991fd3693023704eb399d7bfd1460facfe7d2b36a11ec1bd118308feb"
+    },
+    "guide/play-moonlight-2": {
+      "text": "抬起头，找一找明月",
+      "input": "抬起头，找一找明月。",
+      "sha256": "efb9ca5062ce842fca72c4ab64e0c27bd9aef65e7595237b09b3f58ddaddeb35"
+    },
+    "guide/play-moonlight-3": {
+      "text": "诗人想家了，找找故乡的小屋",
+      "input": "诗人想家了，找找故乡的小屋。",
+      "sha256": "96e73d9743286e8035bcbf4b80124c401ccc499caaee8e4387367f093ab749ba"
+    },
+    "guide/play-harvest-0": {
+      "text": "让太阳照在田上",
+      "input": "让太阳照在田上。",
+      "sha256": "64e08107df2e6a0ec2750c1c9b06924fd34860a8517d24e295c257734e3cdec1"
+    },
+    "guide/play-harvest-1": {
+      "text": "看看农人流下的汗滴",
+      "input": "看看农人流下的汗滴。",
+      "sha256": "434e2b01d42cc3a78be92ca2d87a6454c9176ff0f1d1bdf6db5584defd0129e9"
+    },
+    "guide/play-harvest-2": {
+      "text": "给稻米找个盘子",
+      "input": "给稻米找个盘子。",
+      "sha256": "b270ea4e2cf9f3d9d0f3f34f80c78de65e621378258d5f4e6df268712be4430b"
+    },
+    "guide/play-harvest-3": {
+      "text": "把香香的米饭端上桌",
+      "input": "把香香的米饭端上桌。",
+      "sha256": "a9d39652ff8cdf4c549ae74a3210321f9893969e19ab39e35075e005ce8d1ac0"
+    },
+    "guide/play-lookout-0": {
+      "text": "太阳慢慢落山，找找这幅画",
+      "input": "太阳慢慢落山，找找这幅画。",
+      "sha256": "0d3c92e0324c3e6cdbe8b4394c80f7e522731ff8d670053e473dd6ead908d25f"
+    },
+    "guide/play-lookout-1": {
+      "text": "黄河流进了大海，找找这幅画",
+      "input": "黄河流进了大海，找找这幅画。",
+      "sha256": "5d1786d94698fd202acfdf1d1b6a5231381f7dcf9f7a1fe478859ec3d64245cf"
+    },
+    "guide/play-lookout-2": {
+      "text": "想看得更远，要用什么看？",
+      "input": "想看得更远，要用什么看。",
+      "sha256": "20ebf7466c49aef9915f7988fd897628c7f7982d25390c57a73197825f992349"
+    },
+    "guide/play-lookout-3": {
+      "text": "再登高一点，去哪里？",
+      "input": "再登高一点，去哪里。",
+      "sha256": "b1f83ba476c4f04ec2a59f95e60a382bb4e3fb33e14221d74173038778f03ccf"
+    },
+    "guide/play-skiff-0": {
+      "text": "送小船下水",
+      "input": "送小船下水。",
+      "sha256": "248548c50ac2b56b9259e77017ca18f0d0a1b91ac55063c609d3e24c350d63ad"
+    },
+    "guide/play-skiff-1": {
+      "text": "把采来的白莲装进船",
+      "input": "把采来的白莲装进船。",
+      "sha256": "7d7092e6f0c0bede9a03bfd0be35d366ce8cf7c082ad954c89e90d2ff13f9b2e"
+    },
+    "guide/play-skiff-2": {
+      "text": "小船划过，身后留下什么？",
+      "input": "小船划过，身后留下什么。",
+      "sha256": "d91c3906c849236d2ec15363ed5ff22b58bc1ab1be983202f293876a00d408e0"
+    },
+    "guide/play-skiff-3": {
+      "text": "给小船划开一条浮萍水路",
+      "input": "给小船划开一条浮萍水路。",
+      "sha256": "76c9a2648064965034f435c2840130cadc9c3555e3b6bc3a697fd13389b464af"
+    },
+    "guide/seal-quiz": {
+      "text": "看看图画，哪一个是它的小篆？",
+      "input": "看看图画，哪一个是它的小篆。",
+      "sha256": "adbd8e27f1cd920b2e099f7e017656fb0474544f35dedc0fe4288c162175da2e"
+    }
+  }
+}

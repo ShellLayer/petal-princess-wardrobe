@@ -69,5 +69,9 @@
   for(const [key,text] of Object.entries(performanceGuides))add(key,text,'v4.13');
   add('dance-left','向左走一步','v4.15.1');
   add('dance-right','向右走一步','v4.15.1');
+  for(const [id,poem] of Object.entries(book.poems)){
+    if(!poem.edition)poem.steps.forEach((step,i)=>add('play-'+id+'-'+i,step.hint,'v4.17'));
+  }
+  add('seal-quiz',primer.sealQuizPrompt,'v4.17');
   window.PrincessVoiceCatalog=Object.freeze({entries,indexOf:text=>lookup.get(canonical(text))});
 })();

@@ -5,6 +5,33 @@ const offline=pathToFileURL(path.join(__dirname,'..','花间小公主.html')).hr
 const press=(page,name)=>page.getByRole('button',{name,exact:true}).click();
 const done=page=>expect(page.locator('#outing-dialog')).toHaveAttribute('data-view','done');
 const ready=page=>expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
+
+test('every poem step has a recorded instruction and the original shelves play it while offline',async({page,context})=>{
+  await context.setOffline(true);await observeAudio(page);await page.goto(offline);
+  const missing=await page.evaluate(()=>{
+    const absent=[];
+    for(const poem of Object.values(PrincessPlaybook.poems))for(const step of poem.steps){
+      for(const text of [step.hint,step.place].filter(Boolean)){
+        const index=PrincessVoiceCatalog.indexOf(text);
+        if(!PrincessRenderer.files.guideAudio[index]?.startsWith('data:audio/mpeg;'))absent.push(text);
+      }
+    }
+    return absent;
+  });
+  expect(missing).toEqual([]);
+  await enter(page,'玩古诗');
+  for(const title of ['春晓','静夜思']){
+    if(title==='静夜思')await press(page,'下一组');
+    await press(page,title);
+    const hint=await page.locator('#outing-prompt').innerText();
+    await press(page,'听玩法');
+    await expect.poll(()=>page.evaluate(text=>{
+      const expected=PrincessRenderer.files.guideAudio[PrincessVoiceCatalog.indexOf(text)];
+      const track=window.playedTracks.at(-1);return track?.src===expected&&track.currentTime>0;
+    },hint)).toBe(true);
+    await press(page,'选个游戏');
+  }
+});
 async function enter(page,category){
   await page.locator('#outing-button').click();
   await expect(page.locator('#outing-field')).toHaveAttribute('data-ready','true');

@@ -49,6 +49,7 @@
   <script src="festival-games.js" defer></script>
   <script src="outing.js" defer></script>
   <script src="background-music.js" defer></script>
+  <script src="album-store.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -88,12 +89,12 @@
             <div class="sparkles" id="sparkles" aria-hidden="true"></div>
             <div class="stage-bottomline">
               <button class="detail-button" id="detail-button" aria-pressed="false"><span data-icon="zoom" aria-hidden="true"></span><span>放大看看</span></button>
-              <button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片"><span data-icon="camera" aria-hidden="true"></span></button>
+              <button class="stage-round-button photo-shortcut" id="photo-shortcut" aria-label="给公主拍张照片" title="拍张照片" disabled><span data-icon="camera" aria-hidden="true"></span></button>
             </div>
             <div class="loading-note" id="loading-note" role="status">小公主正在走进花园…</div>
             <div class="asset-error" id="asset-error" hidden><p>图片还没准备好</p><button class="primary-button" id="reload-assets">再试一次</button></div>
           </div>
-          <div class="stage-festival-entry"><button type="button" class="outing-entry" id="neighborhood-stay" hidden><span aria-hidden="true">🏠</span>穿好回卧室</button><button type="button" class="outing-entry" id="neighborhood-button"><span aria-hidden="true">👟</span>穿好了，出门</button><button type="button" class="outing-entry" id="festival-button"><span data-icon="paper-kite" aria-hidden="true"></span>去表演</button></div>
+          <div class="stage-festival-entry"><button type="button" class="outing-entry" id="neighborhood-stay" hidden><span aria-hidden="true">🏠</span>穿好回卧室</button><button type="button" class="outing-entry" id="neighborhood-button"><span aria-hidden="true">👟</span><span id="neighborhood-label">去兔兔街区（需联网）</span></button><button type="button" class="outing-entry" id="festival-button"><span data-icon="paper-kite" aria-hidden="true"></span>去表演</button></div>
         </section>
 
         <section class="wardrobe" aria-labelledby="wardrobe-title">
@@ -105,7 +106,7 @@
           <div class="color-picker" id="color-picker" role="group" aria-label="选择衣裳颜色"><div class="color-heading"><span id="color-title">给衣裳挑个颜色</span><span id="color-name">原色</span></div><div class="color-swatches" id="color-swatches"></div></div>
           <div class="item-grid" id="item-grid" role="tabpanel" aria-labelledby="tab-dress" tabindex="0"></div>
           <div class="item-pager" id="item-pager"><button id="previous-page" aria-label="上一页配件"><span aria-hidden="true">←</span> 上一页</button><span id="page-status" role="status" aria-live="polite">1 / 6</span><button id="next-page" aria-label="下一页配件">下一页 <span aria-hidden="true">→</span></button></div>
-          <div class="wardrobe-bottom"><button class="random-button" id="invitation-button"><span data-icon="story" aria-hidden="true"></span><span>游园请帖</span></button><button class="random-button" id="random-button"><span data-icon="wand" aria-hidden="true"></span><span>惊喜搭配</span></button><button class="random-button" id="clear-look-button"><span data-icon="undershirt" aria-hidden="true"></span><span>清空装扮</span></button><button class="primary-button photo-button" id="photo-button"><span data-icon="camera" aria-hidden="true"></span><span>拍张照片</span></button></div>
+          <div class="wardrobe-bottom"><button class="random-button" id="invitation-button"><span data-icon="story" aria-hidden="true"></span><span>游园请帖</span></button><button class="random-button" id="random-button"><span data-icon="wand" aria-hidden="true"></span><span>惊喜搭配</span></button><button class="random-button" id="clear-look-button"><span data-icon="undershirt" aria-hidden="true"></span><span>清空装扮</span></button><button class="primary-button photo-button" id="photo-button" disabled><span data-icon="camera" aria-hidden="true"></span><span>拍张照片</span></button></div>
           <p class="story-bubble" id="story-bubble" role="status" hidden></p>
           <p class="wardrobe-footnote"><span data-icon="sparkle" aria-hidden="true"></span> 没有对错，怎么搭都可爱</p>
         </section>
@@ -118,6 +119,13 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
+
+  <dialog id="offline-dialog" aria-labelledby="offline-title">
+    <button class="dialog-close" data-close="offline-dialog" aria-label="继续换装"><span data-icon="close" aria-hidden="true"></span></button>
+    <h2 id="offline-title">兔兔街区需要联网</h2>
+    <p class="dialog-description">暂时连不上街区。穿着这身衣裳，还可以在这里玩。</p>
+    <div class="dialog-actions"><button class="primary-button" id="offline-garden"><span data-icon="flower" aria-hidden="true"></span>去游园</button><button class="secondary-button" id="offline-festival"><span data-icon="paper-kite" aria-hidden="true"></span>去表演</button></div>
+  </dialog>
 
   <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title">
     <button class="dialog-close" data-close="photo-dialog" aria-label="关闭照片"><span data-icon="close" aria-hidden="true"></span></button>
@@ -159,7 +167,18 @@
     </div>
   </dialog>
 
-  <dialog class="album-dialog" id="album-dialog" aria-labelledby="album-title"><button class="dialog-close" data-close="album-dialog" aria-label="关闭相册"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">把每一次喜欢，都收进相册</p><h2 id="album-title">我的童话相册</h2><p class="dialog-description">点一张照片，就能穿回那一套搭配。</p><div id="album-grid" class="album-grid"></div><p class="small-note">最多收藏 12 套搭配，保存在这台设备的当前浏览器里。</p></dialog>
+  <dialog class="album-dialog" id="album-dialog" aria-labelledby="album-title">
+    <button class="dialog-close" data-close="album-dialog" aria-label="关闭相册"><span data-icon="close" aria-hidden="true"></span></button>
+    <h2 id="album-title">我的童话相册</h2>
+    <p class="dialog-description" id="album-instruction" aria-live="polite">点一张照片，就能穿回那一套搭配。</p>
+    <div id="album-grid" class="album-grid"></div>
+    <div class="album-replace-actions" id="album-replace-actions" hidden>
+      <button class="secondary-button" type="button" id="keep-album" data-close="album-dialog">保留原相册</button>
+      <button class="secondary-button" type="button" id="download-old-photo" disabled>下载所选小图</button>
+      <button class="primary-button" type="button" id="confirm-replacement" disabled>确认替换</button>
+    </div>
+    <p class="small-note">最多收藏 12 套搭配，保存在这台设备的当前浏览器里。</p>
+  </dialog>
 
   <dialog class="parent-dialog" id="parent-dialog" aria-labelledby="parent-title"><button class="dialog-close" data-close="parent-dialog" aria-label="关闭家长设置"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">给陪伴孩子的大人</p><h2 id="parent-title">家长小角落</h2><p class="dialog-description">陪孩子聊聊颜色，编一个小公主的故事。</p>
     <div class="setting-row"><label for="sound-setting"><strong>轻柔音效</strong><span>点选时响起一小段铃音</span></label><input class="switch" type="checkbox" id="sound-setting"></div>

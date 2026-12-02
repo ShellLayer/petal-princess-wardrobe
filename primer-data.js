@@ -144,5 +144,6 @@
     voice['built-'+key]=v.glyph+'，'+v.word+'的'+v.glyph+'。';
   }
   const voiceKeys=Object.keys(voice);
-  window.PrincessPrimer=Object.freeze({art,names,words,parts,origins,sealNotes,originIds,originGroups,numbers,shapes,pages,games,groups,voice,voiceKeys});
+  const sealQuizPrompt='看看图画，哪一个是它的小篆？';
+  window.PrincessPrimer=Object.freeze({art,names,words,parts,origins,sealNotes,originIds,originGroups,numbers,shapes,pages,games,groups,voice,voiceKeys,sealQuizPrompt});
 })();
