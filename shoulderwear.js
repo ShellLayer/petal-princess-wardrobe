@@ -86,6 +86,11 @@
       const r=Math.abs(x-181);
       // Rear lip passes underneath the neck. The two forward tips remain on the collarbones.
       if(v<.085&&r<21*(1-v/.12))return false;
+      if(index===23&&r<22){
+        const t=unit((u-.015)/.97)*32,j=Math.min(31,Math.floor(t));
+        const neckline=mix(skyline[j],skyline[j+1],t-j);
+        if(v<neckline+.085*(1-r/26))return false;
+      }
       if(collar)return true;
       if(stole)return true;
       if(cape){
@@ -144,7 +149,7 @@
   }
   function prepare(look,source,dye,load){
     const key=[look.wings,look.dress,look.colors?.wings||0,look.pose,look._poseFrom,look._poseT,
-      window.PrincessWearableFit.cradle(look.accessory)].join('/');
+      look.accessory].join('/');
     if(cache.has(key))return cache.get(key);
     const work=make(look,source,dye,load).catch(error=>{cache.delete(key);throw error;});
     cache.set(key,work);if(cache.size>7)cache.delete(cache.keys().next().value);

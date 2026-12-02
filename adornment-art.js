@@ -33,9 +33,9 @@
   function gripFor(index){
     return fit.grip(index);
   }
-  function handheldTransform(index,dress,wrist){
+  function handheldTransform(index,dress,pose){
     if(!files||!rowFor('accessory',index))return previous.handheldTransform?.(index,dress);
-    return window.PrincessPoses.matrix(fit.propMount(index,dress,wrist).matrix);
+    return window.PrincessPoses.matrix(fit.propMount(index,dress,pose).matrix);
   }
   function handOverlapPath(index,dress){
     if(!files||!gripFor(index))return previous.handOverlapPath?.(index,dress);
@@ -69,7 +69,7 @@
     });
     return pieces?`<defs>${defs}</defs>${pieces}`:'';
   }
-  function renderLayer(kind,index,thumbnail=false,phase,sources,tint,look){
+  function renderLayer(kind,index,thumbnail=false,phase,sources,tint,look,rig){
     const row=rowFor(kind,index);
     if(!row||!files)return previous.renderLayer(kind,index,thumbnail,phase,sources,tint);
     const [source,...rect]=row,name=slot[kind];
@@ -96,6 +96,20 @@
       }
     }
     if(!thumbnail&&kind==='accessory'){
+      if(index===39&&rig?.prop){
+        // The bamboo turns across the lips; its silk cord hangs from the
+        // outer end. Keep the original painted silk and its dye together.
+        const pivot=x+w*.33,attach=y+h*.066;
+        const cut=`M${x+w*.315} ${y}L${x+w*.348} ${y+h*.13} ${x+w*.327} ${y+h*.37} ${x+w*.319} ${y+h*.64} ${x+w*.337} ${y+h}`;
+        defs+=`<clipPath id="${id}-bamboo"><path d="${cut}H${x}V${y}Z"/></clipPath><clipPath id="${id}-cord"><path d="${cut}H${x+w}V${y}Z"/></clipPath>`;
+        const [a,b]=rig.prop.matrix,angle=Math.atan2(b,a)*180/Math.PI;
+        art=`<g clip-path="url(#${id}-bamboo)">${art}</g><g transform="rotate(${-angle} ${pivot} ${attach})"><g clip-path="url(#${id}-cord)">${art}</g></g>`;
+      }
+      if(rig?.beltLoop){
+        const source=new DOMPoint(...rig.beltLoop).matrixTransform(new DOMMatrix(rig.prop.matrix).inverse());
+        const cx=x+w*.50,top=y+h*.05;
+        art=`<path d="M${source.x-1.5} ${source.y}Q${source.x-3} ${top-h*.12} ${cx} ${top+1}Q${source.x+2} ${top-h*.10} ${source.x+1.5} ${source.y}" stroke="#916545" stroke-width="1.9" fill="none"/>${art}`;
+      }
       // An open folding fan's pivot is in the blade. Its two short guard
       // sticks continue past the pivot, between the thumb and fingertips.
       if([9,10,31].includes(index)){

@@ -73,11 +73,11 @@ test('wardrobe, photos and palette share all 174 registered adornments within th
             .replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''));
           xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724">'+parts.join('')+'</svg>';
         }
-        // Dress 14 places the original right hand furthest to the right.
-        // Apply its normal worn transform before looking for cropped pixels.
-        const frame=kind==='accessory'&&D.handheldTransform(i,14);
-        if(frame)xml=xml.replace(/^(<svg[^>]*>)([\s\S]*)<\/svg>$/,
-          (_,tag,body)=>tag+'<g transform="'+frame+'">'+body+'</g></svg>');
+        if(kind==='accessory'){
+          const worn=new DOMParser().parseFromString(R.render(look,photo),'image/svg+xml');
+          const frame=window.PrincessPoses.matrix(window.PrincessPoses.skeleton(look).fit);
+          xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724"><g transform="'+frame+'">'+worn.getElementById('accessory-layer').outerHTML+'</g></svg>';
+        }
         const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml));
         ctx.clearRect(0,0,362,724);ctx.drawImage(image,0,0);
         const left=ctx.getImageData(0,0,1,724).data,right=ctx.getImageData(361,0,1,724).data;
@@ -102,31 +102,31 @@ test('fan handles cross the palm before disappearing behind the original fingers
     const canvas=document.createElement('canvas');
     canvas.width=362;canvas.height=724;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    async function handPixels(svg){
+    async function handPixels(svg,cx,cy){
       const image=await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
       ctx.clearRect(0,0,362,724);ctx.drawImage(image,0,0,362,724);
-      return ctx.getImageData(280,375,70,70).data;
+      return ctx.getImageData(cx-17,cy-17,35,35).data;
     }
     const rows=[];
     for(const dress of [-1,0,10,14,55]){
       const base={...D.defaultLook,dress,accessory:0};
-      const bare=await handPixels(R.render(base,await R.forPhoto(base)));
       for(const index of [6,7,8,9,10,30,31,42,48]){
         const look={...base,accessory:index};
         const xml=R.render(look,await R.forPhoto(look));
         const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
         const fingers=doc.getElementById('held-fingers');
         if(!fingers)throw Error('Missing finger clipping for fan '+index);
-        doc.getElementById('holding-hand-layer').remove();
-        const withoutFingers=await handPixels(new XMLSerializer().serializeToString(doc));
-        const worn=await handPixels(xml);
-        const match=D.handOverlapPath(index,dress).match(/^M([\d.]+) ([\d.]+)/);
-        const dx=Number(match[1])-285,dy=Number(match[2])-392;
+        const hand=window.PrincessPoses.hand(look),cx=Math.round(hand.x),cy=Math.round(hand.y);
+        const holding=doc.getElementById('holding-hand-layer'),parent=holding.parentNode,next=holding.nextSibling;
+        holding.remove();
+        const sample=()=>handPixels(new XMLSerializer().serializeToString(doc),cx,cy);
+        const withoutFingers=await sample(),worn=await handPixels(xml,cx,cy);
+        parent.insertBefore(holding,next);doc.getElementById('accessory-layer').remove();
+        const bare=await sample();
         let handleOnPalm=0,originalFingers=0;
-        for(let y=0;y<70;y++)for(let x=0;x<70;x++){
-          const rx=x+280-314-dx,ry=y+375-405-dy;
-          if((rx/14)**2+(ry/16)**2>1)continue;
-          const p=4*(70*y+x);
+        for(let y=0;y<35;y++)for(let x=0;x<35;x++){
+          if(Math.hypot(x-17,y-17)>15)continue;
+          const p=4*(35*y+x);
           const difference=(a,b)=>Math.max(...[0,1,2].map(c=>Math.abs(a[p+c]-b[p+c])));
           if(difference(bare,withoutFingers)<18)continue;
           if(difference(worn,withoutFingers)<4)handleOnPalm++;

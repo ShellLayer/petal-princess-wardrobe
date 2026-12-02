@@ -102,8 +102,11 @@ test('every held item touches the painted grip, and hanging objects stay upright
         const local=item.firstElementChild.transform.baseVal.consolidate().matrix;
         const rig=P.articulated(look)?P.skeleton(look):null;
         const [dx,dy]=D.handOffsetFor(look.dress);
-        const forearm=new DOMMatrix(rig?.arms.right.wrist),framing=new DOMMatrix(rig?.fit);
-        const hand=new DOMPoint(grip.x+dx,grip.y+dy).matrixTransform(forearm).matrixTransform(framing);
+        const framing=new DOMMatrix(rig.fit),belt=grip.type==='belt';
+        const anchor=belt?new DOMPoint(...rig.beltLoop):new DOMPoint(grip.x+dx,grip.y+dy).matrixTransform(new DOMMatrix(rig.arms.right.wrist));
+        const hand=anchor.matrixTransform(framing);
+        if(belt&&(!item.closest('#princess-sprite')||doc.getElementById('holding-hand-layer').childElementCount))errors.push([i,pose,'waist order']);
+        if(rig.secondary&&!doc.getElementById('supporting-hand-layer'))errors.push([i,pose,'second hand missing']);
         const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 724"><g transform="'+framing.toString()+'">'+item.outerHTML+'</g></svg>';
         ctx.clearRect(0,0,362,724);
         ctx.drawImage(await R.loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)),0,0);
@@ -115,4 +118,47 @@ test('every held item touches the painted grip, and hanging objects stay upright
     return errors;
   });
   expect(report).toEqual([]);
+});
+
+test('a flute meets the lips and both hands, then frees the kite hand',async({page})=>{
+  const rows=await page.evaluate(async()=>{
+    const D=PrincessData,P=PrincessPoses,R=PrincessRenderer,F=PrincessWearableFit;
+    const pt=(m,xy)=>new DOMPoint(...xy).matrixTransform(new DOMMatrix(m));
+    const rows=[];
+    for(const pose of ['stand','bow','kite','turn']){
+      const look={...D.defaultLook,dress:37,pose,accessory:39};
+      const rig=P.skeleton(look),doc=new DOMParser().parseFromString(R.render(look,await R.forPhoto(look)),'image/svg+xml');
+      const instrument=PrincessPropActions[39],lip=pt(rig.head,[181,190]),tip=F.onTexture(rig.prop,instrument.mouth);
+      const hand=pt(rig.arms.left.wrist,PrincessCostumeFit[look.dress+1].slice(3,5)),target=F.onTexture(rig.prop,instrument.support);
+      const free=pt(P.skeleton({...look,accessory:0}).arms.left.wrist,PrincessCostumeFit[look.dress+1].slice(3,5));
+      rows.push({pose,lipGap:Math.hypot(tip[0]-lip.x,tip[1]-lip.y),supportGap:Math.hypot(hand.x-target[0],hand.y-target[1]),
+        kiteHandGap:Math.hypot(hand.x-free.x,hand.y-free.y),hasFingers:!!doc.getElementById('supporting-hand-layer')});
+    }
+    return rows;
+  });
+  for(const row of rows){
+    if(row.pose==='kite'){expect(row.lipGap).toBeGreaterThan(55);expect(row.hasFingers).toBe(false);expect(row.kiteHandGap).toBeLessThan(1);}
+    else{expect(row.lipGap).toBeLessThan(1);expect(row.supportGap).toBeLessThan(1);expect(row.hasFingers).toBe(true);}
+  }
+});
+
+test('high crowns fit the portrait and a waist pendant remains visible over a stole',async({page})=>{
+  const result=await page.evaluate(async()=>{
+    const D=PrincessData,R=PrincessRenderer,F=PrincessWearableFit;
+    const crownTops=[1,3,10,21,24,38].map(i=>Math.min(...F.headMounts(i,38)[0].bounds.map(p=>p[1])));
+    const look={...D.defaultLook,dress:55,accessory:29,wings:39,headwear:10,pose:'step'};
+    const doc=new DOMParser().parseFromString(R.render(look,await R.forPhoto(look)),'image/svg+xml');
+    const belt=doc.getElementById('accessory-layer'),front=doc.getElementById('shawl-front-layer');
+    const c=document.createElement('canvas');c.width=362;c.height=724;const g=c.getContext('2d',{willReadFrequently:true});
+    async function pixels(){
+      const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(doc));
+      g.clearRect(0,0,362,724);g.drawImage(await R.loadImage(url),0,0);return g.getImageData(0,0,362,724).data;
+    }
+    const above=!!(front.compareDocumentPosition(belt)&Node.DOCUMENT_POSITION_FOLLOWING),mask=belt.getAttribute('mask');
+    const worn=await pixels();belt.remove();const bare=await pixels();let changed=0;
+    for(let p=0;p<worn.length;p+=4)if(Math.abs(worn[p]-bare[p])+Math.abs(worn[p+1]-bare[p+1])+Math.abs(worn[p+2]-bare[p+2])>45)changed++;
+    return {crownTops,above,mask,changed};
+  });
+  expect(Math.min(...result.crownTops)).toBeGreaterThan(1);
+  expect(result.above).toBe(true);expect(result.mask).toBe('url(#belt-depth)');expect(result.changed).toBeGreaterThan(150);
 });

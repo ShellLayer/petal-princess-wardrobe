@@ -79,13 +79,14 @@
   function description(selected){
     const shoes = selected.shoes === -1 ? '，赤着脚' : '和' + clothingName('shoes', selected.shoes);
     const poseName=P.moves.find(({id})=>id===selected.pose&&id!=='stand')?.name;
-    return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${selected.accessory?'，拿着'+D.accessory[selected.accessory].name:''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}${poseName?'，动作是'+poseName:''}`;
+    const using=window.PrincessPropActions.label(selected.accessory,selected.pose);
+    return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${using?'，'+using+'（'+D.accessory[selected.accessory].name+'）':''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}${poseName?'，动作是'+poseName:''}`;
   }
   function renderView(){
     const focus={shoes:'shoes',hair:'face',headwear:'face',mask:'face',makeup:'face',accessory:'hand',wings:'shoulders'};
     $('scene').dataset.detail=detailView?(focus[category]||'outfit'):'full';
     if(detailView&&category==='accessory'){
-      const palm=P.hand(look);
+      const palm=P.detailPoint(look);
       $('character').style.setProperty('--held-x',Math.min(96,100*palm.x/362)+'%');
       $('character').style.setProperty('--held-y',100*palm.y/724+'%');
     }

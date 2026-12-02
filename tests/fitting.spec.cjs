@@ -105,13 +105,13 @@ test('fan handles sit behind the original hand and hats contain tall hairstyles'
     const matrix=item.firstElementChild.transform.baseVal.consolidate().matrix;
     result.fans.push({prop,original:sources.garment===R.files.garments[look.dress],
       front:!!(item.compareDocumentPosition(doc.getElementById('holding-hand-layer'))&Node.DOCUMENT_POSITION_FOLLOWING),
-      angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI});
+      angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI,requested:window.PrincessPropActions[prop].tilt});
   }
   const c=document.createElement('canvas');c.width=362;c.height=724;const g=c.getContext('2d',{willReadFrequently:true});
   for(const hair of [3,7,11,14,16,21,25,27,29])for(const headwear of [17,25]){const sources=await R.prepare({...D.defaultLook,hair,headwear});g.clearRect(0,0,362,724);g.drawImage(await R.loadImage(sources.avatar),0,0);const p=g.getImageData(0,0,362,35).data;let visible=0;for(let k=3;k<p.length;k+=4)if(p[k]>32)visible++;result.hats.push({hair,headwear,visible});}
   return result;
  });
- for(const f of result.fans){expect(f.original).toBe(true);expect(f.front).toBe(true);expect(f.angle).toBeLessThan(-8);expect(f.angle).toBeGreaterThan(-40);}
+ for(const f of result.fans){expect(f.original).toBe(true);expect(f.front).toBe(true);expect(f.angle).toBeCloseTo(f.requested,2);}
  expect(new Set(result.fans.map(f=>Math.round(f.angle))).size).toBeGreaterThan(4);
  for(const h of result.hats)expect(h.visible,JSON.stringify(h)).toBe(0);
 });

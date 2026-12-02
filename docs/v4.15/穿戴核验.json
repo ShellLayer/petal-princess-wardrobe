@@ -1,0 +1,125 @@
+{
+  "face": {
+    "section": "face",
+    "counts": {
+      "maskHair": 1386,
+      "makeupHair": 1050,
+      "headdressHair": 2142
+    },
+    "stats": {
+      "maskOnFacePixels": {
+        "min": 6787,
+        "max": 10365
+      },
+      "makeupOnFacePixels": {
+        "min": 24,
+        "max": 597
+      },
+      "headContactPixels": {
+        "min": 76,
+        "max": 3934
+      },
+      "headVisiblePixels": {
+        "min": 196,
+        "max": 14011
+      }
+    },
+    "failuresByKind": {},
+    "failures": []
+  },
+  "clothing": {
+    "section": "clothing",
+    "counts": {
+      "garmentPose": 348,
+      "hairOutfitPose": 14616,
+      "footwearOutfitPose": 16356,
+      "wingOutfitPose": 1740,
+      "silkOutfitPose": 11832
+    },
+    "stats": {
+      "collarOnNeckPixels": {
+        "min": 853,
+        "max": 902
+      },
+      "ankleGapRows": {
+        "min": 0,
+        "max": 0
+      },
+      "visibleToeSamples": {
+        "min": 204,
+        "max": 264
+      },
+      "bilateralSilkContactSamples": {
+        "min": 42,
+        "max": 272
+      }
+    },
+    "failuresByKind": {},
+    "failures": []
+  },
+  "props": {
+    "section": "props",
+    "counts": {
+      "itemOutfitPose": 17748,
+      "secondHand": 2610,
+      "waist": 1392,
+      "fluteLip": 290
+    },
+    "stats": {
+      "supportHandErrorPx": {
+        "min": 0,
+        "max": 0
+      },
+      "suspendedTiltDegrees": {
+        "min": 0,
+        "max": 0
+      },
+      "fluteLipErrorPx": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "failuresByKind": {},
+    "failures": []
+  },
+  "belts": {
+    "section": "belts",
+    "counts": {
+      "beltSleeveOutfitPose": 1392
+    },
+    "stats": {
+      "exposedPendantPercent": {
+        "min": 50.829,
+        "max": 100
+      },
+      "fasteningOnClothPixels": {
+        "min": 49,
+        "max": 49
+      }
+    },
+    "failuresByKind": {},
+    "failures": []
+  },
+  "views": {
+    "section": "views",
+    "counts": {
+      "fullPhoto": 306
+    },
+    "stats": {
+      "visibleObjectPixels": {
+        "min": 277,
+        "max": 17574
+      },
+      "itemChangedPupilPixels": {
+        "min": 0,
+        "max": 0
+      },
+      "figureBorderPixels": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "failuresByKind": {},
+    "failures": []
+  }
+}

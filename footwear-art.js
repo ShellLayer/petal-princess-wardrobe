@@ -30,7 +30,7 @@
     const width = boot ? 35.5 : 37;
     const sole = 682;
     const swatch = tint?.color;
-    const prefix = 'fitted-cloth-shoe-' + index + (swatch ? '-' + swatch.slice(1) : '');
+    const prefix = 'fitted-cloth-shoe-' + index + (swatch ? '-' + swatch.slice(1) : '') + (phase||'');
     let paint = image(art);
     let dye = '';
     if (swatch) {
@@ -48,11 +48,14 @@
     const skin = `<linearGradient id="${prefix}-skin" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="#d2a383"/><stop offset=".18" stop-color="#e6b797"/><stop offset=".46" stop-color="#f2cbaa"/><stop offset=".79" stop-color="#e6b99b"/><stop offset="1" stop-color="#d1a281"/></linearGradient>`;
     // Continue the original shins into the painted toe box. Their bottom
     // is under the painted vamp, keeping a crossing ribbon visible over the instep.
+    const visible=side=>phase!=='left'&&phase!=='right'||side===(phase==='left'?0:1);
     const shins = previous.rig.footX.map((x, side) => {
+      if(!visible(side))return '';
       const shift = side ? 1.2 : -1.2;
       return `<path transform="translate(${x} 0)" d="M-11.1 624Q-10.9 640 -10.8 650Q-11.2 655 ${-10.8+shift} 662Q${-10.6+shift} 672 ${shift} 674Q${11+shift} 672 ${11+shift} 662Q10.6 654 11 649Q11.4 638 11.6 624Z" fill="url(#${prefix}-skin)"/>`;
     }).join('');
     const pair = previous.rig.footX.map((x, side) => {
+      if(!visible(side))return '';
       const foot = side ? 'right' : 'left';
       const direction = side ? 1 : -1;
       const skew = boot ? .030 : .065;

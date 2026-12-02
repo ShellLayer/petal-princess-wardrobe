@@ -71,8 +71,9 @@
     }
     if(crowns[index]){
       const w=headWidth*crowns[index];
-      return [fit(whole,w,[180+(rx+lx-362)*.10,crown+5],[.5,.87],(ry-ly)*.035,
-        false,'all',0,Math.min(61,w*aspect))];
+      const height=Math.min(61,w*aspect),angle=(ry-ly)*.035;
+      const y=Math.max(crown+5,height*.87+w*.5*Math.abs(Math.sin(angle*rad))+3);
+      return [fit(whole,w,[180+(rx+lx-362)*.10,y],[.5,.87],angle,false,'all',0,height)];
     }
     const w=headWidth*(bands[index]||.9);
     if(index===2||index===46||index===50)
@@ -80,50 +81,55 @@
     return [fit(whole,w,[181,crown+28],[.5,.82],(ry-ly)*.035,false,'all',0,w*aspect*.80)];
   }
 
-  // Height in doll pixels, exact grasp on the artwork (u,v), angle from
-  // vertical, and the fraction of a wrist turn transmitted to the object.
-  // Suspended objects stay vertical. Stems, fan ribs and brushes turn in hand.
+  // Painted height in doll pixels and point of grasp or fastening (u,v).
   const props=[null,
-    [98,.56,.86,-17,.60],[94,.51,.86,-11,.60],[81,.54,.85,-23,.48],
-    [121,.50,.96,-9,.10],[94,.50,.88,-21,.58],[111,.51,.84,-22,.50],
-    [107,.50,.85,-16,.50],[112,.51,.84,-28,.48],[61,.51,1.13,-29,.46],
-    [63,.50,1.12,-20,.50],[68,.46,.051,0,0],[75,.49,.045,0,0],
-    [68,.50,.047,0,0],[128,.50,.88,-22,.28],[105,.49,.88,-27,.70],
-    [74,.56,.83,-30,.53],[74,.49,.68,-27,.52],[101,.50,.85,-21,.52],
-    [85,.46,.84,-30,.53],[95,.50,.87,-17,.50],[53,.51,.049,0,0],
-    [65,.77,.83,-16,.27],[68,.50,.86,-28,.62],[80,.52,.57,-123,.52],
-    [66,.80,.89,-21,.39],[48,.50,.048,0,0],[77,.52,1.16,-24,.24],
-    [47,.76,.86,-9,.32],[43,.50,.054,0,0],[102,.50,.85,-27,.47],
-    [63,.51,1.12,-32,.46],[67,.56,.055,0,0],[48,.45,.048,1,0],
-    [119,.68,.88,-16,.30],[81,.48,.92,-29,.31],[40,.52,.052,0,0],
-    [59,.78,.84,-12,.29],[86,.50,.87,-15,.56],[100,.21,.60,-57,.40],
-    [89,.50,.87,-21,.54],[54,.50,.04,0,0],[103,.50,.84,-24,.47],
-    [74,.51,.85,-36,.60],[38,.51,.054,0,0],[51,.51,.043,0,0],
-    [58,.49,.048,0,0],[63,.49,.64,-57,.53],[109,.50,.84,-19,.49],
-    [46,.54,.046,0,0],[52,.50,.04,0,0],[58,.49,.049,0,0]
+    [98,.56,.86],[94,.51,.86],[81,.54,.85],
+    [121,.50,.96],[94,.50,.88],[111,.51,.84],
+    [107,.50,.85],[112,.51,.84],[61,.51,1.13],
+    [63,.50,1.12],[68,.46,.051],[75,.49,.045],
+    [68,.50,.047],[252,.50,.90],[105,.49,.88],
+    [74,.56,.83],[74,.49,.68],[101,.50,.85],
+    [85,.46,.84],[95,.50,.87],[53,.51,.049],
+    [65,.77,.83],[68,.50,.86],[80,.52,.57],
+    [94,.86,.061],[48,.50,.048],[96,.52,1.16],
+    [47,.76,.86],[43,.50,.054],[102,.50,.85],
+    [63,.51,1.12],[67,.56,.055],[48,.45,.048],
+    [241,.68,.88],[94,.48,.92],[40,.52,.052],
+    [68,.78,.84],[86,.50,.87],[122,.19,.35],
+    [89,.50,.87],[54,.50,.04],[103,.50,.84],
+    [74,.51,.85],[38,.51,.054],[51,.51,.043],
+    [58,.49,.048],[63,.49,.64],[109,.50,.84],
+    [46,.54,.046],[52,.50,.04],[58,.49,.049]
   ];
+  const suspended=new Set([11,12,13,21,32,33,41,45,46,49,50,51]);
   const fanIds=new Set([6,7,8,9,10,30,31,42,48]);
   const cradleIds=new Set([22,28,37]);
   function grip(index){
     const p=props[index];if(!p)return null;
+    if(window.PrincessPropActions[index].belt)return {type:'belt'};
     if(cradleIds.has(index))return {type:'cradle',x:310,y:402};
-    if(!p[4])return {type:'suspended',x:318,y:415};
+    if(suspended.has(index))return {type:'suspended',x:318,y:415};
     if(fanIds.has(index))return {type:'fan',x:316,y:406};
     return {type:'handle',x:315,y:405};
   }
-  function propMount(index,dress,wrist){
-    const p=props[index],row=layout.accessory[index];if(!row||!p)return null;
-    const [height,u,v,angle,wristShare]=p;
-    const [dx,dy]=window.PrincessData.handOffsetFor(dress);
-    const g=grip(index),hand=[g.x+dx,g.y+dy];
-    const anchor=wrist?point(wrist,...hand):hand;
-    const turn=wrist?Math.atan2(wrist[1],wrist[0])/rad:0;
-    const w=height*row[3]/row[4];
-    const fitted=mount(row,whole,w,height,anchor,[u,v],angle+turn*wristShare);
-    if(wrist)return fitted;
-    const extent=Math.max(...fitted.bounds.map(p=>p[0]))-hand[0];
-    const scale=extent>0?Math.min(1,(359-hand[0])/extent):1;
-    return scale===1?fitted:mount(row,whole,w*scale,height*scale,anchor,[u,v],angle);
+  function propAt(index,anchor,angle){
+    const row=layout.accessory[index],p=props[index];
+    const [height,u,v]=p;
+    return mount(row,whole,height*row[3]/row[4],height,anchor,[u,v],angle);
   }
-  window.PrincessWearableFit=Object.freeze({headMounts,propMount,grip,cradle:index=>cradleIds.has(index)});
+  function onTexture(mounted,uv){
+    const [x,y,w,h]=mounted.box;
+    return point(mounted.matrix,x+w*uv[0],y+h*uv[1]);
+  }
+  function beltPoint(index,dress){
+    const [side,fraction,rise]=window.PrincessPropActions[index].belt;
+    const [lx,rx,y]=window.PrincessCostumeFit[dress+1];
+    const centre=(lx+rx)/2,edge=side<0?lx:rx;
+    return [centre+(edge-centre)*fraction,y+rise+7];
+  }
+  function propMount(index,dress,pose='stand'){
+    if(!props[index])return null;
+    return window.PrincessPoses.skeleton({...window.PrincessData.defaultLook,accessory:index,dress,pose}).prop;
+  }
+  window.PrincessWearableFit=Object.freeze({headMounts,propMount,propAt,onTexture,beltPoint,grip,cradle:index=>cradleIds.has(index)});
 })();

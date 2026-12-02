@@ -41,11 +41,37 @@
     };
   }
   const wear=window.PrincessWearableFit;
-  const articulated=look=>normalize(look.pose)!=='stand'||!!look._poseFrom||wear.cradle(look.accessory);
+  const articulated=look=>normalize(look.pose)!=='stand'||!!look._poseFrom||!!window.PrincessPropActions[look.accessory];
   const grip=(look,side)=>{
     const [dx,dy]=window.PrincessData.handOffsetFor(look.dress);
-    return [side==='left'?47-dx:315+dx,405+dy];
+    if(side==='left')return window.PrincessCostumeFit[look.dress+1].slice(3,5);
+    const g=wear.grip(look.accessory);
+    return [(g?.x??315)+dx,(g?.y??405)+dy];
   };
+  const wrap=a=>((a+540)%360)-180;
+  function unpoint(m,x,y){
+    const det=m[0]*m[3]-m[1]*m[2],dx=x-m[4],dy=y-m[5];
+    return [(m[3]*dx-m[2]*dy)/det,(-m[1]*dx+m[0]*dy)/det];
+  }
+  function aim(right,palm,target,lowerElbow){
+    const sx=right?241:121,ex=right?279:83,sign=right?1:-1;
+    const x=target[0]-sx,y=target[1]-254;
+    // An arm reaching forwards also moves in depth. Shorten its projected
+    // length near the chest or face, while retaining the width of the sleeve.
+    const reach=Math.hypot(x,y),scale=.68+.32*smooth(40,148,reach);
+    const l1=Math.hypot(ex-sx,73)*scale,l2=Math.hypot(palm[0]-ex,palm[1]-327)*scale;
+    const dist=Math.max(Math.abs(l1-l2)+.1,Math.min(l1+l2-.1,Math.hypot(x,y)));
+    const direction=Math.atan2(y,x),spread=Math.acos(Math.max(-1,Math.min(1,(l1*l1+dist*dist-l2*l2)/(2*l1*dist))));
+    const a=direction-spread,b=direction+spread;
+    const score=t=>Math.cos(t)*sign*(lowerElbow?.24:.86)+Math.sin(t)*(lowerElbow?1.05:.76);
+    const upper=score(a)>score(b)?a:b;
+    const fore=Math.atan2(dist*Math.sin(direction)-l1*Math.sin(upper),dist*Math.cos(direction)-l1*Math.cos(upper));
+    return [wrap((upper-Math.atan2(73,ex-sx))/radians),wrap((fore-Math.atan2(palm[1]-327,palm[0]-ex))/radians),scale];
+  }
+  function projectBone(x,y,dx,dy,angle,scale){
+    const t=(scale-1)/(dx*dx+dy*dy),a=1+t*dx*dx,b=t*dx*dy,d=1+t*dy*dy;
+    return times(around(x,y,angle),[a,b,b,d,x-a*x-b*y,y-b*x-d*y]);
+  }
   // Inclusive outer bounds of the original 58 costumes, sampled in 16-pixel
   // horizontal bands. Include the widest hem and cuff when framing a pose.
   const clothBands=[[145,217],[120,240],[103,256],[89,271],[79,280],[77,282],[69,295],[56,310],[43,323],[31,335],[21,344],[18,347],[19,346],[18,344],[20,342],[34,329],[23,339],[21,343],[18,343],[11,350],[9,355],[6,357],[5,356],[3,358],[9,355],[19,349],[30,334],[72,278]];
@@ -53,27 +79,83 @@
   function skeleton(look){
     const id=normalize(look.pose),m=blended(look,id);
     const trunk=m.body?around(181,421,...m.body):identity;
-    const head=m.head?times(trunk,around(181,221,...m.head)):identity;
+    const action=window.PrincessPropActions[look.accessory];
+    const kiteMix=look._poseFrom?mix(look._poseFrom==='kite'?1:0,id==='kite'?1:0,look._poseT):Number(id==='kite');
+    const chosenHead=m.head?around(181,221,...m.head):identity;
+    const head=times(trunk,times(chosenHead,around(181,216,(action?.head||0)*(1-kiteMix*.75))));
     const feet=(m.feet||defaults).map(([dx,dy,angle],i)=>around(i?201:161,650,angle,dx,dy));
     const arms={};
-    for(const side of ['left','right']){
+    let prop=null,secondary=null,beltLoop=null,angle=action?.tilt||0;
+    const belt=action?.belt&&wear.beltPoint(look.accessory,look.dress);
+    function makeArm(side,target,twist=0){
       const right=side==='right',shoulderX=right?241:121,elbowX=right?279:83;
-      let [upper,fore]=m[side]||[0,0];
-      if(right&&wear.cradle(look.accessory)){
-        upper+=8;
-        fore+=Math.max(0,58-fore*.63);
-      }
-      const shoulder=around(shoulderX,254,upper);
-      const wrist=times(trunk,times(shoulder,around(elbowX,327,fore-upper)));
-      arms[side]={wrist,map(x,y){
-        // The elbow bends over a strip of fabric, the fingers keep one rigid transform.
-        const distance=(x-elbowX)*(right?.43:-.43)+(y-327)*.90;
-        const bend=smooth(-29,27,distance);
-        const bent=point(around(elbowX,327,(fore-upper)*bend),x,y);
-        const swung=point(shoulder,...bent);
-        const joint=smooth(229,286,y);
+      const palm=grip(look,side),[upper,fore,scale=1]=target?aim(right,palm,unpoint(trunk,...target),!!action?.mouth||(!right&&!!action?.support)):m[side]||[0,0];
+      const shoulder=projectBone(shoulderX,254,elbowX-shoulderX,73,upper,scale);
+      const elbow=point(shoulder,elbowX,327);
+      const distal=projectBone(elbowX,327,palm[0]-elbowX,palm[1]-327,fore,scale);
+      distal[4]+=elbow[0]-elbowX;distal[5]+=elbow[1]-327;
+      const forearm=times(trunk,distal),wrist=times(forearm,around(...palm,twist));
+      const upperMap=(x,y)=>{
+        const swung=point(shoulder,x,y);
+        const joint=smooth(229,263,y);
         return point(trunk,mix(x,swung[0],joint),mix(y,swung[1],joint));
-      }};
+      };
+      const foreMap=(x,y)=>{
+        const finger=smooth(palm[1]-28,palm[1]-9,y);
+        const turned=twist?point(around(...palm,twist*finger),x,y):[x,y];
+        return point(forearm,...turned);
+      };
+      const map=(x,y)=>{
+        const distance=(x-elbowX)*(right?.43:-.43)+(y-327)*.90;
+        const t=smooth(-16,17,distance);
+        if(!t)return upperMap(x,y);if(t===1)return foreMap(x,y);
+        const a=upperMap(x,y),b=foreMap(x,y);return [mix(a[0],b[0],t),mix(a[1],b[1],t)];
+      };
+      // Silk below the wrist follows its cuff and hangs under its own weight.
+      function sleeve(x,y){
+        if(y<425)return map(x,y);
+        const atCuff=map(x,425),held=map(x,Math.min(y,450));
+        const t=smooth(427,461,y);
+        return [mix(held[0],atCuff[0],t),mix(held[1],atCuff[1]+y-425,t)];
+      }
+      return {wrist,map,sleeve,upper:upperMap,fore:(x,y)=>y>425?sleeve(x,y):foreMap(x,y)};
+    }
+    const originalR=makeArm('right'),originalL=makeArm('left');
+    const palm=grip(look,'right'),leftPalm=grip(look,'left');
+    arms.right=originalR;arms.left=originalL;
+    if(action){
+      const motion=action.motion,turn=Math.atan2(trunk[1],trunk[0])/radians;
+      if(belt){
+        beltLoop=point(trunk,belt[0],belt[1]-7);
+        const clearance=p=>window.PrincessPendantClearance?.[[look.dress,p,look.accessory].join('/')]||[0,0];
+        const extra=clearance(id),from=clearance(look._poseFrom||id);
+        const cord=action.cord.map((n,j)=>n+mix(from[j],extra[j],look._poseT??1));
+        prop=wear.propAt(look.accessory,[beltLoop[0]+cord[0],beltLoop[1]+cord[1]],0);
+        const side=belt[0]<181?'left':'right',sign=side==='left'?-1:1;
+        const touch=point(trunk,belt[0]+sign*35,belt[1]-21);
+        const away=point(arms[side].wrist,...grip(look,side));
+        const freedom=side==='left'?kiteMix:.16;
+        if(freedom<1)arms[side]=makeArm(side,touch.map((v,i)=>mix(v,away[i],freedom)));
+      }else{
+        const moved=unpoint(trunk,...point(originalR.wrist,...palm));
+        let desired=point(trunk,action.x+(moved[0]-palm[0])*motion,action.y+(moved[1]-palm[1])*motion);
+        if(wear.grip(look.accessory).type!=='suspended')angle+=turn*.65+(m.right?.[1]||0)*motion*.19;
+        if(action.mouth){
+          const mouth=point(head,181,190);
+          angle=mix(action.tilt+Math.atan2(head[1],head[0])/radians,126,kiteMix);
+          const offset=wear.onTexture(wear.propAt(look.accessory,[0,0],angle),action.mouth);
+          const lowered=point(trunk,235,286);
+          desired=mouth.map((v,i)=>mix(v-offset[i],lowered[i],kiteMix));
+        }
+        arms.right=makeArm('right',desired,action.wrist||0);
+        prop=wear.propAt(look.accessory,point(arms.right.wrist,...palm),angle);
+        if(action.support){
+          const contact=wear.onTexture(prop,action.support);
+          const free=point(originalL.wrist,...leftPalm);
+          arms.left=kiteMix===1?originalL:makeArm('left',contact.map((v,i)=>mix(v,free[i],kiteMix)));
+          secondary=kiteMix<.02?contact:null;
+        }
+      }
     }
     function body(x,y){
       const top=point(trunk,x,y);
@@ -120,7 +202,6 @@
         const silk=window.PrincessShoulderwear.geometry(look.wings,look.dress,{arms,body,cloth});
         for(const v of [.25,.48,.66,.84,.97])for(const u of [.06,.22,.78,.94])bounds.push(silk.posed(u,v));
       }else rectangularBounds(window.PrincessAdornmentLayout.wings[look.wings],trunk);
-      const prop=wear.propMount(look.accessory,look.dress,arms.right.wrist);
       if(prop)bounds.push(...prop.bounds);
       for(const side of ['left','right']){
         const sign=side==='left'?-1:1;
@@ -136,11 +217,17 @@
       const dy=Math.max(2-scale*top,682*(1-scale));
       fit=[scale,0,0,scale,dx,dy];
     }
-    return {id,trunk,head,feet,arms,body,cloth,fit};
+    return {id,trunk,head,feet,arms,body,cloth,fit,prop,secondary,beltLoop};
   }
   function hand(look,id=look.pose,side='right'){
     const r=skeleton({...look,pose:id}),p=point(r.arms[side].wrist,...grip(look,side));
     const [x,y]=point(r.fit,...p);return {x,y};
+  }
+  function detailPoint(look){
+    const r=skeleton(look);
+    if(!r.prop)return hand(look);
+    const [x,y]=point(r.fit,...wear.onTexture(r.prop,[.5,.5]));
+    return {x,y};
   }
 
   const garmentCache=new Map();
@@ -194,65 +281,101 @@
       layer.getContext('2d').putImageData(frame,0,0);ctx.drawImage(layer,0,0);
     }else ctx.putImageData(frame,0,0);
   }
-  function skirtBehindSleeves(pixels){
-    // Trace each side of the unobstructed skirt below the hands. This piece
-    // of the original brocade stays behind the draped sleeve as it swings.
-    const skirt=new Uint8ClampedArray(pixels.length);
-    function insideEdge(right){
-      const edges=[];
-      for(let y=523;y<=555;y+=4){
-        let edge=180,gap=0;
-        for(let x=180;x>1;x--){
-          const a=pixels[4*(W*y+(right?361-x:x))+3];
-          if(a>90){gap=0;edge=x;}else if(++gap>5)break;
+  function innerEdge(trace,y){
+    const k=Math.max(0,Math.min(trace.length-1,(y-230)/6)),i=Math.floor(k);
+    return mix(trace[i],trace[Math.min(i+1,trace.length-1)],k-i);
+  }
+  // The source artist drew each sleeve over a different skirt or pair of
+  // trousers. Split at that painted seam before turning the arms. Project
+  // only the fabric hidden just beneath the sleeve onto the bodice underneath.
+  function splitCostume(paint,dress){
+    const mark=window.PrincessCostumeFit[dress+1],end=mark[5];
+    const body=new Uint8ClampedArray(paint);
+    for(const [start,edge] of window.PrincessHemSkin[dress+1]){
+      for(let x=start;x<=start+2*(edge.length-1);x++){
+        const k=(x-start)/2,top=mix(edge[Math.floor(k)],edge[Math.ceil(k)],k%1);
+        for(let y=Math.ceil(top);y<=640;y++)body[4*(y*W+x)+3]=0;
+      }
+    }
+    const arms=[0,1].map(()=>({upper:new Uint8ClampedArray(paint.length),fore:new Uint8ClampedArray(paint.length)}));
+    for(let y=228;y<end+3;y++){
+      for(let s=0;s<2;s++){
+        const seam=innerEdge(mark[6+s],y),border=innerEdge(mark[8+s],y);
+        const index=x=>4*(y*W+(s?W-1-x:x));
+        const cap=smooth(229,249,y);
+        let safe=Math.min(179,Math.max(Math.ceil(seam+2),Math.ceil(border+2)));
+        while(safe<178&&paint[index(safe)+3]<160)safe++;
+        for(let x=0;x<Math.min(180,Math.ceil(Math.max(seam,border,safe)+2));x++){
+          const p=index(x),a=paint[p+3];
+          if(y<=end&&a&&x<seam+1){
+            const sleeveAlpha=a*cap*Math.min(1,Math.max(0,seam+1-x));
+            const along=(83-x)*.43+(y-327)*.90;
+            const across=(x-83)*.90+(y-327)*.43;
+            const round=Math.sqrt(Math.max(0,1-Math.min(1,(across/36)**2)));
+            const capLength=3+17*round;
+            const upper=sleeveAlpha*(1-smooth(capLength-5,capLength+2,along)),fore=sleeveAlpha*smooth(-capLength-2,5-capLength,along);
+            for(let c=0;c<3;c++){arms[s].upper[p+c]=paint[p+c];arms[s].fore[p+c]=paint[p+c];}
+            arms[s].upper[p+3]=upper;arms[s].fore[p+3]=fore;
+          }
+          if(x<border-1){body[p+3]=a*(1-cap);continue;}
+          if(!cap||x>safe)continue;
+          const sample=index(Math.min(179,safe+Math.max(0,Math.floor((safe-x)*.72))));
+          if(paint[sample+3]<100)continue;
+          const keep=smooth(seam+1,seam+5,x)*smooth(45,190,a);
+          const shade=.96+.04*smooth(border,safe,x);
+          for(let c=0;c<3;c++)body[p+c]=mix(paint[sample+c]*shade,paint[p+c],keep);
+          body[p+3]=mix(a,paint[sample+3]*smooth(border-1,border+1,x),cap);
         }
-        edges.push(edge);
-      }
-      return edges.sort((a,b)=>a-b)[4];
-    }
-    const hem=[insideEdge(false),insideEdge(true)];
-    for(let y=343;y<552;y++){
-      const t=Math.max(0,Math.min(1,(y-347)/192));
-      const edges=hem.map(x=>mix(129,x+4,t));
-      for(let x=Math.floor(edges[0]);x<W-Math.floor(edges[1]);x++){
-        const i=4*(y*W+x),edge=Math.min(x-edges[0],361-x-edges[1]);
-        if(!pixels[i+3]||edge<0)continue;
-        skirt[i]=pixels[i];skirt[i+1]=pixels[i+1];skirt[i+2]=pixels[i+2];
-        skirt[i+3]=pixels[i+3]*smooth(0,2,edge);
       }
     }
-    return skirt;
+    return {body,arms,end};
   }
-  async function garment(look,source,handSource,load){
-    const key=[look.dress,look.pose,look.colors?.dress||0,look._poseFrom||'',look._poseT||0,wear.cradle(look.accessory)].join('/');
+  const partitions=new Map();
+  async function garment(look,source,load){
+    const palette=look.colors?.dress||0;
+    const key=[look.dress,look.pose,palette,look._poseFrom||'',look._poseT||0,look.accessory].join('/');
     if(garmentCache.has(key))return garmentCache.get(key);
-    const [img,handMask]=await Promise.all([load(source),load(handSource)]);
-    const r=skeleton(look),out=canvas();out.width=W+2*pad;
-    // The sleeve, cuff and its falling silk remain one continuous surface.
-    // Across the chest motion fades into the bodice. Below the fingertips
-    // dangling material follows the hand while gravity keeps its hem down.
-    const ctx=out.getContext('2d'),paint=pixelsOf(img);
-    if(look.dress!==-1)paintMesh(ctx,skirtBehindSleeves(paint),[0,341,W,553],r.body,14);
-    paintMesh(ctx,paint,[0,190,W,650],r.cloth,8,look.dress!==-1);
-    // Under a deep bend the other side of the skirt can fold over the hand in
-    // a flat drawing. Return the actual painted fingertips to the front.
-    const mask=pixelsOf(handMask);
-    for(const side of ['left','right']){
-      const x0=side==='left'?8:270,y0=367,w=84,h=71;
-      const tile=document.createElement('canvas');tile.width=w;tile.height=h;
-      const tc=tile.getContext('2d'),patch=tc.createImageData(w,h),rgba=patch.data;
-      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-        const px=x+x0,py=y+y0,p=4*(py*W+px),o=4*(y*w+x);
-        const alpha=mask[4*(py*W+(side==='left'?361-px:px))+3];
-        const red=paint[p],green=paint[p+1],blue=paint[p+2];
-        if(!alpha||red<90||red-green<10||green-blue<6)continue;
-        rgba[o]=red;rgba[o+1]=green;rgba[o+2]=blue;rgba[o+3]=paint[p+3]*alpha/255;
-      }
-      tc.putImageData(patch,0,0);
-      ctx.save();ctx.translate(pad,0);ctx.transform(...r.arms[side].wrist);
-      ctx.drawImage(tile,x0,y0);ctx.restore();
+    const pk=look.dress+'/'+palette;
+    let parts=partitions.get(pk);
+    if(!parts){
+      parts=splitCostume(pixelsOf(await load(source)),look.dress);
+      save(partitions,pk,parts,3);
     }
-    return save(garmentCache,key,out.toDataURL('image/png'),7);
+    const r=skeleton(look),wide=()=>{const c=canvas();c.width=W+2*pad;return c;};
+    const body=wide(),sleeves=wide(),bc=body.getContext('2d'),sc=sleeves.getContext('2d');
+    if(look.dress===-1||look.dress===49){
+      // The two trouser legs have their own meshes. A crossing step must never
+      // stretch one triangle from the hem of one leg to the other ankle.
+      const middle=look.dress===-1?178:180,top=look.dress===-1?416:424;
+      paintMesh(bc,parts.body,[0,207,W,top],r.body,8);
+      for(let i=0;i<2;i++){
+        const map=(x,y)=>{
+          const torso=r.body(x,y),leg=point(r.feet[i],x,y),t=smooth(top+10,614,y);
+          return [mix(torso[0],leg[0],t),mix(torso[1],leg[1],t)];
+        };
+        paintMesh(bc,parts.body,[i?middle:0,top,i?W:middle,646],map,6,true);
+      }
+    }else paintMesh(bc,parts.body,[0,207,W,645],r.body,7);
+    for(let i=0;i<2;i++){
+      const arm=r.arms[i?'right':'left'];
+      const left=i?180:0,right=i?W:182;
+      paintMesh(sc,parts.arms[i].upper,[left,226,right,385],arm.upper,6,!!i);
+      paintMesh(sc,parts.arms[i].fore,[left,278,right,parts.end+2],arm.fore,5.5,true);
+    }
+    const result={posedBody:body.toDataURL('image/png'),posedSleeves:sleeves.toDataURL('image/png')};
+    if(r.secondary){
+      const left=grip(look,'left'),out=canvas(),ctx=out.getContext('2d');
+      const original=parts.arms[0].fore,frame=ctx.createImageData(W,H);
+      for(let y=373;y<437;y++)for(let x=12;x<89;x++){
+        const p=4*(y*W+x),red=original[p],green=original[p+1],blue=original[p+2];
+        if(!original[p+3]||red<106||red-green<13||green-blue<7)continue;
+        const dx=x-left[0],dy=y-left[1];
+        if(dy<-3+dx*.26||dx>15)continue;
+        for(let n=0;n<4;n++)frame.data[p+n]=original[p+n];
+      }
+      ctx.putImageData(frame,0,0);result.supportHand=out.toDataURL('image/png');
+    }
+    return save(garmentCache,key,result,7);
   }
-  window.PrincessPoses=Object.freeze({moves,normalize,articulated,skeleton,hand,garment,matrix,pad,paintMesh});
+  window.PrincessPoses=Object.freeze({moves,normalize,articulated,skeleton,hand,detailPoint,garment,matrix,pad,paintMesh});
 })();
