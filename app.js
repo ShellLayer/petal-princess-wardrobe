@@ -346,6 +346,48 @@
   $('invitation-button').addEventListener('click',()=>{$('invitation-dialog').showModal();speak('小公主收到邀请啦，想去哪里玩？');});
   $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook(entry.look,`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
   function currentOutingLook(){return clone(look);}
+  let neighborhoodParent = null;
+  window.addEventListener('message', event => {
+    if (window.parent !== window && event.source === window.parent &&
+        event.data?.type === 'tutu:open-wardrobe' && /^https?:\/\//.test(event.origin)) {
+      neighborhoodParent = event.origin;
+    }
+  });
+  $('neighborhood-button').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      const picture = await R.loadImage(await R.poseImage(currentOutingLook()));
+      const canvas = document.createElement('canvas');
+      canvas.height = 300;
+      canvas.width = Math.round(picture.naturalWidth * canvas.height / picture.naturalHeight);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
+      const portrait = canvas.toDataURL('image/webp', .9);
+      if (neighborhoodParent) {
+        window.parent.postMessage({type:'tutu:wear-outfit', portrait}, neighborhoodParent);
+      } else {
+        const street = new URL('https://shelllayer.github.io/tutu-neighborhood/');
+        let transferred = false;
+        if (street.origin === location.origin) {
+          try {
+            sessionStorage.setItem('tutu-neighborhood.departure.1', portrait);
+            street.hash = 'tutu-dressed';
+            transferred = true;
+          } catch { /* Use the same portable portrait as the offline edition. */ }
+        }
+        if (!transferred) street.hash = 'tutu-outfit=' + encodeURIComponent(portrait);
+        location.assign(street.href);
+      }
+    } catch {
+      toast('衣裳还在准备，点一下再出门。');
+    } finally {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+    }
+  });
   const {open:openOuting,sound:voicePlayer}=window.PrincessOuting.init({getLook:currentOutingLook,selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,toast,music,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
   function enterOuting(trigger,group){openOuting(trigger,group);}
   $('outing-button').addEventListener('click',()=>enterOuting($('outing-button')));
