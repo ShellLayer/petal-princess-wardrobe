@@ -36,7 +36,7 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
 .welcome-note > svg { display: none; }
 .play-layout { grid-template-columns: 1.08fr 1fr; gap: 24px; }
 .stage-panel { position: sticky; top: 12px; align-self: start; }
-.scene { height: var(--board-height); border-radius: 100px 100px 25px 25px; border-width: 5px; }
+.scene { width:100%; height:auto; aspect-ratio:2/3; max-height:var(--board-height); border-radius: 100px 100px 25px 25px; border-width: 5px; }
 .scene[data-ready=false] .character { opacity: 0; }
 .character { width: auto; height: calc(100% - 48px); aspect-ratio: 1/2; bottom: 12px; }
 .princess-sprite { z-index: 1; }

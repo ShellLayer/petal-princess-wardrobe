@@ -87,11 +87,16 @@
   }
   function frameCharacter(){
     const character=$('character'),scene=$('scene');
+    const width=scene.clientWidth,gutter=4,leftMargin=12;
+    if(!width)return;
+    // Reserve the full outfit on the left and the open parasol on the right.
+    // A portrait tablet can have a tall stage in a very narrow grid column.
+    const maxUnit=(width-2*gutter)/(362+leftMargin+R.frame.margin);
+    character.style.maxHeight=(724*maxUnit)+'px';
     const unit=character.offsetHeight/724;
     if(!unit)return;
-    // Reserve the same elbow room for every outfit on narrow screens.
-    const reach=(181+R.frame.margin)*unit;
-    const center=Math.min(scene.clientWidth*.5,scene.clientWidth-reach-3);
+    const left=gutter+(181+leftMargin)*unit,right=width-gutter-(181+R.frame.margin)*unit;
+    const center=Math.max(left,Math.min(width/2,right));
     character.style.setProperty('--figure-center',center+'px');
     if(!detailView||category!=='accessory')return;
     const box=P.detailBounds(look);

@@ -35,7 +35,7 @@ test('a saved dyed outfit carries its shoes, headdress, mask, shawl and prop int
   expect(remote).toEqual([]);
 });
 
-test('a full parasol fits a small screen, stays in the close-up and reaches beyond the gown in a saved photo',async({page})=>{
+test('the whole outfit fits phones and portrait tablets with a large parasol, including in a saved photo',async({page})=>{
   await page.setViewportSize({width:320,height:610});
   await page.addInitScript(()=>{
     localStorage.setItem('petal-princess-edition','3');
@@ -50,14 +50,22 @@ test('a full parasol fits a small screen, stays in the close-up and reaches beyo
       const mount=PrincessWearableFit.propMount(14,14);
       const points=mount.bounds.map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));
       const x=points.map(p=>p.x),y=points.map(p=>p.y);
-      return {gap:Math.min(Math.min(...x)-scene.left,scene.right-Math.max(...x),
+      const sleeve=new DOMPoint(0,400).matrixTransform(matrix);
+      return {leftSleeve:sleeve.x-scene.left,gap:Math.min(Math.min(...x)-scene.left,scene.right-Math.max(...x),
         Math.min(...y)-scene.top,scene.bottom-Math.max(...y)),
         offset:(Math.min(...x)+Math.max(...x)-scene.left-scene.right)/2};
     });
     expect(measured.gap).toBeGreaterThan(1);
     if(zoom)expect(Math.abs(measured.offset)).toBeLessThan(3);
+    else expect(measured.leftSleeve).toBeGreaterThan(1);
   }
-  await checkFraming(false);await page.locator('#detail-button').click();await checkFraming(true);
+  for(const viewport of [{width:775,height:1024},{width:920,height:1200},{width:320,height:610}]){
+    await page.setViewportSize(viewport);
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    await checkFraming(false);
+    await page.locator('#size-button').click();await checkFraming(false);await page.locator('#size-button').click();
+  }
+  await page.locator('#detail-button').click();await checkFraming(true);
   await page.locator('#detail-button').click();await page.locator('#photo-button').click();
   await expect(page.locator('#download-button')).toBeEnabled();
   await page.locator('#photo-canvas').evaluate(c=>{window.umbrellaSide=c.getContext('2d').getImageData(576,160,132,470).data;});
