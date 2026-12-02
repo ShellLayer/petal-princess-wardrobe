@@ -22,7 +22,8 @@
   const clothingName = (kind, index) => index === -1 ? optionalClothing[kind].name : D[kind][index].name;
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
-  function saveLook(){write(KEYS.look,look);}
+  const fittingForTutu=window.parent!==window&&new URLSearchParams(location.search).get('tutu')==='wardrobe';
+  function saveLook(){if(!fittingForTutu)write(KEYS.look,look);}
   function upgrade(value){
     if(!value||typeof value!=='object'||Array.isArray(value))return null;
     const next={...D.defaultLook,...value};
@@ -31,7 +32,11 @@
   }
   const previous=upgrade(read(KEYS.look,null));
   const firstChineseVisit=read(KEYS.edition,0)!==3;
-  let look=firstChineseVisit?clone(D.defaultLook):(previous||clone(D.defaultLook));
+  function entryOutfit(){
+    if(!fittingForTutu||!location.hash.startsWith('#look='))return null;
+    try{return upgrade(JSON.parse(decodeURIComponent(location.hash.slice(6))));}catch{return null;}
+  }
+  let look=entryOutfit()||(firstChineseVisit?clone(D.defaultLook):(previous||clone(D.defaultLook)));
   let history=firstChineseVisit&&previous?[previous]:[];
   write(KEYS.edition,3);saveLook();
   const savedSettings=read(KEYS.settings,{});
@@ -383,14 +388,18 @@
     if (window.parent !== window && event.source === window.parent &&
         event.data?.type === 'tutu:open-wardrobe' && /^https?:\/\//.test(event.origin)) {
       neighborhoodParent = event.origin;
+      if(fittingForTutu)$('neighborhood-stay').hidden=false;
     }
   });
-  $('neighborhood-button').addEventListener('click', async event => {
+  async function wearToNeighborhood(event) {
     const button = event.currentTarget;
-    button.disabled = true;
+    if(fittingForTutu&&!neighborhoodParent)return;
+    const stay = button.id === 'neighborhood-stay';
+    $('neighborhood-button').disabled = $('neighborhood-stay').disabled = true;
     button.setAttribute('aria-busy', 'true');
     try {
-      const picture = await R.loadImage(await R.poseImage(currentOutingLook()));
+      const selected = currentOutingLook();
+      const picture = await R.loadImage(await R.poseImage(selected));
       const canvas = document.createElement('canvas');
       canvas.height = 300;
       canvas.width = Math.round(picture.naturalWidth * canvas.height / picture.naturalHeight);
@@ -399,27 +408,30 @@
       ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
       const portrait = canvas.toDataURL('image/webp', .9);
       if (neighborhoodParent) {
-        window.parent.postMessage({type:'tutu:wear-outfit', portrait}, neighborhoodParent);
+        window.parent.postMessage({type:'tutu:wear-outfit', portrait, look:selected, stay}, neighborhoodParent);
       } else {
         const street = new URL('https://shelllayer.github.io/tutu-neighborhood/');
         let transferred = false;
         if (street.origin === location.origin) {
           try {
             sessionStorage.setItem('tutu-neighborhood.departure.1', portrait);
+            sessionStorage.setItem('tutu-neighborhood.departure-look.1', JSON.stringify(selected));
             street.hash = 'tutu-dressed';
             transferred = true;
           } catch { /* Use the same portable portrait as the offline edition. */ }
         }
-        if (!transferred) street.hash = 'tutu-outfit=' + encodeURIComponent(portrait);
+        if (!transferred) street.hash = 'tutu-outfit=' + encodeURIComponent(portrait) + '&look=' + encodeURIComponent(JSON.stringify(selected));
         location.assign(street.href);
       }
     } catch {
       toast('衣裳还在准备，点一下再出门。');
     } finally {
-      button.disabled = false;
+      $('neighborhood-button').disabled = $('neighborhood-stay').disabled = false;
       button.removeAttribute('aria-busy');
     }
-  });
+  }
+  $('neighborhood-button').addEventListener('click',wearToNeighborhood);
+  $('neighborhood-stay').addEventListener('click',wearToNeighborhood);
   const {open:openOuting,sound:voicePlayer}=window.PrincessOuting.init({getLook:currentOutingLook,selectScene:id=>applyLook({...look,scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,toast,music,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
   function enterOuting(trigger,group){openOuting(trigger,group);}
   $('outing-button').addEventListener('click',()=>enterOuting($('outing-button')));

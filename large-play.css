@@ -83,6 +83,7 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
 }
 .scene:not([data-detail=full]) .character { animation: none; }
 .stage-festival-entry { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; color: #765b48; font-size: 15px; }
+.stage-festival-entry [hidden] { display:none; }
 #festival-button { min-height: 52px; min-width: 104px; padding-inline: 16px; background: #963f46; color: #fffbef; }
 .extra-large #festival-button { min-height: 62px; }
 .stage-caption { font-size: 14px; margin-top: 17px; letter-spacing: .4px; color: #9f8570; }
