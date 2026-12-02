@@ -14,9 +14,10 @@
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
     return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
   }
-  function paintMesh(ctx,src,box,map,spacing){
+  function paintMesh(ctx,src,box,map,spacing,frontAt){
     const outWidth=ctx.canvas.width;
     const frame=ctx.createImageData(outWidth,H),dest=frame.data;
+    const back=frontAt?ctx.createImageData(outWidth,H):null,rear=back?.data;
     const [xl,yt,xr,yb]=box;
     function tri(s0,s1,s2){
       const [[x0,y0],[x1,y1],[x2,y2]]=[s0[2],s1[2],s2[2]];
@@ -33,8 +34,19 @@
         const a0=(1-fx)*(1-fy)*src[p+3],a1=fx*(1-fy)*src[p+7],a2=(1-fx)*fy*src[q+3],a3=fx*fy*src[q+7],alpha=a0+a1+a2+a3;
         if(alpha<.75)continue;
         const off=4*(y*outWidth+x+pad);
-        for(let c=0;c<3;c++)dest[off+c]=(src[p+c]*a0+src[p+4+c]*a1+src[q+c]*a2+src[q+4+c]*a3)/alpha;
-        dest[off+3]=alpha;
+        const front=frontAt?frontAt(sx+.5,sy+.5,x+.5,y+.5):1;
+        const ink=front===0?rear:dest;
+        for(let c=0;c<3;c++)ink[off+c]=(src[p+c]*a0+src[p+4+c]*a1+src[q+c]*a2+src[q+4+c]*a3)/alpha;
+        dest[off+3]=alpha*front;
+        if(rear){
+          // Split coverage after sampling. Where there is no sleeve between
+          // layers, source-over reconstructs the original translucent silk.
+          if(front>0&&front<1){
+            for(let c=0;c<3;c++)rear[off+c]=ink[off+c];
+          }
+          const near=dest[off+3];
+          rear[off+3]=front===1||near===255?0:255*(alpha-near)/(255-near);
+        }
       }
     }
     let old;
@@ -47,6 +59,7 @@
       old=row;if(y===yb)break;
     }
     ctx.putImageData(frame,0,0);
+    return back;
   }
   window.PrincessPoses=Object.freeze({matrix,pad,hand,detailBounds,paintMesh});
 })();

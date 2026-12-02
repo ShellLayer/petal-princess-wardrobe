@@ -87,6 +87,59 @@ test('shawls have a hanging tail behind the arm, a fitted shoulder and stable dy
   }
 });
 
+test('paired hairpins tuck into ring buns and paired tassels meet both temples on a side chignon',async({page})=>{
+  const result=await page.evaluate(async()=>{
+    const D=PrincessData,R=PrincessRenderer,F=PrincessWearableFit;
+    const look={...D.defaultLook,hair:32,headwear:44,mask:0,wings:0,accessory:0};
+    const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+    ctx.canvas.width=362;ctx.canvas.height=228;
+    async function pixels(url){
+      ctx.clearRect(0,0,362,228);ctx.drawImage(await R.loadImage(url),0,0,362,724);
+      return ctx.getImageData(0,0,362,228).data;
+    }
+    const src=await R.forPhoto(look),head=await pixels(src.avatar);
+    const paint=async phase=>pixels('data:image/svg+xml;charset=utf-8,'+
+      encodeURIComponent(D.renderLayer('headwear',44,false,phase,src,null,look)));
+    const front=await paint('front'),back=await paint('back');
+    const alpha=(data,x,y)=>data[4*(362*y+x)+3];
+    let teethInOpening=0,buried=0,visibleButterfly=0;
+    for(let y=38;y<110;y++)for(let x=68;x<294;x++){
+      if(alpha(back,x,y)>95&&alpha(head,x,y)>210)buried++;
+      if(alpha(front,x,y)>95&&alpha(head,x,y)>210)visibleButterfly++;
+      // The butterfly wings may overhang the hair. Its insertion teeth must
+      // stay inside solid hair instead of reappearing through the loop.
+      const inside=alpha(head,x,y)<15&&((x>88&&x<121)||(x>241&&x<274))&&y>56&&y<93;
+      if(inside&&alpha(back,x,y)>95)teethInOpening++;
+    }
+    const [l,r]=F.headMounts(40,36).map(m=>F.onTexture(m,[.5,.10]));
+    const knot=F.headMounts(26,36)[0].bounds;
+    return {buried,teethInOpening,visibleButterfly,templeDifference:Math.abs(l[1]-r[1]),
+      knotRatio:(Math.max(...knot.map(p=>p[1]))-Math.min(...knot.map(p=>p[1])))/
+        (Math.max(...knot.map(p=>p[0]))-Math.min(...knot.map(p=>p[0])))};
+  });
+  expect(result.buried).toBeGreaterThan(18);
+  expect(result.teethInOpening).toBe(0);
+  expect(result.visibleButterfly).toBeGreaterThan(100);
+  expect(result.templeDifference).toBeLessThan(7);
+  expect(result.knotRatio).toBeGreaterThan(1.4);
+});
+
+test('chest tassels keep their weave and a looped scarf folds to suit each sleeve',async({page})=>{
+  const result=await page.evaluate(()=>{
+    const S=PrincessShoulderwear;
+    const tassel=S.geometry(30,14),widths=[.47,.61,.72].map(v=>tassel.neutral(.57,v)[0]-tassel.neutral(.43,v)[0]);
+    const wide=S.geometry(7,14),narrow=S.geometry(7,37);
+    const coatWidths=[wide,narrow].map(c=>Math.abs(c.neutral(.12,.72)[0]-c.neutral(.21,.72)[0]));
+    // At the same point the wide sleeve covers the panel and the
+    // narrow jacket lets it show over the bodice.
+    const depth=[wide,narrow].map(c=>c.frontAmount(.72,.79,247,377));
+    return {widths,coatWidths,depth};
+  });
+  for(const span of result.widths)expect(span).toBeCloseTo(30.24,1);
+  for(const span of result.coatWidths)expect(span).toBeGreaterThan(13);
+  expect(result.depth).toEqual([0,1]);
+});
+
 test('held objects meet the painted grip and hang vertically when an old pose is loaded',async({page})=>{
   test.setTimeout(60000);
   const report=await page.evaluate(async()=>{

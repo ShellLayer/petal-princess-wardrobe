@@ -56,9 +56,21 @@
       if(depth==='all'&&phase==='back')return;
       const full=`M${x} ${y}h${w}v${h}h${-w}Z`;
       let rear='';
-      if(depth==='shaft')rear=`M${x} ${y}H${f}V${y+h}H${x}Z`;
+      if(depth==='shaft'){
+        const [top,low,endTop,endLow]=window.PrincessWearableLandmarks.shafts[index][i].map(v=>Math.max(0,Math.min(1,v)));
+        rear=`M${x} ${y+h*top}L${f} ${y+h*endTop}V${y+h*endLow}L${x} ${y+h*low}Z`;
+      }
       if(depth==='teeth')rear=`M${x} ${t}Q${x+w*.5} ${t+h*.17} ${x+w} ${t}V${y+h}H${x}Z`;
-      if(depth==='circlet')rear=`M${x} ${y}h${w}v${h*.14}Q${x+w*.52} ${y+h*.65} ${x} ${y+h*.18}Z`;
+      if(depth==='loop')rear=`M${x} ${y}h${w}V${t}H${x}Z`;
+      if(depth==='chain')rear=`M${x} ${y}h${w*.12}l${-w*.05} ${h*.42}H${x}Z M${x+w} ${y}h${-w*.12}l${w*.05} ${h*.42}H${x+w}Z`;
+      if(depth==='headband')rear=`M${x} ${y+h*.58}Q${x+w*.5} ${y+h*.94} ${x+w} ${y+h*.58}V${y+h}H${x}Z`;
+      if(depth==='ends')rear=`M${x} ${t}q${w*.12} ${h*.03} ${w*.18} ${y+h-t}H${x}Z M${x+w} ${t}q${-w*.12} ${h*.03} ${-w*.18} ${y+h-t}H${x+w}Z`;
+      if(depth==='upperFlowers'||depth==='lowerRim'){
+        const cutLine=window.PrincessWearableLandmarks.rings[index];
+        const line=cutLine.map((v,j)=>(x+w*j/(cutLine.length-1))+' '+(y+h*v)).join('L');
+        const edge=depth==='upperFlowers'?y+h:y;
+        rear=`M${line}V${edge}H${x}Z`;
+      }
       const region=phase==='back'?rear:phase==='front'?full+' '+rear:full;
       const clip=id+'-'+i;
       defs+=`<clipPath id="${clip}"><path clip-rule="evenodd" d="${region}"/></clipPath>`;

@@ -13,11 +13,13 @@ def alpha(path):
     return np.asarray(Image.open(ROOT / path).convert("RGBA"))[:, :, 3]
 
 
-def hair_socket(mask, target):
+def hair_socket(mask, target, teeth=False):
     x0, y0 = target
     # A ring bun can have an empty centre. Place the pin in solid hair nearby.
-    points = [(x, y) for y in range(y0-14, y0+15) for x in range(x0-14, x0+15)
-              if mask[y-2:y+3, x-2:x+3].sum() >= 24]
+    # A comb needs enough hair below the hinge to take its teeth.
+    bottom = 11 if teeth else 4
+    points = [(x, y) for y in range(y0-23, y0+24) for x in range(x0-23, x0+24)
+              if mask[y-3:y+bottom, x-3:x+4].mean() >= .96]
     return min(points, key=lambda p: (p[0]-x0)**2+(p[1]-y0)**2)
 
 
@@ -39,23 +41,49 @@ sites = [
     (113,182,231,96,111,182),(121,107,237,107,233,97),(116,73,240,73,221,48),
     (113,60,239,61,239,59),(123,104,235,103,233,95),(131,86,231,87,195,40)
 ]
+# Ring buns take jewellery at their solid join with the head. Matching pairs on a
+# side chignon use the two temples; the single ornament can go in the chignon.
+pair_roots = {7:(133,79,229,79), 11:(133,77,229,77), 13:(120,111,241,111),
+              22:(120,179,241,179), 26:(122,99,238,99), 31:(129,82,232,86),
+              32:(133,82,229,82), 34:(115,173,246,173), 35:(124,95,240,95),
+              36:(124,100,238,100), 38:(128,86,234,86)}
+pin_roots = {7:(231,78), 11:(231,76), 13:(240,112), 22:(238,178),
+             31:(122,69), 32:(231,80), 34:(242,174), 36:(112,177), 38:(216,64)}
+high_knots = {3,9,14,16,21,25,27,29,41}
 hair = []
-for path, mask_path, (lx, ly, rx, ry, x, y) in zip(media["hair"], media["headMasks"], sites, strict=True):
+for i,(path, mask_path, (lx, ly, rx, ry, x, y)) in enumerate(zip(media["hair"], media["headMasks"], sites, strict=True)):
     mask = (alpha(path) > 155) & (alpha(mask_path) > 140)
-    def top(col):
-        return int(np.flatnonzero(mask[:146, col])[0])
-    # Base of a crown sits on the head underneath any central topknot.
-    crown = round((top(146) + top(216))/2 + 16)
+    lx,ly,rx,ry = pair_roots.get(i,(lx,ly,rx,ry))
+    x,y = pin_roots.get(i,(x,y))
+    if i in high_knots:
+        x,y = 198,y+6
+    # Read the continuous cap beneath a topknot or the empty centre of a loop.
+    crown = next(row+10 for row in range(32,100)
+                 if mask[row:row+17,146:216].mean()>.95 and mask[row+12,137:225].mean()>.93)
+    comb_target = (184, y+7) if i in high_knots else (round(x+(181-x)*.18), y-4)
+    # A wreath follows the scalp. A loop or side bun beyond a gap adds no width.
+    cap=mask[crown+6:crown+13].mean(axis=0)>.50
+    def cap_edge(step):
+        empty=0
+        for col in range(181,181+step*105,step):
+            empty=0 if cap[col] else empty+1
+            if empty==4: return col-step*4
+        return 181+step*90
+    band_width=int(np.clip(cap_edge(1)-cap_edge(-1),108,145))
     sides = np.flatnonzero(mask[110])
     width = int(np.clip(sides[-1]-sides[0], 139, 157))
     fringe = np.flatnonzero(mask[55:140, 181])
     hair.append([*hair_socket(mask,(lx,ly)),*hair_socket(mask,(rx,ry)),*hair_socket(mask,(x,y)),
-                 crown, width, int(np.clip(55+fringe[-1],83,114))])
+                 crown, width, int(np.clip(55+fringe[-1],83,114)), *hair_socket(mask,comb_target,teeth=True),band_width])
 
 shoulders = []
+sleeve_edges = []
 for path in [media["baseGarment"], *media["garments"]]:
     a = alpha(path)
     shoulders.append([int(np.flatnonzero(a[196:335, x]>135)[0])+196 for x in (116,139,158,204,223,246)])
+    sleeve_edges.append([[int(np.percentile([np.flatnonzero(side[y+dy,:181]>120)[0]
+                          for dy in (-1,0,1)],50)) for y in range(240,433,8)]
+                         for side in (a,a[:,::-1])])
 
 silks = [None]
 silk_tops = [None]
@@ -90,9 +118,56 @@ for i in (18,23,30,33,40,44):
     profile = (a>60).sum(axis=1-axis)
     lo,hi = round(extent*.35),round(extent*.65)
     cut = min(range(lo,hi), key=lambda p:(profile[p],abs(p-extent/2)))
-    pairs[i] = [axis,round(cut/extent,4)]
+    halves = np.split(a,[cut],axis=axis)
+    boxes = []
+    for k,part in enumerate(halves):
+        yy,xx = np.where(part>12)
+        if k and axis==0: yy=yy+cut
+        if k and axis==1: xx=xx+cut
+        x0,x1=int(xx.min()),int(xx.max())+1
+        y0,y1=int(yy.min()),int(yy.max())+1
+        boxes.append([round(x0/a.shape[1],5),round(y0/a.shape[0],5),
+                      round((x1-x0)/a.shape[1],5),round((y1-y0)/a.shape[0],5)])
+    pairs[i] = boxes
 
-data = {"hair":hair, "shoulders":shoulders, "silks":silks, "silkTops":silk_tops, "pairs":pairs}
+# The painted hinge and shaft are separate from flowers, feathers and tassels.
+# Measure the narrow shaft near its free tip before ornamentation branches off.
+shafts = {}
+rings = {}
+aspects = [0]
+for i in range(1,52):
+    a=alpha(f"assets/v4.12/adornments/headwear-{i}.webp")
+    h,w=a.shape
+    aspects.append(round(h/w,4))
+    if i in (6,7,8,9,12,13,14,15,16,22,23,27,30,31,34,35,37,43,45,48,51):
+        boxes=pairs.get(i,[[0,0,1,1]])
+        shafts[i]=[]
+        for x,y,width,height in boxes:
+            part=a[round(y*h):round((y+height)*h),round(x*w):round((x+width)*w)]
+            ph,pw=part.shape
+            bands=[]
+            for u in (.08,.26):
+                col=np.flatnonzero(part[:,round(pw*u)]>64)/ph
+                bands.append((np.min(col),np.max(col)))
+            ends=[]
+            for u in (0,.60):
+                t=(u-.08)/.18
+                lo,hi=sorted(bands[0][j]+t*(bands[1][j]-bands[0][j]) for j in range(2))
+                ends.extend([round(float(lo)-.045,3),round(float(hi)+.045,3)])
+            shafts[i].append(ends)
+    if i in (2,46,50):
+        curve=[]
+        for x in np.linspace(0,w-1,33).astype(int):
+            ink=np.flatnonzero(a[:,x]>95)
+            cut=.52
+            if len(ink)>1:
+                gaps=np.diff(ink);j=int(np.argmax(gaps))
+                if gaps[j]>h*.09: cut=(ink[j]+ink[j+1])/(2*h)
+            curve.append(round(float(cut),3))
+        rings[i]=curve
+
+data = {"hair":hair, "shoulders":shoulders, "sleeves":sleeve_edges, "silks":silks,
+        "silkTops":silk_tops, "aspects":aspects, "pairs":pairs, "shafts":shafts, "rings":rings}
 out = ["/* Measured by scripts/measure-wearables.py from the shipped character and silk images. */",
        "window.PrincessWearableLandmarks={"]
 for key, rows in data.items():
@@ -100,6 +175,6 @@ for key, rows in data.items():
         lines = [",".join(json.dumps(row,separators=(",",":")) for row in rows[j:j+4]) for j in range(0,len(rows),4)]
         out += [f"  {key}:[", "    "+",\n    ".join(lines), "  ],"]
     else:
-        out.append(f"  {key}:"+json.dumps(rows,separators=(",",":")))
+        out.append(f"  {key}:"+json.dumps(rows,separators=(",",":"))+",")
 out.append("};\n")
 (ROOT/"wearable-landmarks.js").write_text("\n".join(out),encoding="utf-8",newline="\n")

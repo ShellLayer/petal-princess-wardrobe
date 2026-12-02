@@ -1,5 +1,5 @@
 /* Bend the actual woven artwork over the neckline, shoulders and forearms.
-   Each transparent pixel is assigned to the front or rear before posing. */
+   Divide the fitted cloth at the actual neckline and sleeve seams. */
 (() => {
   'use strict';
   const M=window.PrincessWearableLandmarks;
@@ -10,83 +10,96 @@
   const collars=new Set([18,19,20,21,25,27,31,34,35,37]);
   // Finished length from the nape in rig pixels. Tassels keep their own length.
   const lengths=[0,0,0,0,0,0,249,243,233,237,253,230,223,235,121,146,161,150,
-    67,76,63,68,229,95,245,70,237,72,237,140,228,75,119,149,70,113,223,73,136,179];
-  const widths={14:204,15:210,16:195,17:207,23:189,29:201,32:172,33:211,38:199,
-    18:159,19:155,20:158,21:153,25:159,27:155,31:163,34:155,35:151,37:157};
+    74,83,73,78,229,108,245,77,237,79,237,147,228,82,158,153,78,156,245,80,142,199];
+  const widths={14:204,15:210,16:195,17:207,23:189,29:201,32:190,33:211,38:199,
+    18:159,19:155,20:158,21:153,25:159,27:155,31:163,34:155,35:172,37:157};
+  const loops=new Set([6,7,36]);
+  // The two streamers of a looped pibo do not take the same route around the arms.
+  const outwardSide={6:1,7:-1,36:1};
+  const knots=[0,.12,.25,.42,.60,.78,1];
+  function at(x,positions,values){
+    let i=0;while(i<positions.length-2&&x>positions[i+1])i++;
+    return mix(values[i],values[i+1],unit((x-positions[i])/(positions[i+1]-positions[i])));
+  }
+  function sample(line,position){
+    const t=Math.max(0,Math.min(line.length-1,position)),i=Math.min(line.length-2,Math.floor(t));
+    return mix(line[i],line[i+1],t-i);
+  }
   function geometry(index,dress){
     const cape=capes.has(index),collar=collars.has(index),stole=index===39;
-    const scarf=!cape&&!collar&&!stole;
-    const [neck,...tails]=M.silks[index];
-    const shoulder=M.shoulders[dress+1]||M.shoulders[0];
-    const skyline=M.silkTops[index];
+    const scarf=!cape&&!collar&&!stole,loop=loops.has(index),brooch=index===12;
+    const [, ...tails]=M.silks[index];
+    const row=M.shoulders[dress+1]?dress+1:0;
+    const shoulder=M.shoulders[row],outer=M.sleeves[row];
+    const costume=window.PrincessCostumeFit[row],skyline=M.silkTops[index];
     const height=lengths[index];
-    function at(x,knots,values){
-      let j=0;while(j<knots.length-2&&x>knots[j+1])j++;
-      return mix(values[j],values[j+1],unit((x-knots[j])/(knots[j+1]-knots[j])));
-    }
-    const scarfRows=[0,.10,.23,.32,.49,.64,.76,1];
-    const reach=[17,34,58,71,89,107,126,145];
-    const drop=[0,8,24,39,72,108,144,height];
-    function tailCenter(left,v){
-      const anchors=[.28,.47,.66,.84,.96];
-      let j=0;while(j<3&&v>anchors[j+1])j++;
-      const side=left?0:1;
-      return mix(tails[j*2+side],tails[(j+1)*2+side],unit((v-anchors[j])/(anchors[j+1]-anchors[j])));
-    }
-    function neutral(u,v){
-      const left=u<.5,sign=left?-1:1,base=left?shoulder[2]:shoulder[3];
-      const shoulderY=left?shoulder[0]:shoulder[5];
-      const neckY=Math.max(211,Math.min(221,base+1));
-      const width=widths[index]||(stole?112:184);
-      const distance=Math.abs(u-.5);
-      const neckRadius=stole?15:20;
-      const radius=distance<=neck?neckRadius*distance/neck
-        :mix(neckRadius,width/2,(distance-neck)/(.5-neck));
-      let x=181+sign*radius;
-      if(scarf){
-        const centre=tailCenter(left,v);
-        const actualCentre=Math.abs(centre-.5);
-        const targetRadius=at(v,scarfRows,reach)+(distance-actualCentre)*155;
-        const contact=ease(.035,.24,v)*ease(.018,.13,distance);
-        x=mix(x,181+sign*targetRadius,contact);
-        const rise=(shoulderY-241)*ease(18,60,Math.abs(x-181))*(1-ease(.32,.76,v));
-        return [x,neckY+at(v,scarfRows,drop)+rise+ease(25,71,radius)*(1-ease(.15,.50,v))*4];
+    const width=widths[index]||(stole?118:loop?211:brooch?203:216);
+    const drop=loop?[0,14,34,66,111,165,height]:[0,height*.11,height*.24,height*.41,height*.60,height*.78,height];
+    const outerReach=[27,44,58,78,99,125,152];
+    const innerReach=[27,38,45,49,48,47,54];
+    // Across the centre the original weave keeps its horizontal scale. Only
+    // the side panel bends towards its own route; tassels at the fastening stay slender.
+    function radius(v,side,xDistance){
+      const natural=xDistance*width;
+      if(!scarf||v<.12)return natural;
+      const strand=Math.max(.24,Math.abs(at(v,[.28,.47,.66,.84,.96],
+        side===0?leftTail:rightTail)-.5));
+      const floats=outwardSide[index]===(side?1:-1);
+      let rail=at(v,knots,floats?outerReach:innerReach);
+      if(floats){
+        const y=(side?shoulder[3]:shoulder[2])+1+at(v,knots,drop);
+        const elbow=181-sample(outer[side],(Math.min(y,374)-240)/8);
+        rail=mix(rail,elbow+10+12*ease(.73,1,v),ease(.25,.58,v));
       }
-      // Pin the top edge in each column to the actual slope of this outfit.
-      // A thick fur cape and a petal collar have very different upper contours.
-      const col=unit((u-.015)/.97)*32,lo=Math.min(31,Math.floor(col));
-      const firstInk=mix(skyline[lo],skyline[lo+1],col-lo);
-      const seam=at(radius,[0,22,42,65,87,111],[neckY,base+1,
-        (left?shoulder[1]:shoulder[4])+2,shoulderY+2,shoulderY+32,shoulderY+73]);
-      const offset=Math.max(-36,Math.min(25,seam-(neckY+height*firstInk)));
-      const fall=1-ease(firstInk,Math.max(firstInk+.18,.95),v);
-      const y=neckY+height*v+offset*fall*(stole?.28:collar?.68:.96);
+      if(brooch)rail+=7;
+      const inner=.13*width;
+      let fitted=xDistance<=.13?natural:xDistance<strand
+        ?mix(inner,rail,(xDistance-.13)/(strand-.13)):rail+(xDistance-strand)*width;
+      if(loop){
+        // Once the two tails separate, move the whole embroidered panel. The
+        // bend takes place in the open space between them, not through a flower.
+        const split=index===36?.51:index===7?.37:.40;
+        const across=width*.81;
+        const shift=rail-strand*across;
+        const translated=xDistance*across+shift*ease(0,index===36?.20:.10,xDistance);
+        fitted=mix(fitted,translated,ease(split,split+.11,v));
+      }
+      return mix(natural,fitted,ease(.12,.49,v));
+    }
+    const leftTail=tails.filter((_,i)=>i%2===0),rightTail=tails.filter((_,i)=>i%2===1);
+    function neutral(u,v){
+      const side=u<.5?0:1,sign=side?1:-1,d=Math.abs(u-.5);
+      const r=radius(v,side,d),x=181+sign*r;
+      const base=side?shoulder[3]:shoulder[2],mid=side?shoulder[4]:shoulder[1],tip=side?shoulder[5]:shoulder[0];
+      const neckY=base+1;
+      const surface=at(r,[0,22,42,65,90,113],[neckY,base+1,mid+1,tip+1,tip+29,tip+62]);
+      const first=sample(skyline,unit((u-.015)/.97)*32);
+      // Seat the weave at the shoulder, preserving the asymmetric hem and the
+      // rounded outer edge of a fur cape instead of flattening every column.
+      const contact=ease(15,40,r)*(1-ease(70,108,r));
+      const adjust=Math.max(-17,Math.min(24,surface-neckY-at(first,knots,drop)))*contact;
+      let y=neckY+at(v,knots,drop)+adjust*(1-ease(first,Math.max(first+.24,.77),v));
+      if(stole)y+=3*sign*ease(.35,1,v);
       return [x,y];
     }
-    function inFront(u,v,x,y){
-      const r=Math.abs(x-181);
-      // Rear lip passes underneath the neck. The two forward tips remain on the collarbones.
-      if(v<.085&&r<21*(1-v/.12))return false;
-      if(index===23&&r<22){
-        const t=unit((u-.015)/.97)*32,j=Math.min(31,Math.floor(t));
-        const neckline=mix(skyline[j],skyline[j+1],t-j);
-        if(v<neckline+.085*(1-r/26))return false;
-      }
-      if(collar)return true;
-      if(stole)return true;
-      if(cape){
-        // Upper arms emerge at the lower side opening of a cape.
-        return y<313 || r<78+.38*(y-306);
-      }
-      const left=u<.5;
-      const cross=(u-tailCenter(left,v))*(left?-1:1);
-      const fold=v+cross*.62+(left?.022:-.018);
-      if([6,7,36].includes(index)&&v<.16&&r<36-v*64)return false;
-      // One continuous turn of cloth crosses the sleeve, then slips underneath
-      // the cuff. Its free end is still visible beside the silhouette.
-      return fold<.78;
+    function frontAmount(u,v,x,y){
+      const side=x<181?0:1,r=Math.abs(x-181);
+      const lip=index===23?sample(skyline,unit((u-.015)/.97)*32)+.055:
+        loop||stole?.115:brooch?.055:collar?.14:.12;
+      const neckRadius=loop?33:stole?20:21;
+      const nape=1-(1-ease(neckRadius-4,neckRadius+2,r))*(1-ease(lip-.012,lip+.012,v));
+      if(collar||y<268||y>costume[5]+2)return nape;
+      // The free end may be in front of the bodice, under a sleeve, or visible
+      // in open air. Follow the particular garment's outer and inner sleeve edges.
+      const hem=sample(costume[6+side],(y-230)/6);
+      const outside=sample(outer[side],(y-240)/8);
+      const floats=outwardSide[index]===(side?1:-1);
+      const under=floats?ease(349,389,y):ease(cape?291:305,cape?353:370,y);
+      const edge=mix(outside-2,hem,under);
+      const lateral=side?362-x:x;
+      return Math.min(nape,ease(edge-1,edge+1,lateral));
     }
-    return {neutral,inFront};
+    return {neutral,frontAmount,inFront:(u,v,x,y)=>frontAmount(u,v,x,y)>=.5};
   }
   const cache=new Map();
   const S=312,X=24,Y=3,W=362,H=724;
@@ -98,34 +111,27 @@
   }
   async function make(look,source,dye,load){
     const [art,mask]=await Promise.all([load(source),dye?load(dye):null]);
-    const front=tile(art),rear=new Uint8ClampedArray(front.length),weight=mask&&tile(mask);
+    const pixels=tile(art),weight=mask&&tile(mask);
     const colour=window.PrincessData.colorPalettes.wings[look.colors?.wings||0]?.color;
-    const rgb=weight&&colour.match(/[0-9a-f]{2}/gi).map(c=>parseInt(c,16)/255);
-    const P=window.PrincessPoses;
-    const g=geometry(look.wings,look.dress);
-    for(let y=Y;y<Y+S;y++)for(let x=X;x<X+S;x++){
-      const p=4*(y*W+x);
-      if(!front[p+3])continue;
-      if(rgb&&weight[p+3]){
-        const luma=.2126*front[p]+.7152*front[p+1]+.0722*front[p+2];
+    if(weight&&colour){
+      const rgb=colour.match(/[0-9a-f]{2}/gi).map(c=>parseInt(c,16)/255);
+      for(let p=0;p<pixels.length;p+=4){
+        if(!pixels[p+3]||!weight[p+3])continue;
+        const luma=.2126*pixels[p]+.7152*pixels[p+1]+.0722*pixels[p+2];
         for(let c=0;c<3;c++){
           const low=rgb[c]*.3+.02,high=rgb[c]*.72+.28;
-          front[p+c]=mix(front[p+c],255*low+luma*(high-low),weight[p+3]/255);
+          pixels[p+c]=mix(pixels[p+c],255*low+luma*(high-low),weight[p+3]/255);
         }
       }
-      const u=(x+.5-X)/S,v=(y+.5-Y)/S;
-      if(!g.inFront(u,v,...g.neutral(u,v))){
-        rear[p]=front[p];rear[p+1]=front[p+1];rear[p+2]=front[p+2];rear[p+3]=front[p+3];
-        front[p+3]=0;
-      }
     }
-    const map=(x,y)=>g.neutral((x-X)/S,(y-Y)/S);
-    function render(pixels){
-      const canvas=document.createElement('canvas');canvas.width=W+2*P.pad;canvas.height=H;
-      P.paintMesh(canvas.getContext('2d'),pixels,[X,Y,X+S,Y+S],map,8);
-      return canvas.toDataURL('image/png');
-    }
-    return {wornSilkBack:render(rear),wornSilkFront:render(front)};
+    const P=window.PrincessPoses,g=geometry(look.wings,look.dress);
+    const canvas=document.createElement('canvas');canvas.width=W+2*P.pad;canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    const back=P.paintMesh(ctx,pixels,[X,Y,X+S,Y+S],(x,y)=>g.neutral((x-X)/S,(y-Y)/S),6,
+      (sx,sy,x,y)=>g.frontAmount((sx-X)/S,(sy-Y)/S,x,y));
+    const wornSilkFront=canvas.toDataURL('image/png');
+    ctx.putImageData(back,0,0);
+    return {wornSilkBack:canvas.toDataURL('image/png'),wornSilkFront};
   }
   function prepare(look,source,dye,load){
     const key=[look.wings,look.dress,look.colors?.wings||0].join('/');

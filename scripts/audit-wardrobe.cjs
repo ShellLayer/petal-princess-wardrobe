@@ -50,6 +50,7 @@ async function check(section){
     for(let hair=0;hair<D.hair.length;hair++){
       const face=(await R.prepare({...base,hair})).avatar;
       faces[hair]=await imagePixels([[face]],heights);
+      const strands=await imagePixels([[R.files.headMasks[hair]]],heights);
       for(const [kind,items] of Object.entries(facial))items.forEach(({samples,pupil},k)=>{
         tally(kind+'Hair');const onFace=samples.filter(([x,y])=>alpha(faces[hair],x,y)>170).length;
         record(kind+'OnFacePixels',onFace);
@@ -62,6 +63,16 @@ async function check(section){
         const back=inner(D.renderLayer('headwear',i,false,'back',sources,null,look));
         const worn=await imagePixels([[svg(view(back+front))]],heights);
         const shown=await imagePixels([[svg(view(front))]],heights);
+        for(const piece of F.headMounts(i,hair)){
+          if(!['shaft','teeth','loop'].includes(piece.depth)&&i!==4)continue;
+          const [x,y]=piece.anchor;
+          let support=0;
+          for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+            if(alpha(strands,x+dx,y+dy)>128&&alpha(head,x+dx,y+dy)>150)support++;
+          }
+          record('hairUnderFastening',support);
+          if(support<17)issue('fastener sits outside solid hair',hair,i,x,y,support);
+        }
         let contact=0,visible=0,pupil=0;
         for(let y=0;y<230;y++)for(let x=15;x<347;x++){
           const off=4*(y*362+x)+3;
@@ -155,7 +166,7 @@ async function check(section){
           tally('footwearOutfit');
         }
         for(let i=1;i<D.wings.length;i++){
-          let left=0,right=0,front=0,back=0;
+          let left=0,right=0,front=0,back=0,overHand=0;
           if(i<=5){
             let visible=0;
             for(const [x,y] of wingSamples[i]){
@@ -166,13 +177,19 @@ async function check(section){
             tally('wingOutfit');continue;
           }
           const g=window.PrincessShoulderwear.geometry(i,dress);
+          const hands=[F.handPoint(look,'left'),F.handPoint(look,'right')];
           for(const [u,v] of silks[i]){
             const n=g.neutral(u,v);
-            if(g.inFront(u,v,...n))front++;else back++;
+            if(g.inFront(u,v,...n)){
+              front++;
+              if(n[1]>380&&hands.some(([x,y])=>Math.abs(x-n[0])<8&&Math.abs(y-n[1])<8)&&alpha(original,...n)>170)overHand++;
+            }else back++;
             if(n[1]>283||alpha(cloth,...n)<95)continue;
             if(n[0]<170)left++;if(n[0]>192)right++;
           }
           record('bilateralSilkContactSamples',Math.min(left,right));
+          record('silkInFrontOfHandSamples',overHand);
+          if(overHand)issue('silk over original fingers',dress,i,overHand);
           if(!left||!right||!front||!back)issue('silk shoulder/depth',dress,i,left,right,front,back);
           tally('silkOutfit');
         }

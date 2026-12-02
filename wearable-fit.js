@@ -28,56 +28,71 @@
     48:[64,.65,.51,4],51:[66,.66,.41,-4]
   };
   const combs={32:[47,.5,.55,10],39:[50,.50,.50,9],42:[49,.5,.52,9],49:[46,.50,.47,13]};
-  const crowns={1:.71,3:.68,10:.69,21:.74,24:.68,36:.73,38:.81,41:.70};
-  const bands={2:.88,5:1.00,19:.95,29:.95,46:.91,50:.90};
-  const clips={4:[46,.5,.43],16:[47,.48,.62],26:[30,.5,.15],47:[30,.5,.15]};
+  const crowns={1:.71,3:.68,10:.69,21:.74,24:.68,36:.73,38:.84,41:.73};
+  const clips={4:[46,.50,.47],16:[46,.52,.63],26:[22,.50,.09],47:[27,.50,.13]};
   function headMounts(index,hair){
     const row=layout.headwear[index];
     if(!row)return [];
-    const [lx,ly,rx,ry,sx,sy,crown,headWidth,fringe]=marks.hair[hair]||marks.hair[0];
+    const [lx,ly,rx,ry,sx,sy,crown,headWidth,fringe,cx,cy,bandWidth]=marks.hair[hair]||marks.hair[0];
     const single=[sx,sy],left=sx<181,sign=left?-1:1;
-    const aspect=row[4]/row[3];
+    const aspect=marks.aspects[index];
     function fit(crop,width,anchor,pivot,angle=0,flip=false,depth='all',cut=0,height){
       const h=height??width*aspect*crop[3]/crop[2];
-      return {...mount(row,crop,width,h,anchor,pivot,angle,flip),depth,cut};
+      return {...mount(row,crop,width,h,anchor,pivot,angle,flip),anchor,depth,cut};
     }
-    const pair=marks.pairs[index];
-    if(pair){
-      const [axis,split]=pair,stacked=axis===0;
-      const slices=stacked?[[0,0,1,split],[0,split,1,1-split]]:[[0,0,split,1],[split,0,1-split,1]];
-      const width={18:29,23:57,30:53,33:32,40:26,44:29}[index];
-      return slices.map((slice,i)=>fit(slice,width,i?[rx,ry]:[lx,ly],
-        stacked?[.68,.51]:[.5,index===40||index===44?.17:.48],
-        i?4:-4,stacked&&!i,stacked?'shaft':'all',.60,
-        index===40?43:index===44?49:undefined));
+    const slices=marks.pairs[index];
+    if(slices){
+      const shaft=index===23||index===30;
+      const width={18:30,23:61,30:55,33:30,40:17,44:27}[index];
+      return slices.map((slice,i)=>{
+        const anchor=i?[rx,ry]:[lx,ly],side=i?1:-1;
+        if(shaft)return fit(slice,width,anchor,[.66,.50],-side*10,!i,'shaft',.58);
+        if(index===44)return fit(slice,width,anchor,[.5,.39],side*14,false,'teeth',.45);
+        if(index===40)return fit(slice,width,anchor,[.5,.10],side*2,false,'loop',.09);
+        return fit(slice,width,anchor,[.5,.63],side*7,false,'teeth',.79);
+      });
     }
-    if(pins[index]||combs[index]){
-      const comb=!!combs[index], [w,u,v,tilt]=pins[index]||combs[index];
-      // Sweep the fastener into the centre of the bun on either side.
-      return [fit(whole,w,single,[u,v],sign*tilt,left,comb?'teeth':'shaft',comb?v+.10:u-.09)];
+    if(combs[index]){
+      const [w,u,v,tilt]=combs[index],side=cx<181?-1:1;
+      const angle=Math.abs(cx-181)<18?side*5:side*(tilt+12);
+      return [fit(whole,w,[cx,cy],[u,v],angle,side<0,'teeth',v+.06)];
+    }
+    if(pins[index]){
+      const [w,u,v,tilt]=pins[index];
+      return [fit(whole,w,single,[u,v],sign*tilt,left,'shaft',u-.09)];
     }
     if(clips[index]){
-      const [w,u,v]=clips[index];return [fit(whole,w,single,[u,v],sign*5,left)];
+      const [w,u,v]=clips[index],hangs=index===26||index===47;
+      return [fit(whole,w,single,[u,v],hangs?0:sign*5,left,hangs?'loop':index===16?'shaft':'all',hangs?.08:.44)];
     }
     if(index===17||index===25){
-      const width=headWidth+16;
-      return [fit(whole,width,[181,130],[.5,.97],0,false,'all',0,112+(headWidth-147)*.2)];
+      const width=headWidth+16,brim=130+(fringe-95)*.14;
+      return [fit(whole,width,[181,brim],[.5,.97],0,false,'all',0,118+(headWidth-147)*.2)];
     }
     if([11,20,28].includes(index)){
-      const width=headWidth*(index===28?.95:.89);
-      return [fit(whole,width,[181,Math.min(128,fringe+24)],[.5,index===28?.65:.92],
-        index===28?-3:0,false,'all',0,index===28?68:51)];
+      if(index===28)return [fit(whole,headWidth*.94,[181,fringe*.30+64],[.5,.16],-2,false,'all',0,81)];
+      const y=Math.min(131,fringe*.36+89);
+      return [fit(whole,bandWidth+7,[181,y],[.5,.94],0,false,'chain',0,49)];
+    }
+    const angle=Math.max(-3,Math.min(3,(ry-ly)*.045));
+    if(marks.rings[index]){
+      const w=bandWidth+(index===46?5:13);
+      const h=index===2?w*.40:index===46?w*.32:w*.37;
+      // Roses on the upper half of the rose wreath face out. On the camellia
+      // wreath and the braided band the decorated rim is the lower half.
+      const depth=index===2?'upperFlowers':'lowerRim';
+      return [fit(whole,w,[181,crown+14],[.5,.56],angle,false,depth,0,h)];
     }
     if(crowns[index]){
       const w=headWidth*crowns[index];
-      const height=Math.min(61,w*aspect),angle=(ry-ly)*.035;
-      const y=Math.max(crown+5,height*.87+w*.5*Math.abs(Math.sin(angle*rad))+3);
-      return [fit(whole,w,[180+(rx+lx-362)*.10,y],[.5,.87],angle,false,'all',0,height)];
+      const height=Math.min(index===38?60:64,w*aspect),base=index===38?.63:.88;
+      const y=Math.max(crown+7,height*base+w*.5*Math.abs(Math.sin(angle*rad))+4);
+      return [fit(whole,w,[181,y],[.5,base],angle,false,'ends',.84,height)];
     }
-    const w=headWidth*(bands[index]||.9);
-    if(index===2||index===46||index===50)
-      return [fit(whole,w,[180,crown+12],[.5,.78],(ry-ly)*.045,false,'circlet',.33,w*.34)];
-    return [fit(whole,w,[181,crown+28],[.5,.82],(ry-ly)*.035,false,'all',0,w*aspect*.80)];
+    const w=index===19?headWidth*.99:headWidth*(index===29?1.18:1.06);
+    const h=index===29?100:index===5?81:63;
+    const bottom=crown+(index===19?44:57);
+    return [fit(whole,w,[181,bottom],[.5,.92],angle,false,index===19?'ends':'headband',.79,h)];
   }
 
   const suspended=new Set([11,12,13,21,32,33,41,45,46,49,50,51]);
