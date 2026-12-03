@@ -10,7 +10,10 @@
   function detailBounds(look){
     const mount=F.propMount(look.accessory,look.dress);
     const anchor=mount?.beltLoop||F.handPoint(look);
-    const points=[anchor,...(mount?.bounds||[])],xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const points=[anchor,...(mount?.bounds||[])];
+    // Include the wrist and fingertips that hold a handle or carrying loop.
+    if(!mount?.beltLoop)points.push([anchor[0]-22,anchor[1]-25],[anchor[0]+15,anchor[1]+13]);
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
     return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
   }

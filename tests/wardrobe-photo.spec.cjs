@@ -1,5 +1,47 @@
 const {test,expect}=require('@playwright/test');
 
+test('phone and tablet tools sit outside the artwork and close-ups contain the actual buns, braid and shoes',async({page})=>{
+  await page.goto('/');
+  for(const [width,height,hair,headwear] of [[320,568,32,44],[768,1024,40,49]]){
+    await page.setViewportSize({width,height});
+    await page.evaluate(({hair,headwear})=>{
+      localStorage.setItem('petal-princess-edition','3');
+      localStorage.setItem('petal-princess-look-v1',JSON.stringify({...PrincessData.defaultLook,hair,headwear,shoes:45,accessory:14}));
+    },{hair,headwear});
+    await page.reload();await expect(page.locator('#photo-button')).toBeEnabled();
+    await page.locator('#tab-hair').click();await page.locator('#detail-button').click();
+    for(const large of [false,true]){
+      if((await page.locator('#size-button').getAttribute('aria-pressed')==='true')!==large)await page.locator('#size-button').click();
+      for(const kind of ['hair','accessory','shoes']){
+        await page.locator('#tab-'+kind).click();
+        const check=await page.evaluate(async({kind,hair})=>{
+          const area=document.getElementById('stage-picture').getBoundingClientRect();
+          const controls=[...document.querySelectorAll('.stage-topline button,.stage-bottomline button')].map(b=>b.getBoundingClientRect());
+          const m=document.querySelector('#character .rig-art').getScreenCTM();
+          let points=[];
+          if(kind==='hair'){
+            const c=document.createElement('canvas');c.width=362;c.height=300;
+            const ctx=c.getContext('2d');ctx.drawImage(await PrincessRenderer.loadImage(PrincessRenderer.files.hair[hair]),0,0);
+            const a=ctx.getImageData(0,0,362,300).data;
+            for(let y=0;y<300;y+=2)for(let x=0;x<362;x+=2)if(a[4*(y*362+x)+3]>40)points.push([x,y]);
+          }else if(kind==='accessory'){
+            points=PrincessWearableFit.propMount(14,PrincessData.defaultLook.dress).bounds;
+          }else{
+            points=PrincessData.rig.footX.flatMap(x=>[[x-20,623],[x+20,683]]);
+          }
+          let clearance=Infinity;
+          for(const [x,y] of points){
+            const p=new DOMPoint(x,y).matrixTransform(m);
+            clearance=Math.min(clearance,p.x-area.left,area.right-p.x,p.y-area.top,area.bottom-p.y);
+          }
+          return {clearance,reachable:controls.length===4&&controls.every(r=>r.top>=area.bottom&&r.width>=50&&r.height>=50&&r.left>=0&&r.right<=innerWidth+1)};
+        },{kind,hair});
+        expect(check.reachable).toBe(true);expect(check.clearance).toBeGreaterThan(2);
+      }
+    }
+  }
+});
+
 test('the stage controls leave both hair ornaments and the worn shoulder silk visible',async({page})=>{
   await page.addInitScript(()=>{
     localStorage.setItem('petal-princess-edition','3');

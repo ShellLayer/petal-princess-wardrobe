@@ -99,18 +99,23 @@
     const shoes = selected.shoes === -1 ? '，赤着脚' : '和' + clothingName('shoes', selected.shoes);
     return `${D.scene[selected.scene].name}里，穿着${clothingName('dress', selected.dress)}${shoes}、梳着${D.hair[selected.hair].name}的小公主${selected.headwear?'，戴着'+D.headwear[selected.headwear].name:''}${selected.mask?'，戴着'+D.mask[selected.mask].name:''}${selected.wings?'，搭着'+D.wings[selected.wings].name:''}${using?'，'+using+'（'+D.accessory[selected.accessory].name+'）':''}${selected.makeup?'，搭配'+D.makeup[selected.makeup].name:''}`;
   }
-  function headAndShouldersBox(focus,mounts,hairTop){
-    const head=focus==='face';
-    const points=head?[[94,hairTop],[268,225]]:[[131,mounts.length?hairTop:120],[231,227]];
+  function closeUpBox(focus,mounts){
+    if(focus==='hand')return P.detailBounds(look);
+    if(focus==='shoes'){
+      const [left,right]=D.rig.footX,sole=D.rig.soleY;
+      return {x:(left+right)/2,y:sole-51,width:right-left+74,height:120};
+    }
+    const [left,top,right,bottom]=window.PrincessWearableLandmarks.headBounds[look.hair];
+    const points=focus==='face'||mounts.length?[[left,top],[right,bottom]]:[[131,120],[231,227]];
     for(const piece of mounts)points.push(...piece.bounds);
-    if(!head)points.push(...window.PrincessShoulderwear.framing(look.wings,look.dress));
+    if(focus==='shoulders')points.push(...window.PrincessShoulderwear.framing(look.wings,look.dress));
     const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
     return {x:(l+r)/2,y:(t+b)/2,width:r-l+12,height:b-t+12};
   }
   function frameCharacter(){
-    const character=$('character'),scene=$('scene');
-    const width=scene.clientWidth,gutter=4,leftMargin=12;
+    const character=$('character'),scene=$('scene'),picture=$('stage-picture');
+    const width=picture.clientWidth,gutter=4,leftMargin=12;
     if(!width)return;
     // Reserve the full outfit on the left and the open parasol on the right.
     // A portrait tablet can have a tall stage in a very narrow grid column.
@@ -121,8 +126,10 @@
     const centreAt=s=>Math.max(gutter+(181+leftMargin)*s,Math.min(width/2,width-gutter-(181+R.frame.margin)*s));
     const topBar=scene.querySelector('.stage-topline'),bottomBar=scene.querySelector('.stage-bottomline');
     const mounts=window.PrincessWearableFit.headMounts(look.headwear,look.hair);
-    const hairTop=window.PrincessWearableLandmarks.hair[look.hair].at(-1);
+    const docked=topBar.offsetHeight===0;
     if(!detailView){
+      if(docked){character.style.setProperty('--figure-center',centreAt(unit)+'px');return;}
+      const hairTop=window.PrincessWearableLandmarks.hair[look.hair].at(-1);
       const bounds=scene.getBoundingClientRect(),center=centreAt(unit)+bounds.left+scene.clientLeft;
       const widgets=[scene.querySelector('.scene-label'),$('outing-button'),$('undo-button')];
       const floor=parseFloat(getComputedStyle(character).bottom)||0;
@@ -139,19 +146,21 @@
       character.style.setProperty('--figure-center',centreAt(unit)+'px');
       return;
     }
-    const focus=scene.dataset.detail,hand=focus==='hand';
-    if(!hand&&focus!=='face'&&focus!=='shoulders')return;
-    const box=hand?P.detailBounds(look):headAndShouldersBox(focus,mounts,hairTop);
-    const top=hand?0:topBar.offsetTop+topBar.offsetHeight+6;
-    const bottom=hand?scene.clientHeight:bottomBar.offsetTop-6;
-    const height=hand?.72*scene.clientHeight:Math.max(1,bottom-top);
-    const zoom=Math.min(2.8,(hand?.86:.92)*width/(unit*Math.max(44,box.width)),height/(unit*Math.max(48,box.height)));
-    character.style.setProperty('--focus-center',(top+bottom)/2+'px');
+    const focus=scene.dataset.detail;
+    if(focus==='outfit')return;
+    const box=closeUpBox(focus,mounts);
+    const top=docked?12:topBar.offsetTop+topBar.offsetHeight+7;
+    const bottom=docked?picture.clientHeight-12:bottomBar.offsetTop-7;
+    const zoom=Math.min(focus==='shoes'?3.4:2.8,.92*width/(unit*Math.max(44,box.width)),
+      Math.max(1,bottom-top)/(unit*Math.max(48,box.height)));
+    const center=focus==='shoes'?Math.min(bottom-unit*zoom*box.height/2,picture.clientHeight*.78-(D.rig.soleY-box.y)*unit*zoom):(top+bottom)/2;
+    character.style.setProperty('--focus-center',center+'px');
     character.style.setProperty('--focus-x',-100*box.x/362+'%');
     character.style.setProperty('--focus-y',-100*box.y/724+'%');
     character.style.setProperty('--focus-zoom',zoom);
   }
-  new ResizeObserver(frameCharacter).observe($('scene'));
+  const stageObserver=new ResizeObserver(frameCharacter);
+  for(const el of [$('stage-picture'),...$('scene').querySelectorAll('.stage-topline,.stage-bottomline')])stageObserver.observe(el);
   function renderView(){
     const focus={shoes:'shoes',hair:'face',headwear:'face',mask:'face',makeup:'face',accessory:'hand',wings:'shoulders'};
     $('scene').dataset.detail=detailView?(focus[category]||'outfit'):'full';
@@ -456,7 +465,7 @@
   $('primer-setting').addEventListener('change',event=>{settings.primerVoice=event.target.checked;updateSettings();});
   $('tale-setting').addEventListener('change',event=>{settings.taleVoice=event.target.checked;updateSettings();});
   $('motion-setting').addEventListener('change',(event)=>{settings.quiet=event.target.checked;$('sparkles').replaceChildren();updateSettings();});
-  $('size-button').addEventListener('click',()=>{settings.extraLarge=!settings.extraLarge;updateSettings();toast(settings.extraLarge?'图片和小公主又长大一点啦':'回到默认大画面');});
+  $('size-button').addEventListener('click',()=>{settings.extraLarge=!settings.extraLarge;updateSettings();announce(settings.extraLarge?'图片和小公主又长大一点啦':'回到默认大画面');});
   $('size-setting').addEventListener('change',(event)=>{settings.extraLarge=event.target.checked;updateSettings();});
   $('detail-button').addEventListener('click',()=>{detailView=!detailView;renderView();});
   $('break-setting').addEventListener('change',(event)=>{settings.breakMinutes=Number(event.target.value);elapsedPlay=0;lastTick=performance.now();updateSettings();});

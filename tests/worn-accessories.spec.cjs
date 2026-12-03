@@ -46,6 +46,38 @@ test('pins enter real hair and each paired ornament lands on its own side',async
   expect(low.y-high.y).toBeGreaterThan(112);expect(high.x-low.x).toBeGreaterThan(70);
 });
 
+test('metal pins and comb teeth enter hair on open loops and low bunches while a tie stays at the ponytail', async ({page}) => {
+  const result=await page.evaluate(async()=>{
+    const R=PrincessRenderer,D=PrincessData,F=PrincessWearableFit;
+    const canvas=document.createElement('canvas');canvas.width=362;canvas.height=724;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    async function pixels(url){
+      ctx.clearRect(0,0,362,724);ctx.drawImage(await R.loadImage(url),0,0);
+      return ctx.getImageData(0,0,362,275).data;
+    }
+    const counts=[];
+    for(const [hair,headwear] of [[22,44],[34,39],[14,8],[21,12]]){
+      const look={...D.defaultLook,hair,headwear},src=await R.forPhoto(look);
+      const head=await pixels(src.avatar),hairMask=await pixels(R.files.headMasks[hair]);
+      const rear=D.renderLayer('headwear',headwear,false,'back',src,null,look);
+      const metal=await pixels('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(rear));
+      let total=0,buried=0,exposed=0;
+      for(let i=3;i<metal.length;i+=4){
+        if(metal[i]<=95)continue;
+        total++;if(head[i]<40)exposed++;
+        if(head[i]>130&&hairMask[i]>115)buried++;
+      }
+      counts.push({total,buried,exposed});
+    }
+    const pins=F.headMounts(44,22),ties=F.headMounts(40,22);
+    return {counts,drop:ties.map((tie,i)=>tie.anchor[1]-pins[i].anchor[1])};
+  });
+  for(const {total,buried,exposed} of result.counts){
+    expect(total).toBeGreaterThan(40);expect(exposed).toBe(0);expect(buried/total).toBeGreaterThan(.85);
+  }
+  for(const drop of result.drop)expect(drop).toBeGreaterThan(45);
+});
+
 test('shawls have a hanging tail behind the arm, a fitted shoulder and stable dye edges',async({page})=>{
   const report=await page.evaluate(async()=>{
     const D=window.PrincessData,R=window.PrincessRenderer,P=window.PrincessPoses;

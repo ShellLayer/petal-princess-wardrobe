@@ -34,7 +34,8 @@
     const row=layout.headwear[index];
     if(!row)return [];
     const [lx,ly,rx,ry,sx,sy,crown,headWidth,fringe,cx,cy,bandWidth]=marks.hair[hair]||marks.hair[0];
-    const single=[sx,sy],left=sx<181,sign=left?-1:1;
+    const rigid=marks.rigidSockets[hair]||{},single=rigid.pin||[sx,sy];
+    const left=single[0]<181,sign=left?-1:1;
     const aspect=marks.aspects[index];
     function fit(crop,width,anchor,pivot,angle=0,flip=false,depth='all',cut=0,height){
       const h=height??width*aspect*crop[3]/crop[2];
@@ -45,7 +46,7 @@
       const shaft=index===23||index===30;
       const width={18:30,23:61,30:55,33:30,40:17,44:27}[index];
       return slices.map((slice,i)=>{
-        const anchor=i?[rx,ry]:[lx,ly],side=i?1:-1;
+        const root=i?[rx,ry]:[lx,ly],anchor=index===40?root:rigid.pair?.[i]||root,side=i?1:-1;
         if(shaft)return fit(slice,width,anchor,[.66,.50],-side*10,!i,'shaft',.58);
         if(index===44)return fit(slice,width,anchor,[.5,.39],side*14,false,'teeth',.45);
         if(index===40)return fit(slice,width,anchor,[.5,.10],side*2,false,'loop',.09);
@@ -53,9 +54,9 @@
       });
     }
     if(combs[index]){
-      const [w,u,v,tilt]=combs[index],side=cx<181?-1:1;
-      const angle=Math.abs(cx-181)<18?side*5:side*(tilt+12);
-      return [fit(whole,w,[cx,cy],[u,v],angle,side<0,'teeth',v+.06)];
+      const [w,u,v,tilt]=combs[index],anchor=rigid.comb||[cx,cy],side=anchor[0]<181?-1:1;
+      const angle=Math.abs(anchor[0]-181)<18?side*5:side*(tilt+12);
+      return [fit(whole,w,anchor,[u,v],angle,side<0,'teeth',v+.06)];
     }
     if(pins[index]){
       const [w,u,v,tilt]=pins[index];
@@ -63,7 +64,8 @@
     }
     if(clips[index]){
       const [w,u,v]=clips[index],hangs=index===26||index===47;
-      return [fit(whole,w,single,[u,v],hangs?0:sign*5,left,hangs?'loop':index===16?'shaft':'all',hangs?.08:.44)];
+      const anchor=index===16?single:[sx,sy],flip=anchor[0]<181;
+      return [fit(whole,w,anchor,[u,v],hangs?0:(flip?-5:5),flip,hangs?'loop':index===16?'shaft':'all',hangs?.08:.44)];
     }
     if(index===17||index===25){
       const width=headWidth+16,brim=130+(fringe-95)*.14;

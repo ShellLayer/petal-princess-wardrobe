@@ -37,6 +37,8 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
 .play-layout { grid-template-columns: 1.08fr 1fr; gap: 24px; }
 .stage-panel { position: sticky; top: 12px; align-self: start; }
 .scene { width:100%; height:auto; aspect-ratio:2/3; max-height:var(--board-height); border-radius: 100px 100px 25px 25px; border-width: 5px; }
+.stage-picture { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.stage-action-name { display: none; }
 .scene[data-ready=false] .character { opacity: 0; }
 .character { width: auto; height: calc(100% - 48px); aspect-ratio: 1/2; bottom: 12px; }
 .princess-sprite { z-index: 1; }
@@ -74,10 +76,10 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
   box-shadow: 0 3px 12px #7963440d;
 }
 .detail-button svg { width: 21px; height: 21px; }
-.scene[data-detail=shoes] .character { transform: translateX(-50%) scale(2.4); transform-origin: 50% 98%; }
 .scene[data-detail=outfit] .character { transform: translateX(-50%) scale(1.2); transform-origin: 50% 60%; }
+.scene[data-detail=shoes] .scene-background { transform: scale(1.65); transform-origin: center bottom; }
 .scene[data-detail=full] .character { left:var(--figure-center,50%); }
-.scene:is([data-detail=hand],[data-detail=face],[data-detail=shoulders]) .character {
+.scene:is([data-detail=hand],[data-detail=face],[data-detail=shoulders],[data-detail=shoes]) .character {
   left:50%; top:var(--focus-center,50%); bottom:auto; transform-origin:0 0;
   transform:scale(var(--focus-zoom,2)) translate(var(--focus-x,-50%),var(--focus-y,-25%));
 }
@@ -290,4 +292,35 @@ dialog h2 { font-size: 30px; }
   .wardrobe h2 { font-size: 25px; }
   .category-tab { font-size: 14px; }
   .collection-tag { font-size: 12px; }
+}
+/* On a touch screen the controls have their own row below the illustration. */
+@media (max-width: 1024px), (pointer: coarse) {
+  .scene {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr) 24px calc(var(--tap-size) + 7px);
+    background: #fffaf2;
+  }
+  .scene .stage-picture { position: relative; inset: auto; grid-area: 1 / 1 / 2 / -1; min-height: 0; }
+  .scene .character { height: calc(100% - 8px); bottom: 0; }
+  .scene .stage-topline, .scene .stage-tools, .scene .stage-bottomline { display: contents; }
+  .scene .scene-label {
+    grid-area: 2 / 1 / 3 / -1; justify-self: center; align-self: center;
+    padding: 0; gap: 5px; border: 0; border-radius: 0; box-shadow: none;
+    background: transparent; color: #796345; font-size: 13px; line-height: 1.2;
+  }
+  .scene .scene-label svg { width: 15px; height: 15px; }
+  .scene :is(#detail-button,#outing-button,#undo-button,#photo-shortcut) {
+    grid-row: 3; justify-self: stretch; align-self: start; width: auto; height: var(--tap-size);
+    margin: 0 3px; padding: 3px 1px; min-width: 0; border-radius: 15px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 14px; line-height: 1.2; box-shadow: none; pointer-events: auto;
+  }
+  .scene #outing-button { grid-column: 1; }
+  .scene #undo-button { grid-column: 2; }
+  .scene #detail-button { grid-column: 3; }
+  .scene #photo-shortcut { grid-column: 4; }
+  .extra-large .scene :is(#detail-button,#outing-button,#undo-button,#photo-shortcut) { font-size: 15px; }
+  .scene :is(#undo-button,#photo-shortcut) { border: 1px solid #e9d4ba; }
+  .scene .stage-action-name { display: inline; }
 }

@@ -50,9 +50,35 @@ pair_roots = {7:(133,79,229,79), 11:(133,77,229,77), 13:(120,111,241,111),
 pin_roots = {7:(231,78), 11:(231,76), 13:(240,112), 22:(238,178),
              31:(122,69), 32:(231,80), 34:(242,174), 36:(112,177), 38:(216,64)}
 high_knots = {3,9,14,16,21,25,27,29,41}
+# Rigid teeth need a wider, deeper lock than a ribbon tied round a ponytail.
+# A pin enters the base of an open loop; the loop itself must remain open.
+rigid_targets = {
+    8: {"pin": (237,80), "pair": ((124,84),(239,86)), "comb": (232,92)},
+    10: {"pin": (236,80), "pair": ((123,84),(239,86)), "comb": (227,89)},
+    13: {"pin": (230,78), "pair": ((120,86),(239,87)), "comb": (238,99)},
+    14: {"pin": (198,66), "pair": ((136,83),(225,83))},
+    15: {"pin": (232,78), "pair": ((126,84),(235,85)), "comb": (227,89)},
+    21: {"pin": (198,66)},
+    22: {"pin": (235,94), "pair": ((124,101),(239,101)), "comb": (226,85)},
+    24: {"comb": (222,72)},
+    25: {"pin": (198,61)},
+    29: {"pin": (198,63)},
+    34: {"pin": (249,103), "pair": ((98,178),(262,174)), "comb": (236,104)},
+    36: {"pin": (97,188), "comb": (110,193)},
+    39: {"comb": (222,74)},
+}
 hair = []
+head_bounds = []
+rigid_sockets = {}
 for i,(path, mask_path, (lx, ly, rx, ry, x, y)) in enumerate(zip(media["hair"], media["headMasks"], sites, strict=True)):
-    mask = (alpha(path) > 155) & (alpha(mask_path) > 140)
+    head = alpha(path)
+    yy,xx = np.where(head > 16)
+    head_bounds.append([int(xx.min()),int(yy.min()),int(xx.max())+1,int(yy.max())+1])
+    mask = (head > 155) & (alpha(mask_path) > 140)
+    if i in rigid_targets:
+        rigid_sockets[i] = {kind: [hair_socket(mask,p,teeth=True) for p in target] if kind=="pair"
+                            else hair_socket(mask,target,teeth=kind=="comb")
+                            for kind,target in rigid_targets[i].items()}
     lx,ly,rx,ry = pair_roots.get(i,(lx,ly,rx,ry))
     x,y = pin_roots.get(i,(x,y))
     if i in high_knots:
@@ -167,7 +193,8 @@ for i in range(1,52):
             curve.append(round(float(cut),3))
         rings[i]=curve
 
-data = {"hair":hair, "shoulders":shoulders, "sleeves":sleeve_edges, "silks":silks,
+data = {"hair":hair, "headBounds":head_bounds, "rigidSockets":rigid_sockets,
+        "shoulders":shoulders, "sleeves":sleeve_edges, "silks":silks,
         "silkTops":silk_tops, "aspects":aspects, "pairs":pairs, "shafts":shafts, "rings":rings}
 out = ["/* Measured by scripts/measure-wearables.py from the shipped character and silk images. */",
        "window.PrincessWearableLandmarks={"]
