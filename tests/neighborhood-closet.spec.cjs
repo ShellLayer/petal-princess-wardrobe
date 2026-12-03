@@ -55,6 +55,16 @@ for(const [width,height] of [[320,568],[568,320],[844,390],[1024,768]]) {
     const frame=await visit(page);
     const tap=selector=>touch(page,frame,selector);
     await fits(frame);
+    const allLabelsFit=await frame.locator('.closet-toolbar button').evaluateAll(buttons=>buttons.every(button=>{
+      const bounds=button.getBoundingClientRect();
+      return [...button.childNodes].every(node=>{
+        const range=document.createRange();
+        range.selectNodeContents(node);
+        const r=range.getBoundingClientRect();
+        return r.top>=bounds.top && r.bottom<=bounds.bottom;
+      });
+    }));
+    expect(allLabelsFit).toBe(true);
     await tap('[data-closet-kind=shoes]');
     await tap('#item-grid [aria-pressed=false]');
     await tap('#closet-colors');

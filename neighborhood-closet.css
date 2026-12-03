@@ -36,7 +36,8 @@ html.neighborhood-closet, .neighborhood-closet body {
   display: flex; align-items: stretch; flex-wrap: nowrap; justify-content: center;
   gap: clamp(4px,1vw,12px); margin: 0;
 }
-.neighborhood-closet :is(.stage-festival-entry button,.closet-toolbar button,#item-pager button,#closet-back) {
+.neighborhood-closet :is(.stage-festival-entry,.closet-toolbar,.item-pager) button,
+.neighborhood-closet #closet-back {
   display: inline-flex; width: auto; height: var(--closet-tap,46px); min-width: 44px; min-height: 44px;
   align-items: center; justify-content: center; gap: 5px; padding: 3px clamp(6px,1.2vw,16px);
   border: 1px solid #cebba1; border-radius: 14px; background: #fffaf0; color: #694e41;
@@ -58,7 +59,7 @@ html.neighborhood-closet, .neighborhood-closet body {
   display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: var(--closet-gap);
 }
 .neighborhood-closet .closet-toolbar button {
-  flex-direction: column; height: clamp(50px,9vmin,68px); padding: 2px;
+  flex-direction: column; height: clamp(54px,9vmin,68px); padding: 2px;
   gap: 2px; font-size: clamp(15px,2.8vmin,19px);
 }
 .neighborhood-closet .closet-toolbar button[aria-pressed=true] { background: #f7e7e3; color: #804c50; border: 2px solid #bd807c; }
