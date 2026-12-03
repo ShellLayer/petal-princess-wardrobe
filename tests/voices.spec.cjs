@@ -17,6 +17,49 @@ async function watchVoice(page){
 }
 const ready=p=>expect(p.locator('#scene')).toHaveAttribute('data-ready','true');
 const press=(p,name)=>p.getByRole('button',{name,exact:true}).click();
+
+test('Vivian keeps similar cues together in pace and leaves a short break between instructions',async({page})=>{
+  await page.goto('/');await ready(page);
+  const clips=await page.evaluate(async()=>{
+    const files=PrincessRenderer.files,ctx=new AudioContext();
+    const source=(group,key)=>group==='primer'?files.primerAudio[PrincessPrimer.voiceKeys.indexOf(key)]:
+      files.guideAudio[PrincessVoiceCatalog.entries.findIndex(entry=>entry.key===key)];
+    const examples=[['primer','stamp-mouth'],['primer','stamp-mountain'],['guide','accessory-34'],
+      ['guide','accessory-44'],['guide','play-springVerse-1']];
+    const stats={};
+    try{
+      for(const [group,key] of examples){
+        const response=await fetch(source(group,key));
+        const buffer=await ctx.decodeAudioData(await response.arrayBuffer());
+        const samples=buffer.getChannelData(0),hop=Math.round(buffer.sampleRate*.01),levels=[];
+        for(let start=0;start+hop<=samples.length;start+=hop){
+          let energy=0;for(let i=start;i<start+hop;i++)energy+=samples[i]*samples[i];
+          levels.push(Math.sqrt(energy/hop));
+        }
+        const floor=Math.max(...levels)*.009;
+        let gap=0,longest=0,started=false;
+        for(const level of levels){
+          if(level>floor){if(started)longest=Math.max(longest,gap);gap=0;started=true;}
+          else if(started)gap++;
+        }
+        stats[key]={seconds:buffer.duration,gap:longest*.01};
+      }
+    }finally{await ctx.close();}
+    return stats;
+  });
+  // Both stamp instructions have thirteen syllables. Each accessory name has five.
+  for(const key of ['stamp-mouth','stamp-mountain']){
+    expect(clips[key].seconds).toBeGreaterThan(3.8);
+    expect(clips[key].seconds).toBeLessThan(5.9);
+  }
+  expect(Math.abs(clips['stamp-mouth'].seconds-clips['stamp-mountain'].seconds)).toBeLessThan(1);
+  for(const key of ['accessory-34','accessory-44']){
+    expect(clips[key].seconds).toBeGreaterThan(1.5);
+    expect(clips[key].seconds).toBeLessThan(2.7);
+  }
+  expect(clips['play-springVerse-1'].gap).toBeLessThan(.58);
+});
+
 async function expectGuide(page,text){
   await expect.poll(()=>page.evaluate(text=>{
     const entry=window.voicesPlayed.at(-1),index=window.PrincessVoiceCatalog.indexOf(text);

@@ -5,27 +5,57 @@
     "guide/play-breeze-0": {
       "text": "点一下秋叶，让风把叶子吹起来。",
       "input": "点一下秋叶，让风把叶子吹起来。",
-      "sha256": "948299682415f5d64d980cfaca4ac685beea91814879a6e758b41e2726edfe89"
+      "sha256": "69285a8e1787572bd88d3455efc250cdd6e997cefc226a13e462997b0e4e4403",
+      "mastering": {
+        "seconds": 4.62,
+        "tempo": 1.21345,
+        "pausesShortened": 2,
+        "previousSha256": "948299682415f5d64d980cfaca4ac685beea91814879a6e758b41e2726edfe89"
+      }
     },
     "guide/play-breeze-1": {
       "text": "点一下花丛，让春风把花吹开。",
       "input": "点一下花丛，让春风把花吹开。",
-      "sha256": "6079e212ae6b8a33e6448e4c1a6c4b2b0ed0a71b010a06d92321b076fe2b08d9"
+      "sha256": "f7d79df78ed249a040728b5718fe7d140b2e3abf64d70df010bc622a63359f29",
+      "mastering": {
+        "seconds": 4.062,
+        "tempo": 0.87951,
+        "pausesShortened": 1,
+        "previousSha256": "6079e212ae6b8a33e6448e4c1a6c4b2b0ed0a71b010a06d92321b076fe2b08d9"
+      }
     },
     "guide/play-breeze-2": {
       "text": "点一下江面，让江水翻起浪花。",
       "input": "点一下江面，让江水翻起浪花。",
-      "sha256": "9b08b704ea36ec8449c0f83df7acfc672be69dbeeed40e7e37f2b45ec75e6994"
+      "sha256": "74230facaa20d2bd752bb6fe0522bcff1b0a200b2805b2f2479063a89f485467",
+      "mastering": {
+        "seconds": 4.002,
+        "tempo": 0.82982,
+        "pausesShortened": 0,
+        "previousSha256": "9b08b704ea36ec8449c0f83df7acfc672be69dbeeed40e7e37f2b45ec75e6994"
+      }
     },
     "guide/play-breeze-3": {
       "text": "点一下竹林，看竹子在风里弯腰。",
       "input": "点一下竹林，看竹子在风里弯腰。",
-      "sha256": "aa7e78d8dc655b260421da432620c3974429f64db619c696d7541d1a7f9a391f"
+      "sha256": "6e281192bf58344e9872acbbfd0f950940c85ca492184ee9badf2b0acf469b47",
+      "mastering": {
+        "seconds": 4.33,
+        "tempo": 0.86101,
+        "pausesShortened": 1,
+        "previousSha256": "aa7e78d8dc655b260421da432620c3974429f64db619c696d7541d1a7f9a391f"
+      }
     },
     "guide/play-willowVerse-0": {
       "text": "拿起柳树，把它种在岸边。",
       "input": "拿起柳树，把它种在岸边。",
-      "sha256": "2f3b19bc15611086eb6e3b1a5415ced9a2915da8957a1d224ef82d1ef67a9681"
+      "sha256": "3d0bbe8edc286a94f70d2607b0ae7b4dbb247ddc952196afc8679f7a8f1d39ed",
+      "mastering": {
+        "seconds": 3.535,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "2f3b19bc15611086eb6e3b1a5415ced9a2915da8957a1d224ef82d1ef67a9681"
+      }
     },
     "guide/sticker-willowVerse-0": {
       "text": "种好柳树",
@@ -35,27 +65,61 @@
     "guide/play-willowVerse-1": {
       "text": "拿起长长的柳条，挂在树梢。",
       "input": "拿起长长的柳条，挂在树梢。",
-      "sha256": "6199205f16e537b1e957f48a36271138988b66630400818c1ddf6b3776ace11c"
+      "sha256": "6cd0ef8b7acbd9129f7c739bb9f21c290ed0bb1bdfc11d68b0367f0f003e3772",
+      "mastering": {
+        "seconds": 4.027,
+        "tempo": 1.27202,
+        "pausesShortened": 1,
+        "previousSha256": "6199205f16e537b1e957f48a36271138988b66630400818c1ddf6b3776ace11c"
+      }
     },
     "guide/sticker-willowVerse-1": {
       "text": "挂上柳条",
       "input": "挂上柳条。",
-      "sha256": "e5717723d7d2e4dd0c7ec8de0c719afcc9a8d53f87c92ed4a9fc3f4cc568a6f6"
+      "sha256": "c4d3dfd0df353895d0f9eba1256553be57b9a8d2b9aa989cb5ff11278b4cec49",
+      "mastering": {
+        "seconds": 1.764,
+        "tempo": 0.80012,
+        "pausesShortened": 0,
+        "previousSha256": "e5717723d7d2e4dd0c7ec8de0c719afcc9a8d53f87c92ed4a9fc3f4cc568a6f6"
+      }
     },
     "guide/play-willowVerse-2": {
       "text": "找几片细细的柳叶，贴在枝头。",
       "input": "找几片细细的柳叶，贴在枝头。",
-      "sha256": "71cfc73cb6dca7af72941a834b840ee389151a6e15446dc669e5c27512bceb06"
+      "sha256": "9eb9a8056af68ef885cd32454d202d0413c369b4dded79917cb11c3ef5141c6e",
+      "mastering": {
+        "seconds": 4.068,
+        "tempo": 0.84927,
+        "pausesShortened": 0,
+        "previousSha256": "71cfc73cb6dca7af72941a834b840ee389151a6e15446dc669e5c27512bceb06"
+      }
     },
     "guide/sticker-willowVerse-2": {
       "text": "贴好细叶",
       "input": "贴好细叶。",
-      "sha256": "bdbbdce8eb4a9b3a553a8613f94c96b2a810eff9aebd3964a2351692bbb8a359"
+      "sha256": "d2532e9656b5d9a6b7db441b085976ce430117eb60cfc9e6671541cf0264818a",
+      "mastering": {
+        "seconds": 1.779,
+        "tempo": 0.70199,
+        "pausesShortened": 0,
+        "previousSha256": "bdbbdce8eb4a9b3a553a8613f94c96b2a810eff9aebd3964a2351692bbb8a359",
+        "vivianSeed": 13470,
+        "takePcmSha256": "8f009066df020990b9d29e52676fc278024b2a6a3d503c18e857c4fd7c5ec30f"
+      }
     },
     "guide/play-willowVerse-3": {
       "text": "诗人把春风比作剪刀。把这把剪刀贴进画里。",
       "input": "诗人把春风比作剪刀。把这把剪刀贴进画里。",
-      "sha256": "8d4fa5ddd65b1a2efd63d3a097d2d84947a2b2a9d3af938f520393a96d2449aa"
+      "sha256": "b783e308821506ec8963806dbf27dc28efe87f5b29f078f46af881e0be70e948",
+      "mastering": {
+        "seconds": 5.285,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "8d4fa5ddd65b1a2efd63d3a097d2d84947a2b2a9d3af938f520393a96d2449aa",
+        "vivianSeed": 1225,
+        "takePcmSha256": "2f9f62918c4361158b51eafb4a9e9c44e95427f01b3141078b3e631e6d1a4e4a"
+      }
     },
     "guide/sticker-willowVerse-3": {
       "text": "贴上诗里的剪刀",
@@ -65,72 +129,160 @@
     "guide/play-plum-0": {
       "text": "找一找，哪根枝头开着梅花？",
       "input": "找一找，哪根枝头开着梅花。",
-      "sha256": "e26cafbf2b88bd85eb636089fdde9dda11588ae767d5e545173621e91c0d71fc"
+      "sha256": "2ba4ad2289f52fa6ceafee5d64855c196232392035cf2ef843e93ba311a3fbc0",
+      "mastering": {
+        "seconds": 3.822,
+        "tempo": 0.77347,
+        "pausesShortened": 0,
+        "previousSha256": "e26cafbf2b88bd85eb636089fdde9dda11588ae767d5e545173621e91c0d71fc"
+      }
     },
     "guide/poem-hint-plum-0": {
       "text": "找一找，哪根枝头开着梅花？再试一下。",
       "input": "找一找，哪根枝头开着梅花？再试一下。",
-      "sha256": "b2d6d142239a1b3f29a9a6585b74fd21edd302926df61bf6f65cfaf59a5fb88f"
+      "sha256": "c3936fff886ef99c8bcccd1aaa1a8a464edf0ba4d3c048a5defe08bf83a3e29b",
+      "mastering": {
+        "seconds": 5.695,
+        "tempo": 1.0,
+        "pausesShortened": 2,
+        "previousSha256": "b2d6d142239a1b3f29a9a6585b74fd21edd302926df61bf6f65cfaf59a5fb88f"
+      }
     },
     "guide/play-plum-1": {
       "text": "梅花在寒冷的日子开放。哪幅画里下了雪？",
       "input": "梅花在寒冷的日子开放。哪幅画里下了雪。",
-      "sha256": "97a66c6c37cb0c2496f5e4a21616cd57ea5faeea88974a041fe1333d55f3252f"
+      "sha256": "5393852c9d04afd2dd47ad4d1521f402754ea0b3c641ed4598e3c391c221d58b",
+      "mastering": {
+        "seconds": 5.225,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "97a66c6c37cb0c2496f5e4a21616cd57ea5faeea88974a041fe1333d55f3252f"
+      }
     },
     "guide/poem-hint-plum-1": {
       "text": "梅花在寒冷的日子开放。哪幅画里下了雪？再试一下。",
       "input": "梅花在寒冷的日子开放。哪幅画里下了雪？再试一下。",
-      "sha256": "cc666e9ffaba0683e2c97574b1e4e0937f05238e1678e2af8475bfdf4d391a4d"
+      "sha256": "db14e2d2e755b7563e126f69e818e68fb3df6057ac2694aa5bc0bc9610e71c4c",
+      "mastering": {
+        "seconds": 7.975,
+        "tempo": 1.0,
+        "pausesShortened": 2,
+        "previousSha256": "cc666e9ffaba0683e2c97574b1e4e0937f05238e1678e2af8475bfdf4d391a4d"
+      }
     },
     "guide/play-plum-2": {
       "text": "从远处看白梅，要用什么看？",
       "input": "从远处看白梅，要用什么看。",
-      "sha256": "6d71abc7445ce6d116ae9fc4660a3c293f546d115ebcd18244b86a8572b7a521"
+      "sha256": "c00c02cf56695e8bef53644afe3c3dffbaa9f3bc73e9912271069237802d200c",
+      "mastering": {
+        "seconds": 4.075,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "6d71abc7445ce6d116ae9fc4660a3c293f546d115ebcd18244b86a8572b7a521"
+      }
     },
     "guide/poem-hint-plum-2": {
       "text": "从远处看白梅，要用什么看？再试一下。",
       "input": "从远处看白梅，要用什么看？再试一下。",
-      "sha256": "7009a4bd7037a20d34271d1c092898eec0bf8138c3452f9d49da2be7e1cc5d76"
+      "sha256": "b2eaec894e776184d6465b9f9699230b5e557388d4d06923d19cde00fec12fab",
+      "mastering": {
+        "seconds": 6.045,
+        "tempo": 1.0,
+        "pausesShortened": 2,
+        "previousSha256": "7009a4bd7037a20d34271d1c092898eec0bf8138c3452f9d49da2be7e1cc5d76"
+      }
     },
     "guide/play-plum-3": {
       "text": "淡淡的香味从哪里来？找一找梅花。",
       "input": "淡淡的香味从哪里来？找一找梅花。",
-      "sha256": "21d21b4fc44dd7c0f974a5c1deb51104f7236e323209e1413636b0227b89c8fa"
+      "sha256": "2232bed2e0279a1d15692b4efc2f874a58c5e34adc17d5a0e4ddc6ae416b0f0f",
+      "mastering": {
+        "seconds": 4.285,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "21d21b4fc44dd7c0f974a5c1deb51104f7236e323209e1413636b0227b89c8fa"
+      }
     },
     "guide/poem-hint-plum-3": {
       "text": "淡淡的香味从哪里来？找一找梅花。再试一下。",
       "input": "淡淡的香味从哪里来？找一找梅花。再试一下。",
-      "sha256": "8d0a339de6fa41489ff75955afaadf050309084db7687b4e85272cd87309894c"
+      "sha256": "82f803cf58a692219534244cddc5cec94929dbff8353418561c289a0f858defe",
+      "mastering": {
+        "seconds": 6.605,
+        "tempo": 1.0,
+        "pausesShortened": 2,
+        "previousSha256": "8d0a339de6fa41489ff75955afaadf050309084db7687b4e85272cd87309894c",
+        "vivianSeed": 1233,
+        "takePcmSha256": "4e775f459e66054ee0f52bb3fe00573c317d2a9158e13b63ce873d6619dbbc60"
+      }
     },
     "guide/play-springVerse-0": {
       "text": "找一找，哪幅画里有春天的山和河？",
       "input": "找一找，哪幅画里有春天的山和河。",
-      "sha256": "4b4ccf80ca766dfd8cc24cf0c6b48e248fda51c3851a4192d35be0e76df82988"
+      "sha256": "eefd3eae4ac592fb9cb7a6cd4c672ccebb2bcd2c04df6f5b020a9217f77a85ae",
+      "mastering": {
+        "seconds": 4.395,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "4b4ccf80ca766dfd8cc24cf0c6b48e248fda51c3851a4192d35be0e76df82988"
+      }
     },
     "guide/poem-hint-springVerse-0": {
       "text": "找一找，哪幅画里有春天的山和河？再试一下。",
       "input": "找一找，哪幅画里有春天的山和河？再试一下。",
-      "sha256": "3a3ecff2eeab70015ba20b90a8fb5462d6c145e1658f49df48f1d82189dc313c"
+      "sha256": "1875d03791e3692888e3d34c595df2ac4b01875060c603909642a88c8dacdb24",
+      "mastering": {
+        "seconds": 6.381,
+        "tempo": 1.09675,
+        "pausesShortened": 2,
+        "previousSha256": "3a3ecff2eeab70015ba20b90a8fb5462d6c145e1658f49df48f1d82189dc313c"
+      }
     },
     "guide/play-springVerse-1": {
       "text": "春风送来香味。找找盛开的花草。",
       "input": "春风送来香味。找找盛开的花草。",
-      "sha256": "d2e932c76b00e4686d16f2339da1bb3661c0b07a5a0d485dc6941d7d6e0cfac1"
+      "sha256": "16206c69b6fbd013d70b7a48d48b737b560ba989b301394402f6205786fc31c9",
+      "mastering": {
+        "seconds": 4.734,
+        "tempo": 1.29433,
+        "pausesShortened": 1,
+        "previousSha256": "d2e932c76b00e4686d16f2339da1bb3661c0b07a5a0d485dc6941d7d6e0cfac1"
+      }
     },
     "guide/poem-hint-springVerse-1": {
       "text": "春风送来香味。找找盛开的花草。再试一下。",
       "input": "春风送来香味。找找盛开的花草。再试一下。",
-      "sha256": "b103ee58411c9953773c7c42bb39e6ca432432d7335d6498ad502351219dd9d8"
+      "sha256": "93704e8d2f1da8df8b1a5379100c32d2447570c7befbada9b81f2b62720bd210",
+      "mastering": {
+        "seconds": 6.605,
+        "tempo": 1.0,
+        "pausesShortened": 2,
+        "previousSha256": "b103ee58411c9953773c7c42bb39e6ca432432d7335d6498ad502351219dd9d8",
+        "vivianSeed": 1225,
+        "takePcmSha256": "280d19a8da611460945b6f770ee49e86d7464cbc991d9e962f62fc4ac26c67f3"
+      }
     },
     "guide/play-springVerse-2": {
       "text": "谁张开翅膀，在春泥上飞来飞去？",
       "input": "谁张开翅膀，在春泥上飞来飞去。",
-      "sha256": "2bdc12ecbeb7205abc51f5341a8550a2e252ae7a8c00d17200825e59cdf58edd"
+      "sha256": "54c4a7bac620628e787b4435e13b507640fde8399bc96bad963bc70c0eaecccc",
+      "mastering": {
+        "seconds": 4.607,
+        "tempo": 1.26313,
+        "pausesShortened": 2,
+        "previousSha256": "2bdc12ecbeb7205abc51f5341a8550a2e252ae7a8c00d17200825e59cdf58edd"
+      }
     },
     "guide/poem-hint-springVerse-2": {
       "text": "谁张开翅膀，在春泥上飞来飞去？再试一下。",
       "input": "谁张开翅膀，在春泥上飞来飞去？再试一下。",
-      "sha256": "04920be45e45fb238c3ce9206391f542a56f63e52304e9fd2899ae4852fbdc73"
+      "sha256": "93763143ba2fbf7219ccd6d8cc7406832c8d5eade15bede1d4eef77772eeb0ec",
+      "mastering": {
+        "seconds": 5.965,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "04920be45e45fb238c3ce9206391f542a56f63e52304e9fd2899ae4852fbdc73"
+      }
     },
     "guide/play-springVerse-3": {
       "text": "哪一对水鸟在暖暖的沙地上睡觉？",
@@ -140,7 +292,13 @@
     "guide/poem-hint-springVerse-3": {
       "text": "哪一对水鸟在暖暖的沙地上睡觉？再试一下。",
       "input": "哪一对水鸟在暖暖的沙地上睡觉？再试一下。",
-      "sha256": "c8bd37b7764f944a0b1902941e29b3e355da43dffb4088855bb566ea5a81d804"
+      "sha256": "962a3c28e327a532980d193282e3a919a1f052698cd465afe57539f9ba954bd3",
+      "mastering": {
+        "seconds": 5.774,
+        "tempo": 0.83146,
+        "pausesShortened": 1,
+        "previousSha256": "c8bd37b7764f944a0b1902941e29b3e355da43dffb4088855bb566ea5a81d804"
+      }
     }
   }
 }

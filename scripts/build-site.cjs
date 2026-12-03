@@ -29,7 +29,17 @@ for (const file of files) {
   const source = path.join(root, file);
   const target = path.join(output, file);
   fs.mkdirSync(path.dirname(target), {recursive: true});
-  if (file === 'styles.css') {
+  if (file === 'assets.js') {
+    // A revised take keeps its catalog key. Let returning players fetch its new bytes.
+    const online = {...manifest};
+    for (const group of ['guideAudio', 'primerAudio']) {
+      online[group] = manifest[group].map(clip => {
+        const hash = createHash('sha256').update(fs.readFileSync(path.join(root, clip))).digest('hex');
+        return clip + '?v=' + hash.slice(0, 12);
+      });
+    }
+    fs.writeFileSync(target, 'window.PrincessAssetFiles = ' + JSON.stringify(online) + ';\n');
+  } else if (file === 'styles.css') {
     const css = fs.readFileSync(source, 'utf8')
       .replace("url('assets/princesses.webp')", 'none')
       .replace("url('assets/scenes.webp')", 'none');

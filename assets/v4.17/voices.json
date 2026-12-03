@@ -5,17 +5,35 @@
     "guide/play-goose-0": {
       "text": "和白鹅打个招呼",
       "input": "和白鹅打个招呼。",
-      "sha256": "b54f3916bdec8db8e153d1231a1346f28e95038ef98931e1e21bc40ccb97d248"
+      "sha256": "3ac26b4f8c58702bca1e38521cc1d8b80c4fcdf25e9f0ef030f7f5da91305139",
+      "mastering": {
+        "seconds": 2.542,
+        "tempo": 0.86451,
+        "pausesShortened": 0,
+        "previousSha256": "b54f3916bdec8db8e153d1231a1346f28e95038ef98931e1e21bc40ccb97d248"
+      }
     },
     "guide/play-goose-1": {
       "text": "点点鹅头，听它唱歌",
       "input": "点点鹅头，听它唱歌。",
-      "sha256": "a5d0c72a446ea4bbaf8c139547e68660cec5ac8385a2e0af4fa1f628a83f4b6f"
+      "sha256": "77aa3fa7cc79ab8cdd1aee32708f605c782b2658b1c3be54608fd6a51597ad17",
+      "mastering": {
+        "seconds": 3.075,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "a5d0c72a446ea4bbaf8c139547e68660cec5ac8385a2e0af4fa1f628a83f4b6f"
+      }
     },
     "guide/play-goose-2": {
       "text": "摸摸白鹅的羽毛",
       "input": "摸摸白鹅的羽毛。",
-      "sha256": "00294e9da03a1e7f8d1b2bbdb7f42af133e7782abed5b0e6e88aa8f2e0db8df5"
+      "sha256": "60ce055d2e0d3b77e2aac28a4cb4ba9baa769c059540d4ad6bc6dabe8ca99ff3",
+      "mastering": {
+        "seconds": 2.686,
+        "tempo": 1.13379,
+        "pausesShortened": 0,
+        "previousSha256": "00294e9da03a1e7f8d1b2bbdb7f42af133e7782abed5b0e6e88aa8f2e0db8df5"
+      }
     },
     "guide/play-goose-3": {
       "text": "帮红掌拨拨水",
@@ -25,7 +43,13 @@
     "guide/play-dawn-0": {
       "text": "天亮了，找找太阳",
       "input": "天亮了，找找太阳。",
-      "sha256": "2e6c5092b841712e395a5d4a3d4b0868fa6e42574f8f1e34626aba03dc5b9006"
+      "sha256": "5b030d1f1365227c70a2d48c2ec5fab954ee4fcd4be4b3717d5bf85027a30f2b",
+      "mastering": {
+        "seconds": 2.565,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "2e6c5092b841712e395a5d4a3d4b0868fa6e42574f8f1e34626aba03dc5b9006"
+      }
     },
     "guide/play-dawn-1": {
       "text": "谁在枝头唱歌？",
@@ -35,7 +59,13 @@
     "guide/play-dawn-2": {
       "text": "昨夜下雨了，找找雨云",
       "input": "昨夜下雨了，找找雨云。",
-      "sha256": "fc4b09a049933ae4cec369c643901586352c2ee765a9ad56480de2bf3232e7b6"
+      "sha256": "877b7f3328f9a672650fe3339fc52f0d508f885c84f1605d261659bbc72c3195",
+      "mastering": {
+        "seconds": 3.291,
+        "tempo": 0.77642,
+        "pausesShortened": 1,
+        "previousSha256": "fc4b09a049933ae4cec369c643901586352c2ee765a9ad56480de2bf3232e7b6"
+      }
     },
     "guide/play-dawn-3": {
       "text": "花落了，找找花瓣",
@@ -50,12 +80,26 @@
     "guide/play-pond-1": {
       "text": "把柳荫贴到水边",
       "input": "把柳荫贴到水边。",
-      "sha256": "3b75e4ab792420caa6c99ace44343fc1c3b81a82a83f52bfc52687ff2e59d473"
+      "sha256": "79cd1b8cce9dac52926d11945bd357c0e65b07dba8b5dc7434e9a4bbf15bbd84",
+      "mastering": {
+        "seconds": 2.815,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "3b75e4ab792420caa6c99ace44343fc1c3b81a82a83f52bfc52687ff2e59d473"
+      }
     },
     "guide/play-pond-2": {
       "text": "让小荷长出尖尖角",
       "input": "让小荷长出尖尖角。",
-      "sha256": "126ce80065c8f04113d72e185bbb37a86bec69810f489a280ec429f7dd6f5bb4"
+      "sha256": "e955c172226a73503cfa81e17f3017235e8dd9a40d9acc97b3d84e5b31a3274c",
+      "mastering": {
+        "seconds": 2.835,
+        "tempo": 1.0,
+        "pausesShortened": 0,
+        "previousSha256": "126ce80065c8f04113d72e185bbb37a86bec69810f489a280ec429f7dd6f5bb4",
+        "vivianSeed": 1169,
+        "takePcmSha256": "67e78a110f7a72ef5271d94bb48c0dadabaaaea4db7455b0b33af150ce5d2c80"
+      }
     },
     "guide/play-pond-3": {
       "text": "让蜻蜓停到荷尖上",
@@ -65,12 +109,24 @@
     "guide/play-river-0": {
       "text": "莲蓬熟了，一起采莲",
       "input": "莲蓬熟了，一起采莲。",
-      "sha256": "d921b44dbaf6e6db15cc2cc2f60f2438f9b3214934f28445a3c72eb41770ccca"
+      "sha256": "aa0fe6e3d93aa8f0719aaa047e1e815f8bfbd5ae69f9f838bb8f0fa57b5579a2",
+      "mastering": {
+        "seconds": 3.204,
+        "tempo": 1.20818,
+        "pausesShortened": 1,
+        "previousSha256": "d921b44dbaf6e6db15cc2cc2f60f2438f9b3214934f28445a3c72eb41770ccca"
+      }
     },
     "guide/play-river-1": {
       "text": "让莲叶铺开来",
       "input": "让莲叶铺开来。",
-      "sha256": "4646925b3389f02a4e9b27090b62bd58e0651e5b231f86356e7e55e152ad7043"
+      "sha256": "a2aad6d14407e226dbae2ca561045830c5b05a2cd95ca01e3c801c367f60b52a",
+      "mastering": {
+        "seconds": 2.402,
+        "tempo": 1.3053,
+        "pausesShortened": 1,
+        "previousSha256": "4646925b3389f02a4e9b27090b62bd58e0651e5b231f86356e7e55e152ad7043"
+      }
     },
     "guide/play-river-2": {
       "text": "请小鱼游进莲叶间",
@@ -80,22 +136,46 @@
     "guide/play-moonlight-0": {
       "text": "床前的光从哪里来？",
       "input": "床前的光从哪里来。",
-      "sha256": "faf283847ca66d62d2393433399a8174f0d069b321b4957a4eba02caff034c8d"
+      "sha256": "2d3c72d1f80a686cd3e5b438e635161a188fe9b86db11b6455f0214df1281018",
+      "mastering": {
+        "seconds": 2.813,
+        "tempo": 0.85685,
+        "pausesShortened": 0,
+        "previousSha256": "faf283847ca66d62d2393433399a8174f0d069b321b4957a4eba02caff034c8d"
+      }
     },
     "guide/play-moonlight-1": {
       "text": "诗人觉得月光像什么？找找白霜",
       "input": "诗人觉得月光像什么？找找白霜。",
-      "sha256": "1d22efb991fd3693023704eb399d7bfd1460facfe7d2b36a11ec1bd118308feb"
+      "sha256": "e95e277b1d1f3d92a928f09b462d4c9ed46e4f4431bd03eaed3701a37b182c71",
+      "mastering": {
+        "seconds": 4.675,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "1d22efb991fd3693023704eb399d7bfd1460facfe7d2b36a11ec1bd118308feb"
+      }
     },
     "guide/play-moonlight-2": {
       "text": "抬起头，找一找明月",
       "input": "抬起头，找一找明月。",
-      "sha256": "efb9ca5062ce842fca72c4ab64e0c27bd9aef65e7595237b09b3f58ddaddeb35"
+      "sha256": "a4b18254a7b9bce17f645d1fcc450a54db8229f5aae26635e283199308a44803",
+      "mastering": {
+        "seconds": 3.033,
+        "tempo": 0.7706,
+        "pausesShortened": 0,
+        "previousSha256": "efb9ca5062ce842fca72c4ab64e0c27bd9aef65e7595237b09b3f58ddaddeb35"
+      }
     },
     "guide/play-moonlight-3": {
       "text": "诗人想家了，找找故乡的小屋",
       "input": "诗人想家了，找找故乡的小屋。",
-      "sha256": "96e73d9743286e8035bcbf4b80124c401ccc499caaee8e4387367f093ab749ba"
+      "sha256": "bf7bd4fc55caa60d8ca997142ddc4310423668b2f9a93966fcfb56ed196df99a",
+      "mastering": {
+        "seconds": 4.495,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "96e73d9743286e8035bcbf4b80124c401ccc499caaee8e4387367f093ab749ba"
+      }
     },
     "guide/play-harvest-0": {
       "text": "让太阳照在田上",
@@ -110,57 +190,129 @@
     "guide/play-harvest-2": {
       "text": "给稻米找个盘子",
       "input": "给稻米找个盘子。",
-      "sha256": "b270ea4e2cf9f3d9d0f3f34f80c78de65e621378258d5f4e6df268712be4430b"
+      "sha256": "a60d7aa43150159e759d942d8e9848241f23b7ed59eacab0daaa2e226a3c05d1",
+      "mastering": {
+        "seconds": 2.544,
+        "tempo": 0.85034,
+        "pausesShortened": 0,
+        "previousSha256": "b270ea4e2cf9f3d9d0f3f34f80c78de65e621378258d5f4e6df268712be4430b"
+      }
     },
     "guide/play-harvest-3": {
       "text": "把香香的米饭端上桌",
       "input": "把香香的米饭端上桌。",
-      "sha256": "a9d39652ff8cdf4c549ae74a3210321f9893969e19ab39e35075e005ce8d1ac0"
+      "sha256": "289295f5154a3268e2ee74aa08edc8c1bde455d20026dab506c3a591aa14638f",
+      "mastering": {
+        "seconds": 3.252,
+        "tempo": 1.14128,
+        "pausesShortened": 0,
+        "previousSha256": "a9d39652ff8cdf4c549ae74a3210321f9893969e19ab39e35075e005ce8d1ac0"
+      }
     },
     "guide/play-lookout-0": {
       "text": "太阳慢慢落山，找找这幅画",
       "input": "太阳慢慢落山，找找这幅画。",
-      "sha256": "0d3c92e0324c3e6cdbe8b4394c80f7e522731ff8d670053e473dd6ead908d25f"
+      "sha256": "f538c03925b85fa0d121a2ab2858a9a11a91c4d27429e4948d69ac60d91aea66",
+      "mastering": {
+        "seconds": 3.515,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "0d3c92e0324c3e6cdbe8b4394c80f7e522731ff8d670053e473dd6ead908d25f"
+      }
     },
     "guide/play-lookout-1": {
       "text": "黄河流进了大海，找找这幅画",
       "input": "黄河流进了大海，找找这幅画。",
-      "sha256": "5d1786d94698fd202acfdf1d1b6a5231381f7dcf9f7a1fe478859ec3d64245cf"
+      "sha256": "93ed5a9e12edd01374c8d37fcc4fc193da5fa3a59fb65cae4e05f7c33b10f31c",
+      "mastering": {
+        "seconds": 4.265,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "5d1786d94698fd202acfdf1d1b6a5231381f7dcf9f7a1fe478859ec3d64245cf",
+        "vivianSeed": 1193,
+        "takePcmSha256": "7b4d54e74a3406d246b1eaa84a2946c961c70e909342abd8e0cac7bd53949d0d"
+      }
     },
     "guide/play-lookout-2": {
       "text": "想看得更远，要用什么看？",
       "input": "想看得更远，要用什么看。",
-      "sha256": "20ebf7466c49aef9915f7988fd897628c7f7982d25390c57a73197825f992349"
+      "sha256": "466013c5f6b7d89fa12b0a302edd2796e94b74c75a3b1c9a6ff43a97cc9c4c9b",
+      "mastering": {
+        "seconds": 3.761,
+        "tempo": 1.15741,
+        "pausesShortened": 0,
+        "previousSha256": "20ebf7466c49aef9915f7988fd897628c7f7982d25390c57a73197825f992349"
+      }
     },
     "guide/play-lookout-3": {
       "text": "再登高一点，去哪里？",
       "input": "再登高一点，去哪里。",
-      "sha256": "b1f83ba476c4f04ec2a59f95e60a382bb4e3fb33e14221d74173038778f03ccf"
+      "sha256": "3b8c52ff76cd73f5b9610e39cada5981b42df0da73caef80d0c9e482f0274e3a",
+      "mastering": {
+        "seconds": 3.022,
+        "tempo": 0.83256,
+        "pausesShortened": 0,
+        "previousSha256": "b1f83ba476c4f04ec2a59f95e60a382bb4e3fb33e14221d74173038778f03ccf"
+      }
     },
     "guide/play-skiff-0": {
       "text": "送小船下水",
       "input": "送小船下水。",
-      "sha256": "248548c50ac2b56b9259e77017ca18f0d0a1b91ac55063c609d3e24c350d63ad"
+      "sha256": "99e174624d985a113cf0d8324d6d89b6cbca7a118ae430be78aee9bf1ee1126e",
+      "mastering": {
+        "seconds": 2.028,
+        "tempo": 0.80564,
+        "pausesShortened": 0,
+        "previousSha256": "248548c50ac2b56b9259e77017ca18f0d0a1b91ac55063c609d3e24c350d63ad",
+        "vivianSeed": 1105,
+        "takePcmSha256": "70a30921fd7ab04262828f34ee9251fa6e9c65d2b5ce284cc5dcde9177b8b9f5"
+      }
     },
     "guide/play-skiff-1": {
       "text": "把采来的白莲装进船",
       "input": "把采来的白莲装进船。",
-      "sha256": "7d7092e6f0c0bede9a03bfd0be35d366ce8cf7c082ad954c89e90d2ff13f9b2e"
+      "sha256": "24e5d268d2c3040170ba832ee6be0b58480738f54eada5d05ac0a2dd677cba3a",
+      "mastering": {
+        "seconds": 3.069,
+        "tempo": 0.87719,
+        "pausesShortened": 0,
+        "previousSha256": "7d7092e6f0c0bede9a03bfd0be35d366ce8cf7c082ad954c89e90d2ff13f9b2e"
+      }
     },
     "guide/play-skiff-2": {
       "text": "小船划过，身后留下什么？",
       "input": "小船划过，身后留下什么。",
-      "sha256": "d91c3906c849236d2ec15363ed5ff22b58bc1ab1be983202f293876a00d408e0"
+      "sha256": "e480802d36b10c937a20f0f1aa73a4f9de6a9f6b035b8e1a5de375f95cdeaa28",
+      "mastering": {
+        "seconds": 3.386,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "d91c3906c849236d2ec15363ed5ff22b58bc1ab1be983202f293876a00d408e0"
+      }
     },
     "guide/play-skiff-3": {
       "text": "给小船划开一条浮萍水路",
       "input": "给小船划开一条浮萍水路。",
-      "sha256": "76c9a2648064965034f435c2840130cadc9c3555e3b6bc3a697fd13389b464af"
+      "sha256": "d9329261e7fef8db5e448349057219e0c38895d796e3f7e7ac919e03632c17da",
+      "mastering": {
+        "seconds": 3.875,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "76c9a2648064965034f435c2840130cadc9c3555e3b6bc3a697fd13389b464af"
+      }
     },
     "guide/seal-quiz": {
       "text": "看看图画，哪一个是它的小篆？",
       "input": "看看图画，哪一个是它的小篆。",
-      "sha256": "adbd8e27f1cd920b2e099f7e017656fb0474544f35dedc0fe4288c162175da2e"
+      "sha256": "b52725253938de050bedaf6342edaf3be2a5ce836011a2ef638ee535b8075b2d",
+      "mastering": {
+        "seconds": 4.067,
+        "tempo": 0.84378,
+        "pausesShortened": 1,
+        "previousSha256": "adbd8e27f1cd920b2e099f7e017656fb0474544f35dedc0fe4288c162175da2e",
+        "vivianSeed": 1193,
+        "takePcmSha256": "47239069e9f2b66341b8b5f1887190b7aae8565fda5dcc81cdd88b25d1b084c1"
+      }
     }
   }
 }

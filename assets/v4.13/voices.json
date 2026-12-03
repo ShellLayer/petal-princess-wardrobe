@@ -5,17 +5,37 @@
     "guide/pose-choose": {
       "text": "选个喜欢的动作吧",
       "input": "选个喜欢的动作吧。",
-      "sha256": "8e029473fb2a953156c82328aa78bf43cdfb9e97b5184897ddf280a4911835ae"
+      "sha256": "f85f6268863349ec7e2261abde025277ed82fe2dbeb4544202fc83b1cfb0b2cc",
+      "mastering": {
+        "seconds": 2.819,
+        "tempo": 0.84005,
+        "pausesShortened": 0,
+        "previousSha256": "8e029473fb2a953156c82328aa78bf43cdfb9e97b5184897ddf280a4911835ae"
+      }
     },
     "guide/pose-stand": {
       "text": "站好",
       "input": "小公主站好啦。",
-      "sha256": "fa7394bffdba07c584b8cda8e201b5681728dff8e36d74c7f7d8c458ef39b8dc"
+      "sha256": "ce4aac474deb319e9730205d9b51e80b25d9cbb5567866200628547aa8e885dc",
+      "mastering": {
+        "seconds": 2.391,
+        "tempo": 1.32523,
+        "pausesShortened": 0,
+        "previousSha256": "fa7394bffdba07c584b8cda8e201b5681728dff8e36d74c7f7d8c458ef39b8dc"
+      }
     },
     "guide/pose-bow": {
       "text": "行礼",
       "input": "行礼。",
-      "sha256": "84158f738480068a7441353df6a741aa6130f797045208a5a7d4876c8f66d098"
+      "sha256": "65c2fb7c0e1313dd873e5d4b1121b4e72e3fb4bbe9c2bd5ee5ba52bd30542645",
+      "mastering": {
+        "seconds": 1.295,
+        "tempo": 1.0,
+        "pausesShortened": 0,
+        "previousSha256": "84158f738480068a7441353df6a741aa6130f797045208a5a7d4876c8f66d098",
+        "vivianSeed": 1009,
+        "takePcmSha256": "959be6159eb6240789ca865b77996eb15d3459741372e247548a456a13b2220e"
+      }
     },
     "guide/pose-sleeves": {
       "text": "舒袖",
@@ -30,7 +50,15 @@
     "guide/pose-kite": {
       "text": "牵纸鸢",
       "input": "牵纸鸢。",
-      "sha256": "ee6cff8393910e283c1eb3e3af30571f059fc4f0f9958269cf593c8a8a37038d"
+      "sha256": "ea29ecd9b44bea3aa14fb868919a4f06989db57f579c6345ec1f4c274a4f3f7e",
+      "mastering": {
+        "seconds": 1.675,
+        "tempo": 1.0,
+        "pausesShortened": 0,
+        "previousSha256": "ee6cff8393910e283c1eb3e3af30571f059fc4f0f9958269cf593c8a8a37038d",
+        "vivianSeed": 1009,
+        "takePcmSha256": "0ecfa18287dd8464780511c20e7fce0633529b3800fe13b933193a9e47443beb"
+      }
     },
     "guide/pose-turn": {
       "text": "侧身回望",
@@ -40,47 +68,105 @@
     "guide/festival-menu": {
       "text": "想放纸鸢，还是跳支舞？",
       "input": "想放纸鸢，还是跳支舞。",
-      "sha256": "4e6b326017c7286a7caea49f802ff589c7a07430f3d43d22499046f600e8f595"
+      "sha256": "446cc84d8a7b7cd43cb5d3c307450320bc8b22d58680403e38d21c29fdcd59bc",
+      "mastering": {
+        "seconds": 3.282,
+        "tempo": 0.84668,
+        "pausesShortened": 0,
+        "previousSha256": "4e6b326017c7286a7caea49f802ff589c7a07430f3d43d22499046f600e8f595"
+      }
     },
     "guide/festival-kite": {
       "text": "放纸鸢",
       "input": "放纸鸢。",
-      "sha256": "b909ae7891e80f60d5c2433cf2c1a295e8d6ff4c29bd64458ec60cc3245e2ee8"
+      "sha256": "693d07f3f8adddccfee4c3821f1eaa6887c9ba52f9fdc4eb6380ddad37b62742",
+      "mastering": {
+        "seconds": 1.552,
+        "tempo": 1.13992,
+        "pausesShortened": 0,
+        "previousSha256": "b909ae7891e80f60d5c2433cf2c1a295e8d6ff4c29bd64458ec60cc3245e2ee8"
+      }
     },
     "guide/festival-dance": {
       "text": "踏歌起舞",
       "input": "踏歌起舞。",
-      "sha256": "3a8afe4218bb37e3b2e03e45b47a3f942088e2bc9c834d55ca6abce6eec36f0c"
+      "sha256": "e3f53761a7fff7bec4608b905d60409e6396c05342263560376e337e6353856c",
+      "mastering": {
+        "seconds": 1.826,
+        "tempo": 1.19844,
+        "pausesShortened": 0,
+        "previousSha256": "3a8afe4218bb37e3b2e03e45b47a3f942088e2bc9c834d55ca6abce6eec36f0c"
+      }
     },
     "guide/kite-choose": {
       "text": "挑一只喜欢的纸鸢。",
       "input": "挑一只喜欢的纸鸢。",
-      "sha256": "55856d9b28e1db7b70b0eb2a084aab1b95d9d4533e2de866a1beeae76996640d"
+      "sha256": "e7e91d492a66f40b5c28955bd2fc12eb46f865a0eb5ae4be63c1b3dc73b1858a",
+      "mastering": {
+        "seconds": 3.085,
+        "tempo": 1.0,
+        "pausesShortened": 0,
+        "previousSha256": "55856d9b28e1db7b70b0eb2a084aab1b95d9d4533e2de866a1beeae76996640d",
+        "vivianSeed": 1169,
+        "takePcmSha256": "96a6384b8418bb2e4d491f99bed45778cafad06dfc7f8b2ed4f800bdb8d09da2"
+      }
     },
     "guide/kite-swallow": {
       "text": "燕子纸鸢",
       "input": "燕子纸鸢。",
-      "sha256": "8a8515c043e48cd961845ec555606c1df21e298890e4f56a5f0b700fcafb655b"
+      "sha256": "37655d3514e9f1d219507a3510d5b50652471b980320a11e6a09b350d0e77bf4",
+      "mastering": {
+        "seconds": 1.816,
+        "tempo": 1.33779,
+        "pausesShortened": 0,
+        "previousSha256": "8a8515c043e48cd961845ec555606c1df21e298890e4f56a5f0b700fcafb655b"
+      }
     },
     "guide/kite-butterfly": {
       "text": "蝴蝶纸鸢",
       "input": "蝴蝶纸鸢。",
-      "sha256": "dab260234cff12ea8cac6f6b920cd9f76014dffc78a6886038133706aef381b1"
+      "sha256": "474b9d1808868b49d10db81d3935b9b74ccd47afe2c55a65e7d5714831eaa09b",
+      "mastering": {
+        "seconds": 1.635,
+        "tempo": 1.0,
+        "pausesShortened": 0,
+        "previousSha256": "dab260234cff12ea8cac6f6b920cd9f76014dffc78a6886038133706aef381b1",
+        "vivianSeed": 1049,
+        "takePcmSha256": "5e6aecf3ffab4b3a0f27eb71b37aa6574c17f4158b1d79effc442a5270591dc5"
+      }
     },
     "guide/kite-goldfish": {
       "text": "金鱼纸鸢",
       "input": "金鱼纸鸢。",
-      "sha256": "cdd2d05a201a045f1098f7e9fe7a7355a0300162908f6e81240634db35ebb96b"
+      "sha256": "aadbb96b456759367cd8357da89b46078723c24d7dd44a808146bef406467d16",
+      "mastering": {
+        "seconds": 1.826,
+        "tempo": 1.14967,
+        "pausesShortened": 0,
+        "previousSha256": "cdd2d05a201a045f1098f7e9fe7a7355a0300162908f6e81240634db35ebb96b"
+      }
     },
     "guide/kite-lift": {
       "text": "迎着风，举起纸鸢。",
       "input": "迎着风，举起纸鸢。",
-      "sha256": "f8f9bb17d8103ab702f4857381043e63746f90ebb502ab5491a7d14f9e7eb279"
+      "sha256": "a036bbb09fac6021b39c34735ddf07a08db2bd2cec810f1a785e5265b9848e2c",
+      "mastering": {
+        "seconds": 2.906,
+        "tempo": 1.22233,
+        "pausesShortened": 1,
+        "previousSha256": "f8f9bb17d8103ab702f4857381043e63746f90ebb502ab5491a7d14f9e7eb279"
+      }
     },
     "guide/kite-launch": {
       "text": "纸鸢飞起来了。点放线，让它飞高一点。",
       "input": "纸鸢飞起来了。点放线，让它飞高一点。",
-      "sha256": "d5f2a54bff4acd97a78a3969d7c919e67cbce0f4c273e53e2b8779413c2cfd2c"
+      "sha256": "b8efdbba852c7f7c6d7f0e0d1aee0e78ad6226ea6c261004ed4da078c98fe7d8",
+      "mastering": {
+        "seconds": 4.925,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "d5f2a54bff4acd97a78a3969d7c919e67cbce0f4c273e53e2b8779413c2cfd2c"
+      }
     },
     "guide/kite-higher": {
       "text": "飞得更高啦。",
@@ -90,7 +176,13 @@
     "guide/kite-reel": {
       "text": "收回一点线。",
       "input": "收回一点线。",
-      "sha256": "7b31ff15dfbb9e3c0cfa9b20968ab295cc0568356134412fe155abbe727ed629"
+      "sha256": "59ccf6aebc8273d7d9fa26f61570a8e3cd45b7ae446c15ba0e8025aa140be67f",
+      "mastering": {
+        "seconds": 2.12,
+        "tempo": 1.13874,
+        "pausesShortened": 0,
+        "previousSha256": "7b31ff15dfbb9e3c0cfa9b20968ab295cc0568356134412fe155abbe727ed629"
+      }
     },
     "guide/kite-finish": {
       "text": "纸鸢飞得真高。",
@@ -100,12 +192,24 @@
     "guide/kite-gather": {
       "text": "我们把纸鸢放上天啦。",
       "input": "我们把纸鸢放上天啦。",
-      "sha256": "25d102904917076e6c29b3d8e42c1ad28de9091bb557f8a26a56aa2ea65b8596"
+      "sha256": "4e32a518246746fe40ae9c180182f8a73e226ddf45dcc63851f41baadd6fd7f4",
+      "mastering": {
+        "seconds": 3.071,
+        "tempo": 0.86963,
+        "pausesShortened": 0,
+        "previousSha256": "25d102904917076e6c29b3d8e42c1ad28de9091bb557f8a26a56aa2ea65b8596"
+      }
     },
     "guide/dance-choose": {
       "text": "选三个舞步，排一支自己的舞。",
       "input": "选三个舞步，排一支自己的舞。",
-      "sha256": "20fb26174f46cd225b6a36e21c4655d3a7a728f761d78bbbc3820c06e1c85c6a"
+      "sha256": "93aee01206f8d883e8085c798b991d502b2c21b193a4c23c3b0dc083c198e152",
+      "mastering": {
+        "seconds": 4.062,
+        "tempo": 0.87401,
+        "pausesShortened": 0,
+        "previousSha256": "20fb26174f46cd225b6a36e21c4655d3a7a728f761d78bbbc3820c06e1c85c6a"
+      }
     },
     "guide/dance-next": {
       "text": "再选一个舞步。",
@@ -115,7 +219,13 @@
     "guide/dance-ready": {
       "text": "舞步排好啦。点开始表演。",
       "input": "舞步排好啦。点开始表演。",
-      "sha256": "e6081083bb58c89e78af610afc81c310a7aa9f54a2a69fb4933de306f2547c2d"
+      "sha256": "a0a2ac57e16096587959cc709b50b8a6e9a54206dbc3fee72000cb573f71409c",
+      "mastering": {
+        "seconds": 3.89,
+        "tempo": 1.17968,
+        "pausesShortened": 1,
+        "previousSha256": "e6081083bb58c89e78af610afc81c310a7aa9f54a2a69fb4933de306f2547c2d"
+      }
     },
     "guide/dance-play": {
       "text": "来跳我们编的舞。",
@@ -125,7 +235,13 @@
     "guide/dance-finish": {
       "text": "谢谢大家来看我跳舞。",
       "input": "谢谢大家来看我跳舞。",
-      "sha256": "4decf1e942fbdf5d5c3c84a2d8c6d2f227136bc55c004b4b539e23e572a8c3a7"
+      "sha256": "3a81510a80720fbfbaf9d879ad5f184c7ccb4480c84ce17b2b6c2f8f9e2fef9d",
+      "mastering": {
+        "seconds": 3.375,
+        "tempo": 1.0,
+        "pausesShortened": 1,
+        "previousSha256": "4decf1e942fbdf5d5c3c84a2d8c6d2f227136bc55c004b4b539e23e572a8c3a7"
+      }
     }
   }
 }

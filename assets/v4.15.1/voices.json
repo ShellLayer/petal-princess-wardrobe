@@ -5,12 +5,24 @@
     "guide/dance-left": {
       "text": "向左走一步",
       "input": "向左走一步。",
-      "sha256": "2880a2b1251f643448f86d007e3e8cf50d716f8b1cfc4115822db6d9bd1112a5"
+      "sha256": "3c66282bb7d37b319fb4e9ebf9488c213c1a25824870ece3ff18bcecee7d4853",
+      "mastering": {
+        "seconds": 2.126,
+        "tempo": 1.1155,
+        "pausesShortened": 0,
+        "previousSha256": "2880a2b1251f643448f86d007e3e8cf50d716f8b1cfc4115822db6d9bd1112a5"
+      }
     },
     "guide/dance-right": {
       "text": "向右走一步",
       "input": "向右走一步。",
-      "sha256": "cfaa23df6c75b27abdd64847daf70798c05ac91668a5aac058f2390ec63aebb0"
+      "sha256": "1e38561dabf31d3d166487d55a17ac64688a78c2c8fea821fda5b22b48b5fd32",
+      "mastering": {
+        "seconds": 2.127,
+        "tempo": 1.16779,
+        "pausesShortened": 0,
+        "previousSha256": "cfaa23df6c75b27abdd64847daf70798c05ac91668a5aac058f2390ec63aebb0"
+      }
     }
   }
 }

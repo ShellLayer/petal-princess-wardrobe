@@ -17,12 +17,14 @@ from pypinyin import Style, pinyin
 from qwen_tts import Qwen3TTSModel
 
 sys.dont_write_bytecode = True
+from prompt_pacing import master as master_prompt, measure as measure_prompt
+
 spec = importlib.util.spec_from_file_location("theatre", Path(__file__).with_name("record-theatre.py"))
 theatre = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(theatre)
 studio = theatre.studio
 ROOT = studio.ROOT
-STYLE = "你是亲切的幼儿园老师，用明亮、自然的标准普通话给一个孩子读词卡。只读给出的内容，字音清楚，词组连贯，速度稍慢，句尾轻轻收住。"
+STYLE = "你是幼儿园里的老师，正在和身边的一个小朋友说话。用明亮、温和的标准普通话，自然连贯地读一遍。字音清楚，相邻的字连成词，逗号轻顿，句尾轻轻收住。"
 DIGITS = str.maketrans("0123456789", "零一二三四五六七八九")
 
 
@@ -218,7 +220,7 @@ def main():
     parser.add_argument(
         "--refine-pace",
         action="store_true",
-        help="Retake only recognized clips with unusually long delivery; keep the original until a clearer, shorter take passes",
+        help="Retake recognized prompts with outlying delivery or long pauses, keeping the original until a new take passes",
     )
     parser.add_argument(
         "--write-index",
@@ -249,14 +251,21 @@ def main():
             else:
                 candidates.setdefault(row["key"], {})[row["sha256"]] = row
 
+    index_file = output.parent / "voices.json"
+    indexed = json.loads(index_file.read_text("utf8"))["clips"] if index_file.is_file() else {}
+
     def selected(key, line):
         file = output / (key + ".mp3")
-        if key not in known or not file.is_file():
+        if not file.is_file():
             return None
-        row = known[key].get(hashlib.sha256(file.read_bytes()).hexdigest())
-        return (
-            row if row and row["text"] == line and row["spoken"].endswith(alternatives(key, line)) else None
-        )
+        digest = hashlib.sha256(file.read_bytes()).hexdigest()
+        row = known.get(key, {}).get(digest)
+        if row and row["text"] == line and row["spoken"].endswith(alternatives(key, line)):
+            return row
+        entry = indexed.get(key, {})
+        if entry.get("mastering") and entry.get("text") == line and entry.get("sha256") == digest:
+            return {**entry, "spoken": entry["input"], "seconds": entry["mastering"]["seconds"]}
+        return None
 
     chosen = {k: selected(k, v) for k, v in rows.items()}
     if args.write_index:
@@ -266,7 +275,8 @@ def main():
         if missing:
             raise ValueError("Missing checked recordings: " + ", ".join(missing))
         clips = {
-            k: {"text": r["text"], "input": r.get("model_input", r["spoken"]), "sha256": r["sha256"]}
+            k: {"text": r["text"], "input": r.get("model_input", r["spoken"]), "sha256": r["sha256"],
+                **({"mastering": r["mastering"]} if "mastering" in r else {})}
             for k, r in chosen.items()
         }
         index = {"model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "speaker": "Vivian", "clips": clips}
@@ -276,11 +286,13 @@ def main():
         print("Indexed", len(clips), "checked recordings", flush=True)
         return
 
-    def extended(row):
-        return row["seconds"] > max(4.1, 0.65 * len(studio.characters(row["spoken"])) + 1.3)
+    def needs_pacing(key, row):
+        decoded = theatre.decode(output / (key + ".mp3"))
+        timing = measure_prompt(decoded, 16000, key, row.get("model_input", row["spoken"]))
+        return timing.tempo != 1 or bool(timing.cuts)
 
     if args.refine_pace:
-        pending = (k for k, take in chosen.items() if take and (args.keys_file or extended(take)))
+        pending = (k for k, take in chosen.items() if take and (args.keys_file or needs_pacing(k, take)))
     else:
         pending = (k for k, take in chosen.items() if take is None)
     remaining = sorted(pending, key=lambda k: len(rows[k]), reverse=args.order == "long")
@@ -312,7 +324,11 @@ def main():
                     continue
                 if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != row["sha256"]:
                     continue
-                first, other, ok = hear(rec, second, theatre.decode(file), row["spoken"])
+                decoded = theatre.decode(file)
+                timing = measure_prompt(decoded, 16000, k, row.get("model_input", row["spoken"]))
+                if timing.tempo != 1 or timing.cuts:
+                    continue
+                first, other, ok = hear(rec, second, decoded, row["spoken"])
                 save({**row, "heard": first, "second": other, "accepted": ok}, file, log, args.work, output)
                 if ok:
                     passed += 1
@@ -360,16 +376,11 @@ def main():
                     text = text.replace(src, dst)
             prompts.append(text)
         t = time.monotonic()
-        style = (
-            STYLE
-            if not args.refine_pace
-            else "像老师一样，用明亮亲切的标准普通话读给孩子听。一个词一口气念完，句子连贯，逗号轻轻停一下，自然收尾。"
-        )
         waves, rate = voice.generate_custom_voice(
             text=prompts,
             language="Chinese",
             speaker="Vivian",
-            instruct=style,
+            instruct=STYLE,
             non_streaming_mode=True,
             temperature=0.75,
             max_new_tokens=min(400, max(50, 12 * max(map(len, texts)) + 25)),
@@ -380,10 +391,13 @@ def main():
             # A short lead-in and a natural release suit repeated taps on individual cards.
             wave = studio.master_poem(np.asarray(samples, dtype=np.float32), rate)
             wave = wave[round(0.105 * rate) : len(wave) - round(0.205 * rate)]
+            timing = measure_prompt(wave, rate, key, model_input)
+            moderate = .77 <= timing.tempo <= 1.34
+            if moderate and (timing.cuts or timing.tempo != 1):
+                wave = master_prompt(wave, rate, timing)
             studio.encode(wave, rate, file.stem, "64k", file.parent)
             first, other, ok = hear(rec, second, theatre.decode(file), text)
-            if args.refine_pace:
-                ok = ok and len(wave) / rate < chosen[key]["seconds"] * 0.86
+            ok = ok and moderate
             if ok:
                 completed.add(key)
             save(
@@ -395,6 +409,9 @@ def main():
                     "heard": first,
                     "second": other,
                     "seconds": round(len(wave) / rate, 3),
+                    "mastering": {"seconds": round(len(wave) / rate, 3),
+                                  "tempo": round(float(timing.tempo), 5),
+                                  "pausesShortened": len(timing.cuts)},
                     "accepted": ok,
                 },
                 file,
