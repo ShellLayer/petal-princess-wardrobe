@@ -62,6 +62,7 @@
     return {id:entry.id,thumb:entry.thumb,originalFigure:entry.originalFigure??legacyStanding,look:withPortrait(outfit,validPortrait(entry.look.portrait))};
   });
   let category='dress', group=null, pageIndex=0, detailView=false;
+  let itemsPerPage=6;
   let renderSequence=0, hasArtwork=false, displayedLook=null;
   let photoLook=null,photoAvailable=false,photoSaved=false,photoPending=false,photoRequest=0;
   let photoEntry=null,savingEntry=null,replacementId=null;
@@ -200,7 +201,7 @@
   const indices=()=>D.orderedIndices(category,category==='dress'?group:null);
   function revealSelection(){
     if(category==='dress'&&group&&look.dress!==-1&&D.dress[look.dress].group!==group)group=null;
-    const all=indices();pageIndex=Math.max(0,Math.floor(all.indexOf(look[category])/6));
+    const all=indices();pageIndex=Math.max(0,Math.floor(all.indexOf(look[category])/itemsPerPage));
   }
   function thumbnail(kind,index){
     if(kind==='dress')return `<img class="dress-thumbnail" src="${R.files.dresses[index]}" alt="" draggable="false" width="150" height="150">`;
@@ -220,7 +221,7 @@
     const focused=document.activeElement;
     const focusedItem=$('item-grid').contains(focused)?focused.dataset.item:undefined;
     const focusedColor=$('color-swatches').contains(focused)?focused.dataset.color:undefined;
-    const all=indices(),pages=Math.max(1,Math.ceil(all.length/6));pageIndex=Math.min(pageIndex,pages-1);
+    const all=indices(),pages=Math.max(1,Math.ceil(all.length/itemsPerPage));pageIndex=Math.min(pageIndex,pages-1);
     const current=D.categories.find((entry)=>entry.id===category);
     $('category-description').textContent=current.hint;
     const removal = optionalClothing[category], removeButton = $('remove-clothing');
@@ -235,12 +236,25 @@
     $('item-grid').setAttribute('aria-labelledby',`tab-${category}`);$('item-grid').classList.toggle('scene-items',category==='scene');
     $('filter-chip').hidden=!(category==='dress'&&group);
     $('filter-chip').textContent=group?`${D.groups.find((entry)=>entry.id===group).name} · 显示全部`:'显示全部';
-    $('item-grid').innerHTML=all.slice(pageIndex*6,pageIndex*6+6).map((index)=>{
+    const start=pageIndex*itemsPerPage;
+    $('item-grid').innerHTML=all.slice(start,start+itemsPerPage).map((index)=>{
       const item=D[category][index];
       return `<button class="item-card" data-item="${index}" aria-label="${item.name}" aria-pressed="${look[category]===index}" style="--item-color:${item.color}"><span class="selected-check">${D.icon('check')}</span>${thumbnail(category,index)}<span class="item-name">${item.name}</span><span class="era-badge">${item.era}</span></button>`;
     }).join('');
     $('page-status').textContent=`${pageIndex+1} / ${pages}`;$('previous-page').disabled=pageIndex===0;$('next-page').disabled=pageIndex>=pages-1;
     $('item-pager').hidden=pages<=1;renderColors();
+    if(document.documentElement.classList.contains('neighborhood-closet')){
+      const shortcuts=document.querySelectorAll('[data-closet-kind]');
+      let inCategoryMenu=true;
+      for(const button of shortcuts){
+        const selected=button.dataset.closetKind===category;
+        button.setAttribute('aria-pressed',String(selected));
+        if(selected)inCategoryMenu=false;
+      }
+      $('closet-categories').innerHTML=D.icon(inCategoryMenu?current.icon:'crown')+(inCategoryMenu?current.name:'配饰');
+      $('closet-categories').setAttribute('aria-pressed',String(inCategoryMenu));
+      $('closet-colors').disabled=$('color-picker').hidden;
+    }
     if(focusedItem!==undefined)$('item-grid').querySelector(`[data-item="${focusedItem}"]`)?.focus({preventScroll:true});
     if(focusedColor!==undefined)$('color-swatches').querySelector(`[data-color="${focusedColor}"]`)?.focus({preventScroll:true});
   }
@@ -257,7 +271,7 @@
     if(!D.categories.some(({id})=>id===next))return;
     if(next==='makeup')detailView=true;else if(category==='makeup')detailView=false;
     category=next;revealSelection();renderTabs();renderItems();renderView();
-    if(focus)$(`tab-${next}`).focus();chime();speak(D.categories.find(({id})=>id===next).hint);
+    if(focus)$(`tab-${next}`).focus({preventScroll:true});chime();speak(D.categories.find(({id})=>id===next).hint);
   }
   function applyLook(next,message){
     if(!validLook(next))return;
@@ -435,7 +449,7 @@
   });
   $('color-swatches').addEventListener('click',(event)=>{const button=event.target.closest('[data-color]');if(!button)return;const index=Number(button.dataset.color),name=D.colorPalettes[category][index].name;applyLook({...look,colors:{...look.colors,[category]:index}},`已换成${name}`);speak(name);});
   $('previous-page').addEventListener('click',()=>{pageIndex=Math.max(0,pageIndex-1);renderItems();chime();announce('翻到上一页配件');});
-  $('next-page').addEventListener('click',()=>{pageIndex=Math.min(Math.ceil(indices().length/6)-1,pageIndex+1);renderItems();chime();announce('翻到下一页配件');});
+  $('next-page').addEventListener('click',()=>{pageIndex=Math.min(Math.ceil(indices().length/itemsPerPage)-1,pageIndex+1);renderItems();chime();announce('翻到下一页配件');});
   $('filter-chip').addEventListener('click',()=>{group=null;pageIndex=0;renderItems();});
   $('era-library-button').addEventListener('click',()=>$('era-dialog').showModal());
   $('era-grid').innerHTML=D.groups.map((entry)=>`<button class="era-card" data-group="${entry.id}"><img src="${R.files.dresses[entry.dress]}" alt="" width="100" height="120" loading="lazy"><span><strong>${entry.name}</strong><small>${entry.detail}</small></span></button>`).join('');
@@ -474,15 +488,59 @@
   $('invitation-button').addEventListener('click',()=>{$('invitation-dialog').showModal();speak('小公主收到邀请啦，想去哪里玩？');});
   $('invitation-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-invitation]');if(!card)return;const entry=D.invitations[Number(card.dataset.invitation)];detailView=false;applyLook(entry.look,`准备参加${entry.name}`);renderView();$('invitation-dialog').close();$('story-bubble').textContent=entry.detail;$('story-bubble').hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>{$('story-bubble').hidden=true;},5500);speak(entry.detail);});
   function currentOutingLook(){return withPortrait(clone(look),legacyPortrait);}
+  function enableNeighborhoodCloset(){
+    const root=document.documentElement;
+    if(root.classList.contains('neighborhood-closet'))return;
+    root.classList.add('neighborhood-closet');
+    const sheet=$('closet-sheet'), actions=$('closet-actions');
+    $('closet-kinds').append($('category-tabs'));
+    $('closet-palette').append($('color-picker'));
+    document.querySelector('.stage-festival-entry').prepend($('undo-button'),$('closet-more'));
+    $('closet-more').hidden=false;
+    for(const button of document.querySelectorAll('[data-closet-kind]')){
+      button.addEventListener('click',()=>setCategory(button.dataset.closetKind));
+    }
+    for(const id of ['detail-button','photo-button','album-button','remove-clothing','random-button',
+      'clear-look-button','outing-button','festival-button','era-library-button','filter-chip',
+      'invitation-button','music-toggle','music-next','parent-button']){
+      actions.append($(id));
+    }
+    function openSheet(pane,title){
+      for(const id of ['closet-kinds','closet-palette','closet-actions'])$(id).hidden=id!==pane;
+      $('closet-sheet-title').textContent=title;
+      sheet.showModal();
+    }
+    $('closet-categories').addEventListener('click',()=>openSheet('closet-kinds','选一类'));
+    $('closet-colors').addEventListener('click',()=>openSheet('closet-palette','选颜色'));
+    $('closet-more').addEventListener('click',()=>openSheet('closet-actions','还想玩什么？'));
+    $('closet-back').addEventListener('click',()=>sheet.close());
+    // Close before the existing button handler opens a photo, an outing or another dialog.
+    sheet.addEventListener('click',event=>{
+      const button=event.target.closest('button');
+      if(button && button!==$('closet-back'))sheet.close();
+    },true);
+    const roomy=matchMedia('(min-width:780px) and (min-height:460px), (min-width:620px) and (min-height:740px)');
+    function resizeShelf(){
+      const start=pageIndex*itemsPerPage, selected=indices().indexOf(look[category]);
+      const anchor=selected>=start && selected<start+itemsPerPage ? selected : start;
+      itemsPerPage=roomy.matches?6:3;
+      pageIndex=Math.floor(anchor/itemsPerPage);
+      $('item-grid').style.setProperty('--closet-rows',String(itemsPerPage/3));
+      renderItems();
+    }
+    roomy.addEventListener('change',resizeShelf);
+    resizeShelf();
+  }
   let neighborhoodParent = null;
-  if(fittingForTutu)$('neighborhood-label').textContent='穿好了，出门';
+  if(fittingForTutu)$('neighborhood-label').textContent='穿好出门';
   window.addEventListener('message', event => {
     if (window.parent !== window && event.source === window.parent &&
         event.data?.type === 'tutu:open-wardrobe' && /^https?:\/\//.test(event.origin)) {
       neighborhoodParent = event.origin;
-      $('neighborhood-label').textContent='穿好了，出门';
+      $('neighborhood-label').textContent='穿好出门';
       if(fittingForTutu){
         $('neighborhood-stay').hidden=event.data.controls==='parent';
+        if(event.data.controls==='parent')enableNeighborhoodCloset();
         window.parent.postMessage({type:'tutu:visit-ready'},neighborhoodParent);
       }
     }
@@ -547,7 +605,7 @@
     } catch {
       toast('衣裳还在准备，点一下再出门。');
     } finally {
-      $('neighborhood-label').textContent=neighborhoodParent||fittingForTutu?'穿好了，出门':'去兔兔街区（需联网）';
+      $('neighborhood-label').textContent=neighborhoodParent||fittingForTutu?'穿好出门':'去兔兔街区（需联网）';
       $('neighborhood-button').disabled = $('neighborhood-stay').disabled = false;
       button.removeAttribute('aria-busy');
     }

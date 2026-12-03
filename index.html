@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="theatre.css">
   <link rel="stylesheet" href="background-music.css">
   <link rel="stylesheet" href="festival.css">
+  <link rel="stylesheet" href="neighborhood-closet.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -100,6 +101,13 @@
         </section>
 
         <section class="wardrobe" aria-labelledby="wardrobe-title">
+          <div class="closet-toolbar" aria-label="试穿工具" role="group">
+            <button type="button" data-closet-kind="dress"><span data-icon="dress" aria-hidden="true"></span>衣裳</button>
+            <button type="button" data-closet-kind="shoes"><span data-icon="shoes" aria-hidden="true"></span>鞋子</button>
+            <button type="button" data-closet-kind="hair"><span data-icon="hair" aria-hidden="true"></span>发型</button>
+            <button type="button" id="closet-categories" aria-haspopup="dialog" aria-controls="closet-sheet" aria-label="选全部类别">配饰</button>
+            <button type="button" id="closet-colors" aria-haspopup="dialog" aria-controls="closet-sheet"><span aria-hidden="true">🎨</span>颜色</button>
+          </div>
           <div class="wardrobe-heading"><div><p class="eyebrow wardrobe-eyebrow">千年华服，随心搭配</p><h2 id="wardrobe-title">我的华服衣橱<span aria-hidden="true">✿</span></h2></div><button class="era-library-button" id="era-library-button"><span data-icon="story" aria-hidden="true"></span><span>朝代衣橱</span></button></div>
           <span class="collection-tag" id="collection-count">53 件小美好</span>
           <div class="category-tabs" id="category-tabs" role="tablist" aria-label="选择搭配类别"></div>
@@ -120,6 +128,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="closet-sheet" aria-labelledby="closet-sheet-title">
+    <header><h2 id="closet-sheet-title">选一类</h2><button type="button" id="closet-back" aria-label="回到试衣间"><span aria-hidden="true">↩</span> 返回</button></header>
+    <div id="closet-kinds"></div>
+    <div id="closet-palette"></div>
+    <div id="closet-actions"></div>
+  </dialog>
+  <button type="button" hidden id="closet-more" aria-haspopup="dialog" aria-controls="closet-sheet"><b aria-hidden="true">···</b>更多</button>
 
 
   <dialog id="offline-dialog" aria-labelledby="offline-title">
