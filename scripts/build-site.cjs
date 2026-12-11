@@ -21,7 +21,7 @@ for (const file of media) {
 }
 const files = [
   'index.html', 'styles.css', 'large-play.css', 'ancient-play.css', 'beauty-play.css', 'outing.css', 'playbook.css','primer.css','theatre.css','background-music.css','festival.css',
-  'neighborhood-closet.css', 'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'collection-data.js', 'heritage-data.js', 'fitting-data.js',
+  'neighborhood-closet.css', 'photo-decor.css', 'photo-decor.js', 'outfit-book.css', 'outfit-book.js', 'assets.js', 'game-data.js', 'ancient-data.js', 'beauty-data.js', 'collection-data.js', 'heritage-data.js', 'fitting-data.js',
   'garden-data.js','footwear-art.js','adornment-layout.js','wearable-landmarks.js','costume-landmarks.js','prop-actions.js','wearable-fit.js','adornment-art.js','pose-rig.js','shoulderwear.js','character-renderer.js','playbook-data.js','primer-data.js','voice-catalog.js','tales-data.js','poem-cues.js','playbook-games.js','percussion.js','playbook-sound.js','origin-game.js','primer-games.js','theatre.js','festival-games.js','outing.js','background-music.js','album-store.js','app.js','LICENSE', ...media
 ];
 let bytes = 0;

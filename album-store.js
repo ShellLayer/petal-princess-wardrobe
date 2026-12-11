@@ -1,7 +1,6 @@
 /* Keep the existing album format. All open tabs share the same twelve places. */
 (() => {
   'use strict';
-  const limit = 12;
 
   // Web Locks requires a secure context. Local HTTP games can serialize the
   // same short read/modify/write operation using a readwrite IDB transaction.
@@ -21,7 +20,7 @@
     });
   }
 
-  function create(key, normalize) {
+  function create(key, normalize, limit=12) {
     let sessionAlbum = null, lastRead = [], lastRaw, canRead = false;
 
     function list() {

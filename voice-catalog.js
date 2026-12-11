@@ -137,5 +137,19 @@
     'flower-peony':'找一找，哪朵是牡丹？','flower-chrysanthemum':'找一找，哪朵是菊花？',
     'flower-vine':'找一找，哪朵是牵牛花？'
   }))add(key,line,'v4.18');
-  window.PrincessVoiceCatalog=Object.freeze({entries,previews,indexOf:text=>lookup.get(canonical(text))});
+  const fittingPrompts={
+    'invitation-choose':'挑一张喜欢的请帖，给小公主搭衣裳吧。',
+    'find-dress':'看一看，找一件和图上一样的衣裳。',
+    'find-headwear':'哪一件头饰，和图上的是一样的？',
+    'find-accessory':'再找一件一样的小物吧。',
+    'match-retry':'看看发亮的那一件，再试试吧。',
+    'match-finish':'搭好啦！点穿上这套，给小公主换上吧。',
+    'favourite-open':'点爱心，收好这身打扮。点图片，就能穿回来。',
+    'favourite-kept':'收好啦！下次还可以穿这套。',
+    'favourite-full':'这里放满啦。想换掉哪一套？',
+    'favourite-replace':'要把这一套换掉吗？',
+    'frame-pick':'照片拍好啦。挑一个喜欢的相框吧。'
+  };
+  for(const [key,line] of Object.entries(fittingPrompts))add(key,line,'v4.19');
+  window.PrincessVoiceCatalog=Object.freeze({entries,previews,fittingPrompts,indexOf:text=>lookup.get(canonical(text))});
 })();

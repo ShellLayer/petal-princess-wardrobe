@@ -137,3 +137,106 @@ html:not(.neighborhood-closet) .item-name { white-space: normal; line-height: 1.
 @media (min-width: 540px) and (max-width: 654px) and (max-height: 600px) {
   .scene #detail-button span { font-size: 12px; white-space: nowrap; }
 }
+
+/* The simulator lays out its own fitting room and palette. */
+html:not(.neighborhood-closet) .wardrobe { container-type:inline-size; }
+html:not(.neighborhood-closet) .wardrobe-heading { margin-bottom:8px; }
+html:not(.neighborhood-closet) .items-heading { margin:9px 0 8px; }
+@container (max-width:340px) {
+  html:not(.neighborhood-closet) .outfit-tools .collection-tag { display:none; }
+  html:not(.neighborhood-closet) .outfit-tools button { flex:1; white-space:nowrap; padding-inline:5px; font-size:15px; }
+}
+@container (max-width:290px) {
+  html:not(.neighborhood-closet) .wardrobe-heading h2 { font-size:21px; }
+  html:not(.neighborhood-closet) .wardrobe-heading h2 > span { display:none; }
+  html:not(.neighborhood-closet) .wardrobe-heading .era-library-button { padding-inline:7px; }
+}
+html:not(.neighborhood-closet) .category-tabs { background:#f5efe5; }
+html:not(.neighborhood-closet) .category-tab {
+  color:#614c40; background:#fffdf67a; font-weight:550;
+}
+html:not(.neighborhood-closet) .category-tab[aria-selected=true] {
+  color:#fffdf4;
+  background:#984c5b;
+  border-color:#874353;
+  box-shadow:inset 0 0 0 2px #fff9e32b,0 2px 4px #813f4b25;
+}
+html:not(.neighborhood-closet) #category-tabs [aria-selected=true] svg { color:inherit; }
+@media (min-width:761px) and (max-width:1410px) {
+  @container (min-width:540px) {
+    html:not(.neighborhood-closet) body:not(.extra-large) .category-tabs {
+      grid-template-columns:repeat(9,minmax(0,1fr)); gap:3px;
+    }
+    html:not(.neighborhood-closet) body:not(.extra-large) .category-tab {
+      flex-direction:column; height:74px; gap:5px;
+    }
+  }
+}
+html:not(.neighborhood-closet) .item-card {
+  border:2px solid transparent;
+  background:radial-gradient(ellipse at 50% 25%,#fffefaac,transparent 80%),var(--item-color,#faf6ef);
+  color:#5f4739;
+}
+html:not(.neighborhood-closet) .item-card[aria-pressed=true] {
+  border-color:#9c5260;
+  background:linear-gradient(#fffaf1,#f9e7df);
+  box-shadow:0 0 0 2px #f5ded7;
+}
+html:not(.neighborhood-closet) .item-card[aria-pressed=true] .item-name { color:#813b4e; font-weight:650; }
+html:not(.neighborhood-closet) .selected-check {
+  color:#fff; background:#984c5b; box-shadow:0 0 0 2px #fffaf1;
+}
+html:not(.neighborhood-closet) .era-badge { color:#755138; background:#fffaf0f2; font-size:12px; }
+html:not(.neighborhood-closet) .item-pager {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(5px,2cqi,12px);
+}
+html:not(.neighborhood-closet) .item-pager button {
+  min-width:0; width:min(100%,154px); padding-inline:4px; gap:4px;
+  color:#416654; border-color:#c8d0b9; background:#f3f6ec;
+}
+html:not(.neighborhood-closet) #next-page { justify-self:end; }
+html:not(.neighborhood-closet) #page-status { color:#644e3f; white-space:nowrap; font-variant-numeric:tabular-nums; }
+html:not(.neighborhood-closet) .color-heading { font-size:16px; color:#63483b; align-items:center; }
+html:not(.neighborhood-closet) #color-name { color:#833d50; font-weight:650; }
+html:not(.neighborhood-closet) .color-swatches {
+  --palette-gap:clamp(7px,2.4cqi,12px);
+  justify-content:center;
+  margin-inline:auto;
+  max-width:calc(6 * var(--tap-size) + 5 * var(--palette-gap));
+  gap:var(--palette-gap);
+}
+html:not(.neighborhood-closet) .color-swatch[aria-pressed=true] {
+  box-shadow:0 0 0 3px #426955;
+}
+html:not(.neighborhood-closet) .color-swatch[aria-pressed=true]:not(.original-color) > span {
+  width:29px; height:29px; border-radius:50%; background:#244739c9;
+}
+html:not(.neighborhood-closet) .color-swatch[aria-pressed=true] svg { stroke-width:3; filter:none; }
+/* Keep eleven dyes balanced in two or three rows at intermediate widths. */
+@container (max-width:422px) {
+  html:not(.neighborhood-closet) body:not(.extra-large) .color-swatches:has(:nth-child(11)) {
+    max-width:calc(4 * var(--tap-size) + 3 * var(--palette-gap));
+  }
+}
+@container (max-width:465px) {
+  html:not(.neighborhood-closet) .extra-large .color-swatches:has(:nth-child(11)) {
+    max-width:calc(4 * var(--tap-size) + 3 * var(--palette-gap));
+  }
+}
+html:not(.neighborhood-closet) .wardrobe-bottom .random-button { color:#674e3e; }
+html:not(.neighborhood-closet) .wardrobe-bottom .photo-button { background:#984c5b; border-color:#884454; }
+html:not(.neighborhood-closet) .photo-button > span:last-child { margin:0; color:inherit; font-size:inherit; }
+@container (max-width:304px) {
+  html:not(.neighborhood-closet) .color-picker { padding-inline:8px; }
+  html:not(.neighborhood-closet) .color-swatches { --palette-gap:7px; }
+}
+@container (max-width:286px) {
+  html:not(.neighborhood-closet) .color-picker { margin-inline:-8px; padding-inline:6px; }
+}
+@media (hover:hover) {
+  html:not(.neighborhood-closet) .item-card[aria-pressed=false]:hover,
+  html:not(.neighborhood-closet) .category-tab[aria-selected=false]:hover {
+    border-color:#c98988; box-shadow:0 3px 7px #81533715;
+  }
+}

@@ -2,13 +2,13 @@ const {test, expect} = require('@playwright/test');
 
 test.use({hasTouch:true});
 
-async function visit(page, entry='') {
+async function visit(page, entry='', sound='') {
   await page.route('**/test-bedroom', route=>route.fulfill({contentType:'text/html',body:`
     <meta name="viewport" content="width=device-width,initial-scale=1"><style>
     *{box-sizing:border-box}body{margin:0}header{height:56px}iframe{display:block;width:100%;height:calc(100dvh - 56px);border:0}
     </style><header>家庭衣柜</header><iframe title="衣柜"></iframe>`}));
   await page.goto('/test-bedroom');
-  await page.evaluate(fragment=>{
+  await page.evaluate(({fragment,sound})=>{
     const frame=document.querySelector('iframe');
     window.addEventListener('message',event=>{
       if(event.source===frame.contentWindow && event.origin===location.origin)window.received=event.data;
@@ -18,8 +18,8 @@ async function visit(page, entry='') {
       window.oldPortrait=document.createElement('canvas').toDataURL('image/webp');
       fragment='#portrait='+encodeURIComponent(window.oldPortrait);
     }
-    frame.src='/?tutu=wardrobe'+fragment;
-  },entry);
+    frame.src='/?tutu=wardrobe'+(sound?'&sound='+sound:'')+fragment;
+  },{fragment:entry,sound});
   await page.waitForFunction(()=>window.received?.type==='tutu:visit-ready');
   const frame=page.frames().find(f=>f.parentFrame()===page.mainFrame());
   await expect(frame.locator('#scene')).toHaveAttribute('data-ready','true');
@@ -49,12 +49,15 @@ async function fits(frame) {
   for(const pixels of overflow)expect(Math.abs(pixels)).toBeLessThanOrEqual(1);
 }
 
-for(const [width,height] of [[320,568],[568,320],[844,390],[1024,768]]) {
+for(const [width,height] of [[320,568],[568,320],[768,1024],[844,390],[1024,768]]) {
   test('all fitting controls are within tapping distance at '+width+'×'+height,async({page})=>{
     await page.setViewportSize({width,height});
     const frame=await visit(page);
     const tap=selector=>touch(page,frame,selector);
     await fits(frame);
+    await tap('#favourite-button');
+    await expect(frame.locator('#favourite-dialog')).toBeVisible();
+    await frame.locator('[data-close=favourite-dialog]').tap();
     const allLabelsFit=await frame.locator('.closet-toolbar button').evaluateAll(buttons=>buttons.every(button=>{
       const bounds=button.getBoundingClientRect();
       return [...button.childNodes].every(node=>{
@@ -126,4 +129,36 @@ test('browsing an imported portrait without trying on a garment preserves it',as
   await touch(page,frame,'#neighborhood-button');
   await page.waitForFunction(()=>window.received?.type==='tutu:wear-outfit');
   expect(await page.evaluate(()=>received.portrait===oldPortrait && received.look===null)).toBe(true);
+});
+
+test('a muted bedroom keeps its own settings and cannot send a superseded outfit',async({page})=>{
+  const key='petal-princess-settings-v1';
+  const prefs={music:true,sound:true,voice:true,extraLarge:true};
+  await page.addInitScript(({key,prefs})=>{
+    if(window===top)localStorage.setItem(key,JSON.stringify(prefs));
+    window.sounds=[];
+    const play=HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play=function(){window.sounds.push(this.src);return play.call(this);};
+  },{key,prefs});
+  const frame=await visit(page,'','off');
+  const picks=frame.locator('#item-grid [aria-pressed=false]');
+  const ids=await picks.evaluateAll(items=>items.slice(0,2).map(b=>Number(b.dataset.item)));
+  const slow=await frame.evaluate(i=>new URL(PrincessRenderer.files.garments[i],location.href).href,ids[0]);
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(slow,async route=>{await gate;await route.continue();});
+  const request=page.waitForRequest(slow);
+  await frame.locator('[data-item="'+ids[0]+'"]').tap();await request;
+  const confirm=()=>page.evaluate(()=>document.querySelector('iframe').contentWindow.postMessage({type:'tutu:wear-here'},location.origin));
+  await confirm();await expect(frame.locator('#neighborhood-stay')).toHaveAttribute('aria-busy','true');
+  await frame.locator('[data-item="'+ids[1]+'"]').tap();
+  await expect(frame.locator('#character')).toHaveAttribute('aria-busy','false');
+  const response=page.waitForResponse(slow);release();await response;
+  await frame.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  expect(await page.evaluate(()=>received.type)).toBe('tutu:visit-ready');
+  await confirm();
+  await page.waitForFunction(()=>window.received.type==='tutu:wear-outfit');
+  expect(await page.evaluate(()=>received.look.dress)).toBe(ids[1]);
+  expect(await frame.evaluate(()=>window.sounds)).toEqual([]);
+  expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key)).toEqual(prefs);
 });

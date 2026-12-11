@@ -1685,7 +1685,18 @@
     "assets/v4.18/audio/guide/fish-5.mp3",
     "assets/v4.18/audio/guide/flower-peony.mp3",
     "assets/v4.18/audio/guide/flower-chrysanthemum.mp3",
-    "assets/v4.18/audio/guide/flower-vine.mp3"
+    "assets/v4.18/audio/guide/flower-vine.mp3",
+    "assets/v4.19/audio/guide/invitation-choose.mp3",
+    "assets/v4.19/audio/guide/find-dress.mp3",
+    "assets/v4.19/audio/guide/find-headwear.mp3",
+    "assets/v4.19/audio/guide/find-accessory.mp3",
+    "assets/v4.19/audio/guide/match-retry.mp3",
+    "assets/v4.19/audio/guide/match-finish.mp3",
+    "assets/v4.19/audio/guide/favourite-open.mp3",
+    "assets/v4.19/audio/guide/favourite-kept.mp3",
+    "assets/v4.19/audio/guide/favourite-full.mp3",
+    "assets/v4.19/audio/guide/favourite-replace.mp3",
+    "assets/v4.19/audio/guide/frame-pick.mp3"
   ],
   "backgroundMusic": [
     "assets/v4.12/music/flower-window.mp3",
@@ -2191,5 +2202,21 @@
     "assets/v4.13/festival/butterfly.webp",
     "assets/v4.13/festival/goldfish.webp",
     "assets/v4.13/festival/stage.webp"
+  ],
+  "invitationLooks": [
+    "assets/v4.19/invitations/look-0.webp",
+    "assets/v4.19/invitations/look-1.webp",
+    "assets/v4.19/invitations/look-2.webp",
+    "assets/v4.19/invitations/look-3.webp",
+    "assets/v4.19/invitations/look-4.webp",
+    "assets/v4.19/invitations/look-5.webp",
+    "assets/v4.19/invitations/look-6.webp",
+    "assets/v4.19/invitations/look-7.webp",
+    "assets/v4.19/invitations/look-8.webp",
+    "assets/v4.19/invitations/look-9.webp",
+    "assets/v4.19/invitations/look-10.webp",
+    "assets/v4.19/invitations/look-11.webp",
+    "assets/v4.19/invitations/look-12.webp",
+    "assets/v4.19/invitations/look-13.webp"
   ]
 }

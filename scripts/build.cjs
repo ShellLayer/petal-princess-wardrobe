@@ -28,6 +28,7 @@ vm.runInContext(read('voice-catalog.js'),context);
 vm.runInContext(read('tales-data.js'),context);
 vm.runInContext(read('poem-cues.js'),context);
 const data=context.window.PrincessData;
+if(manifest.invitationLooks?.length!==data.invitations.length)throw new Error('Rebuild the illustrated invitations with scripts/prepare-invitations.cjs.');
 if(['footwearArt','footwearDyes','footwearFits'].some(key=>manifest[key]?.length!==data.shoes.length)||
     manifest.backgroundMusic.length!==3)throw new Error('Footwear or background music is missing from the game.');
 vm.runInContext(read('adornment-layout.js'),context);

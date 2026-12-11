@@ -1,0 +1,156 @@
+/* Keep the print and both rows of actions in sight while choosing a frame. */
+#photo-dialog[open] {
+  --photo-gap: 8px;
+  display: grid;
+  gap: var(--photo-gap);
+  width: min(454px, calc(100% - 16px));
+  max-width: 100%;
+  max-height: calc(100dvh - 12px);
+  padding: 10px 20px 16px;
+  border-radius: 24px;
+  background: linear-gradient(#fff9ed, #fffcf7 60%);
+}
+#photo-title, #album-title {
+  align-self: center;
+  padding: 0 48px;
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(21px, 5.5vw, 27px);
+  line-height: 1.2;
+  letter-spacing: .03em;
+}
+:is(#photo-dialog,#album-dialog) .dialog-close {
+  top: 7px;
+  right: 8px;
+  min-height: 48px;
+  min-width: 48px;
+  width: 48px;
+  height: 48px;
+  color: #785c4e;
+  background: #f7eddf;
+}
+#photo-dialog .photo-print {
+  width: min(100%, 356px, calc((100dvh - 354px) * .6923));
+  min-width: 150px;
+  padding: 6px;
+  border-color: #e3d4bd;
+  box-shadow: 0 3px 14px #6c493623;
+  transform: none;
+}
+#photo-dialog .photo-print:has(#photo-preview[hidden])::before { content: ""; display: block; aspect-ratio: 9/13; background: #f7ecdc; }
+#photo-decor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 7px;
+  padding-top: 3px;
+}
+#photo-decor button {
+  --frame-color: #815441;
+  --frame-paper: #f7ecd9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 1px;
+  position: relative;
+  min-height: var(--tap-size);
+  border-radius: 17px;
+  border: 1px solid #dfd4c0;
+  color: var(--frame-color);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  background: linear-gradient(#fffdf7, var(--frame-paper));
+}
+#photo-decor button[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; border-color: currentColor; }
+#photo-decor button[aria-pressed=true]::after {
+  content: "✓"; position: absolute; top: 3px; right: 3px;
+  font: 700 13px/18px system-ui,sans-serif; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--frame-color); color: white;
+}
+#photo-decor :is(img,svg) { width: 40px; height: 40px; object-fit: contain; }
+#photo-decor svg { padding: 3px; }
+#photo-status { color: #674e40; font-size: 14px; margin: 0; line-height: 1.4; min-height: 20px; }
+#photo-dialog :is(.dialog-actions,.photo-routes) {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 0; gap: 8px;
+}
+#photo-dialog :is(.dialog-actions,.photo-routes) button {
+  padding: 5px; min-width: 0; min-height: var(--tap-size); gap: 5px; font-size: 16px; letter-spacing: 0;
+}
+#photo-dialog .text-button { border-radius: 17px; border: 1px solid #ddcebb; color: #714c39; }
+#photo-dialog button:focus-visible { outline: 3px solid #416e64; outline-offset: 2px; }
+#album-dialog[open] {
+  width: min(690px,calc(100% - 16px)); max-width: 100%; max-height: calc(100dvh - 12px);
+  display: flex; flex-direction: column; padding: 10px 18px 14px;
+}
+#album-dialog .dialog-description { margin: 4px 0 8px; line-height: 1.4; color: #705543; }
+#album-grid { min-height: 0; gap: 10px; padding: 4px; overflow-y: auto; overscroll-behavior: contain; }
+#album-grid:has(.album-card:only-child) { grid-template-columns: minmax(0, min(200px, 32dvh)); justify-content: center; }
+#album-grid:has(.album-card:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, min(200px,32dvh))); justify-content:center; }
+#album-dialog .album-card { min-width: 0; padding: 4px 4px 7px; border-radius: 9px; }
+#album-dialog .album-card p { margin: 5px 0 0; color: #644938; font-size: 15px; line-height: 1.35; }
+#album-dialog .small-note { margin-top: 8px; color: #79624e; font-size: 14px; line-height: 1.4; }
+#album-replace-actions { position: static; margin-top: 6px; padding: 0; gap: 5px; }
+#album-replace-actions > button { flex: 1 1 0; min-height: 52px; padding: 6px 3px; line-height: 1.3; }
+@media (max-width: 520px) {
+  #photo-dialog[open], #album-dialog[open] { padding: 7px 11px 10px; border-radius: 20px; }
+  #photo-dialog[open] { --photo-gap: 6px; }
+  #photo-dialog .photo-print { width: min(100%, 339px, calc((100dvh - 332px) * .6923)); }
+  #photo-decor { gap: 5px; }
+  #photo-decor button { border-radius: 14px; }
+  #photo-dialog :is(.dialog-actions,.photo-routes) button { font-size: 15px; }
+  #photo-dialog .photo-routes svg { width: 18px; height: 18px; }
+  #album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  #photo-dialog[open] { --photo-gap: 5px; }
+  #photo-dialog .photo-print { width: min(100%,calc((100dvh - 295px) * .6923)); }
+  #photo-dialog :is(.dialog-actions,.photo-routes) button { min-height: 52px; }
+  #photo-decor button { padding: 4px 1px; font-size: 15px; }
+  #photo-decor :is(img,svg) { width: 34px; height: 34px; }
+}
+@media (max-height: 555px) and (orientation: portrait) {
+  #photo-dialog[open] { --photo-gap: 3px; }
+  #photo-dialog :is(.dialog-actions,.photo-routes) button { min-height: 46px; }
+  #photo-dialog .photo-print { width: min(100%,calc((100dvh - 273px) * .6923)); }
+}
+@media (orientation: landscape) and (max-height: 710px), (orientation: landscape) and (min-width: 900px) {
+  #photo-dialog[open] {
+    --print-width: min(360px, 41vw, calc((100dvh - 58px) * .6923 + 14px));
+    width: min(calc(var(--print-width) + 430px),calc(100% - 16px));
+    grid-template-columns: var(--print-width) minmax(0,1fr);
+    align-content: center;
+    align-items: center;
+    grid-template-rows: auto 1fr auto auto auto;
+    padding: 14px;
+    column-gap: 18px;
+  }
+  #photo-dialog .photo-print { grid-area: 1/1/6/2; width: 100%; min-width: 0; }
+  #photo-title { padding: 0 44px 0 0; }
+  #photo-dialog :is(.dialog-actions,.photo-routes) button { min-height: 54px; }
+  #photo-decor { grid-template-columns: repeat(2, minmax(0,1fr)); align-self: stretch; padding-block: 10px; gap: 12px; }
+  #photo-decor button { min-height: 90px; }
+  #photo-decor :is(img,svg) { width: clamp(48px,9dvh,78px); height: clamp(48px,9dvh,78px); }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #photo-dialog[open] { padding: 8px; column-gap: 10px; --photo-gap: 5px; }
+  #photo-decor { grid-template-columns: repeat(4, minmax(0,1fr)); padding: 0; gap: 7px; }
+  #photo-decor button { min-height: 62px; padding: 4px 0; }
+  #photo-decor :is(img,svg) { width: clamp(34px,10dvh,48px); height: clamp(34px,10dvh,48px); }
+  #photo-title { font-size: 23px; }
+  #photo-dialog :is(.dialog-actions,.photo-routes) button { min-height: 48px; font-size: 15px; }
+  #album-dialog[open] { padding: 5px 10px 7px; }
+  #album-dialog .dialog-description { margin: 0 0 5px; }
+  #album-grid { grid-template-columns: repeat(auto-fill,minmax(99px,1fr)); }
+  #album-dialog .album-card p { font-size: 13px; }
+  #album-dialog .small-note { margin-top: 4px; }
+  #album-dialog[data-mode=replace] .small-note { display: none; }
+}
+@media (orientation: landscape) and (max-height: 310px) {
+  #photo-dialog[open] { --photo-gap: 3px; padding: 5px; }
+  #photo-decor :is(img,svg) { width: 28px; height: 28px; }
+  #photo-decor button { min-height: 52px; font-size: 14px; border-radius: 12px; }
+  #photo-dialog :is(.dialog-actions,.photo-routes) button { min-height: 44px; }
+}

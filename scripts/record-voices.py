@@ -173,7 +173,7 @@ def save(row, file, log, work, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
-    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11","v4.13","v4.15.1","v4.17","v4.18"],default="v4.9")
+    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11","v4.13","v4.15.1","v4.17","v4.18","v4.19"],default="v4.9")
     parser.add_argument("recognizer", type=Path)
     parser.add_argument(
         "--work",

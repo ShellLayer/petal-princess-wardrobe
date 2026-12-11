@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="background-music.css">
   <link rel="stylesheet" href="festival.css">
   <link rel="stylesheet" href="neighborhood-closet.css">
+  <link rel="stylesheet" href="photo-decor.css">
+  <link rel="stylesheet" href="outfit-book.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -51,6 +53,8 @@
   <script src="outing.js" defer></script>
   <script src="background-music.js" defer></script>
   <script src="album-store.js" defer></script>
+  <script src="photo-decor.js" defer></script>
+  <script src="outfit-book.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -109,7 +113,11 @@
             <button type="button" id="closet-colors" aria-haspopup="dialog" aria-controls="closet-sheet"><span aria-hidden="true">🎨</span>颜色</button>
           </div>
           <div class="wardrobe-heading"><div><p class="eyebrow wardrobe-eyebrow">千年华服，随心搭配</p><h2 id="wardrobe-title">我的华服衣橱<span aria-hidden="true">✿</span></h2></div><button class="era-library-button" id="era-library-button"><span data-icon="story" aria-hidden="true"></span><span>朝代衣橱</span></button></div>
-          <span class="collection-tag" id="collection-count">53 件小美好</span>
+          <div class="outfit-tools">
+            <button id="favourite-button" type="button" aria-label="心爱搭配" aria-haspopup="dialog"><span data-icon="heart" aria-hidden="true"></span><span>心爱搭配</span></button>
+            <button id="match-button" type="button" aria-haspopup="dialog"><span data-icon="dress" aria-hidden="true"></span>我来搭</button>
+            <span class="collection-tag" id="collection-count"></span>
+          </div>
           <div class="category-tabs" id="category-tabs" role="tablist" aria-label="选择搭配类别"></div>
           <div class="items-heading"><span id="category-description">选一件喜欢的衣裳吧</span><button type="button" class="remove-clothing" id="remove-clothing" aria-pressed="false">取下外装</button></div>
           <button class="filter-chip" id="filter-chip" hidden>显示全部衣裳</button>
@@ -146,8 +154,9 @@
 
   <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title">
     <button class="dialog-close" data-close="photo-dialog" aria-label="关闭照片"><span data-icon="close" aria-hidden="true"></span></button>
-    <p class="dialog-eyebrow">留下一张自己的华服小像</p><h2 id="photo-title">把这一刻，装进童话里</h2><p class="dialog-description">这是你创造的小公主呀！</p>
+    <h2 id="photo-title">给照片选个相框</h2>
     <div class="photo-print"><canvas id="photo-canvas" width="720" height="1040" hidden aria-label="公主搭配纪念照片"></canvas><img id="photo-preview" alt="你创造的小公主纪念照片" width="720" height="1040" hidden></div>
+    <div id="photo-decor" role="group" aria-label="选择相框"></div>
     <p class="photo-status" id="photo-status" role="status"></p>
     <div class="dialog-actions"><button class="secondary-button" id="save-album-button"><span data-icon="heart" aria-hidden="true"></span>放进相册</button><button class="primary-button" id="download-button"><span data-icon="download" aria-hidden="true"></span>保存图片</button></div>
     <div class="photo-routes"><button class="text-button" data-close="photo-dialog">继续换装 <span aria-hidden="true">→</span></button><button class="outing-entry" id="photo-outing"><span data-icon="paper-kite" aria-hidden="true"></span>穿这身去游园</button></div>
@@ -214,7 +223,20 @@
     <button class="secondary-button parent-done" data-close="parent-dialog">设置好啦</button>
   </dialog>
 
-  <dialog class="invitation-dialog" id="invitation-dialog" aria-labelledby="invitation-title"><button class="dialog-close" data-close="invitation-dialog" aria-label="关闭童话邀请"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">穿上华服，出门游园</p><h2 id="invitation-title">小公主收到邀请啦</h2><p class="dialog-description">想去哪里玩？换好衣裳，再讲一个自己的故事。</p><div class="invitation-grid" id="invitation-grid"></div></dialog>
+  <dialog class="outfit-book" id="favourite-dialog" aria-labelledby="favourite-title">
+    <header><h2 id="favourite-title">心爱搭配</h2><button class="book-close" data-close="favourite-dialog" aria-label="回到衣橱"><span data-icon="close" aria-hidden="true"></span></button></header>
+    <div id="favourite-contents"></div>
+    <p id="favourite-note" role="status"></p>
+  </dialog>
+  <dialog class="outfit-book" id="invitation-dialog" aria-labelledby="invitation-title">
+    <header>
+      <h2 id="invitation-title">游园请帖</h2>
+      <button type="button" id="book-hear" aria-label="听提示"><span data-icon="sound-on" aria-hidden="true"></span></button>
+      <button class="book-close" data-close="invitation-dialog" aria-label="关闭童话邀请"><span data-icon="close" aria-hidden="true"></span></button>
+    </header>
+    <div id="invitation-grid"></div>
+    <div id="match-game" hidden></div>
+  </dialog>
   <dialog class="era-dialog" id="era-dialog" aria-labelledby="era-title"><button class="dialog-close" data-close="era-dialog" aria-label="关闭朝代衣橱"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">千年衣裳里的小故事</p><h2 id="era-title">想逛哪一间衣橱？</h2><p class="dialog-description">从商周到明清，点一张图片，看看那个时代的衣裳。</p><div class="era-grid" id="era-grid"></div><p class="small-note">朝代衣装是儿童绘本演绎。神话仙衣和童话衣橱单独陈列，搭配时可以自由发挥。</p></dialog>
 
   <dialog class="break-dialog" id="break-dialog" aria-labelledby="break-title"><div class="break-flower" data-icon="flower" aria-hidden="true"></div><h2 id="break-title">让小眼睛休息一下吧</h2><p class="dialog-description">童话会等你。去看看窗外，<br>或者和家人抱一抱。</p><button class="primary-button" id="rest-button">休息好啦，继续玩</button></dialog>

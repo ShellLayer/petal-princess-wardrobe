@@ -1,0 +1,113 @@
+.outfit-tools { display:flex; gap:8px; align-items:center; margin:0 0 10px; }
+.outfit-tools .collection-tag { margin:0 0 0 auto; white-space:nowrap; }
+.outfit-tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:6px 13px; border-radius:15px; border:1px solid #dabcb3; color:#8a4154; background:#fff2ee; font-size:16px; font-weight:650; }
+.outfit-tools #match-button { color:#396350; background:#f2f5e8; border-color:#bfcba8; }
+.outfit-tools svg { width:22px; height:22px; }
+.neighborhood-closet .outfit-tools { display:none; }
+.neighborhood-closet #favourite-button { color:#a04661; }
+.neighborhood-closet #favourite-button svg { width:22px; height:22px; }
+.neighborhood-closet #closet-actions #match-button svg { color:#3e685a; }
+@container (max-width:520px) {
+  .neighborhood-closet #favourite-button span:last-child { display:none; }
+}
+@container (max-width:400px) {
+  .neighborhood-closet #closet-more b,.neighborhood-closet #neighborhood-button span:first-child,.neighborhood-closet #undo-button .stage-action-name { display:none; }
+  .neighborhood-closet .stage-festival-entry { gap:4px; }
+  .neighborhood-closet .stage-festival-entry button { padding-inline:5px; font-size:clamp(15px,5cqw,18px); }
+}
+@container (min-height:125px) {
+  .neighborhood-closet #item-grid .item-name { white-space:normal; text-wrap:balance; overflow-wrap:anywhere; font-size:clamp(15px,14cqw,18px); }
+}
+@media(max-width:520px){
+  .outfit-tools button { font-size:15px; padding-inline:8px; }
+  .outfit-tools .collection-tag { display:none; }
+  .outfit-tools button { flex:1; }
+}
+
+/* The same portrait is used on the invitation and on the dressing reference. */
+dialog.outfit-book {
+  --book-gap:clamp(7px,1.5vmin,14px);
+  width:min(820px,calc(100% - 16px)); max-width:none; max-height:calc(100dvh - 16px);
+  padding:var(--book-gap); border:1px solid #ddc5a3; border-radius:24px;
+  color:#603f31; background:#fffbf2; overscroll-behavior:contain;
+}
+.outfit-book[open] { display:flex; flex-direction:column; gap:var(--book-gap); }
+.outfit-book header,.rack-actions,.match-steps { display:flex; align-items:center; gap:10px; flex:none; }
+.outfit-book h2,.outfit-book h3 { letter-spacing:.04em; font:600 clamp(22px,4vmin,31px)/1.3 "STKaiti","KaiTi",serif; padding:0; margin:0; color:#5b3e35; }
+.outfit-book h2 { margin-right:auto; padding-left:8px; text-align:left; }
+.outfit-book button { min-height:50px; min-width:0; border-radius:16px; border:1px solid #dac6a6; background:#fffdf8; color:#694737; font-weight:600; }
+.outfit-book :is(header button,.book-primary,.rack-actions button,.match-back) {
+  display:flex; align-items:center; justify-content:center; gap:7px; padding:7px 15px;
+  font-size:clamp(16px,2.2vw,20px);
+}
+.outfit-book header button { flex:none; width:50px; padding:0; color:#356a5c; border-radius:50%; }
+.outfit-book header .book-close { color:#8c4943; background:#fff0e8; }
+.outfit-book :is(header,.rack-actions,.match-steps,.book-primary,.match-back) svg { width:24px; height:24px; }
+.outfit-book button:focus-visible,.outfit-tools button:focus-visible { outline:3px solid #376d5c; outline-offset:-3px; }
+.outfit-book .book-primary { color:white; background:#3d705f; border-color:#315e50; }
+.outfit-book .book-primary:disabled { color:#365749; background:#d9ebdd; opacity:1; }
+#invitation-grid,.rack-pictures {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:max-content; gap:var(--book-gap);
+  overflow:auto; min-height:0; overscroll-behavior:contain; padding:1px 2px 4px;
+}
+#invitation-grid[hidden],#match-game[hidden] { display:none; }
+#invitation-grid button,.rack-pictures button { padding:4px; }
+#invitation-grid strong { display:block; font-size:clamp(16px,2vw,20px); line-height:1.5; margin:5px 0 1px; }
+.book-illustration { display:grid; place-items:center; position:relative; isolation:isolate; width:100%; height:clamp(134px,25svh,210px); border-radius:13px; background-size:cover; overflow:hidden; }
+.book-illustration::after { content:""; position:absolute; bottom:6%; width:26%; height:3.4%; background:#62381c38; border-radius:50%; z-index:-1; }
+.book-illustration > img { position:absolute; height:98%; width:100%; object-fit:contain; object-position:center bottom; bottom:1%; filter:drop-shadow(0 2px 2px #6e452820); }
+.outfit-book:has(#match-game:not([hidden])) { width:min(714px,calc(100% - 16px)); }
+#match-game { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:var(--book-gap); min-height:0; overflow:auto; }
+#match-game .book-illustration { height:clamp(260px,52svh,400px); border-radius:60px 60px 18px 18px; }
+.match-panel { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:clamp(10px,3vmin,20px); min-width:0; }
+.match-panel h3:focus { outline:none; }
+.match-steps span { display:grid; place-items:center; border:1px solid #d9ceb8; color:#98786b; background:#f8efdd; border-radius:50%; width:40px; height:40px; }
+.match-steps [aria-current] { background:#a1485c; border-color:#a1485c; color:white; }
+.match-steps .matched { background:#e2f3e2; color:#315e50; border-color:#8fae9b; }
+.match-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--book-gap); width:100%; }
+.match-options button { aspect-ratio:1; padding:4px; display:grid; place-items:center; container-type:size; width:100%; }
+.match-detail { position:absolute; left:3%; bottom:3%; display:grid; place-items:center; width:clamp(60px,28%,90px); aspect-ratio:1; padding:4px; border:2px solid #ae8451; border-radius:50%; box-shadow:0 0 0 3px #fff9ea,0 3px 10px #583e2a26; background:#fffbf1; }
+:is(.match-options,.match-detail) :is(.dress-thumbnail,.accessory-thumbnail,.accessory-thumbnail svg) { width:100%; height:100%; max-width:100%; max-height:100%; min-height:0; object-fit:contain; }
+.match-options .match-hint { border:3px solid #498369; background:#fff1b7; box-shadow:inset 0 0 10px #ffca56; }
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.quiet) .match-hint > * { animation:look-closer .65s ease-in-out 2; }
+  @keyframes look-closer { 50% { transform:scale(.87); } }
+}
+#favourite-dialog { width:min(630px,calc(100% - 16px)); }
+#favourite-contents { min-height:0; display:flex; flex-direction:column; gap:var(--book-gap); }
+.rack-actions { justify-content:center; gap:15px; color:#7d624b; }
+.rack-actions .book-primary:not(:disabled) { background:#9e485c; border-color:#903d51; }
+.rack-pictures { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.rack-pictures .book-illustration { height:clamp(115px,25svh,213px); }
+.rack-pictures .rack-current { width:min(255px,85%); height:clamp(160px,43svh,320px); grid-column:1/-1; justify-self:center; }
+.rack-pictures button[aria-pressed=true] { background:#f4d5cb; box-shadow:inset 0 0 0 3px #96415c; }
+#favourite-note { margin:0 0 4px; color:#735346; font-size:16px; text-align:center; }
+@media(max-width:680px){
+  #invitation-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .outfit-book header { gap:5px; }
+  .outfit-book header button { width:46px; min-height:46px; }
+}
+@media(max-width:500px) and (orientation:portrait){
+  #invitation-title { font-size:clamp(18px,5.5vw,22px); }
+  #invitation-grid,.rack-pictures { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #match-game { grid-template-columns:1fr; }
+  #match-game .book-illustration { height:clamp(180px,calc(100svh - 365px),345px); border-radius:24px; }
+  .match-panel { display:grid; grid-template-columns:1fr auto; gap:9px; padding:4px; }
+  .match-panel h3 { grid-area:1/1; text-align:center; }
+  .match-steps { gap:6px; justify-self:end; }
+  .match-options,.match-panel button.book-primary,.match-back { grid-column:1/-1; }
+  .match-options { max-width:min(100%,48svh); justify-self:center; }
+  .match-back { justify-self:center; }
+}
+@media(max-height:470px) and (orientation:landscape){
+  .outfit-book[open] { padding:6px; gap:5px; }
+  .outfit-book header button { width:44px; min-height:44px; }
+  .book-illustration { height:clamp(100px,43svh,178px); }
+  #match-game .book-illustration { height:calc(100dvh - 84px); border-radius:24px; }
+  .match-panel { display:grid; grid-template-columns:1fr auto; gap:4px; align-content:center; }
+  .match-panel h3 { grid-area:1/1; justify-self:center; }
+  .match-options,.match-panel button.book-primary,.match-back { grid-column:1/-1; }
+  .match-options { width:min(100%,96svh); justify-self:center; }
+  .match-back { min-height:44px!important; justify-self:center; }
+  .rack-pictures .rack-current { height:calc(100dvh - 169px); }
+}

@@ -1,0 +1,116 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/invitation-choose": {
+      "text": "挑一张喜欢的请帖，给小公主搭衣裳吧。",
+      "input": "挑一张喜欢的请帖，给小公主搭衣裳吧。",
+      "sha256": "efd3fdaf60bbd1390f37ca76bef44e3469f3705898dc5f27bfdc58b1c73cb78c",
+      "mastering": {
+        "seconds": 5.137,
+        "tempo": 0.77113,
+        "pausesShortened": 1
+      }
+    },
+    "guide/find-dress": {
+      "text": "看一看，找一件和图上一样的衣裳。",
+      "input": "看一看，找一件和图上一样的衣裳。",
+      "sha256": "f00f5defd5f72481273bb8d0ff663ad3db3a315596d124dc783265ef5c39773f",
+      "mastering": {
+        "seconds": 4.601,
+        "tempo": 0.81365,
+        "pausesShortened": 1
+      }
+    },
+    "guide/find-headwear": {
+      "text": "哪一件头饰，和图上的是一样的？",
+      "input": "哪一件头饰，和图上的是一样的。",
+      "sha256": "58fd1ea648f3665093777308916c0f21efc145d5c5bc99582b285f28d7f1af7b",
+      "mastering": {
+        "seconds": 4.09,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/find-accessory": {
+      "text": "再找一件一样的小物吧。",
+      "input": "再找一件一样的小物吧。",
+      "sha256": "26fe8eaba1946ae2167e2d26a2f0174131b3762ea3145bdb814ee7a7e82d96e6",
+      "mastering": {
+        "seconds": 3.344,
+        "tempo": 0.80446,
+        "pausesShortened": 0
+      }
+    },
+    "guide/match-retry": {
+      "text": "看看发亮的那一件，再试试吧。",
+      "input": "看看发亮的那一件，再试试吧。",
+      "sha256": "8005b33d26b840f7a72cd8c80dd54d860e30c509c356d2bff3ef7d21defddef9",
+      "mastering": {
+        "seconds": 4.061,
+        "tempo": 0.86577,
+        "pausesShortened": 1
+      }
+    },
+    "guide/match-finish": {
+      "text": "搭好啦！点穿上这套，给小公主换上吧。",
+      "input": "搭好啦！点穿上这套，给小公主换上吧。",
+      "sha256": "1410f21b731ffb736f7c96b3ca463ee0a58926c1d827dc55426578d4e960ba29",
+      "mastering": {
+        "seconds": 5.168,
+        "tempo": 0.83376,
+        "pausesShortened": 1
+      }
+    },
+    "guide/favourite-open": {
+      "text": "点爱心，收好这身打扮。点图片，就能穿回来。",
+      "input": "点爱心，收好这身打扮。点图片，就能穿回来。",
+      "sha256": "c30fe4689ea8af071d5dfd766a1d25e913fa64b4c58f806e574efbe16218f280",
+      "mastering": {
+        "seconds": 5.891,
+        "tempo": 0.8615,
+        "pausesShortened": 1
+      }
+    },
+    "guide/favourite-kept": {
+      "text": "收好啦！下次还可以穿这套。",
+      "input": "收好啦！下次还可以穿这套。",
+      "sha256": "61055fc0bfdf38555a86b6270f8c509d413b1d2088088aba30c84d7af395d09c",
+      "mastering": {
+        "seconds": 4.574,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/favourite-full": {
+      "text": "这里放满啦。想换掉哪一套？",
+      "input": "这里放满啦。想换掉哪一套。",
+      "sha256": "b822c03b2b9d955cc965eaa2712169db3a337513493e83ef6791a13a1e64da7e",
+      "mastering": {
+        "seconds": 3.909,
+        "tempo": 0.82759,
+        "pausesShortened": 1
+      }
+    },
+    "guide/favourite-replace": {
+      "text": "要把这一套换掉吗？",
+      "input": "要把这一套换掉吗。",
+      "sha256": "0f3887f990bbb49fd4cbc23e06ecbb1155ba739c7d207dac11e074d11f4c5882",
+      "mastering": {
+        "seconds": 2.822,
+        "tempo": 0.80645,
+        "pausesShortened": 0
+      }
+    },
+    "guide/frame-pick": {
+      "text": "照片拍好啦。挑一个喜欢的相框吧。",
+      "input": "照片拍好啦。挑一个喜欢的相框吧。",
+      "sha256": "91e2976cb45884e837cd9538e524f9371402136c306c67c09b2473faf14a39ea",
+      "mastering": {
+        "seconds": 4.691,
+        "tempo": 0.89185,
+        "pausesShortened": 0
+      }
+    }
+  }
+}
