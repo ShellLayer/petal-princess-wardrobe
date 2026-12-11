@@ -295,9 +295,9 @@
     "guide/preview-parade": {
       "text": "花灯排排队。哪盏灯排第一？",
       "input": "花灯排排队。哪盏灯排第一。",
-      "sha256": "0ba0f142e97265ac2e07de2d4ea381985d85df680e3721b7b12dbd7e27da5f9c",
+      "sha256": "51d13d7a6516aaef347c574dc3ff523c75c738f315451b6c5fd49bcb367aecf7",
       "mastering": {
-        "seconds": 4.355,
+        "seconds": 3.915,
         "tempo": 1.0,
         "pausesShortened": 1
       }
@@ -375,11 +375,11 @@
     "guide/preview-dragon": {
       "text": "画龙点睛。给画里的龙点上眼睛吧！",
       "input": "画龙点睛。给画里的龙点上眼睛吧。",
-      "sha256": "a9f4a78b6c1503f9e556102b7e00d435e76df1e422d2bed2df578f1ce1f69340",
+      "sha256": "0971a413e437d4fd21e4abe90700e38718ef49f58e1aca6e47eb5da01c339c47",
       "mastering": {
-        "seconds": 4.699,
-        "tempo": 0.84036,
-        "pausesShortened": 1
+        "seconds": 5.293,
+        "tempo": 1.0,
+        "pausesShortened": 0
       }
     },
     "guide/preview-frog": {

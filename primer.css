@@ -137,6 +137,7 @@
   .origin-gallery img { width:42px; height:42px; }
 }
 @media(max-height:660px) and (orientation:portrait){
-  [data-game=origins] .outing-field { max-height:clamp(145px,calc(100svh - 422px),32svh); }
+  [data-game=seals] .outing-layout { padding-block:5px; gap:6px; }
+  :is([data-game=origins],[data-game=seals]) .outing-field { max-height:clamp(145px,calc(100svh - 422px),32svh); }
   [data-game=origins]:has(.origin-gallery) .outing-field { display:none; }
 }

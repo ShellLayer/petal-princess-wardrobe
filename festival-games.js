@@ -243,7 +243,8 @@
       for(const [id,name] of Object.entries(steps)){
         const b=button('dance-add',id,'festival-dance-card',name);
         b.disabled=r.steps.length===3&&r.selected===null;
-        b.append(stepSymbol(id),el('span','',name));grid.append(b);
+        const caption=id==='left'?'向左一步':id==='right'?'向右一步':name;
+        b.append(stepSymbol(id),el('span','',caption));grid.append(b);
       }
       controls.append(grid);
       const row=el('div','festival-actions');

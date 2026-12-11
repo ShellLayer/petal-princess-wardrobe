@@ -73,3 +73,19 @@
 .festival-cards button:focus-visible,.outing-dialog[data-festival] button:focus-visible {
   outline:3px solid #90612c; outline-offset:2px;
 }
+@media (max-height:660px) {
+  [data-game=sleeveDance] #outing-controls:has(.festival-moves) {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;
+  }
+  [data-game=sleeveDance] :is(.festival-moves,.festival-score) { grid-column:1/-1; margin:0; }
+  [data-game=sleeveDance] .festival-moves + .festival-actions { display:contents; }
+  [data-game=sleeveDance] #outing-controls:has(.festival-moves) .festival-action {
+    flex-direction:column; gap:2px; padding:4px 2px; margin:0; font-size:16px; min-height:56px;
+  }
+}
+@media (max-height:620px) and (orientation:portrait) {
+  [data-game=sleeveDance] .outing-layout { padding-block:5px; gap:6px; }
+  [data-game=sleeveDance] .outing-field { max-height:clamp(150px,calc(100svh - 410px),32svh); }
+  [data-game=sleeveDance] .festival-dance-card .festival-step-symbol { height:40px; }
+  [data-game=sleeveDance] .outing-music { margin-top:6px; }
+}
