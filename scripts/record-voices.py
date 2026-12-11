@@ -54,7 +54,7 @@ def catalog(edition="v4.9"):
 
 
 def to_speech(line):
-    text = line.translate(DIGITS).replace("二个", "两个").replace("·", "，")
+    text = line.replace(" ", "").translate(DIGITS).replace("二个", "两个").replace("·", "，")
     # These historical garment names use xí and jiàn. The visible names retain the original characters.
     for written, sounded in [("袴褶", "裤习"), ("间色", "渐色"), ("间裙", "渐裙"), ("小冠", "小关")]:
         text = text.replace(written, sounded)
@@ -173,7 +173,7 @@ def save(row, file, log, work, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
-    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11","v4.13","v4.15.1","v4.17"],default="v4.9")
+    parser.add_argument("--edition",choices=["v4.9","v4.10","v4.11","v4.13","v4.15.1","v4.17","v4.18"],default="v4.9")
     parser.add_argument("recognizer", type=Path)
     parser.add_argument(
         "--work",
@@ -397,7 +397,7 @@ def main():
                 wave = master_prompt(wave, rate, timing)
             studio.encode(wave, rate, file.stem, "64k", file.parent)
             first, other, ok = hear(rec, second, theatre.decode(file), text)
-            ok = ok and moderate
+            ok = bool(ok and moderate)
             if ok:
                 completed.add(key)
             save(

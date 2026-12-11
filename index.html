@@ -65,7 +65,7 @@
         <button class="tool-button" id="sound-button" aria-label="开启点按音效" aria-pressed="false" title="开启点按音效"><span data-icon="sound-off" aria-hidden="true"></span></button>
         <button class="tool-button fullscreen-tool" id="fullscreen-button" aria-label="进入全屏" title="进入全屏"><span data-icon="expand" aria-hidden="true"></span></button>
         <span class="tool-divider" aria-hidden="true"></span>
-        <button class="parent-button" id="parent-button"><span data-icon="leaf" aria-hidden="true"></span><span>家长小角落</span></button>
+        <button class="parent-button" id="parent-button" aria-label="家长小角落"><span data-icon="leaf" aria-hidden="true"></span><span>家长小角落</span></button>
       </nav>
     </header>
 
@@ -113,9 +113,9 @@
           <div class="category-tabs" id="category-tabs" role="tablist" aria-label="选择搭配类别"></div>
           <div class="items-heading"><span id="category-description">选一件喜欢的衣裳吧</span><button type="button" class="remove-clothing" id="remove-clothing" aria-pressed="false">取下外装</button></div>
           <button class="filter-chip" id="filter-chip" hidden>显示全部衣裳</button>
-          <div class="color-picker" id="color-picker" role="group" aria-label="选择衣裳颜色"><div class="color-heading"><span id="color-title">给衣裳挑个颜色</span><span id="color-name">原色</span></div><div class="color-swatches" id="color-swatches"></div></div>
           <div class="item-grid" id="item-grid" role="tabpanel" aria-labelledby="tab-dress" tabindex="0"></div>
           <div class="item-pager" id="item-pager"><button id="previous-page" aria-label="上一页配件"><span aria-hidden="true">←</span> 上一页</button><span id="page-status" role="status" aria-live="polite">1 / 6</span><button id="next-page" aria-label="下一页配件">下一页 <span aria-hidden="true">→</span></button></div>
+          <div class="color-picker" id="color-picker" role="group" aria-label="选择衣裳颜色"><div class="color-heading"><span id="color-title">给衣裳挑个颜色</span><span id="color-name">原色</span></div><div class="color-swatches" id="color-swatches"></div></div>
           <div class="wardrobe-bottom"><button class="random-button" id="invitation-button"><span data-icon="story" aria-hidden="true"></span><span>游园请帖</span></button><button class="random-button" id="random-button"><span data-icon="wand" aria-hidden="true"></span><span>惊喜搭配</span></button><button class="random-button" id="clear-look-button"><span data-icon="undershirt" aria-hidden="true"></span><span>清空装扮</span></button><button class="primary-button photo-button" id="photo-button" disabled><span data-icon="camera" aria-hidden="true"></span><span>拍张照片</span></button></div>
           <p class="story-bubble" id="story-bubble" role="status" hidden></p>
           <p class="wardrobe-footnote"><span data-icon="sparkle" aria-hidden="true"></span> 没有对错，怎么搭都可爱</p>
@@ -159,11 +159,14 @@
         <h2 id="outing-title" tabindex="-1"><span data-icon="paper-kite" aria-hidden="true"></span><span id="outing-title-text">游园小游戏</span></h2>
         <span class="outing-location"><span data-icon="scene" aria-hidden="true"></span><span id="outing-location-name"></span></span>
       </div>
-      <button class="outing-exit" id="outing-exit" type="button"><span aria-hidden="true">↩</span> 回衣橱</button>
+      <button id="outing-destination" class="outing-link" aria-label="换个地方"><span data-icon="scene" aria-hidden="true"></span><span>换个地方</span></button>
+      <button class="outing-link" id="outing-menu" hidden><span data-icon="paper-kite" aria-hidden="true"></span>选个游戏</button>
+      <button class="outing-exit" id="outing-exit" type="button"><span data-icon="dress" aria-hidden="true"></span>回衣橱</button>
     </header>
     <div class="outing-layout">
       <div class="outing-field" id="outing-field" aria-label="游园画面">
         <img id="outing-background" alt="" decoding="async" draggable="false">
+        <span class="lantern-dusk" aria-hidden="true"></span>
         <span class="outing-shadow" aria-hidden="true"></span>
         <img id="outing-princess" alt="穿着当前搭配的小公主" draggable="false">
         <div id="outing-props" aria-hidden="true"></div>
@@ -171,10 +174,9 @@
         <div class="outing-loading" id="outing-loading" role="status"><span id="outing-load-note"></span><button id="outing-retry" class="outing-exit" hidden>再试一次</button></div>
       </div>
       <section class="outing-panel" aria-labelledby="outing-prompt">
-        <div class="outing-panel-top"><h3 id="outing-prompt" tabindex="-1">想玩什么？</h3><button id="outing-destination" class="outing-link"><span data-icon="scene" aria-hidden="true"></span>换个地方</button></div>
+        <div class="outing-panel-top"><h3 id="outing-prompt" tabindex="-1">想玩什么？</h3><button id="outing-listen" class="outing-link" hidden><span data-icon="sound-on" aria-hidden="true"></span><span>听玩法</span></button></div>
         <div id="outing-controls"></div>
         <p class="outing-feedback" id="outing-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-        <button class="outing-link outing-return" id="outing-menu" hidden><span aria-hidden="true">←</span> 选个游戏</button>
         <div id="outing-music" class="outing-music" role="group" aria-label="游园背景音乐">
           <button type="button" class="outing-link" data-bgm-toggle aria-label="听音乐" aria-pressed="false"><span class="outing-note" aria-hidden="true">♫</span><span data-bgm-action>听音乐</span></button>
           <span class="outing-track-name" data-bgm-title>花窗小调</span>

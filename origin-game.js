@@ -44,7 +44,8 @@
       if(r.phase==='gallery'){gallery(r);return;}
       if(r.phase==='quiz'){
         prompt.textContent='哪个'+stageName(r.era)+'字形像'+w.term+'？';
-        const display=el('div','origin-question');display.append(toy(w.picture),el('strong','',w.term));
+        const display=button('origin-say','object','origin-question','听实物，'+w.term);
+        display.append(toy(w.picture),el('strong','',w.term),el('span','primer-sound-mark','♪'));
         const choices=el('div','origin-pair');
         for(const [i,choice] of r.choices.entries()){
           const img=ancient(choice,r.era);img.alt='';
@@ -69,6 +70,7 @@
       r.group=originGroups.findIndex(g=>g.ids.includes(id));ui.resume();readingStep(r);
     }
     function act(r,action,value,done){
+      if(done&&action==='replay')action='origin-quiz';
       if(!action.startsWith('origin-'))return false;
       if(action==='origin-hear'){
         if(r.phase==='quiz')hearQuiz(r);else sound.sayWord(explanation(r));
@@ -85,8 +87,9 @@
       else if(action==='origin-next')select(r,originIds[(originIds.indexOf(r.word)+1)%originIds.length]);
       else if(action==='origin-back')select(r,r.word,r.era);
       else if(action==='origin-quiz'){
-        sound.stop();r.phase='quiz';r.tried=false;
-        const other=r.shuffle(originIds.filter(id=>id!==r.word))[0];r.choices=r.shuffle([r.word,other]);
+        sound.stop();r.phase='quiz';
+        const other=r.shuffle(originIds.filter(id=>id!==r.word&&!r.choices?.includes(id)))[0];
+        r.choices=r.shuffle([r.word,other]);
         ui.resume();if(ui.readPrompts())hearQuiz(r);
       }else if(action==='origin-match'&&r.phase==='quiz'&&r.choices.includes(value)){
         if(value===r.word){
@@ -94,7 +97,7 @@
         }else{
           feedback.textContent=(r.era==='seal'?sealNotes:origins)[r.word];
           controls.querySelector('[data-value="'+r.word+'"]').dataset.hint='true';
-          automatic(r.tried?explanation(r):'origin-again');r.tried=true;
+          automatic(explanation(r));
         }
       }else return false;
       return true;

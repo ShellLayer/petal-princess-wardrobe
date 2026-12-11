@@ -1,0 +1,686 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/preview-flowers": {
+      "text": "花篮采花。你想摘哪朵花？",
+      "input": "花篮采花。你想摘哪朵花。",
+      "sha256": "e23159e53810f517762eb4db5a0d08ccd76526b52904c71b282257b285fcd4d0",
+      "mastering": {
+        "seconds": 3.665,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-kites": {
+      "text": "纸鸢配对。找两只一样的风筝。",
+      "input": "纸鸢配对。找两只一样的风筝。",
+      "sha256": "7492615c06b027656e6df3a1c54241878236a2b669e0ecb31f2a09eb03d26895",
+      "mastering": {
+        "seconds": 3.854,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-lantern": {
+      "text": "做盏花灯。贴上花纹，点亮它吧！",
+      "input": "做盏花灯。贴上花纹，点亮它吧。",
+      "sha256": "baa31ab108478a8eb2c7dbb8fa02aaf7b5940cf89dde2a8959d3c69c7fb3f763",
+      "mastering": {
+        "seconds": 4.666,
+        "tempo": 1.09723,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-festival": {
+      "text": "古装表演。放风筝，跳支舞。",
+      "input": "古装表演。放风筝，跳支舞。",
+      "sha256": "644c4208c0fa83f1dcf17a965fff8e9b1a6b1c077e5489d29b47df3a8ae5462b",
+      "mastering": {
+        "seconds": 4.385,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-kiteflight": {
+      "text": "放纸鸢。让风筝飞上天吧！",
+      "input": "放纸鸢。让风筝飞上天吧。",
+      "sha256": "ce0765a61053e2911c58d1280dd0f13bceedec55d580bd25879540a0206fc3c9",
+      "mastering": {
+        "seconds": 3.454,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-sleevedance": {
+      "text": "踏歌起舞。给小公主编一支舞吧！",
+      "input": "踏歌起舞。给小公主编一支舞吧。",
+      "sha256": "2a21fbccb797b764ffa956bce3b38b3eb1c7ef4b951cb60d721e8301f1c3ee67",
+      "mastering": {
+        "seconds": 4.335,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-goose": {
+      "text": "咏鹅。摸摸白鹅的羽毛吧！",
+      "input": "咏鹅。摸摸白鹅的羽毛吧。",
+      "sha256": "28761c2855a7007c596e06685b538c0f52aef09b5e00904d51b1e63017e1774d",
+      "mastering": {
+        "seconds": 3.643,
+        "tempo": 0.85199,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-dawn": {
+      "text": "春晓。听听，谁在枝头唱歌？",
+      "input": "春晓。听听，谁在枝头唱歌。",
+      "sha256": "bc314e4919c174a3b79b95a9e515a20342cc97d396d283ac0e8f7cd4f765793b",
+      "mastering": {
+        "seconds": 4.375,
+        "tempo": 1.0,
+        "pausesShortened": 2
+      }
+    },
+    "guide/preview-pond": {
+      "text": "小池。让蜻蜓停在荷尖上。",
+      "input": "小池。让蜻蜓停在荷尖上。",
+      "sha256": "231ad16b1b8cd943e707de390671e11aa24337a30e98a1129af9b1dd123ead09",
+      "mastering": {
+        "seconds": 3.867,
+        "tempo": 1.1682,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-river": {
+      "text": "江南。陪小鱼在莲叶间游一游。",
+      "input": "江南。陪小鱼在莲叶间游一游。",
+      "sha256": "a7484d3ffa9cda84f82690980f7377104272bbd327cd7a624ac505b13b9cd4bc",
+      "mastering": {
+        "seconds": 4.732,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-moonlight": {
+      "text": "静夜思。看月亮，想家乡。",
+      "input": "静夜思。看月亮，想家乡。",
+      "sha256": "3a1a620d0acf91ec59bb8b99b6f080207ecc7edde961c6f91c54301fbc6d2e4e",
+      "mastering": {
+        "seconds": 3.852,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-harvest": {
+      "text": "悯农。种下小禾苗，收获白米饭。",
+      "input": "悯农。种下小禾苗，收获白米饭。",
+      "sha256": "ced3dcc0ad03d551e72dd97c2067443233c7a79de2a2392a781303a72cea8aca",
+      "mastering": {
+        "seconds": 4.637,
+        "tempo": 1.20953,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-lookout": {
+      "text": "登鹳雀楼。登上高楼，看看远方。",
+      "input": "登鹳雀楼。登上高楼，看看远方。",
+      "sha256": "bab306bcc039e7e696372c9caae7f581a9d1a35bb91a4e8874b5ffaf0a0880d2",
+      "mastering": {
+        "seconds": 4.125,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-skiff": {
+      "text": "池上。划着小船，去采莲吧！",
+      "input": "池上。划着小船，去采莲吧。",
+      "sha256": "1bc7be0139da506ad00e19f7dc2363805e56318778e4b88751c829f1cb34927d",
+      "mastering": {
+        "seconds": 4.068,
+        "tempo": 1.31806,
+        "pausesShortened": 2
+      }
+    },
+    "guide/preview-breeze": {
+      "text": "风。风能吹动什么呢？",
+      "input": "风。风能吹动什么呢。",
+      "sha256": "3b3acda40de15f8c534ec6dc8df86892029b7df93257cc9eecb2f922660bdc3e",
+      "mastering": {
+        "seconds": 2.915,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-willowverse": {
+      "text": "咏柳。给柳树添上绿叶吧！",
+      "input": "咏柳。给柳树添上绿叶吧。",
+      "sha256": "6ebee5d43464dca20184eb65b2043824fe85d4fcd0dd6cfd5f5c496f68b00c61",
+      "mastering": {
+        "seconds": 3.715,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-plum": {
+      "text": "梅花。雪地里的梅花在哪里？",
+      "input": "梅花。雪地里的梅花在哪里。",
+      "sha256": "1480919e85aacbe0ba0a2c56f91a644b858424c432a63203f523a68449578f04",
+      "mastering": {
+        "seconds": 3.595,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-springverse": {
+      "text": "绝句。找找睡在沙地上的鸳鸯。",
+      "input": "绝句。找找睡在沙地上的鸳鸯。",
+      "sha256": "644ba991836173aa56bbbb42d8f261a9d8c3c6fbc9c2838f301ba38c70a3538a",
+      "mastering": {
+        "seconds": 4.215,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-forestsong": {
+      "text": "所见。谁在树上唱歌？",
+      "input": "所见。谁在树上唱歌。",
+      "sha256": "b33d73f39a05e29022cb1e43272e5f989481a1461a6c6cec694d2cfb396dd588",
+      "mastering": {
+        "seconds": 3.313,
+        "tempo": 1.1092,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-mountainvisit": {
+      "text": "寻隐者不遇。一起进山去问路。",
+      "input": "寻隐者不遇。一起进山去问路。",
+      "sha256": "b07eec83c774b52e7344e3a1ad0504781b081873ebb83d4c7aef9302657969bc",
+      "mastering": {
+        "seconds": 4.434,
+        "tempo": 1.29931,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-villagekites": {
+      "text": "村居。趁着东风放风筝吧！",
+      "input": "村居。趁着东风放风筝吧。",
+      "sha256": "0a7f30f8479485a219a2528bc10968a9b672fc8d94dd78cd3a0f1640179cb016",
+      "mastering": {
+        "seconds": 3.648,
+        "tempo": 0.81779,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-snacks": {
+      "text": "点心蒸笼。给小公主装点心吧！",
+      "input": "点心蒸笼。给小公主装点心吧。",
+      "sha256": "dad03a0d0f165c7b52689dd68b442098b64c601b5c3a496323a56c0ab4a23799",
+      "mastering": {
+        "seconds": 4.085,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-music": {
+      "text": "听听小鼓和铃声，跟着敲一敲。",
+      "input": "听听小鼓和铃声，跟着敲一敲。",
+      "sha256": "0b335d809603e236a8b75dbf06e15da1665e5b92e79cf79157e538696a24c0a3",
+      "mastering": {
+        "seconds": 4.265,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-brocade": {
+      "text": "织锦排花。下一朵花纹是什么？",
+      "input": "织锦排花。下一朵花纹是什么。",
+      "sha256": "d23e02b25867ed386a45aa832db2993da88e5145bedfe544243b2ec1b0c921ba",
+      "mastering": {
+        "seconds": 4.005,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-leaves": {
+      "text": "荷叶有几片？点一点，数一数。",
+      "input": "荷叶有几片？点一点，数一数。",
+      "sha256": "5f5ffbc6f7f2923f90f2297af1b3d60ec62a3562b39c5e58df5a952edbd4f594",
+      "mastering": {
+        "seconds": 4.114,
+        "tempo": 0.85017,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-rabbits": {
+      "text": "小兔分桃。给每只小兔一颗桃。",
+      "input": "小兔分桃。给每只小兔一颗桃。",
+      "sha256": "39ca6008945b085d41c6c582c6f8d8d310291fed727c7ccddb84ef65cb819f73",
+      "mastering": {
+        "seconds": 4.254,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-windows": {
+      "text": "花窗拼形。拼一扇漂亮的花窗吧！",
+      "input": "花窗拼形。拼一扇漂亮的花窗吧。",
+      "sha256": "ff51b5a9b6332a1660f2ea45738a239fcb524ba2cd6180d3ac7a95ef13c0782a",
+      "mastering": {
+        "seconds": 4.325,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-sizes": {
+      "text": "谁大谁小。比一比，哪个更大？",
+      "input": "谁大谁小。比一比，哪个更大。",
+      "sha256": "93a48a676f06310cd161d5d1ed605e5344a4202d23fb31eb882ba6ae467f13da",
+      "mastering": {
+        "seconds": 4.38,
+        "tempo": 1.26366,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-compare": {
+      "text": "哪盘多一点？数一数，比一比。",
+      "input": "哪盘多一点？数一数，比一比。",
+      "sha256": "cc286e6e5f015ca5f4d726aa3a8dae94aed0ade01535e4894570564ea5d81c74",
+      "mastering": {
+        "seconds": 4.725,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-parade": {
+      "text": "花灯排排队。哪盏灯排第一？",
+      "input": "花灯排排队。哪盏灯排第一。",
+      "sha256": "0ba0f142e97265ac2e07de2d4ea381985d85df680e3721b7b12dbd7e27da5f9c",
+      "mastering": {
+        "seconds": 4.355,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-joinfish": {
+      "text": "小鱼合合群。一共有几条小鱼？",
+      "input": "小鱼合合群。一共有几条小鱼。",
+      "sha256": "622277337b8393e956c3caf7975ee029836008802ba6eee551d1adc145815c4f",
+      "mastering": {
+        "seconds": 4.395,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-origins": {
+      "text": "汉字变变变。看看古人怎样写字。",
+      "input": "汉字变变变。看看古人怎样写字。",
+      "sha256": "d2e0af28977472c4a654ff6fbff192a24f09c2bff5a4cc265db055e504cd6bdb",
+      "mastering": {
+        "seconds": 4.814,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-listen": {
+      "text": "听字找画。听一听，找出图片。",
+      "input": "听字找画。听一听，找出图片。",
+      "sha256": "c18b4d4829a2322f656f76391b56033701a239174e71ae3f1dea0e9a29bc52f8",
+      "mastering": {
+        "seconds": 4.117,
+        "tempo": 0.79857,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-seals": {
+      "text": "给图盖字。给图画盖上字印吧！",
+      "input": "给图盖字。给图画盖上字印吧。",
+      "sha256": "ab215f08b5bdeb61ddd110dd0fc2cf31c18150008372586b5fd15f4db283091f",
+      "mastering": {
+        "seconds": 4.173,
+        "tempo": 0.85203,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-story": {
+      "text": "我的图画书。选三幅画，做一本书。",
+      "input": "我的图画书。选三幅画，做一本书。",
+      "sha256": "bb77bd425addc1506937df08c0b8ba3c25fa0cf3acf2e6d09eb7b56f6ce0542d",
+      "mastering": {
+        "seconds": 4.321,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-wordparts": {
+      "text": "拼一拼汉字。两棵树能拼成什么字？",
+      "input": "拼一拼汉字。两棵树能拼成什么字。",
+      "sha256": "0dffe3f4753ea3925d8cff936716a859c913563ec53501adc93344264da4e0cc",
+      "mastering": {
+        "seconds": 4.709,
+        "tempo": 0.79588,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-clues": {
+      "text": "听句寻字。听一句话，找一个字。",
+      "input": "听句寻字。听一句话，找一个字。",
+      "sha256": "0d4c828cb7cb5bf7269c347bb05b21a7c17370a8d61cf308ba58d34bf4b7c458",
+      "mastering": {
+        "seconds": 4.555,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-dragon": {
+      "text": "画龙点睛。给画里的龙点上眼睛吧！",
+      "input": "画龙点睛。给画里的龙点上眼睛吧。",
+      "sha256": "a9f4a78b6c1503f9e556102b7e00d435e76df1e422d2bed2df578f1ce1f69340",
+      "mastering": {
+        "seconds": 4.699,
+        "tempo": 0.84036,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-frog": {
+      "text": "井底之蛙。陪青蛙看看井外的世界。",
+      "input": "井底之蛙。陪青蛙看看井外的世界。",
+      "sha256": "1ddf5643eed8da228c806cebba1dc6a6fa1418a32b1b3f024f8b27186b57fbe1",
+      "mastering": {
+        "seconds": 5.175,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-sheepfold": {
+      "text": "亡羊补牢。帮小羊补好围栏吧！",
+      "input": "亡羊补牢。帮小羊补好围栏吧。",
+      "sha256": "d2069b94366e6c08ee9f2cd8357ee8f2f520855e0b2969e1f40d1d7fb4fc1cae",
+      "mastering": {
+        "seconds": 3.805,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-bamboopainting": {
+      "text": "胸有成竹。看一看，画出心里的竹子。",
+      "input": "胸有成竹。看一看，画出心里的竹子。",
+      "sha256": "1270e6a688fb30f1fa414de5b98db1ffc2598578c5ae7d3102db2f82016e76ab",
+      "mastering": {
+        "seconds": 5.218,
+        "tempo": 1.3185,
+        "pausesShortened": 2
+      }
+    },
+    "guide/preview-snakedrawing": {
+      "text": "画蛇添足。哪条蛇多了脚？",
+      "input": "画蛇添足。哪条蛇多了脚。",
+      "sha256": "87250f2695a03d10b93f0b3e228b774578a7c4deb03a761a708c2b511b777be2",
+      "mastering": {
+        "seconds": 3.694,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-seedlings": {
+      "text": "揠苗助长。小苗能拔高吗？",
+      "input": "揠苗助长。小苗能拔高吗。",
+      "sha256": "56fb50903a8f642615e8bf3b8baaec8f592d2620d385fd826651481273884ff3",
+      "mastering": {
+        "seconds": 3.844,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/preview-wintergift": {
+      "text": "雪中送炭。下雪啦，给邻居送炭吧！",
+      "input": "雪中送炭。下雪啦，给邻居送炭吧。",
+      "sha256": "6d403c13e229148db5f577a81d017d13716361aa61c1c5a5310da8710278bfd1",
+      "mastering": {
+        "seconds": 4.947,
+        "tempo": 1.12709,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-waterstone": {
+      "text": "水滴石穿。小水滴能穿过石头吗？",
+      "input": "水滴石穿。小水滴能穿过石头吗。",
+      "sha256": "59b40f88dbcea59e7d66e074b8aa09d8d97d2a54acd7251a52add3803237761e",
+      "mastering": {
+        "seconds": 4.235,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-rabbitstump": {
+      "text": "守株待兔。他在树旁等什么呢？",
+      "input": "守株待兔。他在树旁等什么呢。",
+      "sha256": "f53c4cccd4de2c89ec01fd8dc2cebb46a0ed490059cc2ab1a2df283e1056f806",
+      "mastering": {
+        "seconds": 4.075,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-oxmusic": {
+      "text": "对牛弹琴。小牛喜欢听什么？",
+      "input": "对牛弹琴。小牛喜欢听什么。",
+      "sha256": "7252880dabdf26d0dffe4457b9577ed6a27aa2f74df15ce5b10199bd62170305",
+      "mastering": {
+        "seconds": 3.655,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/preview-dawnpractice": {
+      "text": "闻鸡起舞。听见鸡叫，一起练功吧！",
+      "input": "闻鸡起舞。听见鸡叫，一起练功吧。",
+      "sha256": "a88da1bbbdbe9651f47110eafa83f4f7d462503259f7102a296344dce6ebd3ff",
+      "mastering": {
+        "seconds": 4.937,
+        "tempo": 1.28059,
+        "pausesShortened": 2
+      }
+    },
+    "guide/snack-28-2": {
+      "text": "装 2 个小笼包",
+      "input": "装两个小笼包。",
+      "sha256": "025663085ea99f2510c2ca7047747edb693ea868ef134a5c78ba5ef738d5b3ac",
+      "mastering": {
+        "seconds": 2.294,
+        "tempo": 0.7826,
+        "pausesShortened": 0
+      }
+    },
+    "guide/snack-28-3": {
+      "text": "装 3 个小笼包",
+      "input": "装三个小笼包。",
+      "sha256": "9e55c13aaa00f3a9ceae576fda1cf1199f281600e1f109e24967c53119ca6834",
+      "mastering": {
+        "seconds": 2.414,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/snack-29-2": {
+      "text": "装 2 个寿桃包",
+      "input": "装两个寿桃包。",
+      "sha256": "1f711d73c002b29440084f554d0e09170303abcbc442cf9bb47b7e97ceae47b5",
+      "mastering": {
+        "seconds": 2.396,
+        "tempo": 1.14587,
+        "pausesShortened": 0
+      }
+    },
+    "guide/snack-29-3": {
+      "text": "装 3 个寿桃包",
+      "input": "装三个寿桃包。",
+      "sha256": "3575e5985fb41f641c6b5eb72fc6b35a0070500aa94483cdb4582dd70edf9e44",
+      "mastering": {
+        "seconds": 2.294,
+        "tempo": 0.7826,
+        "pausesShortened": 0
+      }
+    },
+    "guide/snack-30-2": {
+      "text": "装 2 个花卷",
+      "input": "装两个花卷。",
+      "sha256": "5e213896264b2d7a31aab370d186ebda450e5be9240248f492329c3adcd80d56",
+      "mastering": {
+        "seconds": 2.109,
+        "tempo": 1.1155,
+        "pausesShortened": 0
+      }
+    },
+    "guide/snack-30-3": {
+      "text": "装 3 个花卷",
+      "input": "装三个花卷。",
+      "sha256": "cbb9ccfcf977d0752370bca85e4531557111599ead3e18f142bba4e8011d217f",
+      "mastering": {
+        "seconds": 2.012,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/lantern-pattern": {
+      "text": "给花灯贴个花纹",
+      "input": "给花灯贴个花纹。",
+      "sha256": "9b5bc450f9e60f67948c876daea5baba89d4cbdd5f6f44f5a259075b3cfe6ac9",
+      "mastering": {
+        "seconds": 2.548,
+        "tempo": 0.83617,
+        "pausesShortened": 0
+      }
+    },
+    "guide/lantern-light": {
+      "text": "点亮你的花灯",
+      "input": "点亮你的花灯。",
+      "sha256": "7bd2cfa29853ef36d489ec28002002846d74f05ed8c79ada8e3567ff62046598",
+      "mastering": {
+        "seconds": 2.282,
+        "tempo": 0.86356,
+        "pausesShortened": 0
+      }
+    },
+    "guide/music-follow": {
+      "text": "跟着小图敲一敲",
+      "input": "跟着小图敲一敲。",
+      "sha256": "64b1364b7afd28b56d57b4bb3e62b6c1b7e9246f1ababf3ccd56952f315622c5",
+      "mastering": {
+        "seconds": 2.556,
+        "tempo": 0.7842,
+        "pausesShortened": 0
+      }
+    },
+    "guide/music-free": {
+      "text": "选一件乐器敲敲看",
+      "input": "选一件乐器敲敲看。",
+      "sha256": "5fb0eb870bd6a15f68d51d30e8eb14734e5410d42c4a47556d1ca732d5b66d77",
+      "mastering": {
+        "seconds": 2.804,
+        "tempo": 0.87786,
+        "pausesShortened": 0
+      }
+    },
+    "guide/compare-fewer": {
+      "text": "上下配成对。找一找，哪一盘更少？",
+      "input": "上下配成对。找一找，哪一盘更少。",
+      "sha256": "d5e5713eeac3fb27de83cfd5c4cc8c4ea3383bf86e433bf71c1a62c4f297cc97",
+      "mastering": {
+        "seconds": 4.635,
+        "tempo": 0.85044,
+        "pausesShortened": 0
+      }
+    },
+    "guide/fish-count": {
+      "text": "点一点，数一数，现在一共有几条鱼？",
+      "input": "点一点，数一数，现在一共有几条鱼。",
+      "sha256": "c0bd3d0156c3851f2fc33fa3517caf64aa4781e734e6e5b1435ae4e66df4bafb",
+      "mastering": {
+        "seconds": 4.791,
+        "tempo": 0.87225,
+        "pausesShortened": 1
+      }
+    },
+    "guide/fish-1": {
+      "text": "一条鱼。",
+      "input": "一条鱼。",
+      "sha256": "710ebe21ff09fbb4eedaad2f5d51bb80e8fcb43914565b86f9a8fee00f63854e",
+      "mastering": {
+        "seconds": 1.559,
+        "tempo": 1.10512,
+        "pausesShortened": 0
+      }
+    },
+    "guide/fish-2": {
+      "text": "两条鱼。",
+      "input": "两条鱼。",
+      "sha256": "d0059ca200552d9ee13cd0de09b6d86409b22321b031d5a1527f602793bdda5e",
+      "mastering": {
+        "seconds": 1.489,
+        "tempo": 0.83899,
+        "pausesShortened": 0
+      }
+    },
+    "guide/fish-3": {
+      "text": "三条鱼。",
+      "input": "三条鱼。",
+      "sha256": "5f64fb59717225c976f7c11dc5689f82645c50ac534e99a6d7730f2a952806ae",
+      "mastering": {
+        "seconds": 1.534,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/fish-4": {
+      "text": "四条鱼。",
+      "input": "四条鱼。",
+      "sha256": "78498f0b4798943fa937b40ee955c89f3b13313844c98b7a860c753925fa2b50",
+      "mastering": {
+        "seconds": 1.535,
+        "tempo": 1.16603,
+        "pausesShortened": 0
+      }
+    },
+    "guide/fish-5": {
+      "text": "五条鱼。",
+      "input": "五条鱼。",
+      "sha256": "38110a367abbc7b5d44c79ee09eebc5479ba685eb256a0c1ab3265ca5dd92374",
+      "mastering": {
+        "seconds": 1.53,
+        "tempo": 1.20954,
+        "pausesShortened": 0
+      }
+    },
+    "guide/flower-peony": {
+      "text": "找一找，哪朵是牡丹？",
+      "input": "找一找，哪朵是牡丹。",
+      "sha256": "17eb0df8490059c1a476fe49e9b7809231044d45dce0b0b645cfe72207a9f9f8",
+      "mastering": {
+        "seconds": 2.825,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/flower-chrysanthemum": {
+      "text": "找一找，哪朵是菊花？",
+      "input": "找一找，哪朵是菊花。",
+      "sha256": "d59a99a2bbe7d7a633c79722a4397ee2dc1f7a39051c355d6db4795db0166c6c",
+      "mastering": {
+        "seconds": 3.009,
+        "tempo": 0.84418,
+        "pausesShortened": 0
+      }
+    },
+    "guide/flower-vine": {
+      "text": "找一找，哪朵是牵牛花？",
+      "input": "找一找，哪朵是牵牛花。",
+      "sha256": "995a96e0a1f942d2807d37d7f3902f4dbd4016a35517b75a5638c46392c3b033",
+      "mastering": {
+        "seconds": 3.532,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    }
+  }
+}

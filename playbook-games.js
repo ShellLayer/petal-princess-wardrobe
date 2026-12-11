@@ -86,19 +86,38 @@
       }
       sound.stop();markBeat(-1);
     }
+    function versePicture(step){
+      const picture=el('span','poem-line-picture');
+      picture.append(toy(step.picture??a.fish));
+      if(step.direction){
+        picture.dataset.arrow=directions[step.direction].arrow;
+      }
+      return picture;
+    }
     function markReading(reading) {
       ui.readingChanged?.(reading);
       const round=ui.getRound(),poem=poems[round?.kind];
       if(!poem)return;
       const active=reading?.kind===round.kind?reading:null;
-      const index=active?.line??Math.min(round.step,poem.lines.length-1);
-      const now=controls.querySelector('.poem-now');
-      if(now){now.hidden=!active;now.textContent=active?'正在读　'+poem.lines[index]:'';}
-      const picture=controls.querySelector('.poem-line-picture');
-      if(picture&&picture.dataset.lineIndex!==String(round.step)){
-        picture.replaceChildren(toy(poem.steps[round.step].picture??a.fish));picture.dataset.lineIndex=String(round.step);
+      // The child can be on a different puzzle while the whole recording runs.
+      // Keep its picture and replay target together and put the current cue in the byline.
+      const cue=controls.querySelector('.poem-cue');
+      if(cue){
+        const different=active&&active.line!==round.step;
+        cue.hidden=!different;
+        controls.querySelector('.poem-author').hidden=!!different;
+        if(different&&cue.dataset.lineIndex!==String(active.line)){
+          cue.replaceChildren(versePicture(poem.steps[active.line]),el('span','','在读'),el('span','poem-now',poem.lines[active.line]));
+          cue.dataset.lineIndex=active.line;
+        }else if(!different&&cue.firstChild){
+          cue.replaceChildren();delete cue.dataset.lineIndex;
+        }
       }
-      controls.querySelectorAll('[data-line]').forEach(node=>node.classList.toggle('reading',!!active&&Number(node.dataset.line)===index));
+      controls.querySelectorAll('button[data-line]').forEach(node=>{
+        const playing=active?.line===Number(node.dataset.line);
+        node.classList.toggle('reading',playing);
+        node.querySelector('.poem-verse').classList.toggle('poem-now',playing);
+      });
       const whole=controls.querySelector('[data-action="hear-all"]');
       if(whole){
         const playing=active?.index===-1;
@@ -109,23 +128,27 @@
     function poemCard(round,done) {
       const poem=poems[round.kind],box=el('div','poem-card');
       const top=el('div','poem-byline');
-      top.append(el('span','',poem.author),el('span','',done?'全诗':(round.step+1)+' / '+poem.lines.length));
+      top.append(el('span','poem-author',poem.author));
+      if(!done)top.append(el('span','poem-cue'),el('span','',(round.step+1)+' / '+poem.lines.length));
       box.append(top);
       if(done){
         const lines=el('div','poem-lines');
         lines.classList.toggle('long-lines',poem.lines.some(line=>line.length>7));
         poem.lines.forEach((text,i)=>{
           const line=button('hear-verse',i,'poem-replay-line','重听第'+(i+1)+'句，'+text);
-          line.textContent=text;line.dataset.line=i;lines.append(line);
+          line.dataset.line=i;
+          line.append(versePicture(poem.steps[i]),el('span','poem-verse',text));lines.append(line);
         });
         box.append(lines);
       }else{
-        const line=el('div','poem-line-row');
         const listen=button('hear-line',null,'poem-picture-button','听这句');
+        listen.dataset.line=round.step;
+        listen.setAttribute('aria-description',poem.lines[round.step]);
         const speaker=el('span','poem-picture-speaker');
         speaker.innerHTML=window.PrincessData.icon('sound-on');
-        listen.append(el('span','poem-line-picture'),speaker,el('span','poem-picture-caption','听这句'));
-        line.append(listen,el('p','poem-current',poem.lines[round.step]));box.append(line);
+        speaker.append(el('span','','听这句'));
+        listen.append(versePicture(poem.steps[round.step]),el('span','poem-current poem-verse',poem.lines[round.step]),speaker);
+        box.append(listen);
       }
       const buttons=el('div','poem-listen');
       const whole=textButton('hear-all','听全诗');whole.textContent='▷ 听全诗';buttons.append(whole);
@@ -134,7 +157,10 @@
         const speaker=el('span','poem-hint-speaker');speaker.innerHTML=window.PrincessData.icon('sound-on');
         hint.prepend(speaker);buttons.append(hint);
       }
-      box.append(el('p','poem-now'),buttons);controls.append(box);markReading(sound.reading);
+      if(!done)box.append(buttons);
+      else if(poem.lines.length%2)box.querySelector('.poem-lines').append(buttons);
+      else top.append(buttons);
+      controls.append(box);markReading(sound.reading);
     }
     function tile(action,value,picture,label,primary=false){
       const b=button(action,value,primary?'playbook-main':'outing-tile',label);
@@ -224,7 +250,8 @@
       if(poems[round.kind]&&ui.readAlong())sound.read(round.kind,-1);
     }
     function next(round) {
-      if(!poems[round.kind])stop();
+      // A previous instruction or single-line replay belongs only to that step.
+      if(!poems[round.kind] || (sound.reading && sound.reading.index!==-1))stop();
       round.step++;
       if(round.kind==='pond'||poems[round.kind]?.mode==='place')round.picked=false;
       if(round.kind==='snacks')round.count=0;
@@ -264,7 +291,11 @@
       }else if((kind==='dawn'||poem?.mode==='picture')&&action==='poem-picture'){
         if(id===s.picture)next(round);else help(window.PrincessPlaybook.retryHint(s.hint),s.picture);
       }else if((kind==='pond'||poem?.mode==='place')&&(action==='take-sticker'||action==='add-sticker')){
-        if(action==='take-sticker'&&!round.picked){round.picked=true;ui.refresh();if(!sound.reading||sound.reading.kind==='guide')ui.speak(s.place);}
+        if(action==='take-sticker'&&!round.picked){
+          round.picked=true;ui.refresh();
+          if(sound.reading?.kind==='guide')sound.guide(s.place);
+          else if(!sound.reading)ui.speak(s.place);
+        }
         else if(action==='add-sticker'&&round.picked)next(round);
       }else if(kind==='river'&&action==='swim'&&s.direction){
         if(value===s.direction)next(round);else help(s.hint+'。',s.direction);

@@ -210,7 +210,7 @@
     if(kind==='makeup'){
       const suffix=`makeup-card-${index}`;
       const art=D.renderLayer(kind,index,true).replace(/id="([^"]+)"/g,`id="$1-${suffix}"`).replace(/url\(#([^)]+)\)/g,`url(#$1-${suffix})`);
-      return `<span class="makeup-thumbnail"><img src="${R.files.hair[6]}" alt="" draggable="false">${art}</span>`;
+      return `<span class="makeup-thumbnail"><img src="${R.files.hair[look.hair]}" alt="" draggable="false">${art}</span>`;
     }
     if(index===0&&kind!=='shoes')return `<span class="none-thumbnail">${D.icon('none')}</span>`;
     const suffix=`thumb-${kind}-${index}`;
@@ -273,6 +273,47 @@
     category=next;revealSelection();renderTabs();renderItems();renderView();
     if(focus)$(`tab-${next}`).focus({preventScroll:true});chime();speak(D.categories.find(({id})=>id===next).hint);
   }
+  function revealCards(){
+    if(fittingForTutu)return;
+    const grid=$('item-grid'), first=grid.firstElementChild;
+    if(!first)return;
+    const bounds=first.getBoundingClientRect(),stage=$('scene').getBoundingClientRect();
+    const top=stage.right>bounds.left?stage.bottom+12:12;
+    if(bounds.top<top||bounds.bottom>innerHeight)grid.scrollIntoView({block:'start'});
+    else if(stage.bottom>innerHeight)$('scene').scrollIntoView({block:'start'});
+  }
+  function turnPage(step){
+    const next=pageIndex+step;
+    if(next<0||next*itemsPerPage>=indices().length)return;
+    pageIndex=next;
+    renderItems();
+    chime();
+    announce(step<0?'翻到上一页配件':'翻到下一页配件');
+  }
+  function setupSmallWardrobe(){
+    const compact=matchMedia('(max-width:760px), (max-height:600px)');
+    const routes=document.querySelector('.stage-festival-entry');
+    const stage=document.querySelector('.stage-panel');
+    const heading=document.querySelector('.wardrobe-heading');
+    const choose=document.createElement('button');
+    choose.id='choose-clothes';
+    choose.type='button';
+    choose.setAttribute('aria-controls','item-grid');
+    choose.innerHTML=D.icon('dress')+'挑衣裳';
+    choose.addEventListener('click',()=>{
+      detailView=false;
+      setCategory('dress');
+      revealCards();
+    });
+    document.querySelector('.welcome-copy').append(choose);
+    function positionRoutes(){
+      // Keep the picture pinned while the two longer destination buttons scroll away.
+      if(compact.matches)heading.before(routes);
+      else stage.append(routes);
+    }
+    compact.addEventListener('change',positionRoutes);
+    positionRoutes();
+  }
   function applyLook(next,message){
     if(!validLook(next))return;
     const nextPortrait=validPortrait(next.portrait);
@@ -301,7 +342,12 @@
         await window.PrincessFestival.drawPhoto(c,souvenir,selected,doll,720,930);
       }else if(souvenir){
         const x=720*.29, bottom=930*.96, width=Math.min(720*.49,930*.86/2);
-        c.fillStyle='rgba(97,83,70,.19)';c.beginPath();c.ellipse(x,bottom-10,width*.23,12,0,0,Math.PI*2);c.fill();
+        if(souvenir.kind==='lantern'&&souvenir.lit){
+          const dusk=c.createLinearGradient(0,0,0,930);
+          dusk.addColorStop(0,'#172e58bb');dusk.addColorStop(1,'#372a5366');
+          c.fillStyle=dusk;c.fillRect(0,0,720,930);
+        }
+        c.fillStyle='rgba(97,83,70,.19)';c.beginPath();c.ellipse(x,bottom-width*.11,width*.23,12,0,0,Math.PI*2);c.fill();
         R.drawFigure(c,doll,x-width/2,bottom-width*2,width,width*2);
         await window.PrincessOuting.drawKeepsake(c,souvenir,720,930);
       }else{
@@ -433,8 +479,14 @@
     elapsedPlay+=Math.min(duration,2500);if(elapsedPlay>=settings.breakMinutes*60000){elapsedPlay=0;$('break-dialog').dispatchEvent(new Event('garden-rest'));$('break-dialog').showModal();speak('让小眼睛休息一下吧');}
   }
   const music=window.PrincessBackgroundMusic.create({sources:R.files.backgroundMusic,settings,save:()=>write(KEYS.settings,settings),notify:toast});
+  if(!fittingForTutu)setupSmallWardrobe();
   icons();revealSelection();renderTabs();renderItems();updateSettings();renderLook();syncAlbum();
-  $('category-tabs').addEventListener('click',(event)=>{const tab=event.target.closest('[data-category]');if(tab)setCategory(tab.dataset.category,tab===document.activeElement);});
+  $('category-tabs').addEventListener('click',event=>{
+    const tab=event.target.closest('[data-category]');
+    if(!tab)return;
+    setCategory(tab.dataset.category,tab===document.activeElement);
+    if(event.detail)revealCards();
+  });
   $('category-tabs').addEventListener('keydown',(event)=>{
     const i=D.categories.findIndex(({id})=>id===category),count=D.categories.length,columns=getComputedStyle($('category-tabs')).gridTemplateColumns.split(' ').length;let next;
     if(event.key==='ArrowRight')next=(i+1)%count;if(event.key==='ArrowLeft')next=(i+count-1)%count;if(event.key==='ArrowDown')next=(i+columns)%count;if(event.key==='ArrowUp')next=(i+count-columns)%count;if(event.key==='Home')next=0;if(event.key==='End')next=count-1;
@@ -448,12 +500,28 @@
     speak(item.name);
   });
   $('color-swatches').addEventListener('click',(event)=>{const button=event.target.closest('[data-color]');if(!button)return;const index=Number(button.dataset.color),name=D.colorPalettes[category][index].name;applyLook({...look,colors:{...look.colors,[category]:index}},`已换成${name}`);speak(name);});
-  $('previous-page').addEventListener('click',()=>{pageIndex=Math.max(0,pageIndex-1);renderItems();chime();announce('翻到上一页配件');});
-  $('next-page').addEventListener('click',()=>{pageIndex=Math.min(Math.ceil(indices().length/itemsPerPage)-1,pageIndex+1);renderItems();chime();announce('翻到下一页配件');});
+  $('previous-page').addEventListener('click',event=>{turnPage(-1);if(event.detail)revealCards();});
+  $('next-page').addEventListener('click',event=>{turnPage(1);if(event.detail)revealCards();});
+  let swipeStart=null;
+  $('item-grid').addEventListener('touchstart',event=>{
+    swipeStart=event.touches.length===1?event.touches[0]:null;
+  },{passive:true});
+  $('item-grid').addEventListener('touchcancel',()=>{swipeStart=null;});
+  $('item-grid').addEventListener('touchend',event=>{
+    const start=swipeStart;
+    swipeStart=null;
+    if(!start||event.touches.length)return;
+    const end=event.changedTouches[0];
+    const dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    if(event.cancelable)event.preventDefault();
+    turnPage(dx<0?1:-1);
+    revealCards();
+  },{passive:false});
   $('filter-chip').addEventListener('click',()=>{group=null;pageIndex=0;renderItems();});
   $('era-library-button').addEventListener('click',()=>$('era-dialog').showModal());
   $('era-grid').innerHTML=D.groups.map((entry)=>`<button class="era-card" data-group="${entry.id}"><img src="${R.files.dresses[entry.dress]}" alt="" width="100" height="120" loading="lazy"><span><strong>${entry.name}</strong><small>${entry.detail}</small></span></button>`).join('');
-  $('era-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-group]');if(!card)return;group=card.dataset.group;category='dress';pageIndex=0;detailView=false;renderTabs();renderItems();renderView();$('era-dialog').close();chime();});
+  $('era-grid').addEventListener('click',(event)=>{const card=event.target.closest('[data-group]');if(!card)return;group=card.dataset.group;category='dress';pageIndex=0;detailView=false;renderTabs();renderItems();renderView();$('era-dialog').close();chime();revealCards();});
   $('undo-button').addEventListener('click',()=>{if(!history.length)return;const last=history.pop();legacyPortrait=validPortrait(last.portrait);look=clone(last);saveLook();revealSelection();renderItems();renderLook();particles();chime();announce('回到上一套搭配');});
   $('clear-look-button').addEventListener('click',()=>{
     detailView=false;

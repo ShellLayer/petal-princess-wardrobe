@@ -1,7 +1,7 @@
 /* Tangible quantities, illustrated characters and a three-page read-aloud book. */
 (() => {
   'use strict';
-  const {art,words,parts,numbers,shapes,pages}=window.PrincessPrimer;
+  const {art,words,parts,numbers,shapes,pages,voice:recordings}=window.PrincessPrimer;
   const garden=window.PrincessPlaybook.art;
   const wordIds=Object.keys(words), wordDecks=new Map();
   const pondY=74;
@@ -17,11 +17,17 @@
   const piece=(id,x,y,size,lift=0)=>({id,x,y,size,lift});
 
   function wordTurns(kind,shuffle){
-    let deck=wordDecks.get(kind);
-    if(!deck){deck=shuffle(wordIds);wordDecks.set(kind,deck);}
-    const batch=deck.splice(0,4);deck.push(...batch);
+    const deck=wordDecks.get(kind)||[],batch=deck.splice(0,4);
+    if(batch.length<4){
+      // A round can straddle two decks. Keep its four words distinct.
+      const fresh=shuffle(wordIds);
+      const draws=fresh.filter(id=>!batch.includes(id)).slice(0,4-batch.length);
+      wordDecks.set(kind,fresh.filter(id=>!draws.includes(id)));
+      batch.push(...draws);
+    }
     return batch.map((word,i)=>{
-      const others=shuffle(wordIds.filter(key=>key!==word));
+      const others=shuffle(wordIds.filter(key=>key!==word&&
+        (kind!=='clues'||!words[word].line.includes(words[key].glyph))));
       return {word,choices:shuffle([word,...others.slice(0,i<2?1:2)])};
     });
   }
@@ -42,8 +48,8 @@
         picture,wanted:i===1?'small':'big',choices:shuffle(i===2?['small','middle','big']:['small','big'])
       }));
     }else if(kind==='compare'){
-      turns=[[1,2],[2,4],[3,4],[2,5]].map((pair,i)=>{
-        const counts=shuffle(pair),more=i%2===0;
+      turns=[[1],[1,2],[2,3],[2,3,4]].map((smaller,i)=>{
+        const counts=shuffle([shuffle(smaller)[0],i+2]),more=i%2===0;
         return {counts,more,picture:shuffle([art.peach,garden.pod,art.rabbit])[0],choices:['top','bottom'],
           wanted:(counts[0]>counts[1])===more?'top':'bottom'};
       });
@@ -95,7 +101,16 @@
     }
     if(kind==='compare')return turn.counts.flatMap((n,j)=>Array.from({length:n},(_,i)=>piece(turn.picture,54+i*8,46+j*24,9)));
     if(kind==='parade')return turn.lamps.map((id,i)=>piece(id,56+i*16,53,16));
-    if(kind==='joinfish')return turn.groups.flatMap((n,j)=>Array.from({length:n},(_,i)=>piece(garden.fish,56+12*i+(round.joined||done?4*j:8*j),46+j*(round.joined||done?11:27),12)));
+    if(kind==='joinfish'){
+      const together=round.joined||done;
+      return turn.groups.flatMap((n,j)=>Array.from({length:n},(_,i)=>{
+        const offset=i-(n-1)/2;
+        if(together)return piece(garden.fish,72+13*offset,54,13,.54-j*1.08);
+        const x=58+j*27;
+        if(n===3)return piece(garden.fish,x+offset*6,52,12,i===1?-.52:.52);
+        return piece(garden.fish,x,52,12,-offset);
+      }));
+    }
     if(kind==='wordparts')return [{...piece(parts[turn.part].picture,73,52,35),glyph:parts[turn.part].glyph}];
     const story=kind==='story', positions=story?[[73,27],[61,52],[83,72]]:cardPlaces;
     const cards=collected.map((id,i)=>{
@@ -140,7 +155,7 @@
     if(kind==='sizes')return 'size-'+t.wanted;
     if(kind==='compare')return t.more?'compare-more':'compare-less';
     if(kind==='parade')return 'parade-'+t.wanted;
-    if(kind==='joinfish')return round.joined?'join-count':'join-start';
+    if(kind==='joinfish')return round.joined?'点一点，数一数，现在一共有几条鱼？':'join-start';
     if(kind==='wordparts')return (revealed?'built-':'part-')+t.part;
     if(kind==='clues')return (revealed?'word-':'page-')+t.word;
     if(kind==='story')return revealed?'page-'+round.collected[step]:'story-'+step;
@@ -150,7 +165,11 @@
   function mount(ui,sound){
     const {controls,prompt,feedback,button,el,toy,textButton}=ui;
     const museum=window.PrincessOrigins.mount(ui,sound);
-    function voice(key){if(ui.readPrompts())sound.sayWord(key);}
+    function playPrompt(key){
+      if(Object.hasOwn(recordings,key))sound.sayWord(key);
+      else sound.guide(key);
+    }
+    function voice(key){if(ui.readPrompts())playPrompt(key);}
     function readingStep(round){if(round.kind==='origins')museum.readingStep(round);else voice(cue(round));}
     function help(message,key,wanted){
       const card=[...controls.querySelectorAll('[data-action="answer"]')].find(b=>b.dataset.value===String(wanted));
@@ -243,8 +262,15 @@
     }
     function showCompare(t){
       prompt.textContent=t.more?'哪一盘更多？':'哪一盘更少？';
-      grid('answer',t.choices,(name,i)=>({label:(i?'下盘':'上盘')+'，'+t.counts[i]+'个',
-        children:[groupOf(t.picture,t.counts[i])]}),'compare-plates');
+      const paired=Math.min(...t.counts),total=Math.max(...t.counts);
+      grid('answer',t.choices,(name,i)=>{
+        const count=t.counts[i],items=groupOf(t.picture,count);
+        for(let j=paired;j<total;j++){
+          if(j<count)items.children[j].className='compare-extra';
+          else items.append(el('span','compare-space'));
+        }
+        return {label:(i?'下盘':'上盘')+'，'+count+'个',children:[items]};
+      },'compare-plates');
     }
     function showParade(t){
       prompt.textContent='从小旗开始，找第'+numbers[t.wanted]+'盏灯';
@@ -252,10 +278,24 @@
       grid('answer',t.choices,(n,i)=>({label:'第'+numbers[n]+'盏灯',children:[toy(t.lamps[i])]}),'lantern-parade');
     }
     function showFish(round,t){
-      prompt.textContent=round.joined?'合在一起有几条鱼？':'让两群小鱼会合';
-      const pond=el('div','fish-school');pond.classList.toggle('together',!!round.joined);
-      pond.append(groupOf(garden.fish,t.groups[0]),groupOf(garden.fish,t.groups[1]));controls.append(pond);
-      if(!round.joined){controls.append(textButton('join-fish','让小鱼游到一起',true));return;}
+      prompt.textContent=round.joined?'点一点，一共有几条鱼？':'让两群小鱼会合';
+      if(!round.joined){
+        const join=button('join-fish',null,'fish-join','让小鱼游到一起');
+        const pond=el('span','fish-school');
+        pond.append(...t.groups.map(n=>groupOf(garden.fish,n)));
+        join.append(pond,el('span','outing-action','让小鱼游到一起'));controls.append(join);return;
+      }
+      const pond=el('div','fish-school together');
+      let id=0;
+      for(const count of t.groups){
+        const group=el('span','quantity-pictures');
+        for(let i=0;i<count;i++){
+          const fish=button('count-fish',id,'count-fish','第'+(id+1)+'条小鱼');
+          fish.setAttribute('aria-pressed','false');fish.append(toy(garden.fish));group.append(fish);id++;
+        }
+        pond.append(group);
+      }
+      controls.append(pond);
       grid('answer',t.choices,n=>({label:n+'条鱼',children:[el('strong','digit',String(n)),dots(n)]}));
     }
     function showParts(round,t){
@@ -271,11 +311,17 @@
       pieces.append(el('b','',entry.fixed),el('b','missing-part','？'));card.append(pieces);controls.append(card);
       grid('answer',t.choices,glyph=>({label:glyph,children:[el('strong','stamp-glyph',glyph)]}));
     }
+    function sentenceFor(w){
+      const sentence=el('p','primer-sentence'),i=w.line.indexOf(w.glyph);
+      sentence.append(w.line.slice(0,i),el('mark','',w.glyph),w.line.slice(i+1));
+      return sentence;
+    }
     function showClue(round,t){
       if(round.revealed){showWords(round,t);return;}
       prompt.textContent='听一句，找出图里的字';
-      const w=words[t.word],panel=el('div','clue-picture');
-      panel.append(toy(w.picture),el('p','',w.line));controls.append(panel);
+      const w=words[t.word],panel=el('div','clue-picture'),listen=button('hear-word',null,'primer-listen-picture','听这个字');
+      listen.append(toy(w.picture),el('span','primer-sound-mark','♪'));
+      panel.append(listen,sentenceFor(w));controls.append(panel);
       grid('answer',t.choices,id=>({label:words[id].glyph,children:[el('strong','stamp-glyph',words[id].glyph)]}));
     }
     function pictureChoice(id){
@@ -285,10 +331,7 @@
       const card=el('div','primer-word-card');
       if(picture){const img=toy(w.picture);img.alt=w.term;card.append(img);}
       if(glyph)card.append(el('strong','big-glyph',w.glyph));
-      if(line){
-        const sentence=el('p','primer-sentence'),i=w.line.indexOf(w.glyph);
-        sentence.append(w.line.slice(0,i),el('mark','',w.glyph),w.line.slice(i+1));card.append(sentence);
-      }
+      if(line)card.append(sentenceFor(w));
       controls.append(card);
     }
     function showWords(round,t){
@@ -358,9 +401,12 @@
           windows:['顺着轮廓看一圈，再找一块。','shape-help'],sizes:['从底边往上看，再比一比。','size-help'],
           listen:['看看亮起来的图画，再试一次。','picture-help'],seals:['看看字样，找出一样的字。','seal-help']};
         if(kind==='seals'&&!round.model){round.model=true;ui.refresh();}
-        const hint=hints[kind]||{compare:['上下对着数，看看哪一盘多出来。','compare-help'],
+        if(kind==='compare')controls.querySelector('.compare-plates').classList.add('matching');
+        if(kind==='clues')controls.querySelector('.clue-picture').classList.add('show-letter');
+        const hint=hints[kind]||{compare:t.more?['上下配成对，找出更多的一盘。','compare-help']:
+            ['上下配成对，找出更少的一盘。','上下配成对。找一找，哪一盘更少？'],
           joinfish:['两群小鱼连起来，再数一遍。','join-help'],parade:['从小旗这一头开始数。','parade-'+t.wanted],
-          clues:['看看画，再听一听。','page-'+t.word],wordparts:['看看完整的字，找亮起来的那一块。','school-retry']}[kind];
+          clues:['听一听，再找句子里亮起来的字。','word-'+t.word],wordparts:['看看完整的字，找亮起来的那一块。','school-retry']}[kind];
         help(...hint,wanted);return;
       }
       if(!t.word&&!t.part){next(round);return;}
@@ -373,9 +419,23 @@
         sound.sayWord((round.kind==='story'?'page-':round.kind==='wordparts'?'built-':'word-')+value);return true;
       }
       const {kind,step,touched}=round,t=round.turns[step];
-      if(action==='primer-hear'){sound.sayWord(cue(round));return true;}
+      if(action==='primer-hear'){playPrompt(cue(round));return true;}
+      if(kind==='clues'&&action==='hear-word'&&!round.revealed){
+        controls.querySelector('.clue-picture').classList.add('show-letter');
+        sound.sayWord('word-'+t.word);return true;
+      }
       if(kind==='joinfish'&&action==='join-fish'&&!round.joined){
-        round.joined=true;refreshAndFocus('answer');readingStep(round);return true;
+        round.joined=true;refreshAndFocus('count-fish');readingStep(round);return true;
+      }
+      if(kind==='joinfish'&&round.joined&&action==='count-fish'){
+        const fish=controls.querySelectorAll('.count-fish')[Number(value)];
+        if(!fish)return true;
+        if(!touched.includes(value)){
+          touched.push(value);fish.setAttribute('aria-pressed','true');
+          fish.append(el('b','fish-count',String(touched.length)));
+        }
+        const n=touched.indexOf(value)+1;
+        voice((n===2?'两':numbers[n])+'条鱼。');return true;
       }
       if(action==='answer'&&t.choices&&kind!=='story'){answer(round,t,value);return true;}
       if((kind==='leaves'&&action==='count-leaf')||(kind==='rabbits'&&action==='feed')){

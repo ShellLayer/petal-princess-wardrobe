@@ -96,6 +96,7 @@
         else{
           controls.querySelector('[data-action="tale-pick"][data-value="'+page.right+'"]').dataset.hint='true';
           feedback.textContent=page.ask+' 再试一次。';
+          if(r.auto&&!sound.reading)tell(r);
         }
       }
       if(action==='tale-next'&&!page.ask){

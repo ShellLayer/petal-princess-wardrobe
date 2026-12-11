@@ -73,5 +73,69 @@
     if(!poem.edition)poem.steps.forEach((step,i)=>add('play-'+id+'-'+i,step.hint,'v4.17'));
   }
   add('seal-quiz',primer.sealQuizPrompt,'v4.17');
-  window.PrincessVoiceCatalog=Object.freeze({entries,indexOf:text=>lookup.get(canonical(text))});
+  // A child can listen to one card before deciding which activity to open.
+  const previews=Object.freeze({
+    flowers:'花篮采花。你想摘哪朵花？',
+    kites:'纸鸢配对。找两只一样的风筝。',
+    lantern:'做盏花灯。贴上花纹，点亮它吧！',
+    festival:'古装表演。放风筝，跳支舞。',
+    kiteFlight:'放纸鸢。让风筝飞上天吧！',
+    sleeveDance:'踏歌起舞。给小公主编一支舞吧！',
+    goose:'咏鹅。摸摸白鹅的羽毛吧！',
+    dawn:'春晓。听听，谁在枝头唱歌？',
+    pond:'小池。让蜻蜓停在荷尖上。',
+    river:'江南。陪小鱼在莲叶间游一游。',
+    moonlight:'静夜思。看月亮，想家乡。',
+    harvest:'悯农。种下小禾苗，收获白米饭。',
+    lookout:'登鹳雀楼。登上高楼，看看远方。',
+    skiff:'池上。划着小船，去采莲吧！',
+    breeze:'风。风能吹动什么呢？',
+    willowVerse:'咏柳。给柳树添上绿叶吧！',
+    plum:'梅花。雪地里的梅花在哪里？',
+    springVerse:'绝句。找找睡在沙地上的鸳鸯。',
+    forestSong:'所见。谁在树上唱歌？',
+    mountainVisit:'寻隐者不遇。一起进山去问路。',
+    villageKites:'村居。趁着东风放风筝吧！',
+    snacks:'点心蒸笼。给小公主装点心吧！',
+    music:'听听小鼓和铃声，跟着敲一敲。',
+    brocade:'织锦排花。下一朵花纹是什么？',
+    leaves:'荷叶有几片？点一点，数一数。',
+    rabbits:'小兔分桃。给每只小兔一颗桃。',
+    windows:'花窗拼形。拼一扇漂亮的花窗吧！',
+    sizes:'谁大谁小。比一比，哪个更大？',
+    compare:'哪盘多一点？数一数，比一比。',
+    parade:'花灯排排队。哪盏灯排第一？',
+    joinfish:'小鱼合合群。一共有几条小鱼？',
+    origins:'汉字变变变。看看古人怎样写字。',
+    listen:'听字找画。听一听，找出图片。',
+    seals:'给图盖字。给图画盖上字印吧！',
+    story:'我的图画书。选三幅画，做一本书。',
+    wordparts:'拼一拼汉字。两棵树能拼成什么字？',
+    clues:'听句寻字。听一句话，找一个字。',
+    dragon:'画龙点睛。给画里的龙点上眼睛吧！',
+    frog:'井底之蛙。陪青蛙看看井外的世界。',
+    sheepfold:'亡羊补牢。帮小羊补好围栏吧！',
+    bambooPainting:'胸有成竹。看一看，画出心里的竹子。',
+    snakeDrawing:'画蛇添足。哪条蛇多了脚？',
+    seedlings:'揠苗助长。小苗能拔高吗？',
+    winterGift:'雪中送炭。下雪啦，给邻居送炭吧！',
+    waterStone:'水滴石穿。小水滴能穿过石头吗？',
+    rabbitStump:'守株待兔。他在树旁等什么呢？',
+    oxMusic:'对牛弹琴。小牛喜欢听什么？',
+    dawnPractice:'闻鸡起舞。听见鸡叫，一起练功吧！'
+  });
+  for(const [id,line] of Object.entries(previews))add('preview-'+id.toLowerCase(),line,'v4.18');
+  for(const id of [book.art.bun,book.art.peach,book.art.roll]){
+    for(const count of [2,3])add('snack-'+id+'-'+count,'装 '+count+' 个'+names[id],'v4.18');
+  }
+  for(const [key,line] of Object.entries({
+    'lantern-pattern':'给花灯贴个花纹','lantern-light':'点亮你的花灯',
+    'music-follow':'跟着小图敲一敲','music-free':'选一件乐器敲敲看',
+    'compare-fewer':'上下配成对。找一找，哪一盘更少？',
+    'fish-count':'点一点，数一数，现在一共有几条鱼？',
+    'fish-1':'一条鱼。','fish-2':'两条鱼。','fish-3':'三条鱼。','fish-4':'四条鱼。','fish-5':'五条鱼。',
+    'flower-peony':'找一找，哪朵是牡丹？','flower-chrysanthemum':'找一找，哪朵是菊花？',
+    'flower-vine':'找一找，哪朵是牵牛花？'
+  }))add(key,line,'v4.18');
+  window.PrincessVoiceCatalog=Object.freeze({entries,previews,indexOf:text=>lookup.get(canonical(text))});
 })();

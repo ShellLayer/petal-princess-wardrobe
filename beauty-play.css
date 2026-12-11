@@ -1,7 +1,7 @@
 /* Big, static controls. Colour choices stay separate from style cards. */
 .category-tabs { grid-template-columns: repeat(9,minmax(0,1fr)); }
 .category-tab { min-width: 0; }
-.color-picker { margin: 0 0 14px; padding: 12px 14px; background: #faf5eb; border: 1px solid #ede0cc; border-radius: 16px; }
+.color-picker { margin: 16px 0 0; padding: 12px 14px; background: #faf5eb; border: 1px solid #ede0cc; border-radius: 16px; }
 .color-picker[hidden] { display: none; }
 .color-heading { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 14px; color: #8f735c; }
 #color-name { color: #a77f75; }
@@ -14,9 +14,10 @@
 .color-swatch.original-color { background: conic-gradient(#d4a6b2,#e3cd91,#a6bda6,#b0c5d5,#c1afcf,#d4a6b2); color: #785d4e; font-size: 16px; }
 .color-swatch.original-color > span { background: #fff8e9e8; border-radius: 50%; width: 29px; height: 29px; }
 .color-swatch:focus-visible { outline: 3px solid #947bb6; outline-offset: 5px; }
-.makeup-thumbnail { position: relative; width: var(--thumb-size); height: var(--thumb-size); max-width: 94%; overflow: hidden; border-radius: 50%; background: #faf0df; pointer-events: none; }
-.makeup-thumbnail > img { position: absolute; width: 206.85%; max-width: none; height: 413.7%; left: -53.14%; top: -52%; }
-.makeup-thumbnail > svg { position: absolute; width: 83.4%; height: 64%; top: 8.57%; left: 8.57%; fill: none; stroke: none; }
+.makeup-thumbnail { position: relative; width: min(94%,var(--thumb-size)); aspect-ratio: 1; flex: none; overflow: hidden; border-radius: 50%; background: #faf0df; pointer-events: none; }
+/* Crop the face and its painted details together from the 362 × 724 portrait. */
+.makeup-thumbnail > img { position: absolute; width: 206.85%; max-width: none; height: 413.7%; left: -53.14%; top: -32%; }
+.makeup-thumbnail > svg { position: absolute; width: 83.4%; height: 64%; top: 28.57%; left: 8.57%; fill: none; stroke: none; }
 .extra-large .color-swatch { width: 52px; height: 52px; min-width: 52px; }
 @media (min-width:761px) and (max-width:1250px) {
   .category-tabs { grid-template-columns: repeat(5,minmax(0,1fr)); }
@@ -46,7 +47,14 @@
   min-height: var(--tap-size);
 }
 .header-tools, .category-tabs { gap: var(--tap-gap); }
-.category-tabs { grid-template-columns: repeat(auto-fit, minmax(var(--tap-size), 1fr)); }
+.category-tabs { grid-template-columns: repeat(9,minmax(0,1fr)); gap: 5px; }
+.category-tab { color: #765e4d; }
+.category-tab svg { color: #876455; }
+.category-tab:is(#tab-dress,#tab-makeup,#tab-wings) svg { color: #a45867; }
+.category-tab:is(#tab-shoes,#tab-mask,#tab-scene) svg { color: #3a726b; }
+.category-tab[aria-selected=true] { box-shadow: inset 0 0 0 1px #b97967; color: #894539; background: #fff6e9; }
+.item-grid { scroll-margin-top: 12px; touch-action: pan-y pinch-zoom; }
+html:not(.neighborhood-closet) .item-name { white-space: normal; line-height: 1.35; text-wrap: balance; }
 .story-bubble { position: static; width: auto; margin: 12px 0 0; padding: 10px 14px; transform: none; font-size: 16px; line-height: 1.55; box-shadow: none; }
 .story-bubble:not([hidden]) + .wardrobe-footnote { display: none; }
 .category-tab { height: 76px; font-size: 16px; }
@@ -84,18 +92,48 @@
 .setting-row .switch::before { z-index: 1; top: calc(50% - 12px); width: 24px; height: 24px; }
 .setting-row .switch:checked::after { background: #b97686; }
 .setting-row .switch:checked::before { transform: translateX(28px); }
+@media (min-width: 761px) and (max-width: 1410px) {
+  .category-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .category-tab, .extra-large .category-tab { height: var(--tap-size); flex-direction: row; gap: 6px; }
+  .category-tab svg, .extra-large .category-tab svg { width: 25px; height: 25px; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .item-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .extra-large .item-card { font-size: 16px; }
+}
 @media (max-width: 760px) {
   .site-header { height: auto; min-height: 72px; flex-wrap: wrap; }
   .header-tools { margin-left: auto; }
   .category-tabs { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px; box-shadow: none; }
   .category-tab { height: 64px; flex-direction: row; gap: 6px; }
   .category-tab svg { width: 25px; height: 25px; }
-  .wardrobe :is(button, [tabindex]) { scroll-margin-top: calc(var(--mobile-stage-height) + 24px); }
+  .wardrobe :is(button, [tabindex]) { scroll-margin-top: calc(var(--mobile-stage-height) + 20px); }
   .color-picker { padding: 12px; }
   .items-heading { flex-wrap: wrap; }
   .brand-name { white-space: nowrap; }
+  .stage-panel { background: var(--cream); box-shadow: 0 0 0 10px var(--cream); border-radius: 0; }
 }
-@media (max-height: 600px) and (max-width: 950px) {
-  .stage-panel { position: static; }
+@media (max-width: 354px) {
+  .wardrobe > .stage-festival-entry #neighborhood-button { font-size: 14px; gap: 3px; padding-inline: 4px; }
+  .wardrobe-heading h2 { font-size: 21px; }
+  .wardrobe-heading h2 > span { display: none; }
+  .era-library-button { flex-shrink: 0; }
+}
+/* Short landscape screens still have room for a side-by-side fitting room. */
+@media (min-width: 540px) and (max-height: 600px) {
+  .play-layout, .extra-large .play-layout { grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); gap: 10px; }
+  .stage-panel { top: 6px; }
+  .scene { height: calc(100svh - 12px); max-height: none; aspect-ratio: auto; border-radius: 36px 36px 18px 18px; }
+  .wardrobe { padding: 10px; }
   .wardrobe :is(button, [tabindex]) { scroll-margin-top: 12px; }
+  .wardrobe-heading { flex-wrap: wrap; gap: 6px; }
+  .item-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .category-tabs { gap: 4px; padding: 4px; }
+  .category-tab, .extra-large .category-tab { height: var(--tap-size); font-size: 15px; }
+  .category-tab svg,.extra-large .category-tab svg { width: 22px; height: 22px; }
+  .item-pager { gap: 4px; }
+  .item-pager button { min-width: 84px; padding-inline: 6px; font-size: 14px; gap: 4px; }
+}
+@media (min-width: 540px) and (max-width: 654px) and (max-height: 600px) {
+  .scene #detail-button span { font-size: 12px; white-space: nowrap; }
 }

@@ -23,7 +23,7 @@
 .tale-nav [data-action=tale-auto][aria-pressed=true] { color: #fffdf1; background: #476d5c; }
 .tale-picks > button { flex: 1; min-width: 0; }
 .tale-picks img { width: 66px; height: 66px; object-fit: contain; }
-.tale-picks [data-hint=true] { outline: 3px solid #61846a; }
+.tale-picks [data-hint=true] { outline:3px solid #61846a; background:#e9f2dc; outline-offset:-3px; }
 .tale-ending { display: grid; justify-items: center; gap: 6px; margin-bottom: 12px; padding: 12px; }
 .tale-ending img { width: 90px; height: 90px; }
 .tale-ending strong { font: bold 32px "STKaiti","KaiTi",serif; color: #794435; }
@@ -127,4 +127,19 @@
   .tale-page { padding: 9px 12px; margin-bottom: 8px; }
   .tale-nav { gap: 4px; }
   .tale-nav button { font-size: 14px; padding: 5px 3px; }
+}
+@media(max-width:680px) and (max-height:750px) and (orientation:portrait) {
+  [data-theatre] .outing-layout { padding-block:5px; gap:6px; }
+  [data-theatre] .outing-field { max-height:clamp(145px,calc(100svh - 450px),32svh); }
+  [data-theatre] .outing-panel-top { margin-bottom:4px; }
+  .tale-page { padding:6px 9px; margin-bottom:6px; }
+  .tale-text { font-size:18px; line-height:1.45; margin-top:3px; }
+  .tale-picks { gap:6px; }
+  .tale-picks .primer-choice { flex-direction:row; padding:3px; gap:3px; min-height:var(--tap-size,56px); font-size:16px; }
+  .tale-picks img { width:48px; height:48px; }
+  .tale-nav { margin-top:6px; }
+  #outing-controls:has(.tale-compare) { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  #outing-controls:has(.tale-compare) :is(.tale-page,.tale-nav) { grid-column:1/-1; margin:0; }
+  .tale-compare { margin:0; padding:3px; gap:3px; font-size:16px; }
+  .tale-compare img { width:46px; height:46px; }
 }

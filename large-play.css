@@ -34,6 +34,7 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
 .welcome-note { margin-right: 20px; }
 .welcome-note > span:nth-child(2) { font-size: 20px; }
 .welcome-note > svg { display: none; }
+#choose-clothes { display: none; }
 .play-layout { grid-template-columns: 1.08fr 1fr; gap: 24px; }
 .stage-panel { position: sticky; top: 12px; align-self: start; }
 .scene { width:100%; height:auto; aspect-ratio:2/3; max-height:var(--board-height); border-radius: 100px 100px 25px 25px; border-width: 5px; }
@@ -86,6 +87,9 @@ h1 { font-size: 31px; margin: 2px 0; line-height: 1.4; }
 .scene:not([data-detail=full]) .character { animation: none; }
 .stage-festival-entry { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; color: #765b48; font-size: 15px; }
 .stage-festival-entry [hidden] { display:none; }
+.wardrobe > .stage-festival-entry { margin: 0 0 14px; gap: 7px; flex-wrap: nowrap; }
+.wardrobe > .stage-festival-entry :is(#festival-button,#neighborhood-button) { padding-inline: 8px; min-width: 0; font-size: 15px; line-height: 1.35; }
+.wardrobe > .stage-festival-entry #festival-button { flex-shrink: 0; }
 #festival-button { min-height: 52px; min-width: 104px; padding-inline: 16px; background: #963f46; color: #fffbef; }
 .extra-large #festival-button { min-height: 62px; }
 .stage-caption { font-size: 14px; margin-top: 17px; letter-spacing: .4px; color: #9f8570; }
@@ -215,8 +219,23 @@ dialog h2 { font-size: 30px; }
 @media (max-width: 1000px) {
   .stage-bottomline .detail-button { flex-direction: column; gap: 2px; padding: 5px 7px; font-size: 14px; line-height: 1.2; }
 }
+@media (min-width: 761px) and (min-height: 601px) {
+  .scene { max-height: min(var(--board-height),calc(100svh - 115px)); }
+  .extra-large .scene { max-height: min(var(--board-height),calc(100svh - 94px)); }
+}
+@media (max-width: 760px), (max-height: 600px) {
+  .welcome-copy:has(#choose-clothes) { flex: 0 1 auto; }
+  .welcome-copy:has(#choose-clothes) > :is(.eyebrow,h1,.welcome-description) { display: none; }
+  .welcome:has(#choose-clothes) { justify-content: space-between; flex-wrap: nowrap; min-height: 0; padding: 9px 2px 12px; }
+  #choose-clothes {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: var(--tap-size); padding: 8px clamp(10px,4vw,24px);
+    border-radius: 18px; color: #fffaf0; background: #9a5361; font-size: 18px; font-weight: 600;
+  }
+  #choose-clothes svg { width: 27px; height: 27px; }
+}
 @media (max-width: 760px) {
-  :root { --mobile-stage-height: clamp(350px, 47svh, 470px); --tile-height: 184px; --thumb-size: 137px; }
+  :root { --mobile-stage-height: clamp(245px, 49svh, 470px); --tile-height: 184px; --thumb-size: 137px; }
   .app-shell { width: calc(100% - 20px); }
   .site-header { height: 66px; }
   .brand-mark, .brand-en, .tool-divider { display: none; }
@@ -264,7 +283,7 @@ dialog h2 { font-size: 30px; }
   .wardrobe-footnote { font-size: 12px; margin-top: 16px; letter-spacing: 0; }
   .site-footer { font-size: 11px; padding: 18px 0; }
   .site-footer button { font-size: 14px; }
-  .extra-large { --mobile-stage-height: clamp(390px, 52svh, 520px); --tile-height: 204px; --thumb-size: 151px; }
+  .extra-large { --mobile-stage-height: clamp(267px, 54svh, 520px); --tile-height: 204px; --thumb-size: 151px; }
   .extra-large .category-tab { height: 80px; font-size: 16px; }
   .extra-large .category-tab svg { width: 34px; height: 34px; }
   .extra-large .item-card { font-size: 17px; }
