@@ -65,8 +65,10 @@
       return [basket,...spots.slice(0,count).map(([x,y])=>sprite(order,x,y,18)),{...basket,frontFrom:.61}];
     }
     if(kind==='music'){
-      const count=step===3?3:step+1;
-      return [sprite(a.drum,68,67,31),sprite(a.bell,85,49,20),sprite(a.sticks,84,77,22)].slice(0,count);
+      const score=round.free?instruments:round.songs[Math.min(step,round.songs.length-1)];
+      const positions=score.length===1?[[72,52,34]]:score.length===2?[[61,39,24],[84,62,24]]:
+        [[56,58,20],[72,32,20],[86,60,20]];
+      return score.map((id,i)=>sprite(id,...positions[i]));
     }
     const placed=round.patterns[Math.min(step,2)], shown=step===3?placed:placed.slice(0,-1);
     const positions=[[62,.65],[73,.65],[84,.65],[62,-.37],[73,-.37],[84,-.37]];
@@ -218,7 +220,11 @@
     function markBeat(index) {
       const round=ui.getRound();
       controls.querySelectorAll('.demo-beat').forEach(node=>node.classList.remove('demo-beat'));
+      const stage=ui.field.querySelector('#outing-props');
+      stage.querySelector('.sounding')?.classList.remove('sounding');
       if(round?.kind!=='music'||index<0||round.step>=3)return;
+      stage.children[index]?.classList.add('sounding');
+      if(round.free)return;
       controls.querySelector('.pattern-cell[data-position="'+index+'"]')?.classList.add('demo-beat');
       controls.querySelector('[data-action="beat"][data-value="'+round.songs[round.step][index]+'"]')?.classList.add('demo-beat');
     }
@@ -314,7 +320,7 @@
         if(action==='demo'){if(!round.free)sound.demo(song,markBeat);return true;}
         if(!instruments.includes(id))return false;
         sound.instrument(id);
-        if(round.free){feedback.textContent=names[id];return true;}
+        if(round.free){markBeat(instruments.indexOf(id));feedback.textContent=names[id];return true;}
         if(id!==song[round.beat])help('看看亮框，轮到'+names[song[round.beat]]+'。',song[round.beat]);
         else if(++round.beat===song.length){
           // Let the final struck note ring while the following score appears.

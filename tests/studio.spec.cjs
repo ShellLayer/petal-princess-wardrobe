@@ -79,7 +79,11 @@ test('the three free strikes and the audio-clock score use identical recorded bu
   });
   await p.goto('/');await enter(p,'小工坊','小小乐坊');await press(p,'自由敲敲');
   const labels=['小手鼓','手铃','木响棒'];
-  for(const label of labels)await press(p,label);
+  for(const label of labels){
+    await press(p,label);
+    const selected=p.getByRole('button',{name:label,exact:true}).locator('img');
+    await expect(p.locator('#outing-props .sounding')).toHaveAttribute('src',await selected.getAttribute('src'));
+  }
   await expect.poll(()=>p.evaluate(()=>window.strikes.length)).toBe(3);
   expect(await p.evaluate(()=>new Set(window.strikes.map(n=>n.buffer)).size)).toBe(3);
   expect(await p.evaluate(()=>window.cutoffs.length)).toBe(0);
@@ -87,7 +91,10 @@ test('the three free strikes and the audio-clock score use identical recorded bu
   const first=await p.locator('.pattern-cell img').getAttribute('alt');await press(p,first);
   await expect(p.locator('.pattern-cell')).toHaveCount(2);
   const sequence=await p.locator('.pattern-cell img').evaluateAll(imgs=>imgs.map(i=>i.alt));
+  const sources=locator=>locator.evaluateAll(images=>images.map(img=>img.src));
+  expect(await sources(p.locator('#outing-props img'))).toEqual(await sources(p.locator('.pattern-cell img')));
   await press(p,'听一遍');await expect.poll(()=>p.evaluate(()=>window.strikes.length)).toBe(6);
+  await expect(p.locator('#outing-props .sounding')).toHaveCount(1);
   const measured=await p.evaluate(()=>{
     const begun=window.strikes,order=begun.slice(4).map(s=>begun.slice(0,3).findIndex(v=>v.buffer===s.buffer));
     return {order,interval:begun[5].at-begun[4].at};
