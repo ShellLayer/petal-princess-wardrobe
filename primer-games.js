@@ -283,7 +283,9 @@
         const join=button('join-fish',null,'fish-join','让小鱼游到一起');
         const pond=el('span','fish-school');
         pond.append(...t.groups.map(n=>groupOf(garden.fish,n)));
-        join.append(pond,el('span','outing-action','让小鱼游到一起'));controls.append(join);return;
+        const label=el('span','outing-action','让小鱼游到一起');
+        label.insertAdjacentHTML('afterbegin',window.PrincessData.icon('meet'));
+        join.append(pond,label);controls.append(join);return;
       }
       const pond=el('div','fish-school together');
       let id=0;

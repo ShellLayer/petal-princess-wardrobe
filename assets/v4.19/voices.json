@@ -13,53 +13,73 @@
       }
     },
     "guide/find-dress": {
-      "text": "看一看，找一件和图上一样的衣裳。",
-      "input": "看一看，找一件和图上一样的衣裳。",
-      "sha256": "f00f5defd5f72481273bb8d0ff663ad3db3a315596d124dc783265ef5c39773f",
+      "text": "看圆圈，找一样的衣裳。",
+      "input": "看圆圈，找一样的衣裳。",
+      "sha256": "9cf09d062999c5d58c0c05b889c992f550ca8cf5464cf27f4180293ed4216442",
       "mastering": {
-        "seconds": 4.601,
-        "tempo": 0.81365,
-        "pausesShortened": 1
+        "vivianSeed": 60291,
+        "tempo": 0.83,
+        "pausesShortened": 0,
+        "gainDb": -1.25,
+        "previousSha256": "f00f5defd5f72481273bb8d0ff663ad3db3a315596d124dc783265ef5c39773f",
+        "seconds": 2.858,
+        "lufs": -19.9
       }
     },
     "guide/find-headwear": {
-      "text": "哪一件头饰，和图上的是一样的？",
-      "input": "哪一件头饰，和图上的是一样的。",
-      "sha256": "58fd1ea648f3665093777308916c0f21efc145d5c5bc99582b285f28d7f1af7b",
+      "text": "再找一样的头饰。",
+      "input": "再找一样的头饰。",
+      "sha256": "18aa880db52e155b86bb28c9a71cd7983b6dd38afc9ba93f6f044f2e212bfbe8",
       "mastering": {
-        "seconds": 4.09,
-        "tempo": 1.0,
-        "pausesShortened": 0
+        "vivianSeed": 60304,
+        "tempo": 0.83,
+        "pausesShortened": 0,
+        "gainDb": -1.15,
+        "previousSha256": "58fd1ea648f3665093777308916c0f21efc145d5c5bc99582b285f28d7f1af7b",
+        "seconds": 2.265,
+        "lufs": -19.9
       }
     },
     "guide/find-accessory": {
-      "text": "再找一件一样的小物吧。",
-      "input": "再找一件一样的小物吧。",
-      "sha256": "26fe8eaba1946ae2167e2d26a2f0174131b3762ea3145bdb814ee7a7e82d96e6",
+      "text": "找找看，小公主手里拿着什么？",
+      "input": "找找看，小公主手里拿着什么？",
+      "sha256": "4dd4ca57ef65c5b670ef255b5a4b0656b330435dcb54154eff6723fd0a419819",
       "mastering": {
-        "seconds": 3.344,
-        "tempo": 0.80446,
-        "pausesShortened": 0
+        "vivianSeed": 65132,
+        "tempo": 0.83,
+        "pausesShortened": 0,
+        "gainDb": -1.1,
+        "previousSha256": "26fe8eaba1946ae2167e2d26a2f0174131b3762ea3145bdb814ee7a7e82d96e6",
+        "seconds": 3.332,
+        "lufs": -20.8
       }
     },
     "guide/match-retry": {
-      "text": "看看发亮的那一件，再试试吧。",
-      "input": "看看发亮的那一件，再试试吧。",
-      "sha256": "8005b33d26b840f7a72cd8c80dd54d860e30c509c356d2bff3ef7d21defddef9",
+      "text": "试试亮起来的那一件。",
+      "input": "试试亮起来的那一件。",
+      "sha256": "6ed5bfba4b7a170434c614e4ab6498ac5609137f1dbbb749437b54e08b729a4f",
       "mastering": {
-        "seconds": 4.061,
-        "tempo": 0.86577,
-        "pausesShortened": 1
+        "vivianSeed": 65132,
+        "tempo": 0.83,
+        "pausesShortened": 0,
+        "gainDb": -1.15,
+        "previousSha256": "8005b33d26b840f7a72cd8c80dd54d860e30c509c356d2bff3ef7d21defddef9",
+        "seconds": 2.237,
+        "lufs": -19.8
       }
     },
     "guide/match-finish": {
-      "text": "搭好啦！点穿上这套，给小公主换上吧。",
-      "input": "搭好啦！点穿上这套，给小公主换上吧。",
-      "sha256": "1410f21b731ffb736f7c96b3ca463ee0a58926c1d827dc55426578d4e960ba29",
+      "text": "搭好啦。点一下对勾，穿上这套。",
+      "input": "搭好啦。点一下对勾，穿上这套。",
+      "sha256": "6e29c91c13f8aa324f93a009f4a779cd9aa6a89eb94363c97aead4ccb1b96cd6",
       "mastering": {
-        "seconds": 5.168,
-        "tempo": 0.83376,
-        "pausesShortened": 1
+        "vivianSeed": 65132,
+        "tempo": 0.83,
+        "pausesShortened": 0,
+        "gainDb": -0.65,
+        "previousSha256": "1410f21b731ffb736f7c96b3ca463ee0a58926c1d827dc55426578d4e960ba29",
+        "seconds": 3.755,
+        "lufs": -19.9
       }
     },
     "guide/favourite-open": {
@@ -73,13 +93,17 @@
       }
     },
     "guide/favourite-kept": {
-      "text": "收好啦！下次还可以穿这套。",
-      "input": "收好啦！下次还可以穿这套。",
-      "sha256": "61055fc0bfdf38555a86b6270f8c509d413b1d2088088aba30c84d7af395d09c",
+      "text": "收好了。点图片，就能穿回来。",
+      "input": "收好了。点图片，就能穿回来。",
+      "sha256": "001311ec0217382c893935d6c9141f235e7e773d41390409f386bd8e76fcd2da",
       "mastering": {
-        "seconds": 4.574,
-        "tempo": 1.0,
-        "pausesShortened": 0
+        "vivianSeed": 60304,
+        "tempo": 0.83,
+        "pausesShortened": 0,
+        "gainDb": -0.55,
+        "previousSha256": "61055fc0bfdf38555a86b6270f8c509d413b1d2088088aba30c84d7af395d09c",
+        "seconds": 3.887,
+        "lufs": -19.9
       }
     },
     "guide/favourite-full": {

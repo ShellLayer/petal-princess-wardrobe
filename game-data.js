@@ -2,6 +2,11 @@
 (() => {
   'use strict';
   const iconPaths = {
+    film:'<rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8v8l6-4z" fill="currentColor" stroke="none"/>',
+    pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+    play:'<path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/>',
+    replay:'<path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/>',
+    meet:'<path d="M2 12h8m-4-4 4 4-4 4m16-4h-8m4-4-4 4 4 4"/>',
     'paper-kite': '<path d="m3 9 9-6 9 6-9 10Z"/><path d="m3 9 18 0M12 3v16c0 3 5 1 5 4M7 6l5 3 5-3"/>',
     undershirt: '<path d="m8 3-4 3-3 7 3 2 3-5-1 11h12l-1-11 3 5 3-2-3-7-4-3-4 3Z"/><path d="m8 3 7 9m1-9-6 7-3 9m4-6h6"/>',
     barefoot: '<path d="M10 10c-2 0-4 2-4 5 0 2 2 3 2 5 0 1 1 2 3 2s3-2 3-4c0-2 3-4 3-6s-3-4-7-2Z"/><ellipse cx="17" cy="5" rx="2.2" ry="3"/><ellipse cx="12.4" cy="4.2" rx="1.2" ry="1.8"/><circle cx="8.5" cy="5.3" r="1.1"/><circle cx="5.4" cy="7.6" r="1"/>',

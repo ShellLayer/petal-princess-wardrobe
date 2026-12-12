@@ -378,6 +378,13 @@
       field.hidden=view==='places'; targets.replaceChildren(); controls.replaceChildren(); feedback.textContent='';
       prompt.parentElement.querySelector('.primer-toolbar')?.remove();
       byId('outing-destination').hidden=view!=='menu'; byId('outing-menu').hidden=view==='menu';
+      const demo=byId('outing-demo');
+      const tree=round?.kind==='origins'&&round.word==='tree'&&round.phase==='compare';
+      demo.hidden=view!=='play'||!(tree||round?.kind==='joinfish');
+      if(!demo.hidden){
+        demo.dataset.film=tree?'wood':'fish';
+        demo.setAttribute('aria-label',tree?'看木字怎么变':'看数小鱼示范');
+      }
       listenButton.hidden=view!=='play'||!listenGames.has(round?.kind);
       showListening(false);
       byId('outing-title-text').textContent=round?games[round.kind].name:group==='festival'?'古装表演':'游园小游戏';
@@ -388,7 +395,10 @@
         prompt.textContent=games[round.kind].finish;
         controller(round.kind)?.render(round,true);
         const actions=el('div','outing-actions');
-        actions.append(textButton('photo','拍张游园照',true),textButton('replay','再玩一次')); controls.append(actions);
+        const photo=textButton('photo','拍张游园照',true),again=textButton('replay','再玩一次');
+        photo.insertAdjacentHTML('afterbegin',D.icon('camera'));
+        again.insertAdjacentHTML('afterbegin',D.icon('replay'));
+        actions.append(photo,again);controls.append(actions);
       }
       paintProps(byId('outing-props'),round);
       if(onStage){festival.paint(round);refreshArt();}

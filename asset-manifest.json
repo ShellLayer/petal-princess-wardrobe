@@ -2218,5 +2218,15 @@
     "assets/v4.19/invitations/look-11.webp",
     "assets/v4.19/invitations/look-12.webp",
     "assets/v4.19/invitations/look-13.webp"
+  ],
+  "demoVideos": [
+    "assets/v4.20/dress.mp4",
+    "assets/v4.20/fish.mp4",
+    "assets/v4.20/wood.mp4"
+  ],
+  "demoSteps": [
+    "assets/v4.20/dress-steps.webp",
+    "assets/v4.20/fish-steps.webp",
+    "assets/v4.20/wood-steps.webp"
   ]
 }

@@ -475,14 +475,17 @@
     "guide/play-mountainVisit-0": {
       "text": "诗人在松树下问路。把青松贴在山脚。",
       "input": "诗人在松树下问路。把青松贴在山脚。",
-      "sha256": "129f89d41f514dcda6ec280bc732041223c18bf67bf2e74964b9a0a5b2c5a88a",
+      "sha256": "c96c16b684833780b49de6d739bd5ff541acdd65eca3c3a13cd1cd2bd27a225e",
       "mastering": {
-        "seconds": 5.795,
+        "seconds": 5.465,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "799b0be344e3908d101bc3a6df74449c4b90c59992f43d0f39541ada1d3ccd55",
+        "previousSha256": "129f89d41f514dcda6ec280bc732041223c18bf67bf2e74964b9a0a5b2c5a88a",
         "vivianSeed": 1217,
-        "takePcmSha256": "99ad5a7f63ef864d502e1fd75d4767e92aab56551bf245cfba4f67e232fb9df2"
+        "takePcmSha256": "99ad5a7f63ef864d502e1fd75d4767e92aab56551bf245cfba4f67e232fb9df2",
+        "breathPausesShortened": 1,
+        "gainDb": -0.65,
+        "lufs": -19.9
       }
     },
     "guide/sticker-mountainVisit-0": {

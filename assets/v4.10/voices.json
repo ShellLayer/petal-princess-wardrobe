@@ -292,12 +292,15 @@
     "guide/poem-hint-springVerse-3": {
       "text": "哪一对水鸟在暖暖的沙地上睡觉？再试一下。",
       "input": "哪一对水鸟在暖暖的沙地上睡觉？再试一下。",
-      "sha256": "962a3c28e327a532980d193282e3a919a1f052698cd465afe57539f9ba954bd3",
+      "sha256": "0e9b8c188955a0250bc207a3a9219b04ceca7c788e54705293c848f67f37d792",
       "mastering": {
-        "seconds": 5.774,
+        "seconds": 5.454,
         "tempo": 0.83146,
         "pausesShortened": 1,
-        "previousSha256": "c8bd37b7764f944a0b1902941e29b3e355da43dffb4088855bb566ea5a81d804"
+        "previousSha256": "962a3c28e327a532980d193282e3a919a1f052698cd465afe57539f9ba954bd3",
+        "breathPausesShortened": 1,
+        "gainDb": -0.25,
+        "lufs": -19.9
       }
     }
   }

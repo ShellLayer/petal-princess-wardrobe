@@ -134,7 +134,7 @@
   Object.assign(voice,{
     'compare-more':'从左往右，一对一地数一数。哪盘更多？','compare-less':'一对一地比一比。哪盘更少？',
     'compare-help':'上下对齐看一看。哪一盘多出来了？','school-retry':'看看亮起来的那张，再试试。',
-    'join-start':'左边一群，右边一群。点一下，让两群小鱼游到一起。',
+    'join-start':'点一下，让小鱼游到一起。',
     'join-count':'两群小鱼游到一起了。数一数，现在一共有几条鱼？',
     'join-help':'先数左边的小鱼，再接着数右边的小鱼。'
   });

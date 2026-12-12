@@ -4,8 +4,17 @@ const vm = require('node:vm');
 const {createHash} = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const embed = (file) => 'data:'+(file.endsWith('.mp3')?'audio/mpeg':'image/webp')+';base64,' + fs.readFileSync(path.join(root,file)).toString('base64');
+const mediaTypes={'.webp':'image/webp','.mp3':'audio/mpeg','.mp4':'video/mp4'};
+const embed = file => 'data:'+mediaTypes[path.extname(file)]+';base64,' + fs.readFileSync(path.join(root,file)).toString('base64');
 const manifest = JSON.parse(read('asset-manifest.json'));
+const demos=JSON.parse(read('assets/v4.20/demonstrations.json'));
+for(const [index,name] of ['dress','fish','wood'].entries()){
+  const clip=demos.films[name];
+  for(const [file,hash] of [[manifest.demoVideos[index],clip.sha256],[manifest.demoSteps[index],clip.stepsSha256]]){
+    if(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')!==hash)
+      throw Error('Recheck the demonstration for '+name);
+  }
+}
 for(const collection of ['v4.12/footwear','v4.12/adornments','v4.12/music','v4.13/festival']){
   const media=JSON.parse(read('assets/'+collection+'/media.json'));
   for(const [group,files] of Object.entries(media)){

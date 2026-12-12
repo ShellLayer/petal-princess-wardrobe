@@ -351,14 +351,16 @@
     "primer/word-mountain": {
       "text": "山，青山的山。",
       "input": "山，青山的山。",
-      "sha256": "8a153ce3ca0192926f2530d50fc80d37d343783cdeaa6e516343bafba2ee6fab",
+      "sha256": "ce5ba601eceea31af4ed44074f5daa499bd54d9652dbd89af2a54e34f9d2dccc",
       "mastering": {
         "seconds": 2.414,
         "tempo": 0.86138,
         "pausesShortened": 0,
-        "previousSha256": "bfa009dcded9cba66fcefe8d6590630bcc74e3292b75c579e360061b372f1a27",
+        "previousSha256": "8a153ce3ca0192926f2530d50fc80d37d343783cdeaa6e516343bafba2ee6fab",
         "vivianSeed": 1129,
-        "takePcmSha256": "6343a37f7e8175d93fa454692857efef1acf50caa135107a03ebf07fe2c8d65a"
+        "takePcmSha256": "6343a37f7e8175d93fa454692857efef1acf50caa135107a03ebf07fe2c8d65a",
+        "gainDb": -1.45,
+        "lufs": -19.9
       }
     },
     "primer/find-mountain": {
@@ -601,12 +603,14 @@
     "primer/word-tree": {
       "text": "木，树木的木。",
       "input": "木，树木的木。",
-      "sha256": "df19e2b5c4be7a18c63948db0f466ab1066b6f5f2b028183d5c74384293fd2df",
+      "sha256": "6e9367b63e8e74b23d13937bd0cfb5bc4c0f5ee513f28946a2c007fbe0ae7d13",
       "mastering": {
         "seconds": 2.426,
         "tempo": 0.88141,
         "pausesShortened": 0,
-        "previousSha256": "e569adbf2bbfbb639129c0b57e3380d1564d7bda1107379e1fbd25fef2d6c3db"
+        "previousSha256": "df19e2b5c4be7a18c63948db0f466ab1066b6f5f2b028183d5c74384293fd2df",
+        "gainDb": 1.25,
+        "lufs": -19.9
       }
     },
     "primer/find-tree": {
@@ -753,23 +757,27 @@
     "primer/word-eye": {
       "text": "目，目光的目。",
       "input": "目，目光的目。",
-      "sha256": "fc52583aa99d059b2fed7e9e50dfaa87e372ec6746f4251e96f76566ad805d90",
+      "sha256": "b3e4de14463adc1bbf4d50ba7dba4abb7bcffe047eb1d1ae88da7b840ee733b4",
       "mastering": {
         "seconds": 2.505,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "e411eb97d88dde31d16047632e8ea9bedd22ca139dcd411e9f29e8d43651d2a8"
+        "previousSha256": "fc52583aa99d059b2fed7e9e50dfaa87e372ec6746f4251e96f76566ad805d90",
+        "gainDb": 1.95,
+        "lufs": -19.9
       }
     },
     "primer/find-eye": {
       "text": "目，目光的目。找找眼睛的图画。",
       "input": "目，目光的目。找找眼睛的图画。",
-      "sha256": "30af2767e696eb1ebfb9f3c2ab7d97541d0b1728eacc99f9708fc2b108ebcb65",
+      "sha256": "1a04ee6da0944dabe15044c67ab771919fdb02da27b7156663729d2a461bb116",
       "mastering": {
         "seconds": 4.335,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "dc6eb52d3379f240e961002717e13ea93b540a96eb714ed08789b293fc08c85d"
+        "previousSha256": "30af2767e696eb1ebfb9f3c2ab7d97541d0b1728eacc99f9708fc2b108ebcb65",
+        "gainDb": 1.15,
+        "lufs": -19.9
       }
     },
     "primer/stamp-eye": {
@@ -797,12 +805,14 @@
     "primer/word-ear": {
       "text": "耳，耳朵的耳。",
       "input": "耳，耳朵的耳。",
-      "sha256": "5deceaddf23e276172dba247e6ee1452f287c32a2e62c57e9af512cab4ea3369",
+      "sha256": "1a1f96d84cdf9a4ce46e5bfcfe215b3f44a941d7cf71bf2db157f1aed5ecc606",
       "mastering": {
         "seconds": 2.537,
         "tempo": 1.25277,
         "pausesShortened": 1,
-        "previousSha256": "aa255a6454f31f49af241e1a98733725b840f2af3714a043bb3675f43376f5b2"
+        "previousSha256": "5deceaddf23e276172dba247e6ee1452f287c32a2e62c57e9af512cab4ea3369",
+        "gainDb": 1.35,
+        "lufs": -19.9
       }
     },
     "primer/find-ear": {
@@ -915,7 +925,13 @@
     "primer/word-horse": {
       "text": "马，小马的马。",
       "input": "马，小马的马。",
-      "sha256": "efb79b020e27bf6b720d9dbf463c36253289e093674625ee619a1e012b808c4c"
+      "sha256": "df0398b1786bb5d294076a787199f3cab3580527c866cf9f13372228f6c557d6",
+      "mastering": {
+        "gainDb": -1.35,
+        "previousSha256": "efb79b020e27bf6b720d9dbf463c36253289e093674625ee619a1e012b808c4c",
+        "seconds": 2.561,
+        "lufs": -19.9
+      }
     },
     "primer/find-horse": {
       "text": "马，小马的马。找找马的图画。",
@@ -1233,27 +1249,31 @@
     "primer/word-hand": {
       "text": "手，小手的手。",
       "input": "手，小手的手。",
-      "sha256": "2fdc5a52a73a4afa10b57771422749b54aef10c75ad60e5cb23881a8c8a9536a",
+      "sha256": "1920ced418cac24d9a61ffc47911a9f6165657fa394a6a47d2e1ba61a6720663",
       "mastering": {
         "seconds": 2.605,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "a8586384a3a69e8756b6d395241d75f689afacf6240a41fd898b0ea93664e64f",
+        "previousSha256": "2fdc5a52a73a4afa10b57771422749b54aef10c75ad60e5cb23881a8c8a9536a",
         "vivianSeed": 1320,
-        "takePcmSha256": "8f5e6852e91c327d294a059b448035950404d398f0ae17ee1dc3d68c010c744b"
+        "takePcmSha256": "8f5e6852e91c327d294a059b448035950404d398f0ae17ee1dc3d68c010c744b",
+        "gainDb": -1.55,
+        "lufs": -20.0
       }
     },
     "primer/find-hand": {
       "text": "手，小手的手。找找小手的图画。",
       "input": "手，小手的手。找找小手的图画。",
-      "sha256": "ce3f815fd8d82e2b1cf6dce0304975fa748b1a6305577d22ff7d2510586e7019",
+      "sha256": "839afb890392c6b2a28b3150260322aa03e2d82a00ef7c2d53ec9246a774e971",
       "mastering": {
         "seconds": 5.045,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "d8ad9aa5ce11b376ee78c994255c8e7301007d0f385c3fba2db73375e930a3a0",
+        "previousSha256": "ce3f815fd8d82e2b1cf6dce0304975fa748b1a6305577d22ff7d2510586e7019",
         "vivianSeed": 1344,
-        "takePcmSha256": "ac0410300f72443a9d7d8b7c222b3dc2c479aa1700cdd416c860a51accae66cd"
+        "takePcmSha256": "ac0410300f72443a9d7d8b7c222b3dc2c479aa1700cdd416c860a51accae66cd",
+        "gainDb": -1.65,
+        "lufs": -20.1
       }
     },
     "primer/stamp-hand": {
@@ -1345,12 +1365,14 @@
     "primer/word-field": {
       "text": "田，稻田的田。",
       "input": "田，稻田的田。",
-      "sha256": "fe842477d2ef33347692de0b36445877e812b438a4c390957517b1fa65864ae4",
+      "sha256": "4c4f6dc3ffa29564835969b669e0da4c98c684b78e10819f3ff0d06ea7e11e4b",
       "mastering": {
         "seconds": 2.546,
         "tempo": 1.19268,
         "pausesShortened": 1,
-        "previousSha256": "f731afea39ffdcbdb1d96142690d3d91b1e9d658c07b5fbe87cc9b4b60d4a0a1"
+        "previousSha256": "fe842477d2ef33347692de0b36445877e812b438a4c390957517b1fa65864ae4",
+        "gainDb": 1.25,
+        "lufs": -19.9
       }
     },
     "primer/find-field": {
@@ -1385,14 +1407,16 @@
     "primer/word-rice": {
       "text": "米，米饭的米。",
       "input": "米，米饭的米。",
-      "sha256": "4c15460feedf8e8769dd579e51320603d9231573c3c0a0f743555a9c7a51aee7",
+      "sha256": "6bc1c9b3e2f0f485ff51ac125aa6f92e6aab5049feda76173887c472427a80d1",
       "mastering": {
         "seconds": 2.605,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "f5bacf8cb4c1edbadd2c5c218f91c031102a38c0482bae840af35975c4c9de46",
+        "previousSha256": "4c15460feedf8e8769dd579e51320603d9231573c3c0a0f743555a9c7a51aee7",
         "vivianSeed": 1137,
-        "takePcmSha256": "f187d16b7634c6d62673439e762fb0fbbbef9d0ffd63a3d4b19ea61f1fdef0f1"
+        "takePcmSha256": "f187d16b7634c6d62673439e762fb0fbbbef9d0ffd63a3d4b19ea61f1fdef0f1",
+        "gainDb": 1.25,
+        "lufs": -19.9
       }
     },
     "primer/find-rice": {
@@ -1505,12 +1529,15 @@
     "primer/seal-note-tree": {
       "text": "小篆。正中是树干。上面的树枝和下面的树根都弯了。",
       "input": "小篆。正中是树干。上面的树枝和下面的树根都弯了。",
-      "sha256": "73d061947790b94dd66033997b4daefd8041b3e9f7966141ef055ed87d609443",
+      "sha256": "0aaf51ff61043ec01cf9471c024cb78831cd2b048a71f3d558c7ba7b49c13970",
       "mastering": {
-        "seconds": 7.535,
+        "seconds": 7.065,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "9a720f28cd1486410e1e0df17deaaa5128be08f25ec505b5251f26d5481cebd4"
+        "previousSha256": "73d061947790b94dd66033997b4daefd8041b3e9f7966141ef055ed87d609443",
+        "breathPausesShortened": 1,
+        "gainDb": -0.25,
+        "lufs": -19.9
       }
     },
     "primer/origin-bamboo": {
@@ -1648,14 +1675,17 @@
     "primer/origin-mountain": {
       "text": "山。顺着线往上看，一座座山峰连在一起。",
       "input": "山。顺着线往上看，一座座山峰连在一起。",
-      "sha256": "6d9cc7ac0a3d26ea01aa3a5f662e9011c4f0f66ac126a7a7e1d8a7236794d643",
+      "sha256": "2c8664eb0f2ea49aa43e5c1dcc4242fce34bd1ecc98c68c9380ad633c2b0cd14",
       "mastering": {
-        "seconds": 6.345,
+        "seconds": 6.035,
         "tempo": 1.0,
         "pausesShortened": 2,
-        "previousSha256": "b1a5d48eb0293744ad39e20afb3a766650eb66d246598411539f06435d7c02b3",
+        "previousSha256": "6d9cc7ac0a3d26ea01aa3a5f662e9011c4f0f66ac126a7a7e1d8a7236794d643",
         "vivianSeed": 1225,
-        "takePcmSha256": "c26bde9798c0f7e3dce1830464f6579c2e372c29463fb33b450af82e21ac5e8c"
+        "takePcmSha256": "c26bde9798c0f7e3dce1830464f6579c2e372c29463fb33b450af82e21ac5e8c",
+        "breathPausesShortened": 1,
+        "gainDb": -0.35,
+        "lufs": -19.9
       }
     },
     "primer/seal-note-mountain": {
@@ -1850,12 +1880,15 @@
     "primer/origin-fish": {
       "text": "鱼。从鱼头往下找，能看到鱼身和鱼尾。",
       "input": "鱼。从鱼头往下找，能看到鱼身和鱼尾。",
-      "sha256": "e9970e7c60c3ee29bee42766a4b557fb81220a132bed6fd39c0b71dbd5041936",
+      "sha256": "d5bd2bdef225c9703839804a98a068060c9301a6c5643ada9e7d1b03012f17fc",
       "mastering": {
-        "seconds": 5.532,
+        "seconds": 5.162,
         "tempo": 1.1554,
         "pausesShortened": 2,
-        "previousSha256": "1343166f5e0ea13ba76db3c9b7dc8b6affd55330767a117fa01cc9ba47336030"
+        "previousSha256": "e9970e7c60c3ee29bee42766a4b557fb81220a132bed6fd39c0b71dbd5041936",
+        "breathPausesShortened": 1,
+        "gainDb": 0.55,
+        "lufs": -19.9
       }
     },
     "primer/seal-note-fish": {
@@ -2181,14 +2214,17 @@
       }
     },
     "primer/join-start": {
-      "text": "左边一群，右边一群。点一下，让两群小鱼游到一起。",
-      "input": "左边一群，右边一群。点一下，让两群小鱼游到一起。",
-      "sha256": "4dae8aefc4258a9458b52200ac61696822a55050f4a1d40d1ca411e64501405c",
+      "text": "点一下，让小鱼游到一起。",
+      "input": "点一下，让小鱼游到一起。",
+      "sha256": "29d3926faafda46311f24d2724454d753fd1cc73751ee245a7362e053d5f6294",
       "mastering": {
-        "seconds": 7.435,
-        "tempo": 1.0,
+        "vivianSeed": 65119,
+        "tempo": 0.92,
         "pausesShortened": 1,
-        "previousSha256": "0105670302b1a14d061ac4add5e160b5f95f011f41990625842dc32b2ff7633a"
+        "gainDb": -1.25,
+        "previousSha256": "4dae8aefc4258a9458b52200ac61696822a55050f4a1d40d1ca411e64501405c",
+        "seconds": 3.065,
+        "lufs": -19.9
       }
     },
     "primer/join-count": {
@@ -2251,12 +2287,15 @@
     "primer/part-grove": {
       "text": "两个木字肩并肩，拼成树林的林。找出空着的那一块。",
       "input": "两个木字肩并肩，拼成树林的林。找出空着的那一块。",
-      "sha256": "c84b3699664027dfc684890761289f024fb7e152f32bd5b787751a2c3735c807",
+      "sha256": "d48b671fb9273a717053fc0d092286527c1568c8d6af7b1a4825f7cbb86909df",
       "mastering": {
-        "seconds": 7.045,
+        "seconds": 6.635,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "c434970d46cf5ba4988da326df39bd50a119c7e97e70db2f7da65231d2f844ac"
+        "previousSha256": "c84b3699664027dfc684890761289f024fb7e152f32bd5b787751a2c3735c807",
+        "breathPausesShortened": 1,
+        "gainDb": 0.55,
+        "lufs": -19.9
       }
     },
     "primer/built-grove": {
@@ -2333,12 +2372,15 @@
     "primer/part-crowd": {
       "text": "上面一个人，下面一个从，拼成众人的众。找出空着的那一块。",
       "input": "上面一个人，下面一个从，拼成众人的众。找出空着的那一块。",
-      "sha256": "46680f35483ab930e506df4c1302506f32f6b2d521da3db3827a388d738c5e69",
+      "sha256": "18b40286a3870d4c5f0eac5c807a3c5823b8adfb56614950c95bc70ccd431717",
       "mastering": {
-        "seconds": 8.025,
+        "seconds": 7.675,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "e2782c0c032019cd1fe2df455615828991cdc876667629477480a78f687f91f3"
+        "previousSha256": "46680f35483ab930e506df4c1302506f32f6b2d521da3db3827a388d738c5e69",
+        "breathPausesShortened": 1,
+        "gainDb": 0.15,
+        "lufs": -19.9
       }
     },
     "primer/built-crowd": {
@@ -2366,12 +2408,14 @@
     "primer/built-rest": {
       "text": "休，休息的休。",
       "input": "休，休息的休。",
-      "sha256": "6777ab1ee389b6e7c19a8bf87c072b4d90bcdd3354e6f8ba32b75d71d211b81d",
+      "sha256": "c0de1f281d19dc377d24c831df66ae52661a09251dabc113b16d76352afc75b2",
       "mastering": {
         "seconds": 2.355,
         "tempo": 1.0,
         "pausesShortened": 1,
-        "previousSha256": "265fae3562342ab33fd64bce88afa948c80a9bcff5c51ef03ce30c721c781343"
+        "previousSha256": "6777ab1ee389b6e7c19a8bf87c072b4d90bcdd3354e6f8ba32b75d71d211b81d",
+        "gainDb": -1.45,
+        "lufs": -20.2
       }
     },
     "guide/tab-dress": {

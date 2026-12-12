@@ -139,13 +139,13 @@
   }))add(key,line,'v4.18');
   const fittingPrompts={
     'invitation-choose':'挑一张喜欢的请帖，给小公主搭衣裳吧。',
-    'find-dress':'看一看，找一件和图上一样的衣裳。',
-    'find-headwear':'哪一件头饰，和图上的是一样的？',
-    'find-accessory':'再找一件一样的小物吧。',
-    'match-retry':'看看发亮的那一件，再试试吧。',
-    'match-finish':'搭好啦！点穿上这套，给小公主换上吧。',
+    'find-dress':'看圆圈，找一样的衣裳。',
+    'find-headwear':'再找一样的头饰。',
+    'find-accessory':'找找看，小公主手里拿着什么？',
+    'match-retry':'试试亮起来的那一件。',
+    'match-finish':'搭好啦。点一下对勾，穿上这套。',
     'favourite-open':'点爱心，收好这身打扮。点图片，就能穿回来。',
-    'favourite-kept':'收好啦！下次还可以穿这套。',
+    'favourite-kept':'收好了。点图片，就能穿回来。',
     'favourite-full':'这里放满啦。想换掉哪一套？',
     'favourite-replace':'要把这一套换掉吗？',
     'frame-pick':'照片拍好啦。挑一个喜欢的相框吧。'

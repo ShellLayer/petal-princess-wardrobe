@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="neighborhood-closet.css">
   <link rel="stylesheet" href="photo-decor.css">
   <link rel="stylesheet" href="outfit-book.css">
+  <link rel="stylesheet" href="demonstrations.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -55,6 +56,7 @@
   <script src="album-store.js" defer></script>
   <script src="photo-decor.js" defer></script>
   <script src="outfit-book.js" defer></script>
+  <script src="demonstrations.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -180,6 +182,7 @@
         <img id="outing-princess" alt="穿着当前搭配的小公主" draggable="false">
         <div id="outing-props" aria-hidden="true"></div>
         <div id="outing-targets"></div>
+        <button id="outing-demo" class="demo-trigger" type="button" aria-haspopup="dialog" hidden><span data-icon="film" aria-hidden="true"></span></button>
         <div class="outing-loading" id="outing-loading" role="status"><span id="outing-load-note"></span><button id="outing-retry" class="outing-exit" hidden>再试一次</button></div>
       </div>
       <section class="outing-panel" aria-labelledby="outing-prompt">
@@ -231,6 +234,7 @@
   <dialog class="outfit-book" id="invitation-dialog" aria-labelledby="invitation-title">
     <header>
       <h2 id="invitation-title">游园请帖</h2>
+      <button id="book-demo" type="button" class="demo-trigger" data-film="dress" aria-label="看搭衣裳示范" aria-haspopup="dialog" hidden><span data-icon="film" aria-hidden="true"></span></button>
       <button type="button" id="book-hear" aria-label="听提示"><span data-icon="sound-on" aria-hidden="true"></span></button>
       <button class="book-close" data-close="invitation-dialog" aria-label="关闭童话邀请"><span data-icon="close" aria-hidden="true"></span></button>
     </header>
@@ -240,6 +244,15 @@
   <dialog class="era-dialog" id="era-dialog" aria-labelledby="era-title"><button class="dialog-close" data-close="era-dialog" aria-label="关闭朝代衣橱"><span data-icon="close" aria-hidden="true"></span></button><p class="dialog-eyebrow">千年衣裳里的小故事</p><h2 id="era-title">想逛哪一间衣橱？</h2><p class="dialog-description">从商周到明清，点一张图片，看看那个时代的衣裳。</p><div class="era-grid" id="era-grid"></div><p class="small-note">朝代衣装是儿童绘本演绎。神话仙衣和童话衣橱单独陈列，搭配时可以自由发挥。</p></dialog>
 
   <dialog class="break-dialog" id="break-dialog" aria-labelledby="break-title"><div class="break-flower" data-icon="flower" aria-hidden="true"></div><h2 id="break-title">让小眼睛休息一下吧</h2><p class="dialog-description">童话会等你。去看看窗外，<br>或者和家人抱一抱。</p><button class="primary-button" id="rest-button">休息好啦，继续玩</button></dialog>
+  <dialog id="demo-dialog" aria-label="看示范">
+    <div id="demo-screen"></div>
+    <div class="demo-controls">
+      <button id="demo-toggle" type="button" aria-label="暂停示范"></button>
+      <button id="demo-audio" type="button" aria-label="关闭示范声音"></button>
+      <button id="demo-return" type="button" data-close="demo-dialog" autofocus><span data-icon="check" aria-hidden="true"></span>我来试</button>
+    </div>
+    <span role="status" id="demo-status" class="sr-only"></span>
+  </dialog>
   <noscript><p class="noscript-note">请打开浏览器的 JavaScript 功能后，再来和小公主一起玩。</p></noscript>
 </body>
 </html>

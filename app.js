@@ -748,6 +748,7 @@
   $('neighborhood-stay').addEventListener('click',wearToNeighborhood);
   const {open:openOuting,sound:voicePlayer}=window.PrincessOuting.init({getLook:currentOutingLook,selectScene:id=>applyLook({...currentOutingLook(),scene:id},'来到了'+D.scene[id].name),takePhoto,describe:description,speak,chime,toast,music,readAlong:()=>settings.poetryVoice,readPrompts:()=>settings.primerVoice,readTales:()=>settings.taleVoice});
   function enterOuting(trigger,group){openOuting(trigger,group);}
+  window.PrincessDemos.init({voicePlayer,music,muted:fittingForTutu&&parameters.get('sound')!=='on'});
   window.PrincessOutfitBook.init({
     thumbnail,speak,voicePlayer,chime,wear:wearFromBook,portrait:streetPortrait,
     current:()=>displayedLook?withPortrait(clone(displayedLook),legacyPortrait):null,

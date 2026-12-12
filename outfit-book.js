@@ -58,8 +58,9 @@
     });
     function choose(matching){
       play=matching;entry=null;stage=0;
+      $('book-demo').hidden=!matching;
       grid.hidden=false;game.hidden=true;game.replaceChildren();
-      $('invitation-title').textContent=play?'挑张请帖，我来搭':'游园请帖';
+      $('invitation-title').textContent=play?'我来搭':'游园请帖';
       hint=play?phrases['invitation-choose']:'小公主收到邀请啦，想去哪里玩？';
       const cards=D.invitations.map((item,i)=>{
         const b=action('');

@@ -1,0 +1,87 @@
+{
+  "speaker": "Vivian",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "films": {
+    "dress": {
+      "lines": [
+        {
+          "start": 0.2,
+          "spoken": "看圆圈，找一样的衣裳。",
+          "seed": 60291
+        },
+        {
+          "start": 3.727,
+          "spoken": "再找一样的头饰。",
+          "seed": 60304
+        },
+        {
+          "start": 6.791,
+          "spoken": "找找看，小公主手里拿着什么？",
+          "seed": 65132
+        },
+        {
+          "start": 10.623,
+          "spoken": "搭好啦。点一下对勾，穿上这套。",
+          "seed": 65132
+        }
+      ],
+      "duration": 15.107,
+      "sha256": "6da702c9159628cd0bd65449b0a3cfd027e7458fa1fa2c4c72dba75a1e381325",
+      "stepsSha256": "7586f19008e865f8c2639a35caf375909f29820ff5bfe512eaa8e577363566c1"
+    },
+    "fish": {
+      "lines": [
+        {
+          "start": 0.2,
+          "spoken": "点一下，让小鱼游到一起。",
+          "seed": 65119
+        },
+        {
+          "start": 3.915,
+          "spoken": "一条，两条，三条。",
+          "seed": 60311
+        },
+        {
+          "start": 7.052,
+          "spoken": "一共三条。点三个小圆点。",
+          "seed": 65119
+        }
+      ],
+      "duration": 11.577,
+      "sha256": "f0c808ab8384c4e99cebd5574673002fe5775973168570de64823d22f3f9d4a3",
+      "stepsSha256": "fef2f30bbd9c5bfcead6e4826681bd297e3aabd555e0f80d1aeac144b73f9da3"
+    },
+    "wood": {
+      "lines": [
+        {
+          "start": 0.2,
+          "spoken": "看，这是一棵树。",
+          "seed": 60298
+        },
+        {
+          "start": 2.655,
+          "spoken": "上面是树枝，下面是树根。",
+          "seed": 65119
+        },
+        {
+          "start": 6.011,
+          "spoken": "这是甲骨文的木。",
+          "seed": 60311
+        },
+        {
+          "start": 8.85,
+          "spoken": "今天，我们这样写。",
+          "seed": 60298
+        },
+        {
+          "start": 11.632,
+          "spoken": "木，树木的木。",
+          "seed": 60311
+        }
+      ],
+      "duration": 14.343,
+      "sha256": "09df1c661a299b2837648a5070ea9e4c5c532970ba60227b46a095ec2770a9bf",
+      "stepsSha256": "02500b46186de217601d1a27f95d971f410f00001919b418780a365e6efd7c18"
+    }
+  }
+}

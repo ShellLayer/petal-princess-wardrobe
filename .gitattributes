@@ -2,5 +2,6 @@
 *.png -text
 *.webp -text
 *.mp3 -text
+*.mp4 -text
 *.wav -text
 *.zip -text

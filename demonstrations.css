@@ -1,0 +1,49 @@
+#book-demo, #outing-demo {
+  display:grid; place-items:center; width:50px; height:50px; padding:0;
+  border:2px solid #fff5dd; border-radius:50%; background:#a34758; color:#fffdf2;
+  box-shadow:0 0 0 1px #b27a6b,0 2px 5px #74453424;
+}
+#outing-demo { position:absolute; left:8px; top:8px; }
+@container (max-aspect-ratio: 7/5) {
+  #outing-demo { left:auto; right:10px; top:10px; }
+}
+#book-demo svg,#outing-demo svg { width:28px; height:28px; }
+#demo-dialog {
+  width:min(700px,calc(100vw - 16px),calc((100dvh - 106px) * 8 / 7));
+  max-width:100%; max-height:calc(100dvh - 12px); padding:8px; border:1px solid #ddc7a7;
+  border-radius:24px; background:#fff9ee; color:#573d31; overscroll-behavior:contain;
+}
+#demo-dialog::backdrop { background:#37271faf; }
+#demo-screen { width:100%; aspect-ratio:8/7; display:flex; align-items:center; justify-content:flex-start; overflow:hidden; border-radius:17px; background:#f5ecdc; position:relative; }
+#demo-screen video { display:block; width:100%; height:100%; object-fit:contain; }
+#demo-screen img { flex:none; width:400%; max-width:none; height:100%; }
+#demo-screen[aria-busy=true]::after {
+  content:""; position:absolute; left:calc(50% - 20px); top:calc(50% - 20px);
+  width:34px; height:34px; border:4px solid #fde9cc; border-top-color:#a34758;
+  border-radius:50%; animation:demo-wait 1.1s linear infinite;
+}
+@keyframes demo-wait { to { transform:rotate(1turn); } }
+.demo-controls { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:8px; }
+.demo-controls button { display:flex; align-items:center; justify-content:center; gap:6px; border:1px solid #d7c6a7; width:56px; min-height:54px; padding:5px; border-radius:18px; color:#476554; background:#fffdf5; }
+.demo-controls svg { width:25px; height:25px; }
+#demo-return { width:auto; padding-inline:16px; font-size:18px; font-weight:650; background:#396b5a; color:#fff; border-color:#335a4b; }
+#demo-dialog[data-state=finished] #demo-return { box-shadow:inset 0 0 0 3px #f8dc96; }
+#demo-dialog button:focus-visible,.demo-trigger:focus-visible { outline:3px solid #cb9146; outline-offset:1px; }
+.outing-actions button { gap:5px; padding-inline:11px; }
+.outing-actions button svg { width:21px; height:21px; }
+.fish-join .outing-action svg { width:31px; height:31px; stroke-width:2.5; }
+@media (max-width:420px){
+  #book-demo,#outing-demo { width:46px; height:46px; }
+  #invitation-dialog header { gap:6px; }
+  .outing-actions { gap:6px; }
+  .outing-actions button { padding-inline:8px; }
+}
+@media (max-height:455px) and (orientation:landscape) {
+  #demo-dialog[open] {
+    display:grid; grid-template-columns:minmax(0,1fr) 106px; gap:8px;
+    width:min(calc(100vw - 12px),calc((100dvh - 30px) * 8 / 7 + 132px));
+  }
+  .demo-controls { flex-direction:column; gap:6px; margin:0; }
+  .demo-controls button { min-height:46px; width:50px; }
+  #demo-return { font-size:16px; padding-inline:6px; }
+}
