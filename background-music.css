@@ -62,6 +62,18 @@
 }
 .music-next svg { width: 20px; height: 20px; }
 .music-toggle[aria-pressed="true"], .outing-music button[aria-pressed="true"] { background: #e4edda; }
+/* While narration has the floor the switch stays on, but the note rests. */
+[data-bgm-toggle][aria-pressed=true]:not([data-bgm-playing]) .music-emblem svg { display:none; }
+[data-bgm-toggle][aria-pressed=true]:not([data-bgm-playing]) .outing-note { display:grid; place-items:center; font-size:0; width:21px; }
+[data-bgm-toggle][aria-pressed=true]:not([data-bgm-playing]) :is(.music-emblem,.outing-note)::after {
+  content:""; box-sizing:border-box; width:13px; height:15px; border-inline:4px solid currentColor; border-radius:2px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.quiet) [data-bgm-playing] :is(.music-emblem svg,.outing-note) {
+    animation:playing-note 1.8s ease-in-out infinite;
+  }
+  @keyframes playing-note { 0%,100% { transform:rotate(-6deg); } 50% { transform:rotate(6deg); } }
+}
 .music-toggle:focus-visible, .music-next:focus-visible { outline: 3px solid #97713e; outline-offset: -2px; }
 @media (hover:hover) {
   .music-toggle:hover, .music-next:hover { background: #eaf0e2; }

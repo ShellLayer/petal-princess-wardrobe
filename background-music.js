@@ -3,6 +3,8 @@
   'use strict';
   const titles = ['花窗小调', '柳岸摇舟', '月下小星星'];
   const level = .75;
+  const quietAfterSpeech = 900;
+  const fadeIn = 540;
 
   function create({sources, settings, save, notify}) {
     const toggleButtons = [...document.querySelectorAll('[data-bgm-toggle]')];
@@ -15,19 +17,24 @@
     let ticket = 0, starting = false, resumeTimer, fadeTimer;
 
     function refresh() {
-      const enabled = settings.music;
+      // A saved preference still needs a first gesture after a reload or device lock.
+      const enabled = settings.music && activated;
       for (const button of toggleButtons) {
         button.setAttribute('aria-pressed', String(enabled));
         button.setAttribute('aria-label', enabled ? '关闭背景音乐' : '听音乐');
         button.querySelector('[data-bgm-action]').textContent = enabled ? '关音乐' : '听音乐';
       }
       trackNames.forEach(node => { node.textContent = titles[settings.musicTrack]; });
-      checkbox.checked = enabled;
+      checkbox.checked = settings.music;
       picker.value = String(settings.musicTrack);
     }
 
     function eligible() {
       return settings.music && activated && !away && !document.hidden && !interruptions.size;
+    }
+
+    function showPlaying(playing) {
+      for (const button of toggleButtons) button.toggleAttribute('data-bgm-playing', playing);
     }
 
     function pause() {
@@ -36,6 +43,7 @@
       ticket++;
       starting = false;
       player?.pause();
+      showPlaying(false);
     }
 
     function failed() {
@@ -70,6 +78,9 @@
           player.dataset.backgroundMusic = 'true';
           player.preload = 'none';
           player.loop = true;
+          player.addEventListener('playing', () => showPlaying(eligible() && !player.paused));
+          player.addEventListener('waiting', () => showPlaying(false));
+          player.addEventListener('pause', () => { if (player.paused) showPlaying(false); });
           player.addEventListener('error', () => {
             if (player.error && eligible() && loaded === settings.musicTrack) failed();
           });
@@ -86,15 +97,15 @@
           clearInterval(fadeTimer);
           const began = performance.now();
           fadeTimer = setInterval(() => {
-            const progress = Math.min(1, (performance.now() - began) / 240);
-            player.volume = level * progress;
+            const progress = Math.min(1, (performance.now() - began) / fadeIn);
+            player.volume = level * progress * progress * (3 - 2 * progress);
             if (progress === 1) clearInterval(fadeTimer);
           }, 32);
         }).catch(error => {
           if (request !== ticket) return;
           starting = false;
           // A browser may require a fresh tap after the device is unlocked.
-          if (error.name === 'NotAllowedError') { activated = false; return; }
+          if (error.name === 'NotAllowedError') { activated = false; refresh(); return; }
           if (error.name !== 'AbortError') failed();
         });
       } catch { failed(); }
@@ -111,7 +122,10 @@
       if (interruptions.has(reason) === active) return;
       if (active) interruptions.add(reason);
       else interruptions.delete(reason);
-      sync(active ? 0 : 400);
+      // A child often chooses the next item just after hearing its name.
+      // Keep music out of the short gap and resume from the same bar.
+      const resumeDelay = reason === 'voice' ? quietAfterSpeech : 400;
+      sync(active ? 0 : resumeDelay);
     }
 
     function choose(enabled, index = settings.musicTrack) {
@@ -124,7 +138,7 @@
       sync();
     }
 
-    toggleButtons.forEach(button => button.addEventListener('click', () => choose(!settings.music)));
+    toggleButtons.forEach(button => button.addEventListener('click', () => choose(!activated || !settings.music)));
     document.querySelectorAll('[data-bgm-next]').forEach(button => {
       button.addEventListener('click', () => choose(true, (settings.musicTrack + 1) % titles.length));
     });
@@ -134,6 +148,7 @@
       if (activated || event.target?.closest?.('[data-bgm-toggle], [data-bgm-next], #music-setting, #music-track')) return;
       if (event.type === 'keydown' && !['Enter',' '].includes(event.key)) return;
       activated = true;
+      if (settings.music) refresh();
       sync();
     }
     document.addEventListener('click', activate);

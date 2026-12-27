@@ -40,7 +40,7 @@ test('all painted eye masks leave both pupils visible on the dressed doll',async
   }
 });
 
-test('wardrobe, photos and palette share all 174 registered adornments within the stage',async({page})=>{
+test('wardrobe, photos and palette share all 180 registered adornments within the stage',async({page})=>{
   test.setTimeout(60000);
   await page.goto('/');
   await expect(page.locator('#scene')).toHaveAttribute('data-ready','true');
@@ -90,7 +90,7 @@ test('wardrobe, photos and palette share all 174 registered adornments within th
   });
   expect(result.missing).toEqual([]);
   expect(result.cropped).toEqual([]);
-  expect(result.sources).toBe(174);
+  expect(result.sources).toBe(180);
 });
 
 test('fan handles cross the palm before disappearing behind the original fingers',async({page})=>{
@@ -110,7 +110,7 @@ test('fan handles cross the palm before disappearing behind the original fingers
     const rows=[];
     for(const dress of [-1,0,10,14,55]){
       const base={...D.defaultLook,dress,accessory:0};
-      for(const index of [6,7,8,9,10,30,31,42,48]){
+      for(const index of [6,7,8,9,10,30,31,42,48,52,55]){
         const look={...base,accessory:index};
         const xml=R.render(look,await R.forPhoto(look));
         const doc=new DOMParser().parseFromString(xml,'image/svg+xml');

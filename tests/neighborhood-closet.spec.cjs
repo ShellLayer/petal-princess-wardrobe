@@ -49,6 +49,18 @@ async function fits(frame) {
   for(const pixels of overflow)expect(Math.abs(pixels)).toBeLessThanOrEqual(1);
 }
 
+test('四季搭在横屏家庭衣柜里能直接点到配色和穿上按钮',async({page})=>{
+  await page.setViewportSize({width:568,height:320});
+  const frame=await visit(page,'','off');
+  for(const selector of ['#closet-more','#season-button','#season-places [data-place=rain]',
+    '#season-choices [data-piece="14"]','#season-choices [data-dress]','#season-choices [data-palette=gold]','#season-wear']){
+    await touch(page,frame,selector);
+    const overflow=await frame.locator('#season-dialog').evaluate(d=>d.scrollHeight-d.clientHeight);
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+  await expect(frame.locator('#character')).toHaveAttribute('aria-label',/桃花油纸伞/);
+});
+
 for(const [width,height] of [[320,568],[568,320],[768,1024],[844,390],[1024,768]]) {
   test('all fitting controls are within tapping distance at '+width+'×'+height,async({page})=>{
     await page.setViewportSize({width,height});

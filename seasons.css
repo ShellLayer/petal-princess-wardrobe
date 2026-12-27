@@ -1,0 +1,124 @@
+/* Three picture activities share one row above the individual pieces. */
+.outfit-tools #season-button { background:#fff0d7; border-color:#dbb879; color:#87521d; }
+.outfit-tools #season-button svg { color:#b96718; stroke-width:2.1; }
+@container (max-width:500px) {
+  html:not(.neighborhood-closet) .outfit-tools { gap:5px; }
+  html:not(.neighborhood-closet) .outfit-tools button { flex:1 1 auto; min-width:0; padding-inline:4px; white-space:nowrap; font-size:15px; gap:4px; }
+  .outfit-tools .collection-tag { display:none; }
+}
+@container (max-width:295px) {
+  html:not(.neighborhood-closet) .outfit-tools button { flex:1; flex-direction:column; font-size:14px; min-height:58px; padding-block:4px; }
+}
+.items-heading #keep-piece { margin-left:auto; }
+#keep-piece { padding:5px 10px; color:#77503c; white-space:nowrap; }
+#keep-piece[aria-pressed=true] { background:#f6e3c4; color:#72441d; border-color:#b77e39; }
+.category-tab.kept, .closet-toolbar .kept { position:relative; }
+.category-tab.kept::after,.closet-toolbar .kept::after {
+  position:absolute; content:''; width:12px; height:14px; right:4px; top:4px; background:currentColor;
+  clip-path:polygon(0 40%,14% 40%,14% 16%,32% 0,68% 0,86% 16%,86% 40%,68% 40%,68% 23%,57% 15%,43% 15%,32% 23%,32% 40%,100% 40%,100% 100%,0 100%);
+}
+@container (max-width:465px) {
+  html:not(.neighborhood-closet) .items-heading { gap:6px; }
+  .items-heading:has(#remove-clothing:not([hidden])) #category-description { display:none; }
+  .items-heading #keep-piece { margin-left:0; }
+}
+#closet-sheet #keep-piece { margin-left:auto; min-height:44px; }
+#closet-sheet #closet-actions #season-button { background:#fff2d8; color:#7d4b18; }
+#closet-actions #photo-button > span:last-child { margin:0; color:inherit; font-size:inherit; }
+@media (max-height:320px) {
+  #closet-sheet:has(#closet-actions:not([hidden])) #closet-actions { grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; }
+  #closet-sheet #closet-actions button { height:46px; font-size:14px; gap:2px; }
+  #closet-sheet #closet-actions button svg { width:21px; height:21px; }
+}
+@media (max-width:380px) {
+  #closet-sheet #keep-piece span { display:none; }
+  #closet-sheet #keep-piece { padding:4px; min-width:44px; }
+  #closet-sheet #closet-sheet-title { font-size:18px; }
+}
+
+#season-dialog {
+  --gap:clamp(7px,1.4vmin,14px);
+  width:min(820px,calc(100vw - 14px)); max-height:calc(100dvh - 12px); gap:var(--gap);
+  padding:var(--gap); background:linear-gradient(#fffaf0,#fff5e4);
+}
+#season-dialog header { gap:7px; }
+#season-dialog h2 { font-size:clamp(20px,3.3vw,29px); }
+#season-dialog h3 { font-size:clamp(19px,2.9vw,26px); outline:none; text-align:center; line-height:1.4; }
+#season-places { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); padding:2px; overflow-y:auto; }
+#season-places button {
+  position:relative; height:clamp(112px,min(29vw,35dvh),252px); background-size:cover; display:grid;
+  grid-template-rows:minmax(0,1fr) auto; place-items:center; padding:6px; gap:4px; isolation:isolate;
+  border:1px solid #bea57c; border-radius:28px 28px 16px 16px;
+}
+#season-places button::before {
+  content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1;
+  background:radial-gradient(ellipse at 50% 43%,#fffbeddf,transparent 67%),linear-gradient(transparent 55%,#3f302670);
+}
+#season-places button > span:last-child { font:600 clamp(16px,2.3vw,22px)/1.35 "KaiTi","Kaiti SC",serif; background:#fff9eaf7; color:#613f32; padding:5px 15px; border-radius:24px; }
+#season-places .accessory-thumbnail { filter:drop-shadow(0 2px 2px #fffbeb) drop-shadow(1px 4px 4px #592c2740); }
+#season-dialog :is(.dress-thumbnail,.accessory-thumbnail,.accessory-thumbnail svg) {
+  display:block; width:100%; height:100%; min-height:0; min-width:0; max-width:100%; max-height:100%; object-fit:contain;
+}
+#season-game { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:var(--gap); align-items:center; }
+.season-view {
+  position:relative; isolation:isolate; height:clamp(260px,64dvh,510px); overflow:hidden;
+  border:1px solid #d6b98d; border-radius:56px 56px 16px 16px; background:#f3ead8;
+}
+#season-scene,#season-weather { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; object-fit:cover; }
+#season-figure { position:absolute; inset:1% 0; width:100%; height:98%; object-fit:contain; filter:drop-shadow(1px 3px 2px #7156372e); }
+#season-figure:not([src]) { visibility:hidden; }
+#season-retry { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); padding-inline:16px; }
+.season-task { display:grid; justify-items:center; gap:clamp(10px,3dvh,24px); padding:6px; min-width:0; }
+#season-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:var(--gap); }
+#season-choices button { border:2px solid #e0cba9; background:#fffef9; padding:5px; display:grid; place-items:center; height:clamp(92px,18dvh,154px); grid-template-rows:minmax(0,1fr); }
+#season-choices .suggested { background:#fff1bc; border-color:#45936d; box-shadow:0 0 0 2px #4e8860; }
+#season-choices[data-step=color] button { grid-template-rows:minmax(0,1fr) auto; gap:3px; height:clamp(79px,12dvh,106px); font-size:17px; }
+#season-choices button[aria-pressed=true] { background:#edf5e8; border-color:#3c745e; box-shadow:inset 0 0 0 1px #3c745e; }
+#season-choices [data-palette=original] svg { width:30px; height:30px; color:#764332; }
+.season-swatch { display:flex; align-items:center; justify-content:center; width:100%; }
+.season-swatch i { width:min(35%,34px); aspect-ratio:1; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #926f502b; }
+.season-swatch i+i { margin-left:-8%; }
+.season-swatch i:first-child { width:min(45%,44px); }
+#season-wear { min-height:56px; min-width:65%; }
+.season-weather { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.season-weather i { position:absolute; width:8px; height:8px; top:-12%; border-radius:50%; background:#fff; animation:falling-dew 4.9s linear 3; animation-delay:var(--offset); }
+[data-sky=rain] { background:#314d7035; }
+[data-sky=rain] i { width:2px; height:30px; transform:rotate(13deg); animation-duration:1.25s; animation-iteration-count:12; background:#effcffde; }
+[data-sky=snow] i { box-shadow:0 0 7px 2px #fff; }
+[data-sky=night] i { background:#ffec95; box-shadow:0 0 12px 5px #ffd871; animation-direction:reverse; }
+[data-sky=sun] i { background:#fffced; box-shadow:0 0 13px 5px #fff6c7; }
+[data-sky=fruit] i,[data-sky=breeze] i { width:11px; border-radius:95% 10%; background:#ffd495; }
+[data-sky=breeze] i { background:#f6a6b5; animation-name:petal-breeze; }
+@keyframes falling-dew { from { top:-12%; margin-left:8%; } to { top:106%; margin-left:-8%; } }
+@keyframes petal-breeze { from { top:-7%; margin-left:35%; transform:rotate(0); } to { top:106%; margin-left:-35%; transform:rotate(480deg); } }
+.quiet .season-weather { display:none; }
+@media(prefers-reduced-motion:reduce){ .season-weather { display:none; } }
+@media(max-width:650px) and (orientation:portrait){
+  #season-places { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #season-places button { height:clamp(96px,calc((100dvh - 118px) / 3),215px); }
+  #season-dialog header button { width:45px; min-height:45px; }
+  #season-dialog h2 { font-size:20px; padding:0; letter-spacing:0; }
+  #season-game { grid-template-columns:1fr; }
+  #season-view { height:clamp(155px,calc(100dvh - 290px),370px); border-radius:30px 30px 15px 15px; }
+  #season-game:has([data-step=color]) #season-view { height:clamp(145px,calc(100dvh - 378px),365px); }
+  .season-task { gap:8px; padding:4px; }
+  #season-choices:not([data-step=color]) button { height:clamp(95px,18dvh,138px); }
+}
+@media(max-height:490px) and (orientation:landscape){
+  #season-dialog { padding:6px; gap:5px; }
+  #season-dialog header button { width:44px; min-height:44px; }
+  #season-places button { height:clamp(84px,calc((100dvh - 88px) / 2),172px); gap:1px; padding:3px; }
+  #season-places button > span:last-child { font-size:15px; padding:2px 10px; }
+  #season-game { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+  #season-view { height:calc(100dvh - 80px); border-radius:24px; }
+  .season-task { gap:5px; padding:2px; }
+  #season-choices[data-step=color] { gap:4px; }
+  #season-choices[data-step=color] button { height:clamp(48px,calc((100dvh - 180px)/2),72px); font-size:15px; padding:3px; gap:1px; }
+  .season-swatch { max-width:calc(100dvh * .24); }
+  #season-wear { min-height:46px; }
+}
+@media(max-height:300px) and (orientation:landscape){
+  .season-task { padding:0; gap:4px; }
+  #season-choices [data-palette=original] svg { width:21px; height:21px; }
+  .season-swatch { max-width:49px; }
+}

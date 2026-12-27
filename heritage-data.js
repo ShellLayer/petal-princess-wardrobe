@@ -46,11 +46,21 @@
     indices[kind]=items.map((_,i)=>previous[kind].length+i);
     collections[kind]=[...previous[kind],...items];
   }
+  const seasonal=[
+    ['翠鸟团扇','绢扇'],['小橘灯','花灯'],['草莓小花篮','竹编'],
+    ['梅花绢扇','绢扇'],['青莲花灯','花灯'],['秋梨竹篮','竹编']
+  ];
+  const seasonalIds=seasonal.map(([name,era],i)=>{
+    const id=collections.accessory.length;
+    collections.accessory.push({name,era,group:'ancient',edition:'v4.21',color:cards[i]});
+    return id;
+  });
   function orderedIndices(kind,group){
     const old=previous.orderedIndices(kind,group),added=indices[kind];
     if(!added)return old;
     if(kind==='dress'&&group)return [...old,...added.filter(i=>collections.dress[i].group===group)];
-    if(['headwear','mask','wings','accessory','makeup'].includes(kind))return [0,...added,...old.filter(i=>i!==0)];
+    if(kind==='accessory')return [0,...seasonalIds,...added,...old.filter(i=>i!==0)];
+    if(['headwear','mask','wings','makeup'].includes(kind))return [0,...added,...old.filter(i=>i!==0)];
     return [...added,...old];
   }
   const ivory='#fff1d4',gold='#c7a05f',brass='#977144',moss='#698d70',tea='#ba7175',silk='#e3a8a6',outline='#8d7462';

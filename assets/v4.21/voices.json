@@ -1,0 +1,256 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "speaker": "Vivian",
+  "clips": {
+    "guide/accessory-52": {
+      "text": "翠鸟团扇",
+      "input": "翠鸟团扇。",
+      "sha256": "42500a300544525714e35af1f2ba934d8ddc6591033ef5731374375921694f89",
+      "mastering": {
+        "seconds": 1.768,
+        "tempo": 0.78502,
+        "pausesShortened": 0
+      }
+    },
+    "guide/accessory-53": {
+      "text": "小橘灯",
+      "input": "小橘灯。",
+      "sha256": "22144bbacec2dd638886a85f452d25c74951609bd2e8e59e4d45bab3704b646b",
+      "mastering": {
+        "seconds": 1.614,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/accessory-54": {
+      "text": "草莓小花篮",
+      "input": "草莓小花篮。",
+      "sha256": "23a7a96e76451f7352fa979004ecaa15c3b2a788cd55782413a50a231ad97e23",
+      "mastering": {
+        "seconds": 2.169,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/accessory-55": {
+      "text": "梅花绢扇",
+      "input": "梅花绢扇。",
+      "sha256": "112dfdc1bd3d03fd83717779ea6c7b2ab419b5a2d8be85826ad04a91fac7d258",
+      "mastering": {
+        "seconds": 1.927,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/accessory-56": {
+      "text": "青莲花灯",
+      "input": "青莲花灯。",
+      "sha256": "e3abcccd8c1d9508c0825e3e7cff667c330e66e3c0ef28338662fd30579b8776",
+      "mastering": {
+        "seconds": 1.745,
+        "tempo": 0.8907,
+        "pausesShortened": 0
+      }
+    },
+    "guide/accessory-57": {
+      "text": "秋梨竹篮",
+      "input": "秋梨竹篮。",
+      "sha256": "c965da1bc61ec75be78a440ace26e82d3ea807207284445197efa6c2d247237d",
+      "mastering": {
+        "seconds": 1.853,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-choose": {
+      "text": "小公主要出门啦。挑一幅喜欢的画吧。",
+      "input": "小公主要出门啦。挑一幅喜欢的画吧。",
+      "sha256": "4ea9ece6da3e1d57fc401038dbf178ebb902f9e1bfa3c7ae04effc2fd4af92c2",
+      "mastering": {
+        "seconds": 4.815,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-rain": {
+      "text": "下雨啦。找一把伞，帮小公主挡雨吧。",
+      "input": "下雨啦。找一把伞，帮小公主挡雨吧。",
+      "sha256": "a048b9dd4b3045a8ebe50f839827f1a713c6bcd361c6facdaaf5fac29c852c01",
+      "mastering": {
+        "seconds": 4.625,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-sun": {
+      "text": "荷塘边好热呀。找一把扇子，扇扇风吧。",
+      "input": "荷塘边好热呀。找一把扇子，扇扇风吧。",
+      "sha256": "f63256eaa774ecdd16bfc91b67361582041106e340d441ce875c76bddcc1118e",
+      "mastering": {
+        "seconds": 5.374,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-fruit": {
+      "text": "果子熟啦。提一只篮子，去摘果子吧。",
+      "input": "果子熟啦。提一只篮子，去摘果子吧。",
+      "sha256": "ec7d3e533f30569f8a7b3af535197b4b106aafce6bd1a86f2187ec4b22a4dd7f",
+      "mastering": {
+        "seconds": 4.904,
+        "tempo": 0.82931,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-night": {
+      "text": "天黑啦。挑一盏花灯，照亮小路吧。",
+      "input": "天黑啦。挑一盏花灯，照亮小路吧。",
+      "sha256": "38cf394b99cb12c83fb9f9a66ced63a4ca53acc8936da8d710b82211e11a3554",
+      "mastering": {
+        "seconds": 4.927,
+        "tempo": 1.33322,
+        "pausesShortened": 2
+      }
+    },
+    "guide/season-breeze": {
+      "text": "起风啦。挑一只风筝，放到天上吧。",
+      "input": "起风啦。挑一只风筝，放到天上吧。",
+      "sha256": "3f61bf8e25ce217d6677aac36b37fc2af6914ebf852b7583a0a55551eac6466e",
+      "mastering": {
+        "seconds": 4.812,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-snow": {
+      "text": "下雪啦。找一件暖暖的披风吧。",
+      "input": "下雪啦。找一件暖暖的披风吧。",
+      "sha256": "55c9ba6f517a524bfeebecb9e7cea86b9e7921e6baae1dca43566f4370d4b26c",
+      "mastering": {
+        "seconds": 4.166,
+        "tempo": 0.86538,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-retry": {
+      "text": "看，亮起来的两件都可以。你喜欢哪一件？",
+      "input": "看，亮起来的两件都可以。你喜欢哪一件。",
+      "sha256": "8e40af273a0cfcf664a557daa005af5b80ea4f5e207b718524fcd98c16fa4b90",
+      "mastering": {
+        "seconds": 6.005,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-dye": {
+      "text": "选好啦！再给衣裳挑一组颜色吧。",
+      "input": "选好啦！再给衣裳挑一组颜色吧。",
+      "sha256": "e27cfd59978022d9d01f28804f7cbdb1ec05577fee0af65d572bddbbb57594fb",
+      "mastering": {
+        "seconds": 4.434,
+        "tempo": 0.80339,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-wear": {
+      "text": "喜欢这身打扮，就点对勾吧。",
+      "input": "喜欢这身打扮，就点对勾吧。",
+      "sha256": "3e0069557788f28d1933fc64f1e74227773445cf26b9416fe1e0cf25209e9db9",
+      "mastering": {
+        "seconds": 3.715,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-blossom": {
+      "text": "桃花粉，配上嫩叶绿。",
+      "input": "桃花粉，配上嫩叶绿。",
+      "sha256": "7840db2026b9ab09fb17974066c7b0b8941a98050562180d2fc9a47e3a4b4518",
+      "mastering": {
+        "seconds": 2.814,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-bamboo": {
+      "text": "竹叶绿，配上月白色。",
+      "input": "竹叶绿，配上月白色。",
+      "sha256": "285e38030cd939c8c7cb98bdc4932aef1789ee61ec713ecf16b021a9af1207ee",
+      "mastering": {
+        "seconds": 3.181,
+        "tempo": 1.16171,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-sky": {
+      "text": "天空蓝，配上杏黄色。",
+      "input": "天空蓝，配上杏黄色。",
+      "sha256": "c8cbfd39203061952363dab6bfea4f9f5a875954222688011c40fdf9a1aea09e",
+      "mastering": {
+        "seconds": 3.174,
+        "tempo": 1.25822,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-grape": {
+      "text": "葡萄紫，配上淡粉色。",
+      "input": "葡萄紫，配上淡粉色。",
+      "sha256": "f466bd1cc4b3bf77e97c7783984f19e0a98d9a58419578a83e03ca3424a780f5",
+      "mastering": {
+        "seconds": 2.968,
+        "tempo": 1.0,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-gold": {
+      "text": "桂花黄，配上石榴红。",
+      "input": "桂花黄，配上石榴红。",
+      "sha256": "47ae7a47a160735219688d08a4e77eb95bd9011a2f45bec9eb1e515acdae3eba",
+      "mastering": {
+        "seconds": 3.045,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-keep": {
+      "text": "锁好啦。变新装时，留着这一件。",
+      "input": "锁好啦。变新装时，留着这一件。",
+      "sha256": "e80c6fe86e5f5f3a79db46b4e0fd0567f747c7a6be591bcc2a7aedc6f2d7aa87",
+      "mastering": {
+        "seconds": 4.865,
+        "tempo": 1.0,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-release": {
+      "text": "打开小锁，这件也能换啦。",
+      "input": "打开小锁，这件也能换啦。",
+      "sha256": "f7140df398c69dc5b036470ed1c4bdf9cb3253e09a93f6e4a78a2d3ce7a2f7fe",
+      "mastering": {
+        "seconds": 3.554,
+        "tempo": 0.79411,
+        "pausesShortened": 0
+      }
+    },
+    "guide/season-stickers": {
+      "text": "点一张贴纸，贴到照片上吧。",
+      "input": "点一张贴纸，贴到照片上吧。",
+      "sha256": "b05a38382111bb0dea5626bca3868b27d5ccbef17b65f757afa3318c73015743",
+      "mastering": {
+        "seconds": 4.044,
+        "tempo": 1.14072,
+        "pausesShortened": 1
+      }
+    },
+    "guide/season-movesticker": {
+      "text": "点一下照片，帮贴纸换个地方。",
+      "input": "点一下照片，帮贴纸换个地方。",
+      "sha256": "60cc65a30b54ad1086c982290dbc27ad445427481d67ddbdd1a0c7d16df5de1f",
+      "mastering": {
+        "seconds": 4.077,
+        "tempo": 0.78331,
+        "pausesShortened": 0
+      }
+    }
+  }
+}

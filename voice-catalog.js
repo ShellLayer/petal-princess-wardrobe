@@ -151,5 +151,27 @@
     'frame-pick':'照片拍好啦。挑一个喜欢的相框吧。'
   };
   for(const [key,line] of Object.entries(fittingPrompts))add(key,line,'v4.19');
-  window.PrincessVoiceCatalog=Object.freeze({entries,previews,fittingPrompts,indexOf:text=>lookup.get(canonical(text))});
+  const seasons={
+    choose:'小公主要出门啦。挑一幅喜欢的画吧。',
+    rain:'下雨啦。找一把伞，帮小公主挡雨吧。',
+    sun:'荷塘边好热呀。找一把扇子，扇扇风吧。',
+    fruit:'果子熟啦。提一只篮子，去摘果子吧。',
+    night:'天黑啦。挑一盏花灯，照亮小路吧。',
+    breeze:'起风啦。挑一只风筝，放到天上吧。',
+    snow:'下雪啦。找一件暖暖的披风吧。',
+    retry:'看，亮起来的两件都可以。你喜欢哪一件？',
+    dye:'选好啦！再给衣裳挑一组颜色吧。',
+    wear:'喜欢这身打扮，就点对勾吧。',
+    blossom:'桃花粉，配上嫩叶绿。',
+    bamboo:'竹叶绿，配上月白色。',
+    sky:'天空蓝，配上杏黄色。',
+    grape:'葡萄紫，配上淡粉色。',
+    gold:'桂花黄，配上石榴红。',
+    keep:'锁好啦。变新装时，留着这一件。',
+    release:'打开小锁，这件也能换啦。',
+    stickers:'点一张贴纸，贴到照片上吧。',
+    moveSticker:'点一下照片，帮贴纸换个地方。'
+  };
+  for(const [key,line] of Object.entries(seasons))add('season-'+key.toLowerCase(),line,'v4.21');
+  window.PrincessVoiceCatalog=Object.freeze({entries,previews,fittingPrompts,seasons,indexOf:text=>lookup.get(canonical(text))});
 })();

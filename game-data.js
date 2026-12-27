@@ -2,6 +2,9 @@
 (() => {
   'use strict';
   const iconPaths = {
+    seasons:'<path d="M3 19h18M7 16a5 5 0 0 1 10 0M12 3v3m-8 2 2 2m14-2-2 2M2 14h2m16 0h2"/>',
+    locked:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/>',
+    unlocked:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10-2M12 15v2"/>',
     film:'<rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8v8l6-4z" fill="currentColor" stroke="none"/>',
     pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
     play:'<path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/>',

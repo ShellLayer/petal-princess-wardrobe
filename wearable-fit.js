@@ -97,8 +97,8 @@
     return [fit(whole,w,[181,bottom],[.5,.92],angle,false,index===19?'ends':'headband',.79,h)];
   }
 
-  const suspended=new Set([11,12,13,21,32,33,41,45,46,49,50,51]);
-  const fanIds=new Set([6,7,8,9,10,30,31,42,48]);
+  const suspended=new Set([11,12,13,21,32,33,41,45,46,49,50,51,53,54,56,57]);
+  const fanIds=new Set([6,7,8,9,10,30,31,42,48,52,55]);
 
   function grip(index){
     if(!window.PrincessPropActions[index])return null;

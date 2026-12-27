@@ -29,10 +29,11 @@ SHEETS = {
     "cloth": ("wings", 4, [36,37,38,39,6,7,14,15,18,19,31,35]),
     "cloth-b": ("wings", 4, [1,2,3,4,5,8,9,10,11,12,13,16]),
     "cloth-c": ("wings", 5, [17,20,21,22,23,24,25,26,27,28,29,30,32,33,34]),
+    "hold-e": ("accessory", 3, [52,53,54,55,56,57]),
 }
-COUNTS = {"headwear":51, "mask":33, "wings":39, "accessory":51}
-FANS = {6,7,8,9,10,30,31,42,48}
-HANGING = {11,12,13,21,26,29,32,33,36,41,44,45,46,49,50,51}
+COUNTS = {"headwear":51, "mask":33, "wings":39, "accessory":57}
+FANS = {6,7,8,9,10,30,31,42,48,52,55}
+HANGING = {11,12,13,21,26,29,32,33,36,41,44,45,46,49,50,51,53,54,56,57}
 SUPPORTED = {22,28,37}
 HEAD_CAPS = {17,25}
 HEAD_BANDS = {1,2,3,5,10,11,19,20,21,24,26,28,29,36,38,40,41,46,50}
@@ -247,7 +248,7 @@ def prepare_mask(image):
     return Image.fromarray(rgba),box
 
 
-def dye_mask(image,kind):
+def dye_mask(image,kind,index):
     rgba=np.asarray(image)
     rgb=rgba[:,:,:3].astype(float)/255
     a=rgba[:,:,3]/255
@@ -279,6 +280,18 @@ def dye_mask(image,kind):
             weight=np.maximum(weight,.70*np.clip((.34-sat)/.17,0,1))
     else:
         weight=np.ones_like(a)*.88
+    if kind=="accessory" and index in (52,53,54,55,56,57):
+        y=np.arange(image.height)[:,None]/image.height
+        if index==54:
+            # Only the lower wickerwork takes a light wash. Keep the berries red.
+            weight=.56*np.clip((y-.69)/.05,0,1)*visible
+        if index==57:
+            # The blue lining and bow can change colour without tinting the pears.
+            weight=np.clip((sat-.08)/.25,0,1)*((hue>.48)&(hue<.78)|(hue<.04)|(hue>.95))
+        if index in (52,55):
+            weight*=np.clip((.67-y)/.06,0,1)*np.clip((.65-sat)/.3,0,1)
+        if index in (53,56):
+            weight*=.78*np.clip((y-.18)/.15,0,1)
     lum=.2126*rgb[:,:,0]+.7152*rgb[:,:,1]+.0722*rgb[:,:,2]
     weight*=np.clip((lum-.065)/.17,0,1)*np.clip((1.02-lum)/.17,0,1)
     weight*=np.clip((a-.62)/.33,0,1)
@@ -318,7 +331,7 @@ def main():
             image.thumbnail((target,target),Image.Resampling.LANCZOS)
             prefix=f"{kind}-{index}"
             slot=len(files)
-            for suffix,picture in [("",image),("-dye",dye_mask(image,kind))]:
+            for suffix,picture in [("",image),("-dye",dye_mask(image,kind,index))]:
                 filename=prefix+suffix+".webp"
                 picture.save(DIR/filename,format="WEBP",quality=85,method=4,exact=True)
                 files.append((DIR/filename).relative_to(ROOT).as_posix())

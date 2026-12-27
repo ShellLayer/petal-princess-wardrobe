@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="photo-decor.css">
   <link rel="stylesheet" href="outfit-book.css">
   <link rel="stylesheet" href="demonstrations.css">
+  <link rel="stylesheet" href="seasons.css">
   <script src="assets.js" defer></script>
   <script src="game-data.js" defer></script>
   <script src="ancient-data.js" defer></script>
@@ -57,6 +58,7 @@
   <script src="photo-decor.js" defer></script>
   <script src="outfit-book.js" defer></script>
   <script src="demonstrations.js" defer></script>
+  <script src="seasons.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -118,10 +120,15 @@
           <div class="outfit-tools">
             <button id="favourite-button" type="button" aria-label="心爱搭配" aria-haspopup="dialog"><span data-icon="heart" aria-hidden="true"></span><span>心爱搭配</span></button>
             <button id="match-button" type="button" aria-haspopup="dialog"><span data-icon="dress" aria-hidden="true"></span>我来搭</button>
+            <button id="season-button" type="button" aria-haspopup="dialog"><span data-icon="seasons" aria-hidden="true"></span>四季搭</button>
             <span class="collection-tag" id="collection-count"></span>
           </div>
           <div class="category-tabs" id="category-tabs" role="tablist" aria-label="选择搭配类别"></div>
-          <div class="items-heading"><span id="category-description">选一件喜欢的衣裳吧</span><button type="button" class="remove-clothing" id="remove-clothing" aria-pressed="false">取下外装</button></div>
+          <div class="items-heading">
+            <span id="category-description">选一件喜欢的衣裳吧</span>
+            <button type="button" class="remove-clothing" id="keep-piece" aria-pressed="false"></button>
+            <button type="button" class="remove-clothing" id="remove-clothing" aria-pressed="false">取下外装</button>
+          </div>
           <button class="filter-chip" id="filter-chip" hidden>显示全部衣裳</button>
           <div class="item-grid" id="item-grid" role="tabpanel" aria-labelledby="tab-dress" tabindex="0"></div>
           <div class="item-pager" id="item-pager"><button id="previous-page" aria-label="上一页配件"><span aria-hidden="true">←</span> 上一页</button><span id="page-status" role="status" aria-live="polite">1 / 6</span><button id="next-page" aria-label="下一页配件">下一页 <span aria-hidden="true">→</span></button></div>
@@ -216,6 +223,7 @@
     <div class="setting-row"><label for="music-setting"><strong>背景音乐</strong><span>默认关闭。换装和游园时可听，听人声、读诗或敲乐器时自动暂停</span></label><input class="switch" type="checkbox" id="music-setting"></div>
     <div class="setting-row music-choice"><label for="music-track"><strong>选首音乐</strong><span>换一首就开始播放</span></label><select id="music-track"><option value="0">花窗小调</option><option value="1">柳岸摇舟</option><option value="2">月下小星星</option></select></div>
     <div class="setting-row"><label for="voice-setting"><strong>语音小提示</strong><span id="voice-note">听 Vivian 读衣裳、配饰和颜色的名字，带孩子游园</span></label><input class="switch" type="checkbox" id="voice-setting"></div>
+    <div class="setting-row"><label for="season-setting"><strong>四季搭语音</strong><span>跟着声音看天气、选小物、配颜色</span></label><input class="switch" type="checkbox" id="season-setting"></div>
     <div class="setting-row"><label for="poetry-setting"><strong>古诗自动朗读</strong><span>进场时慢慢读完整首。点诗句旁带小喇叭的图，可以重听这句</span></label><input class="switch" type="checkbox" id="poetry-setting"></div>
     <div class="setting-row"><label for="primer-setting"><strong>数学和认字语音</strong><span>在数学园和认字馆自动读出玩法、字音和故事，也可以自己点听</span></label><input class="switch" type="checkbox" id="primer-setting"></div>
     <div class="setting-row"><label for="tale-setting"><strong>成语故事旁白</strong><span>Vivian 自动讲每一幕。孩子也可以点小喇叭重听</span></label><input class="switch" type="checkbox" id="tale-setting"></div>
@@ -224,6 +232,29 @@
     <div class="setting-row reminder-row"><label for="break-setting"><strong>休息小提醒</strong><span>按本次实际游玩时间提醒，切到后台时暂停</span></label><select id="break-setting"><option value="0">不提醒</option><option value="5">5 分钟</option><option value="10">10 分钟</option><option value="15">15 分钟</option></select></div>
     <div class="parent-note"><span data-icon="leaf" aria-hidden="true"></span><p>自由换装，不设评分、输赢或付费。游戏不含广告、聊天和追踪。古装参考博物馆资料，作儿童绘本化演绎，神话主题另行标注。搭配只保存在本机。全游戏的中文配音由千问 Vivian 预先录好，离线也能听。</p></div>
     <button class="secondary-button parent-done" data-close="parent-dialog">设置好啦</button>
+  </dialog>
+
+  <dialog id="season-dialog" class="outfit-book" aria-labelledby="season-title">
+    <header>
+      <button type="button" id="season-back" aria-label="回上一步" hidden><span data-icon="undo" aria-hidden="true"></span></button>
+      <h2 id="season-title">四季搭</h2>
+      <button type="button" id="season-hear" aria-label="听一听"><span data-icon="sound-on" aria-hidden="true"></span></button>
+      <button type="button" class="book-close" aria-label="退出四季搭" data-close="season-dialog"><span data-icon="close" aria-hidden="true"></span></button>
+    </header>
+    <div id="season-places"></div>
+    <div id="season-game" hidden>
+      <div class="season-view" id="season-view">
+        <img id="season-scene" alt="" draggable="false">
+        <div id="season-weather" aria-hidden="true"></div>
+        <img id="season-figure" alt="" draggable="false">
+        <button type="button" id="season-retry" hidden>再试一次</button>
+      </div>
+      <div class="season-task">
+        <h3 id="season-question" tabindex="-1" aria-live="polite"></h3>
+        <div id="season-choices"></div>
+        <button type="button" id="season-wear" class="book-primary" hidden><span data-icon="check" aria-hidden="true"></span>穿上这套</button>
+      </div>
+    </div>
   </dialog>
 
   <dialog class="outfit-book" id="favourite-dialog" aria-labelledby="favourite-title">
